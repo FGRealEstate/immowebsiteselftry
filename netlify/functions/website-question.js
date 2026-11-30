@@ -1,5 +1,6 @@
 const { sendInternalNotification, escapeHtml, clean } = require("./_shared/mailer");
 const logsafe = require("./_shared/logsafe");
+const cockpit = require("./_shared/cockpit");
 
 exports.handler = async function (event) {
   if (event.httpMethod !== "POST") {
@@ -65,6 +66,9 @@ exports.handler = async function (event) {
       // Antwort an den Browser: nur success und message
       return json(500, { success: false, error: "Die Frage konnte derzeit nicht per E-Mail versendet werden." });
     }
+
+      // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach Propstack und Postfach, blockiert nichts, ohne Variablen übersprungen)
+    await cockpit.melden("website-question", data, { requestId: logsafe.requestId(event), weiterleitung: { postfach: "Mail" } });
 
     return json(200, { success: true, message: "Vielen Dank. Ihre Frage wurde direkt an uns gesendet." });
   } catch (error) {

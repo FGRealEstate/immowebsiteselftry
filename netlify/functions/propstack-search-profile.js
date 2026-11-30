@@ -1,6 +1,7 @@
 const { sendInternalNotification } = require("./_shared/mailer");
 const logsafe = require("./_shared/logsafe");
 const zustellung = require("./_shared/zustellung");
+const cockpit = require("./_shared/cockpit");
 const ansprechpartner = require("./_shared/ansprechpartner");
 const PROPSTACK_BASE_URL = require("./_shared/propstack-basis").basis();
 
@@ -198,6 +199,16 @@ exports.handler = async function (event) {
     if (!contactId && !internalNotification.sent) {
       return zustellung.oeffentlich(502, { success: false, error: "Das Gesuch konnte gerade nicht gesendet werden." });
     }
+
+    // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach Propstack und Postfach, blockiert nichts, ohne Variablen übersprungen)
+    await cockpit.melden("propstack-search-profile", data, {
+      requestId,
+      propstackKontaktId: contactId,
+      weiterleitung: {
+        propstack: contactId ? (prot.fehlend().length ? "teilweise" : "angelegt") : "fehlt",
+        postfach: internalNotification.sent ? "Mail" : "fehlt",
+      },
+    });
 
     // Antwort an den Browser: nur success und message
     return zustellung.oeffentlich(200, { success: true, message: "Gesuch wurde übermittelt." });

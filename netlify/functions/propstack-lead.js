@@ -4,6 +4,7 @@ const logsafe = require("./_shared/logsafe");
 const zustellung = require("./_shared/zustellung");
 const ansprechpartner = require("./_shared/ansprechpartner");
 const rueckfall = require("./_shared/rueckfall");
+const cockpit = require("./_shared/cockpit");
 const PROPSTACK_BASE_URL = require("./_shared/propstack-basis").basis();
 
 /**
@@ -136,6 +137,29 @@ exports.handler = async function (event) {
     if (!contactId && !internalNotification.sent) {
       return zustellung.oeffentlich(502, { success: false, error: "Die Anfrage konnte gerade nicht gesendet werden." });
     }
+
+    // Update 72 §3.3: Finanzierungsanfragen zusätzlich per Mail an Timon (FG_FINANZIERUNG_MAIL; ohne Variable übersprungen)
+    let finanzMail = null;
+    if (lead.concernType === "finance" && process.env.FG_FINANZIERUNG_MAIL) {
+      const r = await sendInternalNotification({
+        to: process.env.FG_FINANZIERUNG_MAIL,
+        subject: `Neue Finanzierungsanfrage – ${lead.fullName}`,
+        replyTo: lead.email,
+        text: note,
+      });
+      finanzMail = r.sent ? "gesendet" : "fehlgeschlagen";
+    }
+
+    // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach Propstack und Postfach, blockiert nichts, ohne Variablen übersprungen)
+    await cockpit.melden("propstack-lead", data, {
+      requestId,
+      propstackKontaktId: contactId,
+      weiterleitung: {
+        propstack: contactId ? (fehlend.length ? "teilweise" : "angelegt") : "fehlt",
+        postfach: internalNotification.sent ? (fehlend.length ? "Rückfall-Mail" : "Mail") : "fehlt",
+        ...(finanzMail ? { finanzierung_timon: finanzMail } : {}),
+      },
+    });
 
     // Update 19 §5: Bewertungsanfrage → Bestätigungsmail an den Absender mit Link auf die Nachfrage.
     // Ohne Kontakt in Propstack (Rückfall-Mail) kommt die Bestätigung ohne Link.
