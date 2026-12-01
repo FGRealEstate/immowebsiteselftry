@@ -1,6 +1,6 @@
 {
   "_hinweis": "Update 68 §4 (18.11.2026), Update 71 §1.1 (21.11.2026): Grundlagen des Finanzierungsrechners auf den Objektseiten. Grunderwerbsteuer je Land, jeweils gegen die amtliche Quelle geprüft. Die Vorgaben kommen von Timon Fischer: Eigenkapital als Prozent vom Kaufpreis (das Feld zeigt den Eurobetrag, der sich daraus ergibt), Sollzins, Tilgung, Anteil Notar und Grundbuch. Solange eine Vorgabe null ist, erscheint der Rechner nur auf der Testumgebung (Schalter FG_FREIGABE_FINANZRECHNER) mit rotem Hinweis, der die fehlenden Werte nennt. Keinen Sollzins erfinden.",
-  "stand": "2026-11-21",
+  "stand": "2026-12-01",
   "grunderwerbsteuer": {
     "berlin": {
       "land": "Berlin",
@@ -29,14 +29,14 @@
   },
   "vorgaben": {
     "eigenkapital_prozent_vom_kaufpreis": null,
-    "sollzins_prozent": null,
-    "tilgung_prozent": null,
+    "sollzins_prozent": 4.5,
+    "tilgung_prozent": 1.5,
     "notar_grundbuch_prozent": 2.0,
     "quellen": {
-      "notar_grundbuch_prozent": "Timon, Telefonat 20.11.2026",
+      "notar_grundbuch_prozent": "Timon, Telefonat 20.11.2026, bestätigt per Sprachnachricht 01.12.2026",
       "eigenkapital_prozent_vom_kaufpreis": "Timon Fischer (ausstehend, Frage von Peer)",
-      "sollzins_prozent": "Timon Fischer (ausstehend, Frage von Peer)",
-      "tilgung_prozent": "Timon Fischer (ausstehend, Frage von Peer)"
+      "sollzins_prozent": "Timon, Sprachnachricht an Peer 01.12.2026",
+      "tilgung_prozent": "Timon, Sprachnachricht an Peer 01.12.2026"
     }
   }
 }
