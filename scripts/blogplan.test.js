@@ -183,12 +183,12 @@ test("Weiterleitungen: 301 erst ab dem Datum, sonst mit Raute; andere Zeilen unv
   assert.equal(danach[5], "/wissen/* /blog/ 302");
 });
 
-test("echte _redirects: heute genau die Zeilen der Datei, alle 301 vor dem 302", () => {
+test("echte _redirects: heute genau die Zeilen der Datei, alle Artikel-301 vor der Sammelregel", () => {
   const quelle = fs.readFileSync(path.join(__dirname, "..", "_redirects"), "utf8");
   const heute = echt.artikel.filter((a) => a.datum < echt.automatikSeit).map((a) => a.slug);
   assert.equal(bp.weiterleitungen(quelle, echt, heute), quelle);
   const alle = bp.weiterleitungen(quelle, echt, echt.artikel.map((a) => a.slug)).split("\n");
-  const fang = alle.indexOf("/wissen/* /blog/ 302");
+  const fang = alle.indexOf("/wissen/* /blog/ 301"); // Update 74 §2: Sammelregel 301 statt 302
   assert.ok(fang > 0);
   alle.forEach((z, i) => { if (/^\/wissen\/\S+ \/blog\/[a-z0-9-]+\/ 301$/.test(z)) assert.ok(i < fang, z); });
   assert.ok(alle.includes("/wissen/due-diligence-fur-einsteiger /blog/due-diligence-und-spekulationsfrist/ 301"));

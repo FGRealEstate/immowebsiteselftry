@@ -2,7 +2,7 @@
     Gebietsseiten), damit KI-Werkzeuge Fischer & Geserich nicht mit anderen „FG“-Firmen verwechseln.
     Handelsregister wörtlich wie im Impressum.
     Update 59 §1.1 (16.11.2026): „F&G“ und „F&G Immobilien“ als Marke in alternateName; „FG“ allein nie. Wird innerhalb eines JSON-Objekts eingebunden; endet mit Komma.
-    firmaGebiet = true: dazu areaServed mit jedem Gebiet (_data/serviceArea.js, schemaPlacesFirma). -#}
+    firmaGebiet = true: dazu areaServed mit den vier Gebieten Berlin, Brandenburg, Leipzig, Dresden (Update 74, _data/serviceArea.js, schemaPlacesFirma). -#}
       "legalName": "Fischer & Geserich Real Estate GmbH",
       "alternateName": ["Fischer & Geserich", "Fischer und Geserich", "F&G Real Estate", "F&G", "F&G Immobilien"],
       "identifier": [
@@ -16,8 +16,7 @@
 {%- if firmaGebiet %}
       "areaServed": [
 {%- for place in serviceArea.schemaPlacesFirma %}
-        { "@type": {{ place.type | dump | safe }}, "name": {{ place.name | dump | safe }}{% if place.url %}, "url": "https://fg-realestate.de{{ place.url }}"{% endif %}{% if place.within %}, "containedInPlace": { "@type": "City", "name": {{ place.within | dump | safe }} }{% endif %} },
+        { "@type": {{ place.type | dump | safe }}, "name": {{ place.name | dump | safe }}{% if place.url %}, "url": "https://fg-realestate.de{{ place.url }}"{% endif %} }{% if not loop.last %},{% endif %}
 {%- endfor %}
-        { "@type": "Country", "name": "Deutschland", "description": "Finanzierungsberatung deutschlandweit" }
       ],
 {%- endif %}

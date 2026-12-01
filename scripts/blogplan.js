@@ -171,7 +171,7 @@ function veroeffentlicht(plan, quelle, { jetzt = new Date(), vorhanden } = {}) {
 
 /**
  * _redirects für den Build: Zeilen „/wissen/<alt> /blog/<slug>/ 301“ eines Artikels aus dem Plan gelten, sobald er
- * erscheint, sonst stehen sie auskommentiert da und die Adresse geht über „/wissen/* /blog/ 302“ (Brief §2.3).
+ * erscheint, sonst stehen sie auskommentiert da und die Adresse geht über „/wissen/* /blog/ 301“ (Brief §2.3; bis Update 74 302).
  * Alle anderen Zeilen bleiben, wie sie in der Datei stehen.
  */
 function weiterleitungen(text, plan, liveSlugs) {
