@@ -67,6 +67,9 @@ eleventyComputed:
 {%- if rf.notar_grundbuch_prozent === null %}{% set _ = rfFehlt.push("Notar und Grundbuch") %}{% endif %}
 {%- set rechnerVoll = rfFehlt.length == 0 %}
 {%- set grest = finanzierung.grunderwerbsteuer[property.bundesland] if property.bundesland else null %}
+{#- Timon 01.12.2026: Eigenkapital deckt die Kaufnebenkosten. Steht in _data/finanzierung.json "kaufnebenkosten", wird der Prozentsatz
+    je Objekt gerechnet (Grunderwerbsteuer + Notar und Grundbuch + Käuferprovision); eine Zahl dort gilt weiter als fester Prozentsatz. -#}
+{%- if rf.eigenkapital_prozent_vom_kaufpreis === "kaufnebenkosten" %}{% set ekProzent = ((grest.satz + (rf.notar_grundbuch_prozent or 0) + (property.provision_prozent or 0)) if grest else null) %}{% else %}{% set ekProzent = rf.eigenkapital_prozent_vom_kaufpreis %}{% endif %}
 {%- set zeigeRechner = property.marketing_type == "Kauf" and property.purchase_price_raw and grest and (rechnerVoll or freigaben.finanzrechner) %}
 {%- set energieLabels = [] %}{% for e in (property.energie or []) %}{% set _ = energieLabels.push(e.label) %}{% endfor %}
 {%- set planIndex = property.gallery.indexOf(property.grundrisse[0]) if (property.grundrisse and property.grundrisse.length and property.gallery) else -1 %}
@@ -98,7 +101,7 @@ eleventyComputed:
     {#- Update 68 §4: Finanzierungsrechner, eigenes JavaScript ohne Drittanbieter. Sätze aus _data/finanzierung.json (Grunderwerbsteuer
         je Land mit Quelle); Vorgaben von Timon. Fehlen sie, bleiben die Felder leer (kein erfundener Sollzins), Notar und Grundbuch
         zählen nicht mit und der rote Hinweis steht da; dann baut nur die Testumgebung den Block (freigaben.finanzrechner). -#}
-    <section class="fgs-listing-block fgs-cols fgs-rechner" id="finanzierung" aria-labelledby="rechner-titel" data-finanzrechner data-objekt-id="{{ property.id }}" data-objekt="{{ property.title }}" data-grest="{{ grest.satz }}" data-provision="{{ property.provision_prozent or 0 }}"{% if rf.eigenkapital_prozent_vom_kaufpreis !== null %} data-ek-prozent="{{ rf.eigenkapital_prozent_vom_kaufpreis }}"{% endif %}{% if rf.notar_grundbuch_prozent !== null %} data-notar="{{ rf.notar_grundbuch_prozent }}"{% endif %}>
+    <section class="fgs-listing-block fgs-cols fgs-rechner" id="finanzierung" aria-labelledby="rechner-titel" data-finanzrechner data-objekt-id="{{ property.id }}" data-objekt="{{ property.title }}" data-grest="{{ grest.satz }}" data-provision="{{ property.provision_prozent or 0 }}"{% if ekProzent !== null %} data-ek-prozent="{{ ekProzent }}"{% endif %}{% if rf.notar_grundbuch_prozent !== null %} data-notar="{{ rf.notar_grundbuch_prozent }}"{% endif %}>
       <div class="fgs-cols-head"><h2 id="rechner-titel">Finanzierung durchrechnen</h2></div>
       <div class="fgs-cols-body">
         {%- if not rechnerVoll %}
@@ -106,7 +109,7 @@ eleventyComputed:
         {%- endif %}
         <div class="fgd-form fgs-rechner-felder">
           <label>Kaufpreis<span class="fgd-unit"><input data-r="kaufpreis" inputmode="decimal" autocomplete="off" value="{{ property.purchase_price_raw | deZahl }}"><b>€</b></span></label>
-          <label>Eigenkapital<span class="fgd-unit"><input data-r="eigenkapital" inputmode="decimal" autocomplete="off" value="{{ ((property.purchase_price_raw * rf.eigenkapital_prozent_vom_kaufpreis / 100) | round | deZahl) if rf.eigenkapital_prozent_vom_kaufpreis !== null }}"><b>€</b></span></label>
+          <label>Eigenkapital<span class="fgd-unit"><input data-r="eigenkapital" inputmode="decimal" autocomplete="off" value="{{ ((property.purchase_price_raw * ekProzent / 100) | round | deZahl) if ekProzent !== null }}"><b>€</b></span></label>
           <label>Sollzins p.&nbsp;a.<span class="fgd-unit"><input data-r="sollzins" inputmode="decimal" autocomplete="off" value="{{ (rf.sollzins_prozent | deZahl(2)) if rf.sollzins_prozent !== null }}"><b>%</b></span></label>
           <label>Anfängliche Tilgung<span class="fgd-unit"><input data-r="tilgung" inputmode="decimal" autocomplete="off" value="{{ (rf.tilgung_prozent | deZahl(2)) if rf.tilgung_prozent !== null }}"><b>%</b></span></label>
         </div>
