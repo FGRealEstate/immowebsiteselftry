@@ -69,7 +69,8 @@ eleventyComputed:
 {%- set grest = finanzierung.grunderwerbsteuer[property.bundesland] if property.bundesland else null %}
 {#- Timon 01.12.2026: Eigenkapital deckt die Kaufnebenkosten. Steht in _data/finanzierung.json "kaufnebenkosten", wird der Prozentsatz
     je Objekt gerechnet (Grunderwerbsteuer + Notar und Grundbuch + Käuferprovision); eine Zahl dort gilt weiter als fester Prozentsatz. -#}
-{%- if rf.eigenkapital_prozent_vom_kaufpreis === "kaufnebenkosten" %}{% set ekProzent = ((grest.satz + (rf.notar_grundbuch_prozent or 0) + (property.provision_prozent or 0)) if grest else null) %}{% else %}{% set ekProzent = rf.eigenkapital_prozent_vom_kaufpreis %}{% endif %}
+{%- set knkProzent = (grest.satz + (rf.notar_grundbuch_prozent or 0) + (property.provision_prozent or 0)) if grest else null %}
+{%- if rf.eigenkapital_prozent_vom_kaufpreis === "kaufnebenkosten" %}{% set ekProzent = knkProzent %}{% else %}{% set ekProzent = rf.eigenkapital_prozent_vom_kaufpreis %}{% endif %}
 {%- set zeigeRechner = property.marketing_type == "Kauf" and property.purchase_price_raw and grest and (rechnerVoll or freigaben.finanzrechner) %}
 {%- set energieLabels = [] %}{% for e in (property.energie or []) %}{% set _ = energieLabels.push(e.label) %}{% endfor %}
 {%- set planIndex = property.gallery.indexOf(property.grundrisse[0]) if (property.grundrisse and property.grundrisse.length and property.gallery) else -1 %}
@@ -204,7 +205,11 @@ eleventyComputed:
     </section>
     {% endif %}
     {% if showCheck %}
-    <section class="fgs-listing-block fgs-cols fgs-invest" aria-labelledby="investment-check" data-investment-cockpit data-price="{{ property.purchase_price_raw or 0 }}" data-rent="{{ property.cold_rent_raw or 0 }}" data-costs="{{ property.investment_defaults.monthly_non_recoverable or 0 }}" data-equity="{{ property.investment_defaults.equity_percent or 20 }}" data-interest="{{ property.investment_defaults.interest_percent or 3.5 }}" data-repayment="{{ property.investment_defaults.repayment_percent or 2 }}" data-acquisition="{{ property.investment_defaults.acquisition_cost_percent or 10 }}">
+    {#- Timon 01.12.2026: gleiche Startwerte wie der Finanzierungsrechner. Werte aus Propstack-Feldern gehen vor; sonst Sollzins und Tilgung
+        aus _data/finanzierung.json, Kaufnebenkosten je Objekt, und Eigenkapital über die Nebenkosten hinaus 0 %, wenn es sie nur decken soll. -#}
+    {%- set ivd = property.investment_defaults or {} %}
+    {%- set ivEk = 0 if rf.eigenkapital_prozent_vom_kaufpreis === "kaufnebenkosten" else (rf.eigenkapital_prozent_vom_kaufpreis if rf.eigenkapital_prozent_vom_kaufpreis !== null else 20) %}
+    <section class="fgs-listing-block fgs-cols fgs-invest" aria-labelledby="investment-check" data-investment-cockpit data-price="{{ property.purchase_price_raw or 0 }}" data-rent="{{ property.cold_rent_raw or 0 }}" data-costs="{{ property.investment_defaults.monthly_non_recoverable or 0 }}" data-equity="{{ ivd.equity_percent or ivEk }}" data-interest="{{ ivd.interest_percent or (rf.sollzins_prozent if rf.sollzins_prozent !== null else 3.5) }}" data-repayment="{{ ivd.repayment_percent or (rf.tilgung_prozent if rf.tilgung_prozent !== null else 2) }}" data-acquisition="{{ ivd.acquisition_cost_percent or (knkProzent | round(2) if knkProzent !== null else 10) }}">
       <div class="fgs-cols-head"><h2 id="investment-check">Was passiert, wenn Sie die Finanzierung verändern?</h2></div>
       <div class="fgs-cols-body">
         <p class="fgs-invest-intro">Die Rechnung ist eine Orientierung auf Basis der verfügbaren Objektdaten. Ändern Sie Zins, Tilgung oder Eigenkapital und Cashflow, Eigenkapitalbedarf und Restschuld rechnen sich sofort neu.</p>

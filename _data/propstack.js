@@ -1534,11 +1534,12 @@ function buildUnit(unit) {
         target_gross_yield: targetGrossYieldRaw ? formatNumber(targetGrossYieldRaw, " %") : null,
         rent_per_sqm_raw: rentPerSqmRaw,
         rent_per_sqm: rentPerSqmRaw ? formatPrice(rentPerSqmRaw) : null,
+        // Timon 01.12.2026: ohne Wert im Propstack-Feld null; die Objektseite nimmt dann Timons Vorgaben aus _data/finanzierung.json.
         investment_defaults: {
-            equity_percent: firstNumber(unit, ["custom_fields.eigenkapitalquote", "custom_fields.ek_quote"]) || 20,
-            interest_percent: firstNumber(unit, ["custom_fields.zins", "custom_fields.sollzins"]) || 3.5,
-            repayment_percent: firstNumber(unit, ["custom_fields.tilgung", "custom_fields.anfangstilgung"]) || 2.0,
-            acquisition_cost_percent: firstNumber(unit, ["custom_fields.kaufnebenkosten", "custom_fields.nebenkosten_prozent"]) || 10,
+            equity_percent: firstNumber(unit, ["custom_fields.eigenkapitalquote", "custom_fields.ek_quote"]) || null,
+            interest_percent: firstNumber(unit, ["custom_fields.zins", "custom_fields.sollzins"]) || null,
+            repayment_percent: firstNumber(unit, ["custom_fields.tilgung", "custom_fields.anfangstilgung"]) || null,
+            acquisition_cost_percent: firstNumber(unit, ["custom_fields.kaufnebenkosten", "custom_fields.nebenkosten_prozent"]) || null,
             monthly_non_recoverable: nonRecoverableCostsRaw || (houseMoneyRaw ? Math.max(houseMoneyRaw * 0.3, 0) : 0)
         },
         price_raw: displayPriceRaw,
