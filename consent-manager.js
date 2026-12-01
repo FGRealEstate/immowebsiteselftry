@@ -119,7 +119,7 @@
                 { title: 'Notwendig', description: 'Erforderlich für Darstellung, Navigation, Formulare und Rechner. Diese Kategorie kann nicht deaktiviert werden.', linkedCategory: 'necessary' },
                 { title: 'Statistik', description: 'Google Tag Manager und darüber eingebundene Statistikdienste wie Google Analytics werden erst nach Ihrer Einwilligung geladen.', linkedCategory: 'analytics' },
                 { title: 'Marketing', description: 'Dienste zur Messung und Optimierung von Werbekampagnen werden erst nach Ihrer Einwilligung geladen.', linkedCategory: 'marketing' },
-                { title: 'Externe Medien', description: 'Externe Karten, Videos oder vergleichbare Inhalte werden erst nach Ihrer Einwilligung geladen.', linkedCategory: 'external' },
+                { title: 'Externe Medien', description: 'Der Finanzierungsrechner des Baufi-Partnerportals (Vorgangshub GmbH) auf unserer Seite zur Finanzierungsberatung wird erst nach Ihrer Einwilligung geladen. Dabei gehen Ihre IP-Adresse und Ihre Eingaben im Rechner an baufi-partnerportal.de.', linkedCategory: 'external' },
                 { title: 'Weitere Informationen', description: 'Details finden Sie in unserer <a href="/datenschutz">Datenschutzerklärung</a>.' }
               ]
             }
