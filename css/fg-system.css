@@ -2253,7 +2253,9 @@ html.fgs-js .fgs-obj-media.fgs-reveal img { transition: opacity 800ms var(--fgs-
   .fgs-facts-sec--count .fgs-fact:nth-child(even) { padding-right: 0; border-left: 1px solid rgba(209, 180, 100, .4); } /* die allgemeinen Handy-Regeln nehmen sonst jede senkrechte Linie weg */
   .fgs-facts-sec--count .fgs-fact-figure { font-size: 56px; }
 }
-@media print { .fgs-count > .fgs-sr { position: static !important; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; } .fgs-count-now { display: none; } }
+/* Update 75 §2.1: die Endzahl steht einmal im Text (kein verstecktes Doppel mehr); bis die Reihe im Bild ist, ist sie nur unsichtbar. */
+.fgs-facts[data-fgs-count].is-primed .fgs-count { opacity: 0; }
+.fgs-sp { font-size: 0; }
 
 /* Design-Pass 3 §2.5 Seitenindex: Leistungsseiten, Gebietsseiten und Über uns (`fgsIndex: true`, Klasse .fgs-indexed), erst ab
    1 280 px. Eine Spalte von 180 px links neben dem Text, mitlaufend bei 140 px, Haarlinie links, ein Link je H2 im Wortlaut

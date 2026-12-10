@@ -504,7 +504,7 @@
   /* ---------- Design-Pass 3 §3.7: Zahlen zählen einmal hoch, wenn die Reihe ins Bild kommt (Update 23 D5: 0,8 s, Kurve D5; vorher 1,6 s, power2.out) ----------
      Gezählt wird die erste Zahl im Text („100+“, „über 4 Mio. €“, „5,0“ mit einer Nachkommastelle); der Rest bleibt stehen.
      Steht die Endzahl in einer Zeile, bekommt der Text beim Zählen ein Feld so breit wie die Endzahl (in em, wächst mit
-     der Schrift), damit die Spalten nicht springen; danach wieder reiner Text. Gemessen wird nach dem Laden der Schriften. Screenreader lesen nur die Endzahl (.fgs-sr), bei reduzierter Bewegung
+     der Schrift), damit die Spalten nicht springen; danach wieder reiner Text. Gemessen wird nach dem Laden der Schriften. Der Text enthält die Endzahl genau einmal (Update 75 §2.1), bei reduzierter Bewegung
      steht sie gleich da. */
   const countRows = Array.from(document.querySelectorAll('[data-fgs-count]'));
   if (countRows.length && !reduceMotion && 'IntersectionObserver' in window) {
@@ -531,10 +531,15 @@
         return { now, text, value, show };
       }).filter(Boolean);
       if (!items.length) return;
-      items.forEach((x) => x.show(0));
+      // Update 75 §2.1: Im HTML und im DOM steht die Endzahl („100+“) genau einmal. Erst wenn die Reihe ins Bild kommt, wird auf 0
+      // gesetzt und hochgezählt; bis dahin ist die Reihe nur unsichtbar (is-primed), der Text bleibt, wie er ist. So lesen
+      // Crawler und KI-Assistenten, auch solche, die Skripte ausführen, nie „100+0+“ oder „0“.
+      row.classList.add('is-primed');
       const io = new IntersectionObserver((entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         io.disconnect();
+        items.forEach((x) => x.show(0));
+        row.classList.remove('is-primed');
         const start = performance.now();
         const step = (time) => {
           const t = Math.min(1, (time - start) / 800); // Update 23 D5: 0,8 s wie jede Einblendung (vorher 1,6 s)
