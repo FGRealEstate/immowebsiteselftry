@@ -1273,12 +1273,13 @@ function getProjectStatusName(project) {
     );
 }
 
+/* Update 76 (Timon, 11.12.2026): Nur was in Propstack auf „Vermarktung“ steht, gehört auf die Website. „Im Angebot“ zählt nicht mehr. */
 function isPublicMarketingProject(project) {
     const status = getProjectStatusName(project);
     if (!status) return false;
 
     const normalizedStatus = normalizeText(status);
-    return normalizedStatus.includes("vermarktung") || normalizedStatus.includes("vermarkten") || normalizedStatus.includes("imangebot");
+    return normalizedStatus.includes("vermarktung") || normalizedStatus.includes("vermarkten");
 }
 
 function getProjectReference(unit) {

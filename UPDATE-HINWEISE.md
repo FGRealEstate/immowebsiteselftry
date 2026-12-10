@@ -17,7 +17,7 @@
 
 In Netlify müssen weiterhin `PROPSTACK_API_KEY` und `NETLIFY_BUILD_HOOK_URL` hinterlegt sein. Ein separater `NETLIFY_PROJECT_BUILD_HOOK_URL` ist optional; ohne ihn verwenden Projekt-Events automatisch den allgemeinen Build Hook.
 
-Als öffentliche Statuswerte werden standardmäßig sowohl „Vermarkten“ als auch „Vermarktung“ erkannt; bei Projekten zusätzlich „Im Angebot“.
+Als öffentliche Statuswerte werden standardmäßig sowohl „Vermarkten“ als auch „Vermarktung“ erkannt; ab Update 76 gilt das auch für Projekte („Im Angebot“ zählt nicht mehr).
 
 ## Build
 

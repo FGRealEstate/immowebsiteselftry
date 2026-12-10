@@ -21,7 +21,7 @@
  * Optional:
  * - PROPSTACK_API_BASE=https://api.propstack.de/v1
  * - PROPSTACK_PUBLIC_STATUS_KEYWORDS=vermarktung
- * - PROPSTACK_PUBLIC_PROJECT_STATUS_KEYWORDS=vermarktung,im angebot
+ * - PROPSTACK_PUBLIC_PROJECT_STATUS_KEYWORDS=vermarktung
  * - PROPSTACK_WEBHOOK_SECRET (Update 32 §7.3; ohne: wie bisher offen, mit Warnung im Log)
  * - PROPSTACK_BUILD_DEBOUNCE_SECONDS=180 (Sammelzeit), PROPSTACK_BUILD_SAMMELN=aus (sofort bauen wie bisher)
  */
@@ -59,7 +59,7 @@ function textValue(input) {
 }
 
 function getAllowedKeywords(entityType = "unit") {
-  const fallback = entityType === "project" ? "vermarkten,vermarktung,im angebot" : "vermarkten,vermarktung";
+  const fallback = "vermarkten,vermarktung";
   const environmentValue = entityType === "project"
     ? process.env.PROPSTACK_PUBLIC_PROJECT_STATUS_KEYWORDS
     : process.env.PROPSTACK_PUBLIC_STATUS_KEYWORDS;
@@ -366,7 +366,7 @@ exports.handler = async function handler(event) {
     projectId = entity.id;
     projectStatus = ownStatus;
     reason = currentVisible
-      ? "Projekt ist öffentlich (z. B. „Im Angebot“). Projektänderung ist website-relevant."
+      ? "Projekt ist öffentlich (z. B. „Vermarktung“). Projektänderung ist website-relevant."
       : "Projekt ist nicht öffentlich.";
   } else {
     const ownPublic = isPublicStatus(ownStatus);
