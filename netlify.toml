@@ -6,9 +6,11 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Update 32 §7.3: Sammel-Build der Propstack-Webhooks, alle 2 Minuten (netlify/functions/_shared/build-sammler.js)
-[functions."propstack-build-sammler"]
-  schedule = "*/2 * * * *"
+# Update 76 (10.12.2026, Timon): Objekte gehen nur noch einmal am Tag live, im täglichen Build unten. Der Sammel-Build der
+# Propstack-Webhooks (Update 32 §7.3, alle 2 Minuten) läuft darum nicht mehr; die Webhooks antworten nur noch mit 200.
+# Zurück zu Builds nach jeder Änderung: Zeitplan hier wieder eintragen und PROPSTACK_BUILD_MODUS=sofort setzen.
+# [functions."propstack-build-sammler"]
+#   schedule = "*/2 * * * *"
 
 # Update 40 §1.2: täglicher Produktions-Build um 06:00 deutscher Zeit (netlify/functions/taeglicher-build.js).
 # Netlify rechnet in UTC: Lauf um 04:00 und 05:00 UTC, gebaut wird nur, wenn es in Berlin 6 Uhr ist (Sommer- und Winterzeit).

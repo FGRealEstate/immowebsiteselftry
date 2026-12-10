@@ -26,7 +26,7 @@
  * - PROPSTACK_BUILD_DEBOUNCE_SECONDS=180 (Sammelzeit), PROPSTACK_BUILD_SAMMELN=aus (sofort bauen wie bisher)
  */
 
-const { geheimnisPruefen, bauenOderVormerken, sammlerStand } = require("./_shared/build-sammler");
+const { geheimnisPruefen, bauenOderVormerken, sammlerStand, nurTaeglich } = require("./_shared/build-sammler");
 
 const DEFAULT_PROPSTACK_BASE_URL = "https://api.propstack.de/v1";
 
@@ -303,6 +303,7 @@ exports.handler = async function handler(event) {
       unitBuildHookConfigured: Boolean(process.env.NETLIFY_BUILD_HOOK_URL),
       projectBuildHookConfigured: Boolean(process.env.NETLIFY_PROJECT_BUILD_HOOK_URL || process.env.NETLIFY_BUILD_HOOK_URL),
       secretConfigured: Boolean(process.env.PROPSTACK_WEBHOOK_SECRET),
+      modus: nurTaeglich() ? "taeglich" : "sofort",
       sammler: await sammlerStand(event)
     });
   }
@@ -310,6 +311,11 @@ exports.handler = async function handler(event) {
   // Update 32 §7.3: ohne gültiges Geheimnis kein Build (sobald PROPSTACK_WEBHOOK_SECRET gesetzt ist)
   if (!geheimnisPruefen(event).ok) {
     return jsonResponse(401, { ok: false, error: "Unauthorized" });
+  }
+
+  // Update 76: kein Build und keine Nachfrage bei Propstack, der Produktions-Build läuft einmal am Tag um 06:00.
+  if (nurTaeglich()) {
+    return jsonResponse(200, { ok: true, skipped: true, reason: "Objekte gehen einmal am Tag live (täglicher Build 06:00)" });
   }
 
   let payload = {};

@@ -5,9 +5,11 @@
  * Logik und Sicherungen: _shared/build-sammler.js. Geplante Funktionen sind von außen nicht aufrufbar.
  */
 
-const { sammlerLauf } = require("./_shared/build-sammler");
+const { sammlerLauf, nurTaeglich } = require("./_shared/build-sammler");
 
 exports.handler = async function propstackBuildSammler(event) {
+  // Update 76: im Tagesmodus gibt es nichts zu sammeln; der Lauf endet sofort (Zeitplan steht nicht mehr in netlify.toml).
+  if (nurTaeglich()) return { statusCode: 200, body: JSON.stringify({ ok: true, modus: "taeglich" }) };
   const ergebnis = await sammlerLauf(event);
   return {
     statusCode: ergebnis.ok ? 200 : 500,

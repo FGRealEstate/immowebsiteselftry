@@ -233,7 +233,17 @@ async function sammlerStand(event) {
   }
 }
 
+/**
+ * Update 76 (Timon, 10.12.2026): Objekte gehen nur noch einmal am Tag live (täglicher Build 06:00, taeglicher-build.js),
+ * nicht mehr nach jeder Änderung in Propstack. Die Webhooks bleiben erreichbar (Propstack bekommt 200 und schaltet sie
+ * nicht ab), prüfen aber nichts nach und lösen keinen Build aus. Zurück zum alten Verhalten: PROPSTACK_BUILD_MODUS=sofort.
+ */
+function nurTaeglich() {
+  return String(process.env.PROPSTACK_BUILD_MODUS || "taeglich").trim().toLowerCase() !== "sofort";
+}
+
 module.exports = {
+  nurTaeglich,
   geheimnisPruefen,
   bauenOderVormerken,
   sammlerLauf,

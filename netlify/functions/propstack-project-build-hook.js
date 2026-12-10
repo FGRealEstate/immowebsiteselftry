@@ -16,7 +16,7 @@
  * geht das Sammeln nicht sicher, wird wie bisher sofort gebaut.
  */
 
-const { geheimnisPruefen, bauenOderVormerken, sammlerStand } = require("./_shared/build-sammler");
+const { geheimnisPruefen, bauenOderVormerken, sammlerStand, nurTaeglich } = require("./_shared/build-sammler");
 
 function jsonResponse(statusCode, body) {
   return {
@@ -39,12 +39,18 @@ exports.handler = async function projectBuildHook(event) {
       webhook: "propstack-project-build-hook",
       buildHookConfigured: Boolean(process.env.NETLIFY_PROJECT_BUILD_HOOK_URL),
       secretConfigured: Boolean(process.env.PROPSTACK_WEBHOOK_SECRET),
+      modus: nurTaeglich() ? "taeglich" : "sofort",
       sammler: await sammlerStand(event)
     });
   }
 
   if (!geheimnisPruefen(event).ok) {
     return jsonResponse(401, { ok: false, error: "Unauthorized" });
+  }
+
+  // Update 76: kein Build, der Produktions-Build läuft einmal am Tag um 06:00.
+  if (nurTaeglich()) {
+    return jsonResponse(200, { ok: true, skipped: true, reason: "Projekte gehen einmal am Tag live (täglicher Build 06:00)" });
   }
 
   let payload = {};
