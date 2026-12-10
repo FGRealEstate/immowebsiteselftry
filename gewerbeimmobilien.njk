@@ -104,6 +104,7 @@ gewerbeQuellen:
     Kapitel Lage, weil die Gebietsseiten auf die Seite verlinken. Bild im Fotokapitel: dresden-band (wie auf Kapitalanlage),
     bis es ein eigenes Gewerbefoto gibt. Bis Update 7 (28.10.2026): Leistungsvorlage mit Kapiteln, §1.1-Prüfung an-jesu/Send-to-Jesu-Update-7.md. -#}
 {% from "fgs-macros.njk" import fotokapitel, mehr, textlink with context %}
+{% from "fgs-belege.njk" import formBeleg with context %}
 {% from "fgd-icons.njk" import icon %}
 {% macro q(n) %}<sup class="fgs-fn"><a href="#quelle-{{ n }}" aria-label="Quelle {{ n }}">{{ n }}</a></sup>{% endmacro %}
 
@@ -288,6 +289,7 @@ gewerbeQuellen:
       <p>Timon Fischer für Flächen im Norden und Osten Berlins und des Berliner Umlands sowie in und um Dresden, Lennart Geserich für Flächen im Süden und Westen.</p>
     </div>
     <div class="fgs-formblock-form">
+    {{ formBeleg("allgemein") }}
     <div class="fgd-form-card" id="anfrage">
       <h2>Gewerbefläche besprechen</h2>
       <p>Pflichtfelder sind mit * markiert.</p>
@@ -348,7 +350,7 @@ gewerbeQuellen:
       </form>
       <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden>
         <h3>Vielen Dank, Ihre Anfrage ist da</h3>
-        <p>Wir melden uns bei Ihnen, um einen Termin für das erste Gespräch zu finden. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
+        <p>Ihr Ansprechpartner aus der Region meldet sich bei Ihnen.{% if belege.antwortzeit %} {{ belege.antwortzeit }}{% endif %} Als Nächstes finden Sie gemeinsam einen Termin für das Erstgespräch. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
       </div>
     </div>
     </div>

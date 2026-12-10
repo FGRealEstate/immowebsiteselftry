@@ -1,0 +1,113 @@
+{#- Update 75 (10.12.2026): Blöcke, die zeigen statt behaupten. Alle Blöcke, die Daten von F&G brauchen (Referenzen, Gebietssätze,
+    Antwortzeit, Vertretung), erscheinen erst, wenn _data/belege.js sie enthält. Nichts steht leer oder erfunden auf der Seite.
+      beleg(r)                          eine Referenzkarte (Propstack oder Timons Liste, Form aus _data/referenzen-lib.js)
+      referenzenBlock(refs, o)          Abschnitt mit Karten; o = { id, titel, max, alle, stand, h }; ohne Karten gar nichts
+      provisionBlock(o)                 „Was Sie bei uns für die Provision bekommen“ (Update 75 §4.1)
+      werUebernimmtWas(o)               „Wer übernimmt was“ (Update 75 §5.1)
+    Stand-Datum: belege.referenzenStand (Update 75 §6.5). -#}
+
+{% macro beleg(r) -%}
+{%- set tag = "a" if r.url else "div" -%}
+<article class="fgs-offer fgs-reference fgs-beleg" data-leistung="{{ r.leistung }}" data-gebiet="{{ r.gebietUrl or '' }}">
+  <{{ tag }} class="fgs-offer-link"{% if r.url %} href="{{ r.url }}"{% endif %}>
+    {%- if r.bild %}
+    <span class="fgs-media fgs-offer-media"><img src="{{ r.bild | propstackFoto }}"{% set _set = r.bild | propstackSrcset %}{% if _set %} srcset="{{ _set }}"{% endif %} alt="{{ r.titel }}" sizes="(min-width: 1100px) 380px, (min-width: 700px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async"></span>
+    {%- endif %}
+    <p class="fgs-offer-meta">{{ r.leistung }}{% if r.ort %} · {{ r.ort }}{% endif %}{% if r.jahr %} · {{ r.jahr }}{% endif %}</p>
+    <h3 class="fgs-offer-title">{{ r.titel }}</h3>
+    {%- if r.ergebnis %}
+    <p class="fgs-beleg-ergebnis">{{ r.ergebnis }}</p>{% endif %}
+    {%- if r.groesse or r.dauer or r.preis %}
+    <dl class="fgs-offer-facts">
+      {% if r.groesse %}<div><dt>{{ "Größe" if r.leistung == "Finanzierung" else "Wohnfläche" }}</dt><dd>{{ r.groesse }}</dd></div>{% endif %}
+      {% if r.dauer %}<div><dt>Dauer</dt><dd>{{ r.dauer }}</dd></div>{% endif %}
+      {% if r.preis %}<div><dt>Preis</dt><dd>{{ r.preis }}</dd></div>{% endif %}
+    </dl>
+    {%- endif %}
+    {%- if r.url %}
+    <span class="fgs-link">{{ "Fall lesen" if r.quelle == "manuell" else "Referenz ansehen" }}{% include "fgs-arrow.njk" %}</span>{% endif %}
+  </{{ tag }}>
+</article>
+{%- endmacro %}
+
+{% macro referenzenBlock(refs, o) -%}
+{%- if refs and refs.length %}
+{%- set h = o.h or "h2" %}
+<section class="fgs-section fgs-offers fgs-belege" id="{{ o.id or 'referenzen-block' }}" aria-labelledby="{{ o.id or 'referenzen-block' }}-titel">
+  <div class="fgs-wrap">
+    <div class="fgs-offer-head">
+      <{{ h }} id="{{ o.id or 'referenzen-block' }}-titel">{{ o.titel }}</{{ h }}>
+      {%- if o.stand %}
+      <p class="fgs-small">Stand: {{ belege.referenzenStand }}</p>{% endif %}
+    </div>
+    <div class="fgs-offer-grid">
+      {%- for r in refs.slice(0, o.max or 3) %}
+      {{ beleg(r) | safe }}
+      {%- endfor %}
+    </div>
+    {%- if o.alle %}
+    <div class="fgs-btns fgs-obj-more"><a class="fgs-btn fgs-btn--secondary" href="/referenzen/">Alle Referenzen ansehen</a></div>{% endif %}
+  </div>
+</section>
+{%- endif %}
+{%- endmacro %}
+
+{#- §4.1: fünf überprüfbare Leistungen, jede steht schon als Arbeitsweise auf /verkaufen. Keine erfundene Statistik. -#}
+{% macro provisionBlock(o) -%}
+<section class="fgs-section fgs-provision" id="{{ o.id or 'provision-leistung' }}" aria-labelledby="{{ o.id or 'provision-leistung' }}-titel">
+  <div class="fgs-wrap fgs-cols">
+    <div class="fgs-cols-head">
+      <h2 id="{{ o.id or 'provision-leistung' }}-titel">Was Sie bei uns für die Provision bekommen</h2>
+      <p>Unsere Provision beträgt bei Wohnungen und Einfamilienhäusern 3,57&nbsp;Prozent pro Seite. Dafür bekommen Sie fünf Dinge, die Sie nachprüfen können.</p>
+    </div>
+    <div class="fgs-cols-body">
+      <ul class="fgs-checklist" role="list">
+        <li>Die Finanzierung Ihres Käufers ist geprüft, bevor der Notartermin beauftragt wird<span>Platzt die Finanzierung erst danach, sind Zeit und oft auch Geld verloren.</span></li>
+        <li>Zur Besichtigung kommen nur Interessenten, die den Kauf bezahlen können<span>Sie sparen sich Termine, die nirgendwohin führen.</span></li>
+        <li>Ihr Angebotspreis stützt sich auf amtliche Marktdaten<span>auf tatsächlich gezahlte Preise aus der Kaufpreissammlung, nicht auf Wunschpreise.</span></li>
+        <li>Eine feste Ansprechperson von der Bewertung bis zur Schlüsselübergabe<span>Sie erklären Ihre Immobilie einmal, nicht dreimal.</span></li>
+        <li>Kostenlose Vermittlung an Gutachter, Handwerker und Hausverwaltungen<span>wenn Ihr Verkauf es braucht.</span></li>
+      </ul>
+      <p class="fgs-note">Wann welche Provision gilt und wer sie zahlt, steht unter <a href="/maklerprovision/">Maklerprovision</a>. Wir nennen sie Ihnen vor der ersten Besichtigung.</p>
+    </div>
+  </div>
+</section>
+{%- endmacro %}
+
+{#- §5.1: wer macht was. Rollen und Gebiete stehen so schon auf /ueber-uns; die Partner sind die beiden bestehenden. Keine Fotos,
+    kein „unser Team“ über die zwei Gründer und die genannten Partner hinaus. Vertretung nur mit Timons Antwort (belege.vertretung). -#}
+{% macro werUebernimmtWas(o) -%}
+<section class="fgs-section fgs-wer" id="{{ o.id or 'wer-uebernimmt-was' }}" aria-labelledby="{{ o.id or 'wer-uebernimmt-was' }}-titel">
+  <div class="fgs-wrap fgs-cols">
+    <div class="fgs-cols-head">
+      <h2 id="{{ o.id or 'wer-uebernimmt-was' }}-titel">Wer übernimmt was</h2>
+      <p>Fischer &amp; Geserich sind zwei Gründer und feste Partner. Wer bei Ihnen wofür zuständig ist, steht hier.</p>
+    </div>
+    <div class="fgs-cols-body">
+      <ul class="fgs-points" role="list">
+        <li><h3>Lennart Geserich</h3><p>Verkauf und Vermietung. Ansprechpartner für Süd- und West-Berlin und Südbrandenburg.</p></li>
+        <li><h3>Timon Fischer</h3><p>Finanzierung und Prozesse. Ansprechpartner für Nord- und Ost-Berlin, Nordbrandenburg, Leipzig und Dresden.</p></li>
+        <li><h3>Gutachten.org</h3><p>Gutachten, zum Beispiel Verkehrswert und Restnutzungsdauer.{% if freigaben.partner %} <a href="/partner/">Mehr zu unseren Partnern</a>{% endif %}</p></li>
+        <li><h3>MS-Immobilienservice Schmidt</h3><p>Hausverwaltung für Mietshäuser und Eigentümergemeinschaften in Berlin und Brandenburg. Wir übernehmen keine Hausverwaltung selbst.</p></li>
+      </ul>
+      {%- if belege.vertretung %}
+      <p>{{ belege.vertretung }}</p>{% endif %}
+      {%- if belege.antwortzeit %}
+      <p>{{ belege.antwortzeit }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+{%- endmacro %}
+
+{#- §6.2: Beleg direkt am Formular. Note und Anzahl kommen aus _data/google.js (nie von Hand), der Satz wörtlich aus der Bewertung. -#}
+{% macro formBeleg(thema) -%}
+{%- set b = belege.formularBelege[thema] or belege.formularBelege.allgemein -%}
+{%- set treffer = [] -%}
+{%- for r in google.reviews | selectattr("text") %}{% if r.author == b.autor and (r.text | satzMit(b.wort)) and not treffer.length %}{% set _ = treffer.push({ satz: r.text | satzMit(b.wort), autor: r.author }) %}{% endif %}{% endfor -%}
+{%- set satz = treffer[0].satz if treffer.length else "" -%}{%- set autor = treffer[0].autor if treffer.length else "" -%}
+<aside class="fgs-formbeleg" aria-label="Bewertungen bei Google">
+  <p class="fgs-formbeleg-note"><span aria-hidden="true">★</span> <strong>{{ google.rating }}</strong> von 5 · <a href="{{ google.bewertungenUrl }}" target="_blank" rel="noopener">{{ google.count }} Google-Bewertungen<span class="fgs-sr"> (öffnet ein neues Fenster)</span></a></p>
+  {%- if satz %}
+  <blockquote class="fgs-formbeleg-zitat"><p>„{{ satz }}“</p><footer>{{ autor }}, Google-Bewertung</footer></blockquote>{% endif %}
+</aside>
+{%- endmacro %}

@@ -61,6 +61,7 @@ pg:
     about: "https://fg-realestate.de/#organization"
 ---
 {% from "fgs-macros.njk" import split, facts, textlink, nachschlag with context %}
+{% from "fgs-belege.njk" import referenzenBlock, provisionBlock, werUebernimmtWas with context %}
 
 {# Update 8 §1.3 (29.10.2026): „Wofür wir stehen“ nach „Objekt und Finanzierung …“ und vor „Das Team“. Texte wörtlich aus dem Brief.
    H2 und Einleitung links, die fünf Grundsätze rechts (Titel Marcellus, Text Inter), ohne Symbole und Nummern.
@@ -105,11 +106,14 @@ pg:
   {% endcall %}
 </section>
 
+{# Update 75 §5.1: Wer übernimmt was #}
+{{ werUebernimmtWas({ id: "wer-uebernimmt-was" }) }}
+
 {# S6 Zahlen: dieselben vier Angaben wie bisher (offene Frage 4 an Jesu, PLAN.md). Ohne „Angabe von F&G“ (Design-Pass 2 §7) #}
 {{ facts({ id: "zahlen", titel: "F&G in Zahlen", items: [
-  { wert: "100+", text: "Interessenten für Mehrfamilienhäuser deutschlandweit" },
-  { wert: "50+", text: "neue Kapitalanlage-Interessenten pro Monat" },
-  { wert: "über 4 Mio. €", text: "begleitetes Finanzierungsvolumen 2026, von der Eigentumswohnung bis zum Mehrfamilienhaus" }
+  { wert: "100+", text: belege.zahlen.mfh.text },
+  { wert: "50+", text: belege.zahlen.kapitalanlage.text },
+  { wert: "über 4 Mio. €", text: "begleitetes Finanzierungsvolumen seit 2026, von der Eigentumswohnung bis zum Mehrfamilienhaus (Stand Dezember 2026)" }
 ] }) }}
 
 {# Fälle: Überschrift links, Einleitung rechts. Die kleinen Rubriken (Finanzierung, Bankzugang, …) entfallen (§3.0).

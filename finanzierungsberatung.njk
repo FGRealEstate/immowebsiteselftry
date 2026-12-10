@@ -17,6 +17,8 @@ service:
     - { label: "Banken im Vergleich", wert: "rund 500" }
     - { label: "Erstgespräch", wert: "kostenlos" }
     - { label: "Finanzierungen", wert: "deutschlandweit" }
+  # Update 75 §4.3: ein Satz zur Unabhängigkeit, sagt, wer die Beratung bezahlt. Sachstand aus dem FAQ „Wie verdient Fischer & Geserich …“ (Timon, 29.10.2026).
+  keyfactsNote: "Bei einem klassischen Darlehen zahlt die Bank unsere Provision, sie ist in Ihrem Zins eingerechnet. Sie können jederzeit Ihre eigene Bank nutzen und unser Angebot mit anderen vergleichen. Wie das im Einzelnen funktioniert, steht in den Fragen unten."
   summaryQ: "Wie läuft eine Immobilienfinanzierung bei Fischer & Geserich ab?"
   summary:
     - "Am Anfang steht Ihre Selbstauskunft mit Einkommen, Eigenkapital und Vorhaben. Daran sehen wir, was machbar ist, und vergleichen über die Plattformen Europace und Baufinex, welche Bank Ihr Vorhaben zu welchen Bedingungen finanziert. Unterlagen, Rückfragen und Kreditentscheidung begleiten wir, nach der Zusage auch Kaufpreisfälligkeit, Bankzugang und Fristen bis zur Auszahlung."
@@ -63,6 +65,10 @@ service:
     # FG-Timon-Answers-Update §3.1 (29.10.2026), neu
     - q: "Wie verdient Fischer & Geserich an einer Finanzierung und was kostet sie mich?"
       a: "Bei einem klassischen Annuitätendarlehen zahlt uns die Bank eine Provision, sobald die Finanzierung steht. Sie richtet sich nach der Darlehenssumme und liegt je nach Bank, Zinsbindung und Aufwand meist zwischen 0,5 und 1,5 Prozent. Bei 100.000 Euro und 1 Prozent sind das 1.000 Euro. Diese Provision ist in Ihren Zins eingerechnet: Je niedriger sie ist, desto niedriger ist Ihr Zins. Bei variablen Darlehen, etwa wenn Sie eine Wohnung kaufen, sanieren und wieder verkaufen, zahlen Banken keine Provision. Diese Finanzierungen vermitteln wir gegen eine Provision, die Sie als Darlehensnehmer zahlen."
+    # Update 75 §4.3: Unabhängigkeit. Nur Aussagen, die auf dieser Seite schon stehen (Provision von der Bank, Vergleich von rund 500 Banken über Europace und Baufinex)
+    # und die eigene Bank (Auftrag Update 75). ENTWURF zur Prüfung durch Timon und Jesu.
+    - q: "Wie unabhängig ist Ihre Finanzierungsberatung, wenn Sie auch Immobilien verkaufen und kaufen?"
+      a: "Wir vermitteln Ihre Finanzierung, die Bank entscheidet über die Zusage. Bei einem klassischen Annuitätendarlehen zahlt uns die Bank eine Provision, sobald die Finanzierung steht. Sie ist in Ihrem Zins eingerechnet und Sie zahlen uns dafür nichts extra. Wir sind an keine Bank gebunden, sondern vergleichen über Europace und Baufinex rund 500 Banken. Sie können jederzeit Ihre eigene Bank nutzen und unser Angebot mit anderen vergleichen."
   related:
     services:
       - { label: "Ankaufsberatung", note: "Objekt, Lage, Wirtschaftlichkeit, Finanzierung", href: "/ankaufsberatung", bild: "ankauf-hero", alt: "Das Eckhaus Kurfürstendamm 190 in Berlin-Charlottenburg mit grüner Kuppel an einem sonnigen Junitag" }
@@ -89,6 +95,7 @@ service:
     Inhaltsverzeichnis entfällt wie auf Verkaufen. Rechner und Anfrageformular behalten Felder, Namen und data-Attribute (fg-design.js).
     Die Anker #mehrfamilienhaus, #steuerauslaender und #anschluss (Links von anderen Seiten) öffnen den Aufklapper ihres Kapitels. -#}
 {% from "fgs-macros.njk" import fotokapitel, nachschlag, mehr, wide, facts, textlink with context %}
+{% from "fgs-belege.njk" import formBeleg with context %}
 {% from "fgd-icons.njk" import icon %}
 
 {# §4.4 Fotokapitel: H2 und die ersten zwei Sätze auf dem Foto, darunter der Rest mit den Vergleichspunkten #}
@@ -324,6 +331,7 @@ service:
       </ol>
     </div>
     <div class="fgs-formblock-form">
+    {{ formBeleg("finanzierung") }}
     <div class="fgd-form-card" id="anfrage">
       <h2>Finanzierung anfragen</h2>
       <p>Pflichtfelder sind mit * markiert.</p>
@@ -395,7 +403,7 @@ service:
       </script>
       <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden>
         <h3>Vielen Dank, Ihre Anfrage ist da</h3>
-        <p>Timon Fischer meldet sich bei Ihnen. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
+        <p>Timon Fischer meldet sich bei Ihnen.{% if belege.antwortzeit %} {{ belege.antwortzeit }}{% endif %} Als Nächstes klärt er mit Ihnen, welche Unterlagen noch fehlen und welche Finanzierung zu Ihrem Vorhaben passt. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
       </div>
     </div>
     </div>

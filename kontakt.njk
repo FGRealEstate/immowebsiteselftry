@@ -51,6 +51,7 @@ pg:
     org: true
 ---
 {% from "fgs-macros.njk" import rail, card, textlink with context %}
+{% from "fgs-belege.njk" import formBeleg with context %}
 {% from "fgd-icons.njk" import icon %}
 
 {# S3 Kontakt: links Formular (Felder, data-Attribute und Versand wie bisher), rechts Anschrift, Karte und Anfahrt #}
@@ -59,6 +60,7 @@ pg:
     <div class="fgs-contact-form">
       <h2 id="formular-titel">Schreiben Sie uns oder rufen Sie an</h2>
       <p class="fgs-lead">Ihre Nachricht geht direkt an uns. Ihr Ansprechpartner aus der Region meldet sich bei Ihnen.</p>
+      {{ formBeleg("allgemein") }}
       <div class="fgd-form-card" id="kontaktformular">
         <h3>Kontaktformular</h3>
         <p>Pflichtfelder sind mit * markiert.</p>
@@ -89,7 +91,7 @@ pg:
         </form>
         <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden>
           <h3>Vielen Dank, Ihre Nachricht ist da</h3>
-          <p>Ihr Ansprechpartner meldet sich bei Ihnen. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
+          <p>Ihr Ansprechpartner aus der Region meldet sich bei Ihnen.{% if belege.antwortzeit %} {{ belege.antwortzeit }}{% endif %} Als Nächstes antwortet er auf Ihre Nachricht. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
         </div>
       </div>
       <p class="fgs-note">Ihre Angaben nutzen wir nur, um Ihre Anfrage zu bearbeiten. Wie wir mit Ihren Daten umgehen, steht in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>

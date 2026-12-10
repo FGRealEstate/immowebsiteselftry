@@ -64,6 +64,7 @@ service:
     unverändert; das Inhaltsverzeichnis entfällt wie auf Verkaufen. Davor (CP4): Kicker über den H2, Häkchen-Icons, „Auf dieser Seite“
     und die Gebietsliste entfielen; navy nur in S1, S8 und Fuß. #kosten (Link von anderen Seiten) öffnet den Aufklapper der Kosten. -#}
 {% from "fgs-macros.njk" import fotokapitel, nachschlag, mehr, textlink with context %}
+{% from "fgs-belege.njk" import formBeleg with context %}
 {% from "fgd-icons.njk" import icon %}
 
 {# §4.4 Fotokapitel: H2 und Leitsatz auf dem Foto; §4.5 die vier Schritte darunter als Reihe (je ein Satz, daher ohne Feld) #}
@@ -185,6 +186,7 @@ service:
       <p>Lennart Geserich, Head of Sales &amp; Vermietung.</p>
     </div>
     <div class="fgs-formblock-form">
+    {{ formBeleg("vermietung") }}
     <div class="fgd-form-card" id="anfrage">
       <h2>Vermietung besprechen</h2>
       <p>Pflichtfelder sind mit * markiert.</p>
@@ -228,7 +230,7 @@ service:
       </form>
       <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden>
         <h3>Vielen Dank, Ihre Anfrage ist da</h3>
-        <p>Wir melden uns bei Ihnen, um die Vermietung zu besprechen. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
+        <p>Ihr Ansprechpartner aus der Region meldet sich bei Ihnen.{% if belege.antwortzeit %} {{ belege.antwortzeit }}{% endif %} Als Nächstes sprechen Sie mit ihm über Ihre Immobilie und die Vermietung. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
       </div>
     </div>
     </div>

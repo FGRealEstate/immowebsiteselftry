@@ -1,21 +1,21 @@
 ---
 layout: fgs-page.njk
 fgsHero: false
-title: "Referenzen: verkaufte und vermietete Immobilien | Fischer & Geserich"
+title: "Referenzen: verkauft, vermietet, finanziert | Fischer & Geserich"
 canonicalPath: /referenzen/
-description: "Immobilien, die Fischer & Geserich verkauft oder vermietet hat: Objektart, Lage und Eckdaten, ohne Preis. Mit Links zu den Marktseiten der Gebiete."
+description: "Was Fischer & Geserich verkauft, vermietet und finanziert hat: Lage, Objektart, Größe und Ergebnis ohne Namen und Adressen, filterbar nach Gebiet und Leistung."
 # Update 4, 3.2: verkaufte Objekte aus Propstack (propstack.references, Status „Verkauft“), ohne Preis.
 # Update 50 §1: auch „Vermietet“. Die Seite entsteht erst mit der ersten Referenz (permalink in referenzen.11tydata.js), der Menülink mit ihr.
 # Ohne freigegebene Referenzen zeigt die Seite einen Hinweis, steht auf noindex und fehlt in der Sitemap (.eleventy.js).
 # CP4 (28.10.2026, Design-Sprint-Brief 5.4): Titelzeile ohne Foto, Karten aus fgs-offer-card.njk. Entfallen: Kicker über der H2
 # (Update 6 §3.0), Linkliste unten (pg.related, Brief 3.7).
 eleventyComputed:
-  robots: "{% if not (propstack.references and propstack.references.length) %}noindex, follow{% endif %}"
+  robots: "{% if not (propstack.references | alleReferenzen).length %}noindex, follow{% endif %}"
 pg:
   crumb: "Referenzen"
-  kicker: "Verkauft und vermietet"
-  h1: "Referenzen: Immobilien, die wir verkauft und vermietet haben"
-  intro: "Hier zeigen wir Objekte, die wir verkauft oder vermietet haben, mit Objektart, Lage und Eckdaten, ohne Preis. Jede Referenz verweist auf die Marktseite ihres Gebiets."
+  kicker: "Verkauft, vermietet, finanziert"
+  h1: "Referenzen: verkauft, vermietet und finanziert"
+  intro: "Hier zeigen wir, was wir verkauft, vermietet und finanziert haben: Lage, Objektart, Größe und Ergebnis, ohne Namen und Adressen. Preise nennen wir nur, wenn der Kunde es erlaubt."
   buttons:
     - { label: "Kostenlose Bewertung", href: "/immobilienbewertung/" }
     - { label: "Immobilie verkaufen", href: "/verkaufen", line: true }
@@ -28,39 +28,90 @@ pg:
     type: CollectionPage
     id: referenzen
 ---
-{% from "fgs-offer-card.njk" import referenceCard %}
-{% set refs = propstack.references or [] %}
+{% from "fgs-belege.njk" import beleg with context %}
+{% set refs = propstack.references | alleReferenzen %}
+{#- Update 75 §1.1: Karten aus Propstack und Timons Liste (_data/belege.js), Filter nach Gebiet und Leistung (ohne JavaScript stehen
+    alle Karten da), Stand-Datum, Zählung. Schema: eine Dienstleistung an einem Ort je Karte (Service mit areaServed); keine Bewertungs-Auszeichnung. -#}
+{% set gebiete = [] %}{% set leistungen = [] %}
+{% for r in refs %}
+  {% if r.gebietUrl and not (r.gebietUrl in gebiete) %}{% set _g = gebiete.push(r.gebietUrl) %}{% endif %}
+  {% if not (r.leistung in leistungen) %}{% set _l = leistungen.push(r.leistung) %}{% endif %}
+{% endfor %}
+{% set vk = [] %}{% set vm = [] %}{% set fi = [] %}
+{% for r in refs %}{% if r.leistung == "Verkauf" %}{% set _a = vk.push(1) %}{% elif r.leistung == "Vermietung" %}{% set _b = vm.push(1) %}{% else %}{% set _c = fi.push(1) %}{% endif %}{% endfor %}
+{% set nVerkauf = vk.length %}{% set nVermiet = vm.length %}{% set nFinanz = fi.length %}
 
 <section class="fgs-section fgs-offers" id="referenzen" aria-labelledby="referenzen-titel">
   <div class="fgs-wrap">
     {% if refs.length %}
     <div class="fgs-offer-group">
       <div class="fgs-offer-head">
-        <h2 id="referenzen-titel">Verkaufte und vermietete Immobilien</h2>
-        <p class="fgs-small">{{ refs.length }} {{ "Referenz" if refs.length == 1 else "Referenzen" }}</p>
+        <h2 id="referenzen-titel">Verkauft, vermietet und finanziert</h2>
+        <p class="fgs-small">{{ refs.length }} {{ "Referenz" if refs.length == 1 else "Referenzen" }}{% if nVerkauf %} · {{ nVerkauf }} {{ "Verkauf" if nVerkauf == 1 else "Verkäufe" }}{% endif %}{% if nVermiet %} · {{ nVermiet }} {{ "Vermietung" if nVermiet == 1 else "Vermietungen" }}{% endif %}{% if nFinanz %} · {{ nFinanz }} {{ "Finanzierung" if nFinanz == 1 else "Finanzierungen" }}{% endif %} · Stand: {{ belege.referenzenStand }}</p>
       </div>
-      <div class="fgs-offer-grid">
-        {% for r in refs %}{{ referenceCard(r) | safe }}{% endfor %}
+      {%- if leistungen.length > 1 or gebiete.length > 1 %}
+      <form class="fgs-beleg-filter" data-beleg-filter aria-label="Referenzen filtern">
+        {%- if leistungen.length > 1 %}
+        <label>Leistung
+          <select name="leistung"><option value="">Alle</option>{% for l in leistungen %}<option value="{{ l }}">{{ l }}</option>{% endfor %}</select>
+        </label>{% endif %}
+        {%- if gebiete.length > 1 %}
+        <label>Gebiet
+          <select name="gebiet"><option value="">Alle</option>{% for g in gebiete %}<option value="{{ g }}">{{ g | replace("/standorte/", "") | replace("/", " ") | replace("-", " ") | trim | title }}</option>{% endfor %}</select>
+        </label>{% endif %}
+      </form>
+      {%- endif %}
+      <div class="fgs-offer-grid" data-beleg-grid>
+        {% for r in refs %}{{ beleg(r) | safe }}{% endfor %}
       </div>
+      <p class="fgs-note" data-beleg-leer hidden>Zu dieser Auswahl gibt es noch keine Referenz.</p>
     </div>
     {% else %}
     <h2 id="referenzen-titel">Noch keine Referenzen freigegeben</h2>
-    <p class="fgs-lead fgs-offers-empty">Gerade sind hier noch keine verkauften Objekte freigegeben. Was wir aktuell vermarkten, finden Sie unter <a href="/angebote">Angebote</a>; was Kundinnen und Kunden über uns schreiben, unter <a href="/bewertungen/">Bewertungen</a>.</p>
+    <p class="fgs-lead fgs-offers-empty">Gerade sind hier noch keine Referenzen freigegeben. Was wir aktuell vermarkten, finden Sie unter <a href="/angebote">Angebote</a>; was Kundinnen und Kunden über uns schreiben, unter <a href="/bewertungen/">Bewertungen</a>.</p>
     {% endif %}
   </div>
 </section>
 
 {% if refs.length %}
+<script>
+(function () {
+  var form = document.querySelector("[data-beleg-filter]");
+  if (!form) return;
+  var cards = document.querySelectorAll("[data-beleg-grid] .fgs-beleg");
+  var leer = document.querySelector("[data-beleg-leer]");
+  function anwenden() {
+    var l = form.elements.leistung ? form.elements.leistung.value : "";
+    var g = form.elements.gebiet ? form.elements.gebiet.value : "";
+    var n = 0;
+    cards.forEach(function (c) {
+      var ok = (!l || c.getAttribute("data-leistung") === l) && (!g || (c.getAttribute("data-gebiet") || "").indexOf(g) === 0);
+      c.hidden = !ok;
+      if (ok) n++;
+    });
+    if (leer) leer.hidden = n > 0;
+  }
+  form.addEventListener("change", anwenden);
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
   "@id": "https://fg-realestate.de/referenzen/#liste",
-  "name": "Referenzen von Fischer & Geserich: verkaufte und vermietete Immobilien",
+  "name": "Referenzen von Fischer & Geserich: verkaufte, vermietete und finanzierte Immobilien",
   "isPartOf": { "@id": "https://fg-realestate.de/referenzen/#referenzen" },
   "numberOfItems": {{ refs.length }},
   "itemListElement": [
-    {% for r in refs %}{ "@type": "ListItem", "position": {{ loop.index }}, "url": "https://fg-realestate.de{{ r.url }}", "name": {{ r.title | dump | safe }} }{% if not loop.last %},{% endif %}
+    {% for r in refs %}{ "@type": "ListItem", "position": {{ loop.index }}, "item": {
+      "@type": "Service",
+      "name": {{ r.titel | dump | safe }},
+      "serviceType": {{ ("Immobilienverkauf" if r.leistung == "Verkauf" else ("Immobilienvermietung" if r.leistung == "Vermietung" else "Immobilienfinanzierung")) | dump | safe }},
+      {%- if r.ort %}
+      "areaServed": { "@type": "Place", "name": {{ r.ort | dump | safe }} },{% endif %}
+      "provider": { "@id": "https://fg-realestate.de/#organization" }{% if r.url %},
+      "url": "https://fg-realestate.de{{ r.url }}"{% endif %}
+    } }{% if not loop.last %},{% endif %}
     {% endfor %}
   ]
 }

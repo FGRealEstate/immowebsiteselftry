@@ -1,0 +1,14 @@
+{
+  "referenzen": [
+    { "id": "beispiel-1", "leistung": "Verkauf", "gebiet": "/standorte/leipzig/zentrum/", "ort": "Leipzig-Zentrum", "objektart": "Eigentumswohnung", "groesse": "62 m²", "dauer": "7 Wochen", "ergebnis": "BEISPIEL: Verkauft nach 7 Wochen", "jahr": 2026 },
+    { "id": "beispiel-2", "leistung": "Finanzierung", "gebiet": "/standorte/berlin/", "ort": "Berlin", "objektart": "Mehrfamilienhaus", "groesse": "Finanzierungssumme 1,2 Mio. €", "ergebnis": "BEISPIEL: Finanzierung zugesagt", "jahr": 2026, "fall": "beispiel-fall" },
+    { "id": "beispiel-3", "leistung": "Vermietung", "gebiet": "/standorte/dresden/", "ort": "Dresden", "objektart": "Wohnung", "groesse": "48 m²", "ergebnis": "BEISPIEL: Vermietet in 3 Wochen", "jahr": 2025 }
+  ],
+  "faelle": [
+    { "slug": "beispiel-fall", "titel": "BEISPIEL: Mehrfamilienhaus in Berlin finanziert", "ort": "Berlin", "leistung": "Finanzierung", "jahr": 2026, "ausgangslage": "BEISPIEL Ausgangslage.", "schwierig": "BEISPIEL Was schwierig war.", "gemacht": "BEISPIEL Was wir gemacht haben.", "ergebnis": "BEISPIEL Ergebnis.", "zitat": { "text": "BEISPIEL Zitat.", "name": "Kunde" }, "freigabe": true }
+  ],
+  "gebietSaetze": { "leipzig/zentrum": { "timon": "BEISPIEL: Im Zentrum sehe ich gerade viele Käufer aus Berlin." } },
+  "vorOrt": { "leipzig/zentrum": "BEISPIEL: Besichtigungen in Leipzig übernimmt Timon Fischer selbst." },
+  "antwortzeit": "BEISPIEL: Wir melden uns in der Regel am selben Werktag.",
+  "vertretung": "BEISPIEL: Wenn einer von uns im Urlaub ist, übernimmt der andere."
+}

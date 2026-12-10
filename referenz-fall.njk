@@ -1,0 +1,33 @@
+---
+layout: fgs-page.njk
+fgsHero: false
+pagination:
+  data: belegeFaelle
+  size: 1
+  alias: fall
+permalink: "referenzen/{{ fall.slug }}/index.html"
+---
+{#- Update 75 §1.2: eine Fallgeschichte unter /referenzen/<slug>/, aus Timons Sprachnachrichten. Die Seite wird nur gebaut, wenn der Fall
+    in _data/belege.js freigabe: true hat (_data/belegeFaelle.js). Abschnitte wie im Auftrag: Ausgangslage, Was schwierig war,
+    Was wir gemacht haben, Ergebnis. Ein Zitat des Kunden nur mit seiner Erlaubnis. Keine Namen, keine Adressen. -#}
+<section class="fgs-section" id="fall" aria-labelledby="fall-titel">
+  <div class="fgs-wrap fgs-cols">
+    <div class="fgs-cols-head">
+      <h2 id="fall-titel">{{ fall.leistung }} in {{ fall.ort }}, {{ fall.jahr }}</h2>
+      <p class="fgs-small">Stand: {{ belege.referenzenStand }}. Namen und Adressen nennen wir nicht.</p>
+    </div>
+    <div class="fgs-cols-body">
+      <h3>Ausgangslage</h3>
+      <p>{{ fall.ausgangslage }}</p>
+      <h3>Was schwierig war</h3>
+      <p>{{ fall.schwierig }}</p>
+      <h3>Was wir gemacht haben</h3>
+      <p>{{ fall.gemacht }}</p>
+      <h3>Ergebnis</h3>
+      <p>{{ fall.ergebnis }}</p>
+      {%- if fall.zitat and fall.zitat.text %}
+      <blockquote class="fgs-pull"><p>„{{ fall.zitat.text }}“</p><footer>{{ fall.zitat.name }}</footer></blockquote>{% endif %}
+      <p class="fgs-links"><a class="fgs-link" href="/referenzen/">Alle Referenzen{% include "fgs-arrow.njk" %}</a></p>
+    </div>
+  </div>
+</section>

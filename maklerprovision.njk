@@ -59,6 +59,7 @@ service:
     der drei Fälle („Wohnkauf“, „Vertrag entscheidet“, „Bestellerprinzip“), Häkchen-Icons, „Auf dieser Seite“, Gebietsliste.
     „Für Verkäufer“ und „Für Käufer“ stehen jetzt als H3. Vermietung war ein Halbbild, jetzt S3. -#}
 {% from "fgs-macros.njk" import split, chapters, textlink with context %}
+{% from "fgs-belege.njk" import referenzenBlock, provisionBlock, werUebernimmtWas with context %}
 
 {# Die drei Fälle: H2, darunter drei Punkte in einer Reihe #}
 <section class="fgs-section" id="faelle" aria-labelledby="faelle-titel">
@@ -149,3 +150,6 @@ service:
   <p>Bei Wohnraum zahlt, wer den Makler beauftragt hat, auch wenn sich Interessenten danach von selbst melden. Ein Mieter zahlt nur, wenn der Makler die Wohnung ausschließlich wegen seines Suchauftrags beim Vermieter angefragt hat (§ 2 Abs. 1a WoVermittG), und dann höchstens zwei Monatsmieten zuzüglich Umsatzsteuer (§ 3 Abs. 2 WoVermittG). Der Anspruch entsteht nur, wenn ein Mietvertrag zustande kommt. Mehr dazu auf der Seite <a href="/vermieten#kosten">Immobilie vermieten</a>.</p>
   <p class="fgs-small">Der konkrete Vertrag ist entscheidend. Diese Seite erklärt typische Konstellationen und ersetzt keine Rechtsberatung. Maßgeblich sind die tatsächliche Vertragskonstellation und die im Maklervertrag vereinbarte Vergütung. Quellen: <a href="https://www.gesetze-im-internet.de/wovermrg/" target="_blank" rel="noopener">§§ 2, 3 WoVermittG</a>.</p>
 {% endcall %}
+
+{# Update 75 §4.1: Was Sie für die Provision bekommen #}
+{{ provisionBlock({ id: "provision-leistung" }) }}

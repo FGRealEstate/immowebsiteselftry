@@ -82,9 +82,20 @@ pg:
       <h2 id="rezensionen-titel">Bewertungen im Wortlaut</h2>
       <p class="fgs-lead">Ungekürzt und unverändert, die neuesten zuerst. Die Zeitangaben stehen so, wie Google sie am {{ google.checkedLabel }} zeigte.</p>
     </div>
-    <ul class="fgs-mq-list{% if freigaben.bewertungFarbe %} fgs-mq-list--farbe{% endif %}" role="list">
+    {#- Update 75 §6.4: Filter nach Leistung, nach dem Text der Bewertung (Verkauf, Finanzierung, Kauf, Vermietung). Nur Leistungen, zu denen es
+        Bewertungen gibt; ohne JavaScript stehen alle da. -#}
+    {%- set themenSumme = { Verkauf: [], Finanzierung: [], Kauf: [], Vermietung: [] } %}
+    {%- for review in google.reviews %}{% for th in review.text | bewertungThemen %}{% set _ = themenSumme[th].push(1) %}{% endfor %}{% endfor %}
+    <div class="fgs-rev-filter" data-rev-filter role="group" aria-label="Bewertungen nach Leistung filtern">
+      <button type="button" class="fgs-chip is-active" data-thema="" aria-pressed="true">Alle ({{ google.reviews | length }})</button>
+      {%- for th in ["Verkauf", "Finanzierung", "Kauf", "Vermietung"] %}{% if themenSumme[th].length %}
+      <button type="button" class="fgs-chip" data-thema="{{ th }}" aria-pressed="false">{{ th }} ({{ themenSumme[th].length }})</button>
+      {%- endif %}{% endfor %}
+    </div>
+    <p class="fgs-note" data-rev-leer hidden>Zu dieser Leistung gibt es noch keine Bewertung.</p>
+    <ul class="fgs-mq-list{% if freigaben.bewertungFarbe %} fgs-mq-list--farbe{% endif %}" role="list" data-rev-liste>
       {%- for review in google.reviews %}
-      <li class="fgs-mq">
+      <li class="fgs-mq" data-themen="{{ review.text | bewertungThemen | join(' ') }}">
         <figure>
           {%- if freigaben.bewertungFarbe %}
           <div class="fgs-mq-kopf"><span class="fgs-mq-initial" aria-hidden="true">{{ review.author | first | upper }}</span>{% endif %}
@@ -132,3 +143,20 @@ pg:
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  var box = document.querySelector("[data-rev-filter]");
+  if (!box) return;
+  var items = document.querySelectorAll("[data-rev-liste] > li");
+  var leer = document.querySelector("[data-rev-leer]");
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-thema]");
+    if (!b) return;
+    var th = b.getAttribute("data-thema"), n = 0;
+    box.querySelectorAll("button").forEach(function (x) { var on = x === b; x.classList.toggle("is-active", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+    items.forEach(function (li) { var ok = !th || (li.getAttribute("data-themen") || "").split(" ").indexOf(th) > -1; li.hidden = !ok; if (ok) n++; });
+    if (leer) leer.hidden = n > 0;
+  });
+})();
+</script>

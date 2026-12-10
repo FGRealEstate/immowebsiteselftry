@@ -81,6 +81,9 @@
         {%- if h.vertrauen %}
         {#- Update 64 A6: Vertrauenszeile unter den Knöpfen (Bewertung und Zahl aus _data/google.js, h.vertrauen = google) #}
         <p class="fgs-hero-trust"><a href="/bewertungen/"><span aria-hidden="true">★</span> {{ h.vertrauen.rating }} bei Google · {{ h.vertrauen.count }} Bewertungen · Büro in Berlin-Steglitz</a></p>{% endif %}
+        {%- if h.person %}
+        {#- Update 75 §6.1: eine Person im ersten Bildschirm, auch auf dem Handy. Kleines Rundbild, Name und Rolle; Seite des Profils nach navHref. -#}
+        <p class="fgs-hero-person"><img src="/images/team/{{ h.person.name | lower | replace(' ', '-') }}-hell-480.webp" alt="Porträt von {{ h.person.name }}" width="44" height="44" loading="eager" decoding="async"><span>Ihr Ansprechpartner: <strong>{{ h.person.name }}</strong>, {{ h.person.role }}</span></p>{% endif %}
       </div>
     </div>
   </div>
@@ -129,6 +132,9 @@
         {%- if h.vertrauen %}
         {#- Update 64 A6: Vertrauenszeile unter den Knöpfen (Bewertung und Zahl aus _data/google.js, h.vertrauen = google) #}
         <p class="fgs-hero-trust"><a href="/bewertungen/"><span aria-hidden="true">★</span> {{ h.vertrauen.rating }} bei Google · {{ h.vertrauen.count }} Bewertungen · Büro in Berlin-Steglitz</a></p>{% endif %}
+        {%- if h.person %}
+        {#- Update 75 §6.1: eine Person im ersten Bildschirm, auch auf dem Handy. Kleines Rundbild, Name und Rolle; Seite des Profils nach navHref. -#}
+        <p class="fgs-hero-person"><img src="/images/team/{{ h.person.name | lower | replace(' ', '-') }}-hell-480.webp" alt="Porträt von {{ h.person.name }}" width="44" height="44" loading="eager" decoding="async"><span>Ihr Ansprechpartner: <strong>{{ h.person.name }}</strong>, {{ h.person.role }}</span></p>{% endif %}
       </div>
     </div>
   </div>
@@ -637,11 +643,12 @@
     der Zahl neu schreibt und eine Spanne darin verlöre. -#}
 {% macro facts(f) -%}
 {%- set zaehlt = f.zaehlen or f.hochzaehlen %}
+{%- set faktItems = f.items | zahlenFrei %}
 <section class="fgs-section{% if f.mitte %} fgs-facts-sec--big{% endif %}{% if f.zaehlen %} fgs-facts-sec--count{% endif %}{% if f.navy %} fgs-facts-sec--navy{% endif %}{% if f.einheitGross %} fgs-facts-sec--einheit{% endif %}" id="{{ f.id }}" aria-labelledby="{{ f.id }}-titel">
   <div class="fgs-wrap">
     <div class="fgs-head{% if f.mitte %} fgs-head--centre{% endif %}"><h2{% if f.mitte %} class="fgs-h2-chapter"{% endif %} id="{{ f.id }}-titel">{{ f.titel }}</h2></div>
-    <ul class="fgs-facts" role="list" style="--n: {{ f.items | length }}"{% if zaehlt %} data-fgs-count{% endif %}>
-      {%- for x in f.items %}
+    <ul class="fgs-facts" role="list" style="--n: {{ faktItems | length }}"{% if zaehlt %} data-fgs-count{% endif %}>
+      {%- for x in faktItems %}
       {%- set wert = x.wert | string %}{% set plus = f.navy and wert.endsWith("+") %}{% set einheit = (x.einheit or "") | string %}{% set eplus = f.navy and einheit.endsWith("+") %}
       <li class="fgs-fact">{% if zaehlt %}<span class="fgs-fact-figure fgs-count"><span class="fgs-count-now{% if x.gross %} fgs-count-now--gross{% endif %}">{{ wert.slice(0, -1) if plus else x.wert }}</span>{% if plus %}<span class="fgs-fact-plus">+</span>{% endif %}{% if x.einheit %}<span class="fgs-sp"> </span><span class="fgs-fact-unit">{{ einheit.slice(0, -1) if eplus else x.einheit }}{% if eplus %}<span class="fgs-fact-plus">+</span>{% endif %}</span>{% endif %}</span>{% else %}<span class="fgs-fact-figure">{{ x.wert }}</span>{% endif %}{% if x.sterne %}<span class="fgs-fact-stars" aria-hidden="true">{% for i in range(0, 5) %}<svg viewBox="0 0 24 24" focusable="false"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>{% endfor %}</span>{% endif %}{% if x.label %}<span class="fgs-label">{{ x.label }}</span>{% endif %}{% if x.text %} <span class="fgs-fact-text">{% if x.href %}<a class="fgs-fact-link" href="{{ x.href }}">{{ x.text }}</a>{% else %}{{ x.text }}{% endif %}</span>{% endif %}{% if x.quelle %} <span class="fgs-small fgs-source">{{ x.quelle | safe }}</span>{% endif %}</li>
       {%- endfor %}

@@ -16,7 +16,7 @@ robots: "noindex, nofollow"
 <section class="fgs-pagehead" aria-labelledby="seitentitel">
   <div class="fgs-wrap">
     <h1 id="seitentitel">Vielen Dank, Ihre Anfrage ist da</h1>
-    <p class="fgs-lead">Wir melden uns persönlich bei Ihnen. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
+    <p class="fgs-lead">Ihr Ansprechpartner aus der Region meldet sich persönlich bei Ihnen.{% if belege.antwortzeit %} {{ belege.antwortzeit }}{% endif %} Als Nächstes klärt er mit Ihnen Ihr Anliegen. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
     <div class="fgs-btns">
       <a class="fgs-btn fgs-btn--primary" href="/">Zur Startseite</a>
       <a class="fgs-btn fgs-btn--secondary" href="/angebote">Aktuelle Angebote</a>

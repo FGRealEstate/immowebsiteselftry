@@ -35,7 +35,8 @@ customSchema: true
   buttons: [s.button],
   position: s.hero.position,
   kenburns: true,
-  vertrauen: google if s.vertrauen else false
+  vertrauen: google if s.vertrauen else false,
+  person: kontakte[s.contact] if s.contact else false
 }) }}
 
 {# 1a. Design-Pass 2 §4.2: Eckdaten direkt unter dem Titelbild, eine Reihe mit 3 bis 4 Angaben, die schon auf der Seite stehen
@@ -43,6 +44,8 @@ customSchema: true
 {%- if s.keyfacts %}
 <div class="fgs-keystrip">
   <div class="fgs-wrap">
+    {%- if s.keyfactsTitle %}
+    <h2 class="fgs-keystrip-title">{{ s.keyfactsTitle }}</h2>{% endif %}
     <dl class="fgs-keystrip-list" style="--n: {{ s.keyfacts | length }}">
       {%- for f in s.keyfacts %}
       <div><dt>{{ f.label }}</dt><dd>{{ f.wert | safe }}</dd></div>

@@ -21,7 +21,8 @@ service:
     - { label: "Provision bei Wohnung und Einfamilienhaus", wert: "3,57&nbsp;% pro Seite" }  # R5 (25.11.): Zusatz in die Bezeichnung, damit alle drei Werte eine Zeile haben wie auf /gewerbeimmobilien
     - { label: "Bis zum Notartermin", wert: "meist zwei bis drei Monate" }
   # Update 19 §3: kleiner Text direkt unter den Eckdaten
-  keyfactsNote: "Bei Mehrfamilienhäusern, Zweifamilienhäusern und Grundstücken zahlt in der Regel der Käufer die Provision. Für Sie als Verkäufer fallen dann keine Provisionskosten an."
+  keyfactsTitle: "Was kostet es?"  # Update 75 §4.4: die Eckdaten tragen die Frage als Überschrift
+  keyfactsNote: "Bei Wohnungen und Einfamilienhäusern teilen sich Verkäufer und Käufer die Provision zu gleichen Teilen (Halbteilung, § 656c BGB), bei uns 3,57 Prozent pro Seite. Bei Mehrfamilienhäusern, Zweifamilienhäusern und Grundstücken zahlt in der Regel der Käufer die Provision. Für Sie als Verkäufer fallen dann keine Provisionskosten an. Alle Fälle: <a href=\"/maklerprovision/\">Maklerprovision</a>."
   summaryQ: "Wie läuft ein Immobilienverkauf mit Fischer & Geserich ab?"
   summary:
     - "Am Anfang stehen ein Gespräch und eine kostenlose Wertermittlung, die meist noch am selben Tag vorliegt. Bevor Ihre Immobilie in die Vermarktung geht, klären wir die Unterlagen und einen Angebotspreis, der zur aktuellen Marktlage passt. Interessenten prüfen wir vor dem Notartermin auch auf ihre Finanzierung, damit der Verkauf nicht am Ende scheitert."
@@ -95,6 +96,12 @@ service:
     Texte unverändert; neu sind nur die Titel der beiden Aufklapper, wörtlich aus dem Brief §4.6. Das Inhaltsverzeichnis der
     alten Kapitelansicht entfällt, weil die Reihe der sechs Schritte die ganze Breite braucht. -#}
 {% from "fgs-macros.njk" import split, fotokapitel, nachschlag, wide, facts, textlink, pic with context %}
+{% from "fgs-belege.njk" import referenzenBlock, provisionBlock, werUebernimmtWas with context %}
+{% set belegRefs = propstack.references | alleReferenzen %}
+
+{# Update 75 §1.5: die drei neuesten Verkäufe (ohne Referenzen kein Block) und §4.1 die Leistungen für die Provision #}
+{{ referenzenBlock(belegRefs, { id: "zuletzt-verkauft", titel: "Zuletzt verkauft", max: 3, alle: true, stand: true }) }}
+{{ provisionBlock({ id: "provision-leistung" }) }}
 
 {# §4.4 Fotokapitel: H2 und die ersten zwei Sätze auf dem Foto, der Rest darunter #}
 {% call fotokapitel({ id: "preis", hoehe: 80, titel: "Wie wir den Angebotspreis finden", bild: "berlin-mitte-band" | bild, alt: "Blick vom Alexanderplatz über die Dächer von Berlin bei tief stehender Sonne",
@@ -114,6 +121,7 @@ service:
         <h3>Erstgespräch und Wert­ermittlung</h3>
         <p class="fgs-step-lead">Wir sprechen über Ihre Immobilie, Ihre Preisvorstellung und darüber, wie schnell Sie verkaufen möchten.</p>
         <div class="fgs-step-panel" id="schritt-1">
+          <p class="fgs-step-time"><span class="fgs-label">Wer</span> Lennart Geserich, in Leipzig und Dresden Timon Fischer</p>
           <p>Gern setzen wir uns gleich beim ersten Gespräch persönlich mit Ihnen zusammen, auch bei Ihnen vor Ort. Wenn Ihnen das lieber ist, sprechen wir per Teams.</p>
           <p class="fgs-step-time"><span class="fgs-label">Typisch</span> Wertermittlung meist am selben Tag</p>
         </div>
@@ -123,6 +131,7 @@ service:
         <h3>Unterlagen zusammen­stellen</h3>
         <p class="fgs-step-lead">Wir sehen uns an, welche Unterlagen schon vorliegen, und helfen Ihnen, die fehlenden zu besorgen, vom Grundbuchauszug bis zum Energieausweis.</p>
         <div class="fgs-step-panel" id="schritt-2">
+          <p class="fgs-step-time"><span class="fgs-label">Wer</span> Sie und Lennart Geserich gemeinsam</p>
           <p>Erst wenn die Unterlagen vollständig sind, geht Ihre Immobilie in den Verkauf.</p>
           <p class="fgs-step-time"><span class="fgs-label">Typisch</span> hängt davon ab, was schon vorliegt</p>
         </div>
@@ -132,6 +141,7 @@ service:
         <h3>Markt und Preis festlegen</h3>
         <p class="fgs-step-lead">Wir sehen uns die Lage, den Zustand und die Nachfrage an und schlagen Ihnen einen Angebotspreis vor, den wir mit Vergleichsverkäufen begründen.</p>
         <div class="fgs-step-panel" id="schritt-3">
+          <p class="fgs-step-time"><span class="fgs-label">Wer</span> Lennart Geserich mit Ihnen</p>
           <p>Den Preis legen wir gemeinsam mit Ihnen fest.</p>
         </div>
       </li>
@@ -140,6 +150,7 @@ service:
         <h3>Passende Käufer erreichen</h3>
         <p class="fgs-step-lead">Wir stellen Ihre Immobilie auf die Portale, sprechen Interessenten aus unserem Netzwerk direkt an und organisieren die Besichtigungen.</p>
         <div class="fgs-step-panel" id="schritt-4">
+          <p class="fgs-step-time"><span class="fgs-label">Wer</span> Lennart Geserich; die Finanzierungsprüfung der Interessenten macht Timon Fischer</p>
           <p>Bei ernsthaften Interessenten prüfen wir früh, ob ihre Finanzierung so aufgeht, wie sie es sich vorstellen.</p>
         </div>
       </li>
@@ -148,6 +159,7 @@ service:
         <h3>Verhandlung und Notartermin</h3>
         <p class="fgs-step-lead">Wir verhandeln den Kaufpreis mit den Interessenten, bereiten die Unterlagen für den Notar vor und stimmen den Termin ab.</p>
         <div class="fgs-step-panel" id="schritt-5">
+          <p class="fgs-step-time"><span class="fgs-label">Wer</span> Lennart Geserich und der Notar</p>
           <p>Den Vertragsentwurf erhalten Sie vom Notar vor dem Termin, damit Sie ihn in Ruhe prüfen können.</p>
           <p class="fgs-step-time"><span class="fgs-label">Typisch</span> Erstkontakt bis Notartermin zwei bis drei Monate, schnelle Verkäufe in rund sechs Wochen</p>
         </div>
@@ -157,11 +169,12 @@ service:
         <h3>Übergabe</h3>
         <p class="fgs-step-lead">Nach dem Notartermin begleiten wir die Übergabe an den Käufer, in der Regel nachdem der Kaufpreis gezahlt ist, mit Übergabeprotokoll und Zählerständen.</p>
         <div class="fgs-step-panel" id="schritt-6">
+          <p class="fgs-step-time"><span class="fgs-label">Wer</span> Lennart Geserich</p>
           <p class="fgs-step-time"><span class="fgs-label">Typisch</span> Termin so, wie im Kaufvertrag vereinbart</p>
         </div>
       </li>
     </ol>
-    <p class="fgs-note">Die Zeiten sind typische Werte in der aktuellen Marktphase, keine Zusage. Wie lange ein Verkauf dauert, hängt vor allem davon ab, wie gut Preisvorstellung und Marktlage zusammenpassen.</p>
+    <p class="fgs-note">Die Zeiten sind typische Werte in der aktuellen Marktphase, keine Zusage. Wer den Schritt übernimmt, steht jeweils im aufgeklappten Schritt. Wie lange ein Verkauf dauert, hängt vor allem davon ab, wie gut Preisvorstellung und Marktlage zusammenpassen.</p>
   </div>
 </section>
 
@@ -237,6 +250,34 @@ service:
   </div>
 </section>
 
+{# Update 75 §4.2: Rechenbeispiel, ausdrücklich ein Beispiel und kein gemessener F&G-Wert. ENTWURF, Jesu schreibt den Text neu (Auftrag: „Jesu writes the copy“).
+   Annahmen: 400.000 € Verkaufspreis, 4 Monate bis zum nächsten Notartermin, 600 € laufende Kosten im Monat, 3 % weniger im zweiten Anlauf. #}
+<section class="fgs-section" id="beispiel-geplatzt" aria-labelledby="beispiel-geplatzt-titel">
+  <div class="fgs-wrap fgs-cols">
+    <div class="fgs-cols-head">
+      <h2 id="beispiel-geplatzt-titel">Ein Beispiel: Was ein geplatzter Verkauf kostet</h2>
+      <p>Das ist ein Rechenbeispiel mit angenommenen Werten, kein gemessener Wert von Fischer &amp; Geserich.</p>
+    </div>
+    <div class="fgs-cols-body">
+      <p>Angenommen, Sie verkaufen eine Wohnung für 400.000 Euro. Der Käufer unterschreibt beim Notar, bekommt dann aber keine Finanzierung, weil der Bank eine Unterlage fehlt oder die Rechnung nicht aufgeht. Der Vertrag fällt zurück.</p>
+      <div class="fgs-table-wrap">
+        <table class="fgs-table">
+          <thead><tr><th scope="col">Was dann passiert</th><th scope="col">Im Beispiel</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Vier Monate bis zum nächsten Notartermin: Hausgeld, Zinsen und Nebenkosten laufen weiter (angenommen 600 Euro im Monat)</th><td>2.400 Euro</td></tr>
+            <tr><th scope="row">Zweiter Anlauf: Die Immobilie war schon im Angebot, das nächste Gebot liegt 3 Prozent niedriger</th><td>12.000 Euro</td></tr>
+            <tr><th scope="row">Zusammen</th><td>14.400 Euro</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Dazu kommen Zeit und Nerven, die sich nicht in Euro rechnen lassen. Deshalb prüfen wir die Finanzierung Ihres Käufers, bevor der Vertrag beim Notar beauftragt wird: So zeigt sich das Problem, solange es noch nichts kostet.</p>
+    </div>
+  </div>
+</section>
+
+{# Update 75 §5.1: Wer übernimmt was #}
+{{ werUebernimmtWas({ id: "wer-uebernimmt-was" }) }}
+
 {# §4.8 Personenblock: Porträt im Container, 4:5, höchstens 480 px hoch, Text daneben (Bild rechts) #}
 {% call split({ id: "naechste-immobilie", titel: "Verkaufen und die nächste Immobilie finanzieren", rechts: true, bild: "/images/team/timon-fischer-hell" | bild, alt: "Porträt von Timon Fischer, verantwortlich für Finanzierungen" }) %}
   <p class="fgs-lead">Viele Eigentümer verkaufen, um eine andere Immobilie zu kaufen. Dann hängen zwei Termine voneinander ab: wann der Kaufpreis eingeht und wann die neue Immobilie bezahlt werden muss.</p>
@@ -255,9 +296,9 @@ service:
 {#- Peers Review T8 (24.11.): „über 4 Mio. €“ drückte die anderen Spalten zusammen. Jetzt dasselbe Bauteil wie auf der Startseite
     (Navy, eine Größe für alle vier Zahlen, „Mio.+“ als Einheit); Texte dieser Seite bleiben, „in Euro“ wandert in den Text. -#}
 {{ facts({ id: "zahlen", titel: "F&G in Zahlen", mitte: true, zaehlen: true, navy: true, einheitGross: true, items: [
-  { wert: "100+", text: "Interessenten für Mehrfamilienhäuser deutschlandweit" },
-  { wert: "50+", text: "neue Kapitalanlage-Interessenten pro Monat" },
-  { wert: "4", einheit: "Mio.+", text: "begleitetes Finanzierungsvolumen in Euro, 2026" },
+  { wert: "100+", text: belege.zahlen.mfh.text },
+  { wert: "50+", text: belege.zahlen.kapitalanlage.text },
+  { wert: "4", einheit: "Mio.+", text: belege.zahlen.finanzierung.text },
   { wert: google.rating, sterne: true, text: "von 5 Sternen aus " + google.count + " Google‑Bewertungen", quelle: '<a href="' + google.url + '" target="_blank" rel="noopener">Google</a>' }
 ] }) }}
 

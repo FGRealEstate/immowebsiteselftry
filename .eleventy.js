@@ -1,9 +1,34 @@
 module.exports = function(eleventyConfig) {
+  // Update 75 §1: Referenzen aus Propstack (Status „Verkauft“/„Vermietet“) und Timons Liste (_data/belege.js) in einer Form.
+  const alleReferenzen = require("./lib/referenzen.js");
+  eleventyConfig.addFilter("alleReferenzen", alleReferenzen);
+  // Update 75 §6.2: der Satz einer Bewertung, der eine Wendung enthält (wörtlich, nur gekürzt auf diesen Satz).
+  eleventyConfig.addFilter("satzMit", (text, key) => {
+    const saetze = String(text || "").replace(/\s+/g, " ").match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [];
+    const treffer = saetze.find((x) => x.includes(key));
+    return treffer ? treffer.trim() : "";
+  });
+  // Update 75 §6.4: Themen einer Bewertung nach ihrem Text (nichts erfunden: nur Wörter, die im Text stehen).
+  eleventyConfig.addFilter("bewertungThemen", (text) => {
+    const t = String(text || "").replace(/Finanzierung verkauft/gi, "");
+    const themen = [];
+    if (/verkauf|verkauft|verkaufen/i.test(t)) themen.push("Verkauf");
+    if (/finanzier|darlehen|kredit/i.test(t)) themen.push("Finanzierung");
+    if (/(^|[^r])kauf|erwerb|ankauf|erstkäufer|kapitalanlage/i.test(t)) themen.push("Kauf");
+    if (/vermiet|mieter|mietverhältnis/i.test(t)) themen.push("Vermietung");
+    return themen;
+  });
+  // Update 75 §2.3: Zahlen, die Timon nicht bestätigt (belege.zahlen.*.aktiv = false), verschwinden von allen Seiten.
+  eleventyConfig.addFilter("zahlenFrei", (items) => {
+    const z = require("./_data/belege.js").zahlen;
+    return (items || []).filter((x) => !((x.wert === "100+" && z.mfh.aktiv === false) || (x.wert === "50+" && z.kapitalanlage.aktiv === false)
+      || (x.einheit === "Mio.+" && z.finanzierung.aktiv === false)));
+  });
   // Erst nach dem Launch (Update 5): ohne Freigabe werden diese Vorlagen nicht gebaut (_data/freigaben.js).
   const freigaben = require("./_data/freigaben.js");
   // Update 50 §1: Menüeinträge mit nurMitReferenzen (nav.js) nur, wenn es mindestens eine Referenz gibt.
   eleventyConfig.addFilter("navFrei", (items, propstack) => (items || []).filter((item) =>
-    !item.nurMitReferenzen || (((propstack && propstack.references) || []).length > 0)));
+    !item.nurMitReferenzen || alleReferenzen((propstack && propstack.references) || []).length > 0));
   // Update 50 §1: Referenzen hängen nicht mehr an einem Schalter. referenz-detail.njk baut je Referenz eine Seite unter der
   // alten Angebotsadresse, /referenzen/ entsteht mit der ersten Referenz (referenzen.11tydata.js).
   if (!freigaben.gewerbe) eleventyConfig.ignores.add("gewerbeimmobilien.njk");
@@ -534,11 +559,12 @@ module.exports = function(eleventyConfig) {
         lastmod: new Date().toISOString().slice(0, 10)
       })),
       // Referenzen (Update 4, 3.2; Update 50 §1): ohne Referenz gibt es /referenzen/ nicht, dann fehlt der Abschnitt.
-      referenzen: (propstackData.references || []).length
-        ? [{ loc: "/referenzen/", lastmod: new Date().toISOString().slice(0, 10) }].concat(propstackData.references.map((reference) => ({
-          loc: reference.url,
-          lastmod: new Date().toISOString().slice(0, 10)
-        })))
+      referenzen: alleReferenzen(propstackData.references || []).length
+        ? [{ loc: "/referenzen/", lastmod: new Date().toISOString().slice(0, 10) }].concat(
+          alleReferenzen(propstackData.references || []).filter((reference) => reference.url).map((reference) => ({
+            loc: reference.url,
+            lastmod: new Date().toISOString().slice(0, 10)
+          })))
         : null,
       lexikon: (labContent.lexicon || []).map((entry) => ({
         loc: `/lexikon/${entry.slug}/`,

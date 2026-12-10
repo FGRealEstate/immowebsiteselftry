@@ -76,6 +76,7 @@ service:
     Texte unverändert; das Inhaltsverzeichnis entfällt wie auf Verkaufen. Davor (CP4): Kicker über den H2, Rubriken der vier Punkte,
     Zählung der Prüffelder, Häkchen-Icons, „Auf dieser Seite“ und die Gebietsliste entfielen; navy nur in S1, S8 und Fuß. -#}
 {% from "fgs-macros.njk" import fotokapitel, mehr, wide, facts, textlink with context %}
+{% from "fgs-belege.njk" import formBeleg with context %}
 {% from "fgd-icons.njk" import icon %}
 
 {# §4.4 Fotokapitel: H2 und Leitsatz auf dem Foto, darunter Prüfliste und die vier Punkte #}
@@ -208,9 +209,9 @@ service:
 {#- Peers Review R3 (25.11.): derselbe Zahlenstreifen wie auf der Startseite und /verkaufen (Navy, volle Breite, Seitenindex
     ausgeblendet, eine Größe für alle Zahlen). „über 4 Mio. €“ wird „4 Mio.+“ wie bei T8, „Google‑Bewertungen“ mit geschütztem Bindestrich. -#}
 {{ facts({ id: "zahlen", titel: "F&G in Zahlen", mitte: true, zaehlen: true, navy: true, einheitGross: true, items: [
-  { wert: "100+", text: "Interessenten für Mehrfamilienhäuser deutschlandweit" },
-  { wert: "50+", text: "neue Kapitalanlage-Interessenten pro Monat" },
-  { wert: "4", einheit: "Mio.+", text: "begleitetes Finanzierungsvolumen in Euro, 2026" }
+  { wert: "100+", text: belege.zahlen.mfh.text },
+  { wert: "50+", text: belege.zahlen.kapitalanlage.text },
+  { wert: "4", einheit: "Mio.+", text: belege.zahlen.finanzierung.text }
 ] }) }}
 
 {# F Formular (Feldnamen und Versand unverändert) #}
@@ -223,6 +224,7 @@ service:
       <p>Für Verkauf und Kauf in Süd- und West-Berlin und im Süden Brandenburgs Lennart Geserich, in Nord- und Ost-Berlin, im Norden Brandenburgs sowie in Leipzig und Dresden Timon Fischer, für Finanzierungen Timon Fischer.</p>
     </div>
     <div class="fgs-formblock-form">
+    {{ formBeleg("bewertung") }}
     <div class="fgd-form-card" id="anfrage">
       <h2>Mehrfamilienhaus besprechen</h2>
       <p>Pflichtfelder sind mit * markiert.</p>
@@ -265,7 +267,7 @@ service:
       </form>
       <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden>
         <h3>Vielen Dank, Ihre Anfrage ist da</h3>
-        <p>Wir melden uns bei Ihnen, um einen Termin für das erste Gespräch zu finden. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
+        <p>Ihr Ansprechpartner aus der Region meldet sich bei Ihnen.{% if belege.antwortzeit %} {{ belege.antwortzeit }}{% endif %} Als Nächstes finden Sie gemeinsam einen Termin für das Erstgespräch. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
       </div>
     </div>
     </div>

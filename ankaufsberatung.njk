@@ -59,6 +59,7 @@ service:
     entfällt wie auf den übrigen Leistungsseiten. Keine Schrittreihe (die Seite hat keinen Ablauf) und kein „F&G in Zahlen“ (die Seite
     hat keine eigenen Zahlen). Davor (CP4): Kicker über den H2, Rubriken der vier Prüffelder und Häkchen-Icons entfielen. -#}
 {% from "fgs-macros.njk" import split, fotokapitel, mehr, textlink with context %}
+{% from "fgs-belege.njk" import formBeleg with context %}
 {% from "fgd-icons.njk" import icon %}
 {% set ankaufBookingUrl = "https://outlook.office.com/bookwithme/user/72d1d477b1c94313b937eaf0288a9454@fg-realestate.de/meetingtype/CHqdXdox7UqN08gNHOu7dw2?anonymous&ismsaljsauthenabled&ep=mlink" %}
 
@@ -207,6 +208,7 @@ service:
       <div class="fgs-btns"><a class="fgs-btn fgs-btn--secondary" href="{{ ankaufBookingUrl }}" target="_blank" rel="noopener noreferrer">Erstgespräch Ankauf buchen</a></div>
     </div>
     <div class="fgs-formblock-form">
+    {{ formBeleg("kapitalanlage") }}
     <div class="fgd-form-card" id="anfrage">
       <h2>Objekt besprechen</h2>
       <p>Lieber schriftlich? Schicken Sie uns die Eckdaten. Pflichtfelder sind mit * markiert.</p>
@@ -266,7 +268,7 @@ service:
       </form>
       <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden>
         <h3>Vielen Dank, Ihre Anfrage ist da</h3>
-        <p>Wir sehen uns das Objekt an und melden uns bei Ihnen. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
+        <p>Ihr Ansprechpartner aus der Region meldet sich bei Ihnen.{% if belege.antwortzeit %} {{ belege.antwortzeit }}{% endif %} Als Nächstes sehen Sie sich gemeinsam das Objekt an. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
       </div>
     </div>
     </div>

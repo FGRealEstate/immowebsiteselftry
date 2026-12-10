@@ -88,6 +88,7 @@ faqListe:
   titel: "Immobilien verkaufen, kaufen und finanzieren in Berlin, Brandenburg, Leipzig und Dresden",
   buttons: [{ href: valuationHref, label: "Kostenlose Bewertung" }, { href: "/kontakt", label: "Vorhaben besprechen" }],
   vertrauen: google,
+  person: kontakte.lennart,
   satz: { text: "Ob ein Kauf oder Verkauf aufgeht, entscheidet sich selten am Preis allein. Deshalb rechnen wir Finanzierung, Lage und Ihr Ziel von Anfang an zusammen.", href: "/ueber-uns", label: "Mehr über uns" }
 }) }}
 
@@ -102,6 +103,11 @@ faqListe:
   { bild: "home/hero-leistung-ankauf" | bild, alt: "Heller, leerer Altbauraum mit Holzbalken an der Decke, Dielenboden und einer Treppe", tab: "Ankauf & Investment", kicker: "Für Eigennutzer und Kapitalanleger", titel: "Ankauf & Investment", text: "Wir prüfen ein Objekt, bevor Sie kaufen: Lage, Zustand, Zahlen und Finanzierung.", href: "/kaufen", button: "Immobilie kaufen" },
   { bild: "home/hero-leistung-finanzierung" | bild, alt: "Schreibtisch mit Taschenrechner, aufgeschlagenem Notizbuch und Stift", tab: "Finanzierung", kicker: "Unabhängige Finanzierungsberatung", titel: "Immobilien&shy;finanzierung", text: "Wir vergleichen die Angebote vieler Banken und begleiten Ihre Unterlagen bis zur Auszahlung, für Eigennutzer, Kapitalanleger und Mehrfamilienhäuser.", href: "/finanzierungsberatung", button: "Finanzierung" }
 ] }) }}
+
+{% from "fgs-belege.njk" import referenzenBlock, provisionBlock, werUebernimmtWas with context %}
+{% set belegRefs = propstack.references | alleReferenzen %}
+{# Update 75 §1.3: „Zuletzt verkauft und finanziert“, die drei neuesten Referenzen direkt nach den Leistungen; ohne Referenzen kein Block. #}
+{{ referenzenBlock(belegRefs, { id: "zuletzt", titel: "Zuletzt verkauft und finanziert", max: 3, alle: true, stand: true }) }}
 
 {# 6. Bildband zur Bewertung (Brief §3.6), 85 vh: H2, der erste Satz des bisherigen Texts, ein Button. Die drei Unterpunkte stehen auf Verkaufen.
    Design-Pass 3 §3.6: Foto mit 0,85-facher Scrollgeschwindigkeit (im Makro band), Text und Button unverändert.
@@ -163,10 +169,13 @@ faqListe:
 {# Update 64 B4 (17.11.2026): alle vier Zahlen in einer Größe auf einer Grundlinie, „Mio.“ und „+“ so groß wie die Zahl
    (einheitGross; die 108 % für die „4“ entfallen), Texte wörtlich aus dem Brief, die Spalte „5,0“ führt zu /bewertungen/ (href).
    „Google‑Bewertungen“ weiter mit geschütztem Bindestrich (U+2011, s. o.). #}
+{# Update 75 §4.1: Leistungen für die Provision, vor den Zahlen #}
+{{ provisionBlock({ id: "provision-leistung" }) }}
+
 {{ facts({ id: "zahlen", titel: "F&G in Zahlen", mitte: true, zaehlen: true, navy: true, einheitGross: true, items: [
-  { wert: "100+", text: "vorgemerkte Kaufinteressenten für Mehrfamilienhäuser, deutschlandweit" },
-  { wert: "50+", text: "neue Kaufinteressenten für Kapitalanlagen pro Monat" },
-  { wert: "4", einheit: "Mio.+", text: "Finanzierungsvolumen, das wir 2026 begleitet haben" },
+  { wert: "100+", text: belege.zahlen.mfh.text },
+  { wert: "50+", text: belege.zahlen.kapitalanlage.text },
+  { wert: "4", einheit: "Mio.+", text: belege.zahlen.finanzierung.text },
   { wert: google.rating, sterne: true, href: "/bewertungen/", text: "von 5 Sternen aus " + google.count + " Google‑Bewertungen", quelle: '<a href="' + google.url + '" target="_blank" rel="noopener">Google</a>' }
 ] }) }}
 

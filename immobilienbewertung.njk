@@ -71,6 +71,8 @@ service:
     area: regional
 ---
 {% from "fgs-macros.njk" import split, facts, pic with context %}
+{% from "fgs-belege.njk" import referenzenBlock, formBeleg with context %}
+{% set belegRefs = propstack.references | alleReferenzen %}
 {% from "fgd-icons.njk" import icon %}
 {% from "fgs-objekt-icons.njk" import objektIcon %}
 
@@ -92,6 +94,7 @@ service:
       <p class="fgs-persoenlich-satz">Timon Fischer oder Lennart Geserich melden sich persönlich bei Ihnen, meist noch am selben Tag.</p>
       <p class="fgs-trust-hell"><a href="/bewertungen/"><span aria-hidden="true">★</span> {{ google.rating }} bei Google · {{ google.count }} Bewertungen · Büro in Berlin-Steglitz</a></p>
     </div>
+    {{ formBeleg("bewertung") }}
     <div class="fgd-form-card fgs-wizard" id="anfrage">
       <h2 id="anfrage-titel">Bewertung anfragen</h2>
       <p>In fünf kurzen Schritten. Pflichtfelder sind mit * markiert.</p>
@@ -228,7 +231,7 @@ service:
       </form>
       <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden>
         <h3>Vielen Dank, Ihre Anfrage ist da</h3>
-        <p>Ihr Ansprechpartner meldet sich bei Ihnen, die Wertermittlung liegt meist noch am selben Tag vor. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
+        <p>Ihr Ansprechpartner aus der Region meldet sich bei Ihnen. Innerhalb weniger Stunden bekommen Sie einen indikativen Marktwert, per E-Mail oder per Anruf, so wie Sie es gewählt haben. Danach stellen wir Ihnen noch einige Fragen zu Ihrer Immobilie, damit wir einen festen Angebotspreis nennen können. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
       </div>
     </div>
     <p class="fgs-note fgs-wizard-note">Ihre Angaben nutzen wir für die Bewertung und die Kontaktaufnahme zu Ihrer Anfrage. Wie wir mit Ihren Daten umgehen, steht in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
@@ -239,6 +242,8 @@ service:
 {% include "fgs-bewertungen.njk" %}
 
 <!-- fgs-kurz -->
+{# Update 75 §1.5: die drei neuesten Verkäufe, Link auf /referenzen/ (ohne Referenzen kein Block) #}
+{{ referenzenBlock(belegRefs, { id: "zuletzt-verkauft", titel: "Zuletzt verkauft", max: 3, alle: true, stand: true }) }}
 
 {# Die drei Schritte des Ablaufs, unverändert; vorher im selben Abschnitt über dem Formular #}
 <section class="fgs-section fgs-wizard-section" id="ablauf" aria-labelledby="formular-titel">
@@ -309,8 +314,8 @@ service:
     ausgeblendet, eine Größe für alle Zahlen). „über 4 Mio. €“ wird „4 Mio.+“ wie bei T8, „Google‑Bewertungen“ mit geschütztem Bindestrich. -#}
 {{ facts({ id: "zahlen", titel: "F&G in Zahlen", mitte: true, zaehlen: true, navy: true, einheitGross: true, items: [
   { wert: google.rating, sterne: true, text: "von 5 Sternen aus " + google.count + " Google‑Bewertungen", quelle: '<a href="' + google.url + '" target="_blank" rel="noopener">Google</a>' },
-  { wert: "100+", text: "Interessenten für Mehrfamilienhäuser deutschlandweit" },
-  { wert: "50+", text: "neue Kapitalanlage-Interessenten pro Monat" }
+  { wert: "100+", text: belege.zahlen.mfh.text },
+  { wert: "50+", text: belege.zahlen.kapitalanlage.text }
 ] }) }}
 
 {# Selbst einschätzen: Überschrift links, Text rechts (S5-Text ohne Inhaltsverzeichnis, die Seite ist kurz) #}
