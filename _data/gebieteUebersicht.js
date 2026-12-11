@@ -21,6 +21,12 @@ module.exports = () => {
     .map((f) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "content", "gebiete", f), "utf8")))
     .filter((page) => !frei(page)).map((page) => page.slug));
   const offen = (slug) => !gesperrt.has(slug);
+  // Update 77 §3: Die neue Eberswalde-Seite ist gesperrt (Schalter), die alte Seite /standorte/eberswalde/ ist aber live. Solange der
+  // Schalter aus ist, zeigt die Übersicht die alte Seite als Kachel (gleiche Adresse), mit dem Foto, das auf der Barnim-Seite schon
+  // mit Nachweis steht. Mit offenem Schalter gilt wie bisher die Kachel der neuen Seite.
+  const alteKacheln = { eberswalde: { name: "Eberswalde", kurz: "Eberswalde", zeile: "Landkreis Barnim",
+    foto: { name: "barnim-eberswalde-teufelsbruecke", alt: "Gemauerte Bogenbrücke über ein von Bäumen gesäumtes Gewässer in Eberswalde" } } };
+  const hatAltseite = (slug) => gesperrt.has(slug) && alteKacheln[slug] && fs.existsSync(path.join(__dirname, "..", "content", "standorte", `${slug}.json`));
   const find = (slug) => {
     const page = bySlug.get(slug);
     if (!page) throw new Error(`[gebieteUebersicht] Gebietsseite "${slug}" gibt es nicht (content/gebiete/)`);
@@ -44,8 +50,8 @@ module.exports = () => {
   const regionen = data.regionen.map((region) => {
     const fotoPage = region.foto ? find(region.foto) : null;
     // gruppe.zeilen: eigene Zeile unter dem Namen, wenn die Seite keinen Landkreis hat (Final Copy Pass §13: „Potsdam / Landeshauptstadt“).
-    const gruppen = region.gruppen.map((gruppe) => ({ ...gruppe, seiten: gruppe.seiten.filter(offen).map((slug) => {
-      const l = link(find(slug));
+    const gruppen = region.gruppen.map((gruppe) => ({ ...gruppe, seiten: gruppe.seiten.filter((slug) => offen(slug) || hatAltseite(slug)).map((slug) => {
+      const l = hatAltseite(slug) ? { name: alteKacheln[slug].name, kurz: alteKacheln[slug].kurz, url: `/standorte/${slug}/`, typ: "stadt", foto: alteKacheln[slug].foto, zeile: alteKacheln[slug].zeile } : link(find(slug));
       return (gruppe.zeilen || {})[slug] ? { ...l, zeile: gruppe.zeilen[slug] } : l;
     }) }));
     return {
