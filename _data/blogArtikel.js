@@ -27,6 +27,8 @@ const KATEGORIEN = {
   "kauf-kapitalanlage": { kontakt: "lennart", button: "gespraech", leistungen: ["/kapitalanlage", "/ankaufsberatung", "/kaufen"] },
   "bewertung-markt": { kontakt: "lennart", button: "bewertung", leistungen: ["/immobilienbewertung/", "/verkaufen", "/ankaufsberatung"] },
   "vermietung": { kontakt: "lennart", button: "gespraech", leistungen: ["/vermieten", "/betreuung-nach-dem-kauf/", "/kapitalanlage"] },
+  // Brief 18 (11.12.2026): neue Rubrik Verkauf (Lennart); Knopf wie bei Bewertung & Markt
+  "verkauf": { kontakt: "lennart", button: "bewertung", leistungen: ["/immobilienbewertung/", "/verkaufen", "/ankaufsberatung"] },
   "steuern": { kontakt: "timon", button: "gespraech", leistungen: ["/kapitalanlage", "/finanzierungsberatung", "/betreuung-nach-dem-kauf/"] }
 };
 

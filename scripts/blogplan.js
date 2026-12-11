@@ -153,11 +153,15 @@ function zeitplan(plan, optionen = {}) {
  * (slug, url, kategorie, titel, kurz, datePublished, dateModified), nach Datum.
  * quelle: Karten aus live.py (_data/blogquelle.json), je Slug Kategorie, Titel und Kurztext.
  */
-function veroeffentlicht(plan, quelle, { jetzt = new Date(), vorhanden } = {}) {
+function veroeffentlicht(plan, quelle, { jetzt = new Date(), vorhanden, entwuerfe = false } = {}) {
   const karten = new Map(quelle.map((k) => [k.slug, k]));
   const da = vorhanden || ((slug) => karten.has(slug));
-  return zeitplan(plan, { jetzt, vorhanden: (slug) => karten.has(slug) && da(slug) })
-    .filter((a) => a.status === "live")
+  const dort = (slug) => karten.has(slug) && da(slug);
+  // Brief 18 (11.12.2026): Ein Artikel mit `entwurf: true` im Plan ist ein Entwurf (Lennarts zwei Artikel, bis Jesu
+  // „Artikel freigegeben“ schreibt). Er erscheint nie live, auch wenn er bereit ist und sein Datum erreicht hat; nur die
+  // Testumgebung zeigt ihn (entwuerfe = true, Schalter FG_FREIGABE_ENTWUERFE). Freigabe = `entwurf` aus dem Plan löschen.
+  return zeitplan(plan, { jetzt, vorhanden: dort })
+    .filter((a) => a.entwurf === true ? entwuerfe && dort(a.slug) : a.status === "live")
     .sort((a, b) => a.termin.localeCompare(b.termin) || a.nr - b.nr)
     .map((a) => {
       const k = karten.get(a.slug);

@@ -18,6 +18,9 @@ module.exports = {
   eberswalde: process.env.FG_FREIGABE_EBERSWALDE === "1",
   // Update 68 §4: Finanzierungsrechner auf den Objektseiten, bis Timons Vorgaben in _data/finanzierung.json stehen nur Testumgebung
   finanzrechner: process.env.FG_FREIGABE_FINANZRECHNER === "1",
+  // Brief 18 (11.12.2026): Lennarts zwei Artikel (Plan: Feld entwurf: true) nur Testumgebung (FG_FREIGABE_ENTWUERFE=1),
+  // bis Lennart sie freigegeben hat und Jesu „Artikel freigegeben“ schreibt. Dann `entwurf` aus _data/blogplan.json löschen.
+  entwuerfe: process.env.FG_FREIGABE_ENTWUERFE === "1",
   // Review 25.11.2026 R10 (Peer: Bewertungskarten „a bit more color … just an idea“): Farbvorschlag für /bewertungen,
   // nur Testumgebung (FG_FREIGABE_BEWERTUNGSFARBE=1), bis Peer entscheidet. Live zeigt die Karten unverändert.
   bewertungFarbe: process.env.FG_FREIGABE_BEWERTUNGSFARBE === "1",

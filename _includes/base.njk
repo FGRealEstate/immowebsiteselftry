@@ -206,7 +206,8 @@
       "worksFor": { "@id": "https://fg-realestate.de/#organization" },
       "affiliation": { "@id": "https://fg-realestate.de/#organization" },
       "url": "https://fg-realestate.de/team/lennart-geserich/",
-      "sameAs": ["https://www.linkedin.com/in/lennart-geserich-b413bb38a/"]
+      {#- Brief 18 §2: wie team/lennart-geserich.njk (lennartgeserich.de erst mit freigaben.entwuerfe) -#}
+      "sameAs": ["https://www.linkedin.com/in/lennart-geserich-b413bb38a/"{% if freigaben.entwuerfe %}, "https://lennartgeserich.de/"{% endif %}]
     },
     {
       "@type": "Service",

@@ -7,4 +7,7 @@ const path = require("path");
 const blogplan = require("../scripts/blogplan");
 
 const { plan, quelle, vorhanden } = blogplan.ladePlan(path.join(__dirname, ".."));
-module.exports = blogplan.veroeffentlicht(plan, quelle, { jetzt: blogplan.jetztAusUmgebung(), vorhanden });
+// Brief 18: Entwürfe (Plan-Feld entwurf: true) nur mit dem Schalter der Testumgebung, siehe _data/freigaben.js
+module.exports = blogplan.veroeffentlicht(plan, quelle, {
+  jetzt: blogplan.jetztAusUmgebung(), vorhanden, entwuerfe: require("./freigaben.js").entwuerfe
+});

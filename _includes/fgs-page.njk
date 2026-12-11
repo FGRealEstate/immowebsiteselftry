@@ -170,7 +170,9 @@ customSchema: true
         {% endfor %}
       ]{% if p.sameAs or p.linkedin %},
       {#- Update 71 §3.3: Liste aus pg.person.sameAs, sonst nur LinkedIn wie bisher -#}
-      "sameAs": {{ (p.sameAs or [p.linkedin]) | dump | safe }}{% endif %}
+      {#- Brief 18 §2 (11.12.2026): pg.person.sameAsEntwurf (Lennart: lennartgeserich.de) kommt erst dazu, wenn freigaben.entwuerfe an ist
+          (Testumgebung), und fällt mit der Freigabe der zwei Artikel in die feste Liste, sobald lennartgeserich.de live ist. -#}
+      "sameAs": {{ ((p.sameAs or [p.linkedin]).concat([p.sameAsEntwurf] if (p.sameAsEntwurf and freigaben.entwuerfe) else [])) | dump | safe }}{% endif %}
     },
     {% endif %}{% if pg.schema.org %}{
       "@type": ["Organization", "RealEstateAgent"],

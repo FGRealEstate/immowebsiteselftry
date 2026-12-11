@@ -24,13 +24,14 @@ const zeit = (s) => new Date(s);
 const live = (p, jetzt) => bp.veroeffentlicht(p, karten, { jetzt: zeit(jetzt) }).map((a) => a.slug);
 
 test("der echte Plan: Dienstag oder Freitag, nie zwei an einem Termin, Nr. 19 am 13.11., letzter Termin 05.03.2027", () => {
+  // Brief 18: Lennarts zwei Entwürfe (entwurf: true, vonHand) gehören nicht zur Reihe; eigener Test unten
   const ab = echt.artikel.filter((a) => a.datum >= echt.automatikSeit && !a.vonHand);
   for (const a of ab) assert.ok(bp.istTermin(a.datum), `Nr. ${a.nr} am ${a.datum}`);
   assert.equal(new Set(ab.map((a) => a.datum)).size, ab.length);
   assert.equal(new Set(echt.artikel.map((a) => a.slug)).size, echt.artikel.length);
-  assert.equal(new Set(echt.artikel.map((a) => a.nr)).size, 40);
+  assert.equal(new Set(echt.artikel.map((a) => a.nr)).size, 42);
   // Peer, 15.11.2026: Nr. 3 und Nr. 4 von Hand am So 15.11., die übrigen zwei Termine früher, also bis Fr 05.03.2027
-  assert.deepEqual(echt.artikel.filter((a) => a.vonHand).map((a) => [a.nr, a.datum, Boolean(a.bereit)]), [[3, "2026-11-15", true], [4, "2026-11-15", true]]);
+  assert.deepEqual(echt.artikel.filter((a) => a.vonHand && !a.entwurf).map((a) => [a.nr, a.datum, Boolean(a.bereit)]), [[3, "2026-11-15", true], [4, "2026-11-15", true]]);
   assert.equal(ab.map((a) => a.datum).sort().at(-1), "2027-03-05");
   // Update 55 §1.2: Nr. 19 am Fr 13.11., danach jeder Artikel einen Termin später, ohne Lücke
   const sortiert = [...ab].sort((a, b) => a.datum.localeCompare(b.datum));
@@ -238,4 +239,36 @@ test("die nächsten sechs Termine", () => {
   const n = bp.naechsteTermine(echt, { jetzt: zeit("2026-11-11T12:00+01:00"), anzahl: 6 });
   assert.equal(n.length, 6);
   assert.deepEqual(n.map((a) => a.termin), ["2026-11-13", "2026-11-17", "2026-11-20", "2026-11-24", "2026-11-27", "2026-12-01"]);
+});
+
+// Brief 18 (11.12.2026): Lennarts zwei Artikel sind Entwürfe. Nie live, auch bereit und am Datum nicht; nur mit entwuerfe = true.
+test("Entwürfe: im echten Plan Nr. 41 und 42, nicht Dienstag oder Freitag, nicht bereit, belegen keinen Termin", () => {
+  const e = echt.artikel.filter((a) => a.entwurf);
+  assert.deepEqual(e.map((a) => a.slug), ["unterlagen-hausverkauf", "mieter-auswaehlen-berlin"]);
+  for (const a of e) {
+    assert.equal(a.vonHand, true, `Nr. ${a.nr}`);
+    assert.equal(a.bereit, null, `Nr. ${a.nr}`);
+    assert.ok(!bp.istTermin(a.datum), `Nr. ${a.nr} am ${a.datum} darf nicht auf einen Termin von Timons Reihe fallen`);
+  }
+  // Nr. 41 zuerst, Nr. 42 drei oder vier Tage später
+  const tage = (Date.parse(e[1].datum) - Date.parse(e[0].datum)) / 864e5;
+  assert.ok(tage === 3 || tage === 4, `Abstand ${tage} Tage`);
+});
+
+test("Entwurf erscheint nie live, auch nicht bereit nach seinem Datum; die Testumgebung (entwuerfe) zeigt ihn", () => {
+  const p = plan({ c: "2026-11-09T10:00+01:00", d: "2026-11-09T10:00+01:00", e: "2026-11-09T10:00+01:00" });
+  p.artikel.push({ nr: 41, slug: "x", datum: "2026-11-23", vonHand: true, entwurf: true, bereit: "2026-11-09T10:00+01:00" });
+  const k = [...karten, { slug: "x", url: "/blog/x/", kategorie: "Verkauf", titel: "X", kurz: "…" }];
+  const jetzt = zeit("2026-11-30T07:00+01:00");
+  const ohne = bp.veroeffentlicht(p, k, { jetzt }).map((a) => a.slug);
+  const mit = bp.veroeffentlicht(p, k, { jetzt, entwuerfe: true }).map((a) => a.slug);
+  assert.ok(!ohne.includes("x"), "Entwurf ohne Schalter live");
+  assert.ok(mit.includes("x"), "Entwurf auf der Testumgebung fehlt");
+  // Entwurf ohne Seite (keine Karte) erscheint auch mit Schalter nicht
+  assert.ok(!bp.veroeffentlicht(p, karten, { jetzt, entwuerfe: true }).map((a) => a.slug).includes("x"));
+  // Reihe der anderen Artikel bleibt gleich
+  assert.deepEqual(mit.filter((s) => s !== "x"), ohne);
+  // Freigabe = entwurf löschen: dann erscheint er am Datum wie jeder andere von Hand
+  delete p.artikel.at(-1).entwurf;
+  assert.ok(bp.veroeffentlicht(p, k, { jetzt }).map((a) => a.slug).includes("x"));
 });
