@@ -14,8 +14,8 @@ const email = "info@fg-realestate.de";
 // wie auf der Ankaufsberatung (ankaufBookingUrl); consent-manager.js zählt den Klick als booking_click („erstgespraech“).
 // Update 35 B3: priceRange im JSON-LD (Startseite, Gebietsseiten, Seiten mit Firmenknoten). Unter 100 Zeichen (Google).
 // Nur Aussagen, die auf der Seite stehen: kostenlose Wertermittlung (gebiet-detail.njk, mangoTexte),
-// 3,57 % inkl. MwSt. pro Seite bei Wohnung und Einfamilienhaus (maklerprovision.njk, kaufen.njk).
-const preisspanne = "Wertermittlung kostenlos; Provision bei Wohnung und Einfamilienhaus 3,57 % inkl. MwSt. pro Seite";
+// ⟦zb.provision⟧ % inkl. MwSt. pro Seite bei Wohnung und Einfamilienhaus (maklerprovision.njk, kaufen.njk).
+const preisspanne = "Wertermittlung kostenlos; Provision bei Wohnung und Einfamilienhaus ⟦zb.provision⟧ % inkl. MwSt. pro Seite";
 
 const buchung = { label: "Erstgespräch buchen", href: "https://outlook.office.com/bookwithme/user/72d1d477b1c94313b937eaf0288a9454@fg-realestate.de/meetingtype/CHqdXdox7UqN08gNHOu7dw2?anonymous&ismsaljsauthenabled&ep=mlink" };
 

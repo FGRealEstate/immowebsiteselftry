@@ -9,7 +9,7 @@ partnerVorFaq: ["kaufpreisaufteilung"]  # Update 62 §3: Gutachten.org vor den F
 # Design-Sprint (Brief 5.2, CP3 am 28.10.2026): Vorlage fgs-service.njk, Texte aus Update 6 §3.3 wörtlich.
 # Brief Design-Pass §4.2: bisherige Texte bleiben (Lead, „Zwei Wege zum Ziel“, Texte des Kaufgesuchs).
 # Neu: Ablauf bis zum Notar, Kaufnebenkosten allgemein (keine eigenen Prozentsätze außer den Kaufnebenkosten nach Update 6, §2.1
-# und 3,57 Prozent Provision), Finanzierung, Angebote und Gebiete. Das Kaufgesuch geht weiter an propstack-search-profile.
+# und ⟦zb.provision⟧ Prozent Provision), Finanzierung, Angebote und Gebiete. Das Kaufgesuch geht weiter an propstack-search-profile.
 service:
   id: kaufen
   crumb: "Immobilie kaufen"
@@ -22,7 +22,7 @@ service:
   # Provision in der Form, die der Brief für Verkaufen vorgibt; „Ablauf · 6 Schritte“ entfällt (Update 17 §5)
   keyfacts:
     - { label: "Kaufnebenkosten", wert: "meist 7,5 bis 15&nbsp;% des Kaufpreises" }
-    - { label: "Provision", wert: "3,57&nbsp;% pro Seite bei Wohnung und Einfamilienhaus, bei Mehrfamilienhäusern meist 7,14&nbsp;%" }
+    - { label: "Provision", wert: "⟦zb.provision⟧&nbsp;% pro Seite bei Wohnung und Einfamilienhaus, bei Mehrfamilienhäusern meist ⟦zb.provisionMfh⟧&nbsp;%" }
     - { label: "Finanzierung", wert: "vor dem Notartermin geklärt" }
   summaryQ: "Wie unterstützt Fischer & Geserich beim Kauf einer Immobilie?"
   summary:
@@ -148,7 +148,7 @@ service:
     <ul class="fgs-checklist fgs-checklist--one" role="list">
       <li><a href="/lexikon/grunderwerbsteuer/">Grunderwerbsteuer</a>: eine Landessteuer, deren Satz jedes Bundesland selbst festlegt</li>
       <li>Notar und Grundbuch: richten sich nach dem Kaufpreis</li>
-      <li>Maklerprovision: bei einer Eigentumswohnung oder einem Einfamilienhaus zwischen Käufer und Verkäufer geteilt, bei uns 3,57&nbsp;Prozent inklusive Mehrwertsteuer pro Seite</li>
+      <li>Maklerprovision: bei einer Eigentumswohnung oder einem Einfamilienhaus zwischen Käufer und Verkäufer geteilt, bei uns ⟦zb.provision⟧&nbsp;Prozent inklusive Mehrwertsteuer pro Seite</li>
     </ul>
     <p class="fgs-note">Bei Mehrfamilienhäusern und Grundstücken gilt die Teilung der Provision nicht. Dazu können Kosten für Finanzierung, Gutachten oder Renovierung kommen.</p>
     {{ textlink("/maklerprovision/", "Maklerprovision im Detail") }}

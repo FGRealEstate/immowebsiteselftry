@@ -47,7 +47,7 @@ pg:
     # FG-Gap-Answers 6.1, Text ersetzt nach FG-Timon-Answers-Update §2.3 (29.10.2026). Letzter Satz am 29.10.2026 geprüft:
     # § 34i Abs. 1 Satz 1 und Abs. 8 Nr. 1 GewO, § 11a Abs. 1 GewO (gesetze-im-internet.de), Register vermittlerregister.info (DIHK); siehe PLAN.md
     - q: "Woran erkenne ich, ob ein Finanzierungsvermittler unabhängig ist?"
-      a: "Daran, ob er die Angebote vieler Banken vergleichen kann. Wer nur mit einer Bank zusammenarbeitet, ist an diese Bank gebunden. Wir vergleichen über die Finanzierungsplattformen Europace und Baufinex rund 500 Banken und sprechen zusätzlich Banken direkt an, wenn ein Fall nicht über die Plattformen passt. Das ist zum Beispiel so, wenn Ihre Einnahmen aus Vermietung und Verpachtung höher sind als Ihr Gehalt: Seit 2026 gilt das bei den meisten Banken als gewerbliche Finanzierung, die über die Plattformen nicht mehr möglich ist. Wer Immobiliendarlehen vermittelt, braucht außerdem eine Erlaubnis nach § 34i GewO und steht im Vermittlerregister, das Sie online prüfen können."
+      a: "Daran, ob er die Angebote vieler Banken vergleichen kann. Wer nur mit einer Bank zusammenarbeitet, ist an diese Bank gebunden. Wir vergleichen über die Finanzierungsplattformen Europace und Baufinex ⟦zb.banken⟧ Banken und sprechen zusätzlich Banken direkt an, wenn ein Fall nicht über die Plattformen passt. Das ist zum Beispiel so, wenn Ihre Einnahmen aus Vermietung und Verpachtung höher sind als Ihr Gehalt: Seit 2026 gilt das bei den meisten Banken als gewerbliche Finanzierung, die über die Plattformen nicht mehr möglich ist. Wer Immobiliendarlehen vermittelt, braucht außerdem eine Erlaubnis nach § 34i GewO und steht im Vermittlerregister, das Sie online prüfen können."
       timon: "6.1"
     # FG-Gap-Answers 6.2 (Strukturvertrieb): gelöscht nach FG-Update-11 §3 (29.10.2026), Timon wird nicht gefragt
   contact: lennart
@@ -111,9 +111,9 @@ pg:
 
 {# S6 Zahlen: dieselben vier Angaben wie bisher (offene Frage 4 an Jesu, PLAN.md). Ohne „Angabe von F&G“ (Design-Pass 2 §7) #}
 {{ facts({ id: "zahlen", titel: "F&G in Zahlen", items: [
-  { wert: "100+", text: belege.zahlen.mfh.text },
-  { wert: "50+", text: belege.zahlen.kapitalanlage.text },
-  { wert: "über 4 Mio. €", text: "begleitetes Finanzierungsvolumen seit 2026, von der Eigentumswohnung bis zum Mehrfamilienhaus (Stand Dezember 2026)" }
+  { wert: zahlenblatt.mfh ~ "+", text: belege.zahlen.mfh.text },
+  { wert: zahlenblatt.kapitalanlage ~ "+", text: belege.zahlen.kapitalanlage.text },
+  { wert: "über ⟦zb.finanzierungMio⟧ Mio. €", text: "begleitetes Finanzierungsvolumen seit 2026, von der Eigentumswohnung bis zum Mehrfamilienhaus (Stand Dezember 2026)" }
 ] }) }}
 
 {# Fälle: Überschrift links, Einleitung rechts. Die kleinen Rubriken (Finanzierung, Bankzugang, …) entfallen (§3.0).

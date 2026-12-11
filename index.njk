@@ -26,7 +26,7 @@ faqListe:
   - q: "Begleiten Sie Eigennutzer und Kapitalanleger?"
     a: "Ja, Fischer & Geserich begleitet beide. Eigennutzer begleiten wir bei der Suche nach der passenden Immobilie und einer Finanzierung, deren Rate auch in ein paar Jahren noch zum Leben passt. Mit Kapitalanlegern rechnen wir zusätzlich Miete, Rendite, laufende Kosten und die langfristige Finanzierung durch. Außerdem begleiten wir Eigentümer beim Verkauf und bei der Vermietung sowie Unternehmer bei der Finanzierung."
   - q: "Wie läuft eine Immobilienfinanzierung bei Ihnen ab?"
-    a: "Zuerst schicken Sie Fischer & Geserich Ihre Selbstauskunft mit Einkommen, Eigenkapital und Vorhaben. Daran sehen wir, was machbar ist. Dann vergleichen wir über die Plattformen Europace und Baufinex rund 500 Banken und besprechen das Ergebnis mit Ihnen. Wir finanzieren Wohnungen, Häuser und Mehrfamilienhäuser für Eigennutzer, Kapitalanleger und Unternehmer. Ob eine Bank zusagt, entscheidet am Ende immer die Bank."
+    a: "Zuerst schicken Sie Fischer & Geserich Ihre Selbstauskunft mit Einkommen, Eigenkapital und Vorhaben. Daran sehen wir, was machbar ist. Dann vergleichen wir über die Plattformen Europace und Baufinex ⟦zb.banken⟧ Banken und besprechen das Ergebnis mit Ihnen. Wir finanzieren Wohnungen, Häuser und Mehrfamilienhäuser für Eigennutzer, Kapitalanleger und Unternehmer. Ob eine Bank zusagt, entscheidet am Ende immer die Bank."
   - q: "Was passiert nach dem Notartermin?"
     a: "Dann kommen die Übergabe, die Miete, Modernisierungen und die Unterlagen für die Steuer, und Fischer & Geserich bleibt Ihr Ansprechpartner. Wir vermitteln Gutachter, Handwerker, Hausverwaltungen und Sondereigentumsverwaltungen kostenlos. Ein bis zwei Wochen nach dem Notartermin rufen wir Sie an und gehen die nächsten Schritte mit Ihnen durch."
   - q: "In welchen Regionen sind Sie tätig?"
@@ -34,7 +34,7 @@ faqListe:
   - q: "Wie funktionieren die Investmentkennzahlen bei Angeboten?"
     a: "Bei Wohnungen, die wir als Kapitalanlage anbieten, können Sie auf der Angebotsseite selbst rechnen. Kaufpreis und Miete sind eingetragen. Zins, Tilgung, Eigenkapital und Kosten stellen Sie selbst ein und sehen sofort, wie sich Cashflow und Restschuld verändern. Für eine ausführlichere Rechnung gibt es unser Investment Lab."
   - q: "Was unterscheidet Fischer & Geserich von anderen Immobilienmaklern?"
-    a: "Bei uns kommen Immobilie und Finanzierung aus einer Hand. Wir haben die Erlaubnis für beides und prüfen deshalb die Finanzierung eines Käufers, bevor es zum Notar geht. Gut die Hälfte unserer Immobilien vermitteln wir diskret an vorgemerkte Käufer und Anleger, ohne öffentliche Anzeige. Für Mehrfamilienhäuser haben wir über 100 vorgemerkte Kaufinteressenten aus ganz Deutschland. Und Sie sprechen vom ersten Gespräch bis nach dem Kauf mit einem der beiden Geschäftsführer selbst. Unser Ziel ist nicht die nächste Provision, sondern die nächste Empfehlung."
+    a: "Bei uns kommen Immobilie und Finanzierung aus einer Hand. Wir haben die Erlaubnis für beides und prüfen deshalb die Finanzierung eines Käufers, bevor es zum Notar geht. Gut die Hälfte unserer Immobilien vermitteln wir diskret an vorgemerkte Käufer und Anleger, ohne öffentliche Anzeige. Für Mehrfamilienhäuser haben wir über ⟦zb.mfh⟧ vorgemerkte Kaufinteressenten aus ganz Deutschland. Und Sie sprechen vom ersten Gespräch bis nach dem Kauf mit einem der beiden Geschäftsführer selbst. Unser Ziel ist nicht die nächste Provision, sondern die nächste Empfehlung."
   - q: "Was passiert, wenn kein Objekt zu mir passt?"
     a: "Dann verkaufen wir Ihnen auch keines. Wir unterstützen Sie lieber bei der Finanzierung eines anderen Objekts, mit einer Ankaufsberatung oder bei der Abwicklung des Kaufs. Wer das falsche Objekt kauft, wird am Ende nicht zufrieden sein und genau das möchten wir vermeiden."
   - q: "Prüfen Sie die Finanzierung vor dem Notartermin?"
@@ -161,7 +161,7 @@ faqListe:
    Design-Pass 3 §3.7: Zahlen in Marcellus 88 px, Trennlinien Gold 40 %, zählen einmal hoch (zaehlen). #}
 {# Vierte Kachel: Fix 2 (Jesu, 29.10.2026), Google-Bewertung statt „Europace“, wie auf Verkaufen; Anzahl aus _data/google.js. #}
 {# Update 23 A5: jede Zahl höchstens vier Zeichen groß („4“ und „Mio.+“ in 44 %), Einheit und Beschreibung in der Zeile darunter,
-   höchstens zwei Zeilen. Aus „über 4 Mio. €“ + „begleitetes Finanzierungsvolumen 2026, von der Eigentumswohnung bis zum
+   höchstens zwei Zeilen. Aus „über ⟦zb.finanzierungMio⟧ Mio. €“ + „begleitetes Finanzierungsvolumen 2026, von der Eigentumswohnung bis zum
    Mehrfamilienhaus“ wird „4 Mio.+“ + „Euro begleitetes Finanzierungsvolumen 2026“: Der Beispielsatz des Briefs braucht in
    der 268 px breiten Spalte drei Zeilen (gemessen); „Euro“ und „begleitet“ bleiben, weil F&G die Finanzierungen begleitet, nicht gibt.
    „Google‑Bewertungen“ mit geschütztem Bindestrich (U+2011), sonst bricht die Zeile bei 1440 px nach „Google-“.
@@ -173,9 +173,9 @@ faqListe:
 {{ provisionBlock({ id: "provision-leistung" }) }}
 
 {{ facts({ id: "zahlen", titel: "F&G in Zahlen", mitte: true, zaehlen: true, navy: true, einheitGross: true, items: [
-  { wert: "100+", text: belege.zahlen.mfh.text },
-  { wert: "50+", text: belege.zahlen.kapitalanlage.text },
-  { wert: "4", einheit: "Mio.+", text: belege.zahlen.finanzierung.text },
+  { wert: zahlenblatt.mfh ~ "+", text: belege.zahlen.mfh.text },
+  { wert: zahlenblatt.kapitalanlage ~ "+", text: belege.zahlen.kapitalanlage.text },
+  { wert: zahlenblatt.finanzierungMio, einheit: "Mio.+", text: belege.zahlen.finanzierung.text },
   { wert: google.rating, sterne: true, href: "/bewertungen/", text: "von 5 Sternen aus " + google.count + " Google‑Bewertungen", quelle: '<a href="' + google.url + '" target="_blank" rel="noopener">Google</a>' }
 ] }) }}
 

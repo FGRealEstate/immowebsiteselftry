@@ -1,0 +1,9 @@
+{
+  "_hinweis": "Update 76 §4: Zahlen von Fischer & Geserich, die öffentlich stehen (Website, Artikel, Google-Profil, Flyer). Eine Zahl hier ändern ändert sie überall: Im Text steht ⟦zb.schluessel⟧, der Build setzt den Wert ein (.eleventy.js, Transform „zahlenblatt“). Neue eigene Zahl: hier eintragen, im Blatt „Eigene Zahlen“ von an-jesu/section-2/FG-Zahlenblatt.xlsx mit Quelle und Timons OK vermerken. Nicht hierher gehören Marktzahlen (stehen mit Fußnote und Quelle in content/gebiete/*.json) und die Google-Bewertungen (google.js, werden von Hand abgelesen).",
+  "banken": "rund 500",
+  "provision": "3,57",
+  "provisionMfh": "7,14",
+  "mfh": "100",
+  "kapitalanlage": "50",
+  "finanzierungMio": "4"
+}

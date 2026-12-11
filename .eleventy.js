@@ -8,6 +8,18 @@ module.exports = function(eleventyConfig) {
     const treffer = saetze.find((x) => x.includes(key));
     return treffer ? treffer.trim() : "";
   });
+  // Update 76 §4: Zahlen von F&G stehen einmal in _data/zahlenblatt.json. Im Text steht ⟦zb.schluessel⟧, hier wird der Wert eingesetzt.
+  // Ein unbekannter Schlüssel bricht den Build ab, damit kein Platzhalter auf die Seite kommt.
+  const zahlenblatt = require("./_data/zahlenblatt.json");
+  const zbErsetzen = (text, wo) => String(text).replace(/⟦zb\.([A-Za-z0-9_]+)⟧/g, (_, key) => {
+    if (!(key in zahlenblatt) || key.startsWith("_")) throw new Error(`zahlenblatt.json: Schlüssel „${key}“ fehlt (${wo || "Text"})`);
+    return zahlenblatt[key];
+  });
+  eleventyConfig.addTransform("zahlenblatt", function (content, outputPath) {
+    if (!outputPath || !/\.(html|txt|xml|json|webmanifest)$/.test(outputPath) || typeof content !== "string") return content;
+    return zbErsetzen(content, outputPath);
+  });
+
   // Update 75 §6.4: Themen einer Bewertung nach ihrem Text (nichts erfunden: nur Wörter, die im Text stehen).
   eleventyConfig.addFilter("bewertungThemen", (text) => {
     const t = String(text || "").replace(/Finanzierung verkauft/gi, "");
@@ -40,12 +52,12 @@ module.exports = function(eleventyConfig) {
   // Marktzahl im Zahlenblock: Wert groß, Einheit klein dahinter. Die Einheit darf in eine eigene Zeile
   // umbrechen, damit fünf Zahlen nebeneinander passen.
   eleventyConfig.addFilter("factValue", (value) => {
-    const text = String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    const text = zbErsetzen(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/(Ø) (\d)/g, "$1\u00a0$2");
     const match = text.match(/^(.*\d)\s*(€\/m²|€|%)$/);
     return match ? `${match[1]} <span class="fgd-fact-unit">${match[2]}</span>` : text;
   });
-  eleventyConfig.addFilter("nbsp", (value) => String(value ?? "")
+  eleventyConfig.addFilter("nbsp", (value) => zbErsetzen(value ?? "")
     .replace(/(\d) (€|%|m²|Minuten|Prozent|Hektar|Betten|Einwohner|Kauffälle|Fälle)/g, "$1\u00a0$2")
     .replace(/§ (\d)/g, "§\u00a0$1")
     .replace(/(Ø) (\d)/g, "$1\u00a0$2"));

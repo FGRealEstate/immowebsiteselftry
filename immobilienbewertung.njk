@@ -56,7 +56,7 @@ service:
   related:
     services:
       - { label: "Immobilie verkaufen", note: "Ablauf, Unterlagen, Kosten", href: "/verkaufen", bild: "verkaufen-hero", alt: "Humboldt Forum mit Kuppel und Fernsehturm in Berlin-Mitte, davor gespiegelt im Wasser" }
-      - { label: "Mehrfamilienhaus verkaufen", note: "Käufernetzwerk mit über 100 Interessenten", href: "/mehrfamilienhaus", bild: "mfh-hero", alt: "Denkmalgeschütztes Eckhaus mit zwei Erkertürmen an der Malmöer Straße in Berlin-Prenzlauer Berg, daneben Bäume" }
+      - { label: "Mehrfamilienhaus verkaufen", note: "Käufernetzwerk mit über ⟦zb.mfh⟧ Interessenten", href: "/mehrfamilienhaus", bild: "mfh-hero", alt: "Denkmalgeschütztes Eckhaus mit zwei Erkertürmen an der Malmöer Straße in Berlin-Prenzlauer Berg, daneben Bäume" }
       - { label: "Anschlussfinanzierung", note: "Finanzierungsberatung", href: "/finanzierungsberatung", bild: "finanzierung-hero", alt: "Glasfassade eines Bürohauses in der Wilhelmstraße in Berlin-Mitte, in den Fenstern spiegeln sich Wolken" }
     lexikon: [verkehrswert, bodenrichtwert, ertragswert]
   contact: lennart
@@ -311,11 +311,11 @@ service:
 
 {# S6 Zahlen: dieselben vier Angaben wie bisher; Quellenzeile nur bei Google und Erlaubnis, ohne „Angabe von F&G“ (Design-Pass 2 §7) #}
 {#- Peers Review R3 (25.11.): derselbe Zahlenstreifen wie auf der Startseite und /verkaufen (Navy, volle Breite, Seitenindex
-    ausgeblendet, eine Größe für alle Zahlen). „über 4 Mio. €“ wird „4 Mio.+“ wie bei T8, „Google‑Bewertungen“ mit geschütztem Bindestrich. -#}
+    ausgeblendet, eine Größe für alle Zahlen). „über ⟦zb.finanzierungMio⟧ Mio. €“ wird „4 Mio.+“ wie bei T8, „Google‑Bewertungen“ mit geschütztem Bindestrich. -#}
 {{ facts({ id: "zahlen", titel: "F&G in Zahlen", mitte: true, zaehlen: true, navy: true, einheitGross: true, items: [
   { wert: google.rating, sterne: true, text: "von 5 Sternen aus " + google.count + " Google‑Bewertungen", quelle: '<a href="' + google.url + '" target="_blank" rel="noopener">Google</a>' },
-  { wert: "100+", text: belege.zahlen.mfh.text },
-  { wert: "50+", text: belege.zahlen.kapitalanlage.text }
+  { wert: zahlenblatt.mfh ~ "+", text: belege.zahlen.mfh.text },
+  { wert: zahlenblatt.kapitalanlage ~ "+", text: belege.zahlen.kapitalanlage.text }
 ] }) }}
 
 {# Selbst einschätzen: Überschrift links, Text rechts (S5-Text ohne Inhaltsverzeichnis, die Seite ist kurz) #}

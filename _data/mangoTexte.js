@@ -64,7 +64,7 @@ module.exports = {
     "description": "Teilungspflicht, Höchstsätze in Berlin und Brandenburg, Mehrfamilienhäuser, Grundstücke, Vermietung, konkrete Prozentsätze für Sie statt „auf Anfrage\".",
     "h1": "Was kostet ein Immobilienmakler in Berlin?",
     "html": [
-      "<p>Kaufen Sie eine Eigentumswohnung, ein Einfamilienhaus oder ein Zweifamilienhaus, gilt in Deutschland die Teilungspflicht, Käufer und Verkäufer tragen die Provision jeweils zur Hälfte. Üblich sind 3 Prozent zuzüglich Mehrwertsteuer pro Seite, also 3,57 Prozent, und in Berlin, Brandenburg und Sachsen liegt die Obergrenze bei 6 Prozent netto, entsprechend 7,14 Prozent brutto.</p>",
+      "<p>Kaufen Sie eine Eigentumswohnung, ein Einfamilienhaus oder ein Zweifamilienhaus, gilt in Deutschland die Teilungspflicht, Käufer und Verkäufer tragen die Provision jeweils zur Hälfte. Üblich sind 3 Prozent zuzüglich Mehrwertsteuer pro Seite, also ⟦zb.provision⟧ Prozent, und in Berlin, Brandenburg und Sachsen liegt die Obergrenze bei 6 Prozent netto, entsprechend ⟦zb.provisionMfh⟧ Prozent brutto.</p>",
       "<h2>Wann die Teilungspflicht nicht gilt</h2>",
       "<p><strong>Mehrfamilienhäuser.</strong> Hier gibt es keine Teilungspflicht, in der Regel tragen Sie als Käufer die Provision allein. Möglich ist aber auch, die Maklercourtage in den Kaufpreis einzurechnen, dann liegt sie wirtschaftlich gesehen wieder beim Verkäufer.</p>",
       "<p><strong>Grundstücke und grundstücksgleiche Rechte.</strong> Bei Grundstücken und bei Erbbaurechten gilt die Provisionsteilungspflicht ebenfalls nicht.</p>",
@@ -233,7 +233,7 @@ module.exports = {
       {
         "id": "B5",
         "q": "Was kostet ein Immobilienmakler beim Kauf?",
-        "a": "Bei Eigentumswohnungen sowie Ein- und Zweifamilienhäusern gilt die Teilungspflicht, Käufer und Verkäufer tragen die Provision je zur Hälfte, üblich sind 3 Prozent zuzüglich Mehrwertsteuer, also 3,57 Prozent pro Seite. Bei Mehrfamilienhäusern gibt es diese Teilungspflicht nicht, dort trägt in der Regel der Käufer allein. Alle Fälle im Detail finden Sie auf unserer Seite zur Maklerprovision."
+        "a": "Bei Eigentumswohnungen sowie Ein- und Zweifamilienhäusern gilt die Teilungspflicht, Käufer und Verkäufer tragen die Provision je zur Hälfte, üblich sind 3 Prozent zuzüglich Mehrwertsteuer, also ⟦zb.provision⟧ Prozent pro Seite. Bei Mehrfamilienhäusern gibt es diese Teilungspflicht nicht, dort trägt in der Regel der Käufer allein. Alle Fälle im Detail finden Sie auf unserer Seite zur Maklerprovision."
       },
       {
         "id": "B6",
