@@ -2989,6 +2989,9 @@ section.fgs-band .fgs-band-text::before { background: radial-gradient(closest-si
 .fgs-closing-duo { justify-content: flex-start; gap: 16px 40px; }
 .fgs-closing-one { flex-direction: row; align-items: center; gap: 16px; max-width: 360px; }
 .fgs-closing-one .fgs-closing-face { flex: none; }
+/* Update 78 §2.4: jede Person mit eigener Nummer; die Nummer steht eine Zeile unter Foto und Name und bricht nicht um */
+.fgs-closing-one { flex-wrap: wrap; }
+.fgs-closing-one .fgs-closing-phone { flex-basis: 100%; white-space: nowrap; font-size: 20px; text-align: left; justify-self: auto; align-self: auto; }
 
 /* Update 27 A3 (01.11.2026): erster Bildschirm der Angebotsseite. Titelbild (= erstes Galeriebild) über die volle Fensterbreite,
    16 : 9 am Desktop, 4 : 3 auf dem Handy, ohne Höhenbegrenzung; Zähler und Pfeile im Raster darunter. Dann Titel, Ort, die zwei
