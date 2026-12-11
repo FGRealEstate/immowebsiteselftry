@@ -50,7 +50,10 @@ eleventyComputed:
 {#- Update 64 E1: zwei Knöpfe statt drei. Gold „Kostenlose Bewertung“, daneben als Rahmenknopf „[Vorname] anrufen“ mit Telefonsymbol
     (A10, statt „☎“); „Ansprechpartner [Name]“ entfällt, der Kontaktabschnitt weiter unten deckt das ab. Mit zwei Personen
     (Berlin-Übersicht) ist es die Büronummer, daher „Büro anrufen“. Die Nummer steht im Namen für Screenreader. #}
-{% set heroPhone = nav.phone if zwei else kontaktPhone %}
+{#- Update 78 §2.4 (11.12.2026): keine Büronummer auf Gebietsseiten. Mit zwei Personen (Berlin-Übersicht) entfällt der Knopf im Titelbild;
+    die Kontaktkarten und der Abschluss zeigen die Nummer jeder Person. Hat eine Person noch keine eigene Nummer (Lennart, Stand 11.12.2026),
+    steht bis zum Eintrag in _data/kontakte.js die Firmennummer. #}
+{% set heroPhone = kontaktPhone %}
 {# 1. Titelbild über den ganzen Bildschirm (Design-Pass 2 §5.1): Ortsname groß, „Immobilie verkaufen, kaufen und finanzieren“
      darunter in Lead-Größe; eine H1 mit unverändertem Text #}
 {{ hero({
@@ -60,7 +63,7 @@ eleventyComputed:
   kicker: g.kicker or (g.kreis.name if g.kreis else "Brandenburg"),
   titel: g.h1,
   ort: g.h1Teile,
-  buttons: [{ href: valuationHref, label: "Kostenlose Bewertung" }, { href: heroPhone.href, label: (("Büro" if zwei else vorname) + " anrufen"), tel: true, aria: (("Büro" if zwei else kontakt.name) + " anrufen: " + heroPhone.display) }],
+  buttons: ([{ href: valuationHref, label: "Kostenlose Bewertung" }] if zwei else [{ href: valuationHref, label: "Kostenlose Bewertung" }, { href: heroPhone.href, label: (vorname + " anrufen"), tel: true, aria: (kontakt.name + " anrufen: " + heroPhone.display) }]),
   position: g.heroPhoto.position,
   kenburns: true,
   vertrauen: google

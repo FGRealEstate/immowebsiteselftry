@@ -98,7 +98,8 @@
   </nav>
   <div class="fgs-mobile-contact">
     <a class="fgs-btn fgs-btn--primary" href="{{ nav.valuation | navHref }}">{{ nav.valuation.label }}</a>
-    <a class="fgs-btn fgs-btn--secondary fgs-btn--light" href="{{ nav.phone.href }}">Anrufen</a>
+    {%- set mobilTel = (kontakte[gebiet.kontakt].phone if (gebiet and gebiet.kontakt and not gebiet.kontakte and kontakte[gebiet.kontakt]) else null) or nav.phone %}
+    <a class="fgs-btn fgs-btn--secondary fgs-btn--light" href="{{ mobilTel.href }}">Anrufen</a>
     <p class="fgs-mobile-address">Fischer &amp; Geserich Real Estate GmbH · Schützenstraße 30 · 12165 Berlin</p>
   </div>
 </div>

@@ -93,7 +93,7 @@
     {
       id:'kaufnebenkosten',cat:'kosten',q:'Welche Kaufnebenkosten fallen beim Immobilienkauf an?',
       keys:['kaufnebenkosten','nebenkosten kauf','grunderwerbsteuer notar grundbuch makler','was kommt zum kaufpreis dazu'],
-      answer:`Zusätzlich zum Kaufpreis sollten Sie typischerweise mit <strong>Grunderwerbsteuer</strong>, <strong>Notar- und Grundbuchkosten</strong> sowie – falls provisionspflichtig – <strong>Maklerkosten</strong> rechnen. Die Grunderwerbsteuer hängt vom Bundesland ab. Notar und Grundbuch liegen in vielen Standardfällen grob in einer Größenordnung um 1,5–2,0 % des Kaufpreises, können aber je nach Vertrag und Finanzierung abweichen. Für eine Finanzierungsplanung sollten die Nebenkosten separat und nicht nur pauschal betrachtet werden.`,
+      answer:`Zusätzlich zum Kaufpreis sollten Sie typischerweise mit <strong>Grunderwerbsteuer</strong>, <strong>Notar- und Grundbuchkosten</strong> sowie – falls provisionspflichtig – <strong>Maklerkosten</strong> rechnen. Die Grunderwerbsteuer hängt vom Bundesland ab. Notar und Grundbuch liegen in vielen Standardfällen grob in einer Größenordnung um 2 % des Kaufpreises, können aber je nach Vertrag und Finanzierung abweichen. Für eine Finanzierungsplanung sollten die Nebenkosten separat und nicht nur pauschal betrachtet werden.`,
       tool:'purchaseCosts'
     },
     {
@@ -105,7 +105,7 @@
     {
       id:'notar-kosten',cat:'kosten',q:'Wie hoch sind Notar- und Grundbuchkosten?',
       keys:['notarkosten','grundbuchkosten','notar gebühr','grundbuch gebühr'],
-      answer:`Für eine erste Kalkulation wird häufig mit ungefähr <strong>1,5 bis 2,0 %</strong> des Kaufpreises für Notar und Grundbuch gerechnet. Das ist nur ein Planungswert: Die tatsächlichen Gebühren hängen unter anderem vom Geschäftswert, den beurkundeten Erklärungen, Grundschulden und weiteren Eintragungen ab.`
+      answer:`Für eine erste Kalkulation wird häufig mit ungefähr <strong>2 %</strong> des Kaufpreises für Notar und Grundbuch zusammen gerechnet. Das ist nur ein Planungswert: Die tatsächlichen Gebühren hängen unter anderem vom Geschäftswert, den beurkundeten Erklärungen, Grundschulden und weiteren Eintragungen ab.`
     },
     {
       id:'reservierung',cat:'kaufen',q:'Was bedeutet eine Reservierung bei einer Immobilie?',

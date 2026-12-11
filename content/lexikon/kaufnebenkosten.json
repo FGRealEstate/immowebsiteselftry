@@ -14,16 +14,16 @@
   "sources": [],
   "assistantAnswer": "Zusätzliche Erwerbskosten neben dem Kaufpreis. Kaufnebenkosten umfassen insbesondere Grunderwerbsteuer, Notar/Grundbuch und gegebenenfalls Maklercourtage. Zusätzlich können Finanzierung, Gutachten, Renovierung oder Möblierung den tatsächlichen Kapitalbedarf erhöhen.",
   "explanation": "Kaufnebenkosten sind die Kosten, die beim Kauf einer Immobilie zusätzlich zum Kaufpreis anfallen. Den größten Teil machen drei Posten aus: die Grunderwerbsteuer, die Kosten für Notar und Grundbuch und, wenn ein Makler beteiligt ist, die Maklerprovision.",
-  "practiceExample": "Eine Eigentumswohnung in Berlin kostet 300.000 €, ein Makler ist beteiligt. Die Grunderwerbsteuer beträgt 18.000 €, Ihr Anteil an der Provision 10.710 €, Notar und Grundbuch kosten etwa 4.500 bis 6.000 €. Zusammen sind das 33.210 bis 34.710 €, also gut 11 % des Kaufpreises. Dieselbe Wohnung in Brandenburg kostet 1.500 € mehr Grunderwerbsteuer. Ohne Makler entfällt die Provision; die Nebenkosten liegen in Berlin dann bei 22.500 bis 24.000 €.",
+  "practiceExample": "Eine Eigentumswohnung in Berlin kostet 300.000 €, ein Makler ist beteiligt. Die Grunderwerbsteuer beträgt 18.000 €, Ihr Anteil an der Provision 10.710 €, Notar und Grundbuch kosten rund 6.000 €. Zusammen sind das 34.710 €, also gut 11 % des Kaufpreises. Dieselbe Wohnung in Brandenburg kostet 1.500 € mehr Grunderwerbsteuer. Ohne Makler entfällt die Provision; die Nebenkosten liegen in Berlin dann bei 24.000 €.",
   "ausbau": {
     "einordnung": [
       "Kaufnebenkosten sind die Kosten, die beim Kauf einer Immobilie zusätzlich zum Kaufpreis anfallen. Den größten Teil machen drei Posten aus: die Grunderwerbsteuer, die Kosten für Notar und Grundbuch und, wenn ein Makler beteiligt ist, die Maklerprovision.",
-      "Die Grunderwerbsteuer legt jedes Bundesland selbst fest. In Berlin beträgt sie 6 %,[[1]] in Brandenburg 6,5 %[[2]] und in Sachsen 5,5 % des Kaufpreises.[[3]] Für Notar und Grundbuch sind etwa 1,5 bis 2 % anzusetzen; die Gebühren sind gesetzlich festgelegt.[[4]] Nach § 448 BGB trägt sie der Käufer.[[5]] Bei der Maklerprovision sind in Berlin bei Eigentumswohnungen und Einfamilienhäusern ⟦zb.provision⟧ % je Seite häufig.[[6]] Bei Mehrfamilienhäusern, Zweifamilienhäusern und Grundstücken zahlt in der Regel der Käufer die Provision.",
+      "Die Grunderwerbsteuer legt jedes Bundesland selbst fest. In Berlin beträgt sie 6 %,[[1]] in Brandenburg 6,5 %[[2]] und in Sachsen 5,5 % des Kaufpreises.[[3]] Für Notar und Grundbuch zusammen sind rund 2 % anzusetzen; die Gebühren sind gesetzlich festgelegt.[[4]] Nach § 448 BGB trägt sie der Käufer.[[5]] Bei der Maklerprovision sind in Berlin bei Eigentumswohnungen und Einfamilienhäusern ⟦zb.provision⟧ % je Seite häufig.[[6]] Bei Mehrfamilienhäusern, Zweifamilienhäusern und Grundstücken zahlt in der Regel der Käufer die Provision.",
       "Dazu können weitere Kosten kommen, etwa für ein Gutachten, eine Renovierung oder den Umzug. Sie gehören nicht zu den Kaufnebenkosten im engen Sinn, wohl aber zu dem Geld, das Sie für den Kauf brauchen."
     ],
     "beispiel": [
-      "Eine Eigentumswohnung in Berlin kostet 300.000 €, ein Makler ist beteiligt. Die Grunderwerbsteuer beträgt 18.000 €, Ihr Anteil an der Provision 10.710 €, Notar und Grundbuch kosten etwa 4.500 bis 6.000 €. Zusammen sind das 33.210 bis 34.710 €, also gut 11 % des Kaufpreises.",
-      "Dieselbe Wohnung in Brandenburg kostet 1.500 € mehr Grunderwerbsteuer. Ohne Makler entfällt die Provision; die Nebenkosten liegen in Berlin dann bei 22.500 bis 24.000 €."
+      "Eine Eigentumswohnung in Berlin kostet 300.000 €, ein Makler ist beteiligt. Die Grunderwerbsteuer beträgt 18.000 €, Ihr Anteil an der Provision 10.710 €, Notar und Grundbuch kosten rund 6.000 €. Zusammen sind das 34.710 €, also gut 11 % des Kaufpreises.",
+      "Dieselbe Wohnung in Brandenburg kostet 1.500 € mehr Grunderwerbsteuer. Ohne Makler entfällt die Provision; die Nebenkosten liegen in Berlin dann bei 24.000 €."
     ],
     "abschnitte": [
       {
@@ -95,7 +95,7 @@
         "fundstelle": "runde-1.md, K04"
       },
       {
-        "zahl": "1,5 bis 2 % Notar und Grundbuch, gesetzliche Gebühren",
+        "zahl": "rund 2 % Notar und Grundbuch zusammen, gesetzliche Gebühren",
         "fundstelle": "runde-1.md, K12"
       },
       {
@@ -115,7 +115,7 @@
         "fundstelle": "runde-1.md, E01"
       },
       {
-        "zahl": "Beispiel 300.000 €: 18.000 + 10.710 + 4.500 bis 6.000 = 33.210 bis 34.710 € (11,07 bis 11,57 %); Brandenburg +1.500 €; ohne Makler 22.500 bis 24.000 €",
+        "zahl": "Beispiel 300.000 €: 18.000 + 10.710 + 6.000 = 34.710 € (11,57 %); Brandenburg +1.500 €; ohne Makler 24.000 €",
         "fundstelle": "Rechnung; Marktprüfung runde-1.md, Abschnitt „Marktprüfung der Beispiele“ (S04)"
       }
     ]

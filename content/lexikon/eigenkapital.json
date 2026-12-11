@@ -1,7 +1,7 @@
 {
   "term": "Eigenkapital",
   "definition": "Eigene Mittel, die in Kauf und Nebenkosten eingebracht werden.",
-  "beschreibung": "Eigenkapital sind eigene Mittel für den Kauf, etwa Erspartes oder eine Schenkung. Beispiel: 63.200 € bei 300.000 € Kaufpreis lassen 270.000 € Darlehen.",
+  "beschreibung": "Eigenkapital sind eigene Mittel für den Kauf, etwa Erspartes oder eine Schenkung. Beispiel: 64.700 € bei 300.000 € Kaufpreis lassen 270.000 € Darlehen.",
   "id": "eigenkapital",
   "slug": "eigenkapital",
   "url": "/lexikon/eigenkapital/",
@@ -11,7 +11,7 @@
   "updated": "2026-10-27",
   "category": "Immobilienkauf",
   "explanation": "Eigenkapital sind die eigenen Mittel, die Sie in einen Immobilienkauf einbringen, etwa Erspartes, Wertpapiere, Bausparguthaben oder eine Schenkung. Für den Teil, der nicht aus Eigenkapital kommt, schließen Sie Darlehensverträge ab.",
-  "practiceExample": "Sie kaufen eine Wohnung in Berlin für 300.000 €. Die Kaufnebenkosten betragen mit Makler rund 33.200 €. Bringen Sie 63.200 € ein, bleibt ein Darlehen von 270.000 €, also 90 % des Kaufpreises. Bei einem Beispielzins von 4 % und 1,5 % Tilgung beträgt die Monatsrate 1.237,50 €. Bringen Sie nur die Nebenkosten mit, beträgt das Darlehen 300.000 € und die Rate bei gleichen Konditionen 1.375 €; bei dieser Beleihung kann der Zins allerdings höher liegen.",
+  "practiceExample": "Sie kaufen eine Wohnung in Berlin für 300.000 €. Die Kaufnebenkosten betragen mit Makler rund 34.700 €. Bringen Sie 64.700 € ein, bleibt ein Darlehen von 270.000 €, also 90 % des Kaufpreises. Bei einem Beispielzins von 4 % und 1,5 % Tilgung beträgt die Monatsrate 1.237,50 €. Bringen Sie nur die Nebenkosten mit, beträgt das Darlehen 300.000 € und die Rate bei gleichen Konditionen 1.375 €; bei dieser Beleihung kann der Zins allerdings höher liegen.",
   "formula": "Eigenkapitalbedarf = Nebenkosten + nicht finanzierter Kaufpreisanteil + geplante Reserve",
   "sources": [],
   "assistantAnswer": "Eigene Mittel, die in Kauf und Nebenkosten eingebracht werden. Eigenkapital umfasst die für den Erwerb eingesetzten eigenen Mittel. Mehr Eigenkapital reduziert Darlehen und kann den Beleihungsauslauf senken; dadurch kann sich die Bankkondition verbessern. Gleichzeitig sinkt die frei verfügbare Liquiditätsreserve.",
@@ -22,7 +22,7 @@
       "Wie viel Eigenkapital sinnvoll ist, hängt von Zinsniveau, Einkommen und Ziel ab. Mehr Eigenkapital senkt Darlehen und Rate; weniger Eigenkapital lässt Geld für Reserven. Bei höherer Beleihung und schwächerer Bonität kann der Zins deutlich höher liegen.[[3]]"
     ],
     "beispiel": [
-      "Sie kaufen eine Wohnung in Berlin für 300.000 €. Die Kaufnebenkosten betragen mit Makler rund 33.200 €. Bringen Sie 63.200 € ein, bleibt ein Darlehen von 270.000 €, also 90 % des Kaufpreises.",
+      "Sie kaufen eine Wohnung in Berlin für 300.000 €. Die Kaufnebenkosten betragen mit Makler rund 34.700 €. Bringen Sie 64.700 € ein, bleibt ein Darlehen von 270.000 €, also 90 % des Kaufpreises.",
       "Bei einem Beispielzins von 4 % und 1,5 % Tilgung beträgt die Monatsrate 1.237,50 €. Bringen Sie nur die Nebenkosten mit, beträgt das Darlehen 300.000 € und die Rate bei gleichen Konditionen 1.375 €; bei dieser Beleihung kann der Zins allerdings höher liegen.[[3]]"
     ],
     "abschnitte": [
@@ -70,7 +70,7 @@
         "fundstelle": "runde-1.md, E01"
       },
       {
-        "zahl": "Nebenkosten 33.210 € (6 % + ⟦zb.provision⟧ % + 1,5 %), gerundet 33.200 €; 63.200 € Eigenkapital → 270.000 € Darlehen (90 %)",
+        "zahl": "Nebenkosten 34.710 € (6 % + ⟦zb.provision⟧ % + 2 %), gerundet 34.700 €; 64.700 € Eigenkapital → 270.000 € Darlehen (90 %)",
         "fundstelle": "Rechnung aus K01, M08, K12"
       },
       {
