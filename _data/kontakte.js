@@ -11,8 +11,8 @@ module.exports = {
   lennart: {
     name: "Lennart Geserich",
     role: "Head of Sales & Vermietung",
-    // Direktdurchwahl, z. B. { display: "+49 …", href: "tel:+49…" }; leer = Büronummer
-    phone: null,
+    // Peer, 11.12.2026: +49 1520 3083048 ist Lennarts Nummer (dieselbe wie im Google-Profil und in nav.js)
+    phone: { display: "+49 1520 3083048", href: "tel:+4915203083048" },
     // Direkte E-Mail; leer = info@
     email: null,
     photo: "/images/home/team-lennart-geserich-720.webp",
