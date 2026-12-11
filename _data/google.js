@@ -38,7 +38,11 @@ module.exports = {
   // „Neueste“), beide 5 Sterne, Wortlaut unverändert und ohne Zeilenumbruch. Name genau wie Google ihn zeigt (Auftrag Update 59 §1.3),
   // daher zuerst Vor- und Nachname. Update 60 §1 (16.11.2026): Regel der Seite, nur Vorname („Shpresa“). Alle dateLabel auf die Anzeige vom 16.11.2026 gesetzt; die 25 älteren Texte
   // unverändert (Anfang und Reihenfolge verglichen). Keine nennt Adresse oder Preis eines Objekts.
+  // Update 76 (11.12.2026): die 28. Rezension von Pasax übernommen (Google Maps, Rezensionen, hl=de, „Neueste“, „Mehr anzeigen“
+  // geöffnet), 5 Sterne, Wortlaut unverändert. Ihre Zeitangabe („vor einer Woche“) gilt für den 11.12.2026 (Feld stand), die
+  // übrigen für dateLabelStand. Peer Jülichs eigene Rezension (bei Google „nicht veröffentlicht“) steht hier nicht.
   reviews: [
+    { author: "Pasax", dateLabel: "vor einer Woche", stand: "11.12.2026", rating: 5, text: "Ich bin rundum begeistert von der Zusammenarbeit! Der Service war von Anfang bis Ende hervorragend. Die Beratung war äußerst kompetent, freundlich und transparent. Alle Fragen wurden schnell und verständlich beantwortet, und ich habe mich während des gesamten Finanzierungsprozesses bestens betreut und aufgehoben gefühlt.\n\nEine absolute Empfehlung. Danke für die Unterstützung." },
     { author: "Shpresa", dateLabel: "vor 3 Tagen", rating: 5, text: "Kompetente Beratung und ein sehr angenehmer Kontakt. Alles lief reibungslos und unkompliziert." },
     { author: "Alex", dateLabel: "vor 6 Tagen", rating: 5, text: "Sehr angenehme und vor allem ehrliche Beratung. Man wird zu nichts gedrängt und bekommt realistische Einschätzungen – sowohl zum Objekt als auch zur Finanzierung. Die Abwicklung lief zügig und absolut zuverlässig. Sehr professionelles Team, gerne wieder!" },
     { author: "Lajosch", dateLabel: "vor einer Woche", rating: 5, text: "In besten Händen, mit guter Laune vorprogrammiert" },

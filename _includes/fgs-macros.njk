@@ -303,7 +303,7 @@
       {%- if s.berater %}{% set k = kontakte[s.berater] %}
       <span class="fgs-rq-by"><span class="fgs-rq-face">{{ pic(("/images/team/" + (k.name | slugify) + "-navy") | bild, "", "72px") }}</span>Beraten von {{ k.name }}</span>
       {%- endif %}
-      <span class="fgs-rq-who">{{ r.author }} · {{ r.dateLabel }} (Stand {{ google.dateLabelStand }}) · <a class="fgs-rev-google" href="{{ google.mapsUrl }}" target="_blank" rel="noopener" aria-label="Bewertung von {{ r.author }} auf Google ansehen (öffnet ein neues Fenster)">Google<span aria-hidden="true"> ↗</span></a></span>
+      <span class="fgs-rq-who">{{ r.author }} · {{ r.dateLabel }} (Stand {{ r.stand or google.dateLabelStand }}) · <a class="fgs-rev-google" href="{{ google.mapsUrl }}" target="_blank" rel="noopener" aria-label="Bewertung von {{ r.author }} auf Google ansehen (öffnet ein neues Fenster)">Google<span aria-hidden="true"> ↗</span></a></span>
       <span class="fgs-rq-chip">{{ s.thema }}</span>
     </figcaption>
   </figure>
@@ -596,7 +596,7 @@
   <figure class="fgs-quote">
     <p class="fgs-quote-stars"><span aria-hidden="true">{% for i in range(0, r.rating) %}★{% endfor %}</span><span class="fgs-sr">{{ r.rating }} von 5 Sternen</span></p>
     <blockquote><p>{{ r.text }}</p></blockquote>
-    <figcaption>{{ r.author }} · {{ r.dateLabel }} (Stand {{ google.dateLabelStand }}) · <a class="fgs-rev-google" href="{{ google.mapsUrl }}" target="_blank" rel="noopener" aria-label="Bewertung von {{ r.author }} auf Google ansehen (öffnet ein neues Fenster)">Google<span aria-hidden="true"> ↗</span></a></figcaption>
+    <figcaption>{{ r.author }} · {{ r.dateLabel }} (Stand {{ r.stand or google.dateLabelStand }}) · <a class="fgs-rev-google" href="{{ google.mapsUrl }}" target="_blank" rel="noopener" aria-label="Bewertung von {{ r.author }} auf Google ansehen (öffnet ein neues Fenster)">Google<span aria-hidden="true"> ↗</span></a></figcaption>
   </figure>
 </li>
 {%- endmacro %}

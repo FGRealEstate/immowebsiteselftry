@@ -107,7 +107,7 @@ pg:
           {%- else %}
           <p class="fgs-quote-empty">Bewertung nur mit Sternen, ohne Text</p>
           {%- endif %}
-          <figcaption>{{ review.author }}{% if review.dateLabel %} · {{ review.dateLabel }} (Stand {{ google.dateLabelStand }}){% elif review.date %} · {{ review.date | deDate }}{% endif %} · <a class="fgs-rev-google" href="{{ google.mapsUrl }}" target="_blank" rel="noopener" aria-label="Bewertung von {{ review.author }} auf Google ansehen (öffnet ein neues Fenster)">Google<span aria-hidden="true"> ↗</span></a></figcaption>
+          <figcaption>{{ review.author }}{% if review.dateLabel %} · {{ review.dateLabel }} (Stand {{ review.stand or google.dateLabelStand }}){% elif review.date %} · {{ review.date | deDate }}{% endif %} · <a class="fgs-rev-google" href="{{ google.mapsUrl }}" target="_blank" rel="noopener" aria-label="Bewertung von {{ review.author }} auf Google ansehen (öffnet ein neues Fenster)">Google<span aria-hidden="true"> ↗</span></a></figcaption>
         </figure>
       </li>
       {%- endfor %}
