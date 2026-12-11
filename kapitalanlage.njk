@@ -23,7 +23,7 @@ service:
     - { label: "Rechnung", wert: "über die gesamte Haltedauer" }
   summaryQ: "Wie begleitet Fischer & Geserich eine Immobilie als Kapitalanlage?"
   summary:
-    - "Wir klären zuerst Budget, Renditeziel, Risikoprofil und Haltedauer. Dann rechnen wir Miete, Kosten, Finanzierung, Cashflow und Restschuld für das konkrete Objekt. Ein Einstieg ist ab etwa 10.000 Euro Eigenkapital realistisch. Die Kaufnebenkosten liegen meist bei 7,5 bis 15 Prozent des Kaufpreises, je nach Bundesland und je nachdem, ob eine Maklerprovision anfällt. In Bayern können es ohne Makler auch nur rund 5,5 Prozent sein."
+    - "Wir klären zuerst Budget, Renditeziel, Risikoprofil und Haltedauer. Dann rechnen wir Miete, Kosten, Finanzierung, Cashflow und Restschuld für das konkrete Objekt. Ein Einstieg ist ab etwa 10.000 Euro Eigenkapital realistisch. Die Kaufnebenkosten liegen meist bei 7,5 bis 12 Prozent des Kaufpreises, je nach Bundesland und je nachdem, ob eine Maklerprovision anfällt. In Bayern können es ohne Makler auch nur rund 5,5 Prozent sein."
     - "Wir rechnen Cashflow, Steuervorteile, Mieterhöhungen und den späteren Verkaufserlös über die gesamte Haltedauer zusammen und raten von steueroptimierten Neubauten ab. Die Finanzierung prüfen wir vor dem Notartermin und nach dem Kauf bleiben wir Ihr Ansprechpartner."
   faqTitle: "Häufige Fragen zur Kapitalanlage"
   faq:
@@ -95,7 +95,7 @@ service:
     <div class="fgs-cols-body">
       <p class="fgs-lead">Für den Einstieg brauchen Sie kein großes Vermögen. Wichtig ist, dass die erste Wohnung den zweiten Kauf nicht verbaut.</p>
       {% call mehr() %}
-      <p>Ab etwa 10.000 Euro Eigenkapital ist ein Einstieg realistisch. Damit lässt sich eine Wohnung im Bereich um 100.000 Euro darstellen. Die <a href="/lexikon/kaufnebenkosten/">Kaufnebenkosten</a> liegen meist bei 7,5 bis 15 Prozent des Kaufpreises, je nach Bundesland und je nachdem, ob eine Maklerprovision anfällt. In Bayern können es ohne Makler auch nur rund 5,5 Prozent sein. Bringen Sie deutlich weniger mit, raten wir eher dazu, erst einmal anzusparen, statt die Lücke über teure Ersatzkonstruktionen zu schließen.</p>
+      <p>Ab etwa 10.000 Euro Eigenkapital ist ein Einstieg realistisch. Damit lässt sich eine Wohnung im Bereich um 100.000 Euro darstellen. Die <a href="/lexikon/kaufnebenkosten/">Kaufnebenkosten</a> liegen meist bei 7,5 bis 12 Prozent des Kaufpreises, je nach Bundesland und je nachdem, ob eine Maklerprovision anfällt. In Bayern können es ohne Makler auch nur rund 5,5 Prozent sein. Bringen Sie deutlich weniger mit, raten wir eher dazu, erst einmal anzusparen, statt die Lücke über teure Ersatzkonstruktionen zu schließen.</p>
       <h3>Warum wir bei der ersten Wohnung von der Vollfinanzierung abraten</h3>
       <p>Wer die erste Wohnung zu 110 Prozent finanziert, trägt eine hohe Zinsbelastung und ein unausgeglichenes Schuldenportfolio. Für eine zweite Immobilie sind Sie dann bei den meisten Banken nicht mehr finanzierbar. Haben Sie dagegen schon drei oder vier Objekte, von denen einige einen positiven Cashflow erzielen, bewertet die Bank dieselbe Anfrage anders. Den Hebel ziehen Sie deshalb besser erst, wenn er trägt. <a href="/blog/beleihungsauslauf-und-kondition/">Was eine 100- oder 110-Prozent-Finanzierung kostet</a>, steht in unserem Blog.</p>
       <h3>Schritt für Schritt</h3>
@@ -187,7 +187,7 @@ service:
 {#- Peers Review R3 (25.11.): derselbe Zahlenstreifen wie auf der Startseite und /verkaufen (Navy, volle Breite, Seitenindex
     ausgeblendet, eine Größe für alle Zahlen). „über ⟦zb.finanzierungMio⟧ Mio. €“ wird „4 Mio.+“ wie bei T8, „Google‑Bewertungen“ mit geschütztem Bindestrich. -#}
 {{ facts({ id: "zahlen", titel: "F&G in Zahlen", mitte: true, zaehlen: true, navy: true, einheitGross: true, items: [
-  { wert: zahlenblatt.kapitalanlage ~ "+", text: "neue Interessenten für Kapitalanlagen im Monat" },
+  { wert: zahlenblatt.kapitalanlage ~ "+", text: belege.zahlen.kapitalanlage.text },
   { wert: "4", einheit: "Mio.+", text: "begleitetes Finanzierungsvolumen in Euro, 2026" },
   { wert: google.rating, sterne: true, text: "von 5 Sternen aus " + google.count + " Google‑Bewertungen", quelle: '<a href="' + google.url + '" target="_blank" rel="noopener">Google</a>' }
 ] }) }}

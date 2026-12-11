@@ -9,9 +9,13 @@ module.exports = {
   // plus zwei neue). Eine dritte neue ist „nicht veröffentlicht“ und zählt nicht. Texte der zwei neuen noch nicht übernommen.
   // Update 59 §1.3 (16.11.2026): erneut abgelesen, 5,0 bei 27; alle 27 öffentlich, die zwei neuen sind jetzt im Text (siehe reviews).
   // Places API braucht ein Cloud-Projekt mit Abrechnung, daher kein täglicher Abruf: Zahl kommt mit jedem Freitags-Update.
-  count: 27,
-  checked: "2026-11-16",
-  checkedLabel: "16.11.2026",
+  // Update 76 §5.4 (11.12.2026): Google Maps zeigt 5,0 bei 28 Bewertungen (Peer hat die Zahl 28 freigegeben). Die 28. ist neu seit dem
+  // 16.11. und steht noch nicht unter reviews (Wortlaut noch nicht aus dem Profil übernommen, nie umformulieren).
+  count: 28,
+  checked: "2026-12-11",
+  checkedLabel: "11.12.2026",
+  // Stand der Zeitangaben („vor 3 Tagen“) in reviews: Google nennt nur relative Zeiten, daher zeigt die Seite sie mit diesem Stand.
+  dateLabelStand: "16.11.2026",
   url: "https://www.google.com/maps/search/?api=1&query=Fischer%20und%20Geserich%20Real%20Estate%20GmbH&query_place_id=ChIJ5bO7X_XZbiMRHH1Rwa62QAw",
   // Feste Adresse des Profils (CID), für sameAs im Markup (Update 4, 3.6). Geprüft am 27.10.2026: öffnet das Profil.
   mapsUrl: "https://www.google.com/maps?cid=882906388648525084",
@@ -67,7 +71,7 @@ module.exports = {
 
 // Update 27 A8 (01.11.2026): Bewertungen von Geschäftspartnern statt Kunden zeigt die Website nirgends; auf Google bleiben sie.
 // Veit arbeitet mit F&G bei Finanzierungen zusammen. Die vollständige Liste wie bei Google steht weiter in alleReviews,
-// count und rating bleiben die Werte des Profils (Stand 16.11.2026: 27 Bewertungen, 5,0).
+// count und rating bleiben die Werte des Profils (Stand 11.12.2026: 28 Bewertungen, 5,0).
 const PARTNER = [{ author: "Veit", anfang: "Seit einiger Zeit arbeite ich regelmäßig mit Fischer & Geserich" }];
 module.exports.alleReviews = module.exports.reviews;
 module.exports.reviews = module.exports.alleReviews.filter((r) => !PARTNER.some((p) => r.author === p.author && r.text.startsWith(p.anfang)));

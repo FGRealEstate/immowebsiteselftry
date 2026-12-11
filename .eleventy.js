@@ -266,7 +266,7 @@ module.exports = function(eleventyConfig) {
   });
   // Update 6, §2 (27.10.2026): Fakten, die Timon korrigiert hat, gelten auf allen Seiten. Die Vorlagen sind direkt
   // geändert; Texte aus dem generierten mangoTexte.js (nicht bearbeiten) ersetzt fakten6 beim Bauen, Satz für Satz.
-  const KNK_NEU = "Die Kaufnebenkosten liegen meist bei 7,5 bis 15 Prozent des Kaufpreises, je nach Bundesland und je nachdem, ob eine Maklerprovision anfällt. In Bayern können es ohne Makler auch nur rund 5,5 Prozent sein.";
+  const KNK_NEU = "Die Kaufnebenkosten liegen meist bei 7,5 bis 12 Prozent des Kaufpreises, je nach Bundesland und je nachdem, ob eine Maklerprovision anfällt. In Bayern können es ohne Makler auch nur rund 5,5 Prozent sein.";
   const FAKTEN6 = [
     ["Ihre Kaufnebenkosten liegen je nach Bundesland bei 8 bis 12 Prozent, bei einer Wohnung für 100.000 Euro reichen also grob 10.000 bis 12.000 Euro Eigenkapital.", KNK_NEU],
     [", weil Ihre Kaufnebenkosten je nach Bundesland bei 8 bis 12 Prozent liegen.", ". " + KNK_NEU],
