@@ -44,6 +44,12 @@ module.exports = {
   antwortzeit: null,
   vertretung: null,
 
+  /* ---- Satz im FAQ „Wie unabhängig ist Ihre Finanzierungsberatung …“ auf /finanzierungsberatung/ (Update 79 §4.2). Bleibt null (unsichtbar),
+     bis Timon Frage 4 der Nachricht beantwortet hat („kann jemand eure Finanzierungsberatung nutzen, ohne über euch zu kaufen?“).
+     Text laut Jesu: „Ob Sie über uns kaufen oder verkaufen, ist davon getrennt: Sie können unsere Finanzierungsberatung ohne einen Kauf über uns nutzen und umgekehrt.“
+     Weicht Timons Antwort ab, schreibt Jesu den Satz neu. Zum Freischalten den Text hier eintragen. */
+  unabhaengigkeitSatz: null,
+
   /* ---- Manuelle Referenzen (§1): Liste aus Timons und Lennarts Objekten ohne Namen und Adressen. Jede Referenz:
      { id: "ref-2025-01", leistung: "Verkauf" | "Vermietung" | "Finanzierung", gebiet: "/standorte/leipzig/" (Adresse der Gebietsseite, auch die übergeordnete passt) | null,
        ort: "Leipzig", objektart: "Eigentumswohnung", groesse: "62 m²" | "Finanzierungssumme 280.000 €" | null,

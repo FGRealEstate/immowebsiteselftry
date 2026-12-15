@@ -68,7 +68,7 @@ service:
     # Update 75 §4.3: Unabhängigkeit. Nur Aussagen, die auf dieser Seite schon stehen (Provision von der Bank, Vergleich von ⟦zb.banken⟧ Banken über Europace und Baufinex)
     # und die eigene Bank (Auftrag Update 75). ENTWURF zur Prüfung durch Timon und Jesu.
     - q: "Wie unabhängig ist Ihre Finanzierungsberatung, wenn Sie auch Immobilien verkaufen und kaufen?"
-      a: "Wir vermitteln Ihre Finanzierung, die Bank entscheidet über die Zusage. Bei einem klassischen Annuitätendarlehen zahlt uns die Bank eine Provision, sobald die Finanzierung steht. Sie ist in Ihrem Zins eingerechnet und Sie zahlen uns dafür nichts extra. Wir sind an keine Bank gebunden, sondern vergleichen über Europace und Baufinex ⟦zb.banken⟧ Banken. Sie können jederzeit Ihre eigene Bank nutzen und unser Angebot mit anderen vergleichen."
+      a: "Wir vermitteln Ihre Finanzierung, die Bank entscheidet über die Zusage. Bei einem klassischen Annuitätendarlehen zahlt uns die Bank eine Provision, sobald die Finanzierung steht. Sie ist in Ihrem Zins eingerechnet und Sie zahlen uns dafür nichts extra. Wir sind an keine Bank gebunden, sondern vergleichen über Europace und Baufinex ⟦zb.banken⟧ Banken.⟦belege.unabhaengigkeitSatz⟧ Sie können jederzeit Ihre eigene Bank nutzen und unser Angebot mit anderen vergleichen."
   related:
     services:
       - { label: "Ankaufsberatung", note: "Objekt, Lage, Wirtschaftlichkeit, Finanzierung", href: "/ankaufsberatung", bild: "ankauf-hero", alt: "Das Eckhaus Kurfürstendamm 190 in Berlin-Charlottenburg mit grüner Kuppel an einem sonnigen Junitag" }
@@ -403,7 +403,7 @@ service:
       </script>
       <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden>
         <h3>Vielen Dank, Ihre Anfrage ist da</h3>
-        <p>Timon Fischer meldet sich bei Ihnen.{% if belege.antwortzeit %} {{ belege.antwortzeit }}{% endif %} Als Nächstes klärt er mit Ihnen, welche Unterlagen noch fehlen und welche Finanzierung zu Ihrem Vorhaben passt. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
+        <p>Timon Fischer meldet sich bei Ihnen.{% if belege.antwortzeit %} {{ belege.antwortzeit }}{% endif %} Als Nächstes klärt er mit Ihnen, welche Unterlagen noch fehlen und welche Finanzierung zu Ihrem Vorhaben passt. Wenn es eilt, erreichen Sie Timon Fischer unter <a href="{{ kontakte.timon.phone.href }}">{{ kontakte.timon.phone.display }}</a>.</p>
       </div>
     </div>
     </div>

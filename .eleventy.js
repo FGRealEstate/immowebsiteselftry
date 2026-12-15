@@ -11,7 +11,14 @@ module.exports = function(eleventyConfig) {
   // Update 76 §4: Zahlen von F&G stehen einmal in _data/zahlenblatt.json. Im Text steht ⟦zb.schluessel⟧, hier wird der Wert eingesetzt.
   // Ein unbekannter Schlüssel bricht den Build ab, damit kein Platzhalter auf die Seite kommt.
   const zahlenblatt = require("./_data/zahlenblatt.json");
-  const zbErsetzen = (text, wo) => String(text).replace(/⟦zb\.([A-Za-z0-9_]+)⟧/g, (_, key) => {
+  // Update 79 §4.2: ⟦belege.schluessel⟧ setzt einen Satz aus _data/belege.js ein (mit einem Leerzeichen davor) oder nichts, solange das Feld leer ist.
+  const belegeDaten = require("./_data/belege.js");
+  const zbErsetzen = (text, wo) => String(text)
+    .replace(/⟦belege\.([A-Za-z0-9_]+)⟧/g, (_, key) => {
+      if (!(key in belegeDaten)) throw new Error(`belege.js: Schlüssel „${key}“ fehlt (${wo || "Text"})`);
+      return belegeDaten[key] ? " " + belegeDaten[key] : "";
+    })
+    .replace(/⟦zb\.([A-Za-z0-9_]+)⟧/g, (_, key) => {
     if (!(key in zahlenblatt) || key.startsWith("_")) throw new Error(`zahlenblatt.json: Schlüssel „${key}“ fehlt (${wo || "Text"})`);
     return zahlenblatt[key];
   });
