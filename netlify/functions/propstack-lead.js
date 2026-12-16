@@ -5,6 +5,7 @@ const zustellung = require("./_shared/zustellung");
 const ansprechpartner = require("./_shared/ansprechpartner");
 const rueckfall = require("./_shared/rueckfall");
 const cockpit = require("./_shared/cockpit");
+const metaCapi = require("./_shared/meta-capi");
 const PROPSTACK_BASE_URL = require("./_shared/propstack-basis").basis();
 
 /**
@@ -161,6 +162,10 @@ exports.handler = async function (event) {
       },
     });
 
+    // Meta Conversions API (nur mit Marketing-Einwilligung und gesetztem Token, siehe _shared/meta-capi.js)
+    const capi = await metaCapi.lead({ data, lead, event });
+    console.log("META CAPI:", { requestId, ...capi });
+
     // Update 19 §5: Bewertungsanfrage → Bestätigungsmail an den Absender mit Link auf die Nachfrage.
     // Ohne Kontakt in Propstack (Rückfall-Mail) kommt die Bestätigung ohne Link.
     if (nachfrage.istBewertung(lead.rawConcern)) {
@@ -251,11 +256,16 @@ function normalizeLeadPayload(data) {
   const managementTakeover = clean(data.management_takeover);
 
   const sourceUrl = clean(data.source_url || data.sourceUrl);
-  const utmSource = clean(data.utm_source);
-  const utmMedium = clean(data.utm_medium);
-  const utmCampaign = clean(data.utm_campaign);
-  const utmContent = clean(data.utm_content);
-  const utmTerm = clean(data.utm_term);
+  // Brief „Meta setup“ (16.12.2026): die Anfrage trägt ihre Quelle. UTM der Seite des Formulars zuerst, sonst die UTM des ersten
+  // Kontakts der Sitzung (fg-herkunft.js, damit die Quelle auch dann ankommt, wenn der Besucher von der Anzeige über mehrere Seiten kam).
+  const erster = cockpit.herkunftAus(data);
+  const utmSource = clean(data.utm_source) || clean(erster.utm_source);
+  const utmMedium = clean(data.utm_medium) || clean(erster.utm_medium);
+  const utmCampaign = clean(data.utm_campaign) || clean(erster.utm_campaign);
+  const utmContent = clean(data.utm_content) || clean(erster.utm_content);
+  const utmTerm = clean(data.utm_term) || clean(erster.utm_term);
+  const startPage = clean(erster.landing_page);
+  const referrer = clean(erster.referrer);
 
   const propertyDetails = isPlainObject(data.property_details) ? data.property_details : {};
   const documents = Array.isArray(data.documents) ? data.documents : [];
@@ -306,6 +316,8 @@ function normalizeLeadPayload(data) {
     propertyDetailsWanted,
     managementTakeover,
     sourceUrl,
+    startPage,
+    referrer,
     utmSource,
     utmMedium,
     utmCampaign,
@@ -576,6 +588,8 @@ function buildNote(lead) {
     `UTM Campaign: ${lead.utmCampaign || "-"}`,
     `UTM Content: ${lead.utmContent || "-"}`,
     `UTM Term: ${lead.utmTerm || "-"}`,
+    `Erste Seite der Sitzung: ${lead.startPage || "-"}`,
+    `Verweis (Referrer): ${lead.referrer || "-"}`,
     "",
     "Einwilligung:",
     "Datenschutz-Einwilligung wurde aktiv bestätigt.",

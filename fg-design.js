@@ -5,6 +5,25 @@
   const doc = document.documentElement;
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Ereignisse für GA4 und Meta (Brief „Meta setup“, 16.12.2026) ----------
+     GA4 direkt über gtag mit send_to (ohne send_to verwirft der Google-Tag im Container gtag-Ereignisse, Update 33) und nur mit
+     „Statistik“. Dasselbe Ereignis geht in die dataLayer, damit der Tag Manager später Tags darauf legen kann (Meta „Lead“);
+     auch das nur, wenn „Statistik“ oder „Marketing“ erlaubt ist, damit nichts vor der Wahl in der Warteschlange liegt.
+     Es gehen nie Namen, Adressen oder Nachrichten raus, nur ein Formularkennzeichen und Schrittnummern. */
+  const GA4_ID = 'G-7GNF8PH36F';
+  const erlaubt = (kategorie) => Boolean(window.CookieConsent && window.CookieConsent.acceptedCategory && window.CookieConsent.acceptedCategory(kategorie));
+  const fgdTrack = (name, params) => {
+    try {
+      const daten = params || {};
+      if (erlaubt('analytics') && typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ send_to: GA4_ID }, daten));
+      if (erlaubt('analytics') || erlaubt('marketing')) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(Object.assign({ event: name }, daten));
+      }
+    } catch (e) { /* Messung darf nie etwas blockieren */ }
+  };
+  const cookieWert = (name) => { const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; };
+
   /* ---------- Kopfhöhe für ältere Stylesheets (Sticky-Seitenleisten) ---------- */
   const header = document.querySelector('[data-fg-site-header]');
   const syncHeaderHeight = () => {
@@ -489,7 +508,11 @@
       fgdFeldHinweise(bad);
       return false;
     };
-    const forward = () => { if (check(current)) show(current + 1, true); };
+    const forward = () => {
+      if (!check(current)) return;
+      fgdTrack('bewertung_schritt', { schritt_nr: current + 1, schritt_name: steps[current].dataset.fgdStep || '' });
+      show(current + 1, true);
+    };
     if (progress) progress.hidden = false;
     if (back) back.addEventListener('click', () => show(current - 1, true));
     if (next) next.addEventListener('click', forward);
@@ -566,6 +589,8 @@
       // in Notiz und Rohdaten steht. Alle anderen Formulare schicken unverändert dieselbe Nutzlast.
       if (form.dataset.formType) details.form_type = form.dataset.formType;
       const params = new URLSearchParams(location.search);
+      const marketing = erlaubt('marketing');
+      const metaEventId = marketing ? 'lead' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) : '';
       const message = [fd.get('message'), ...extra].filter((v) => v && String(v).trim()).join('\n');
       const chosen = form.querySelector('select[name="concern"]')?.selectedOptions[0];
       const toQuestion = chosen?.dataset.endpoint === 'website-question';
@@ -585,12 +610,17 @@
         utm_source: params.get('utm_source') || '', utm_medium: params.get('utm_medium') || '', utm_campaign: params.get('utm_campaign') || '',
         utm_content: params.get('utm_content') || '', utm_term: params.get('utm_term') || ''
       };
+      // Meta Conversions API: nur mit „Marketing“; dieselbe Kennung wie beim Pixel-Ereignis unten, damit Meta nicht doppelt zählt
+      if (!toQuestion && marketing) Object.assign(payload, { marketing_consent: true, meta_event_id: metaEventId, meta_fbp: cookieWert('_fbp'), meta_fbc: cookieWert('_fbc') });
       try {
         const response = await fetch(`/.netlify/functions/${endpoint}`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok || !result.success) throw new Error(result.error || 'Versand fehlgeschlagen');
+        const formularArt = (form.dataset.formType || form.dataset.concern || (toQuestion ? 'frage' : 'kontakt')).toLowerCase().replace(/[^a-z0-9äöüß]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
+        fgdTrack('generate_lead', { form_type: formularArt, seite: location.pathname.slice(0, 80), meta_event_id: metaEventId || undefined });
+        if (marketing && typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: formularArt }, { eventID: metaEventId });
         form.reset();
         showDone();
       } catch (error) {
@@ -688,6 +718,7 @@
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok || !result.success) throw new Error(result.error || 'Versand fehlgeschlagen');
+        fgdTrack('bewertung_nachfrage_gesendet', { schritt_nr: 2 });
         form.reset();
         showDone();
       } catch (error) {
