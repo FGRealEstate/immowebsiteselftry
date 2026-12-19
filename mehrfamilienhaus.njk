@@ -262,8 +262,10 @@ service:
         </fieldset>
         <label class="fgd-hp" aria-hidden="true">Website<input name="company_website" tabindex="-1" autocomplete="off"></label>
         <label class="fgd-consent"><input type="checkbox" name="privacy_consent" value="true" required><span>Ich habe die <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu. *</span></label>
+        {% if freigaben.marktUpdate %}<label class="fgd-consent"><input type="checkbox" name="markt_update" value="true"><span>Ja, ich möchte einmal im Monat das Markt-Update für mein Gebiet per E-Mail erhalten. Abbestellen geht jederzeit.</span></label>{% endif %}
         <div class="fgd-status" data-fgd-lead-status hidden></div>
         <button type="submit" class="fgd-btn fgd-btn-navy">Anfrage senden{{ icon("arrow") | safe }}</button>
+        {% include "meta-hinweis.njk" %}
       </form>
       <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden>
         <h3>Vielen Dank, Ihre Anfrage ist da</h3>

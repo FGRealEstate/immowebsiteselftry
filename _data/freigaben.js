@@ -23,6 +23,9 @@ module.exports = {
   entwuerfe: process.env.FG_FREIGABE_ENTWUERFE === "1",
   // Review 25.11.2026 R10 (Peer: Bewertungskarten „a bit more color … just an idea“): Farbvorschlag für /bewertungen,
   // nur Testumgebung (FG_FREIGABE_BEWERTUNGSFARBE=1), bis Peer entscheidet. Live zeigt die Karten unverändert.
+  // Update 94 §1.3 d (20.12.2026): Kästchen „Markt-Update“ in Bewertung, Mehrfamilienhaus und Vermieten.
+  // Nur Testumgebung (FG_FREIGABE_MARKTUPDATE=1), bis der Versand über Brevo mit Bestätigungslink läuft.
+  marktUpdate: process.env.FG_FREIGABE_MARKTUPDATE === "1",
   bewertungFarbe: process.env.FG_FREIGABE_BEWERTUNGSFARBE === "1",
   // FG-Gap-Answers (28.10.2026): FAQ-Antworten mit Status TIMON stehen in den Seiten (Feld timon: "1.3" usw.),
   // werden aber erst gebaut, wenn ihre Nummer hier steht. Eintragen erst, wenn Jesu das OK schickt.

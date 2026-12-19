@@ -24,6 +24,8 @@
     schreiben(SCHLUESSEL, {
       utm_source: p.get('utm_source') || '', utm_medium: p.get('utm_medium') || '', utm_campaign: p.get('utm_campaign') || '',
       utm_content: p.get('utm_content') || '', utm_term: p.get('utm_term') || '',
+      // Update 93 §2.4: Klick-Kennung aus Meta-Anzeigen (für die Quelle „Meta-Werbung“ im Cockpit)
+      fbclid: (p.get('fbclid') || '').slice(0, 200),
       referrer: verweis, landing_page: location.pathname
     });
   }

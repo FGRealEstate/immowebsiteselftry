@@ -72,6 +72,7 @@
     <label class="fgd-consent"><input type="checkbox" name="privacy_consent" value="true" required><span>Ich möchte zu meinem Suchprofil kontaktiert und über passende Immobilienangebote informiert werden. Ich habe die <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen. *</span></label>
     <div class="fgd-status" data-fgd-search-status hidden></div>
     <button type="submit" class="fgd-btn fgd-btn-navy">{{ sp.submitLabel }}{{ icon("arrow") | safe }}</button>
+    {% include "meta-hinweis.njk" %}
   </form>
   <div class="fgd-form-done" data-fgd-search-done tabindex="-1" hidden>
     <h3>Vielen Dank, Ihr Suchprofil ist da</h3>

@@ -78,6 +78,7 @@ pg:
         <p class="fgd-form-hint">Hinweise zu Widerruf, Verbraucherinformationen und weiteren Unterlagen erhalten Sie im weiteren Anfrageprozess.</p>
         <div class="fgd-status" data-object-status hidden></div>
         <button type="submit" class="fgd-btn fgd-btn-navy">Objekt jetzt anfragen{{ icon("arrow") | safe }}</button>
+        {% include "meta-hinweis.njk" %}
       </form>
       <div class="fgd-form-done" data-object-done tabindex="-1" hidden>
         <h3>Vielen Dank, Ihre Anfrage ist da</h3>

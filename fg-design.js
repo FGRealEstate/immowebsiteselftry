@@ -22,6 +22,45 @@
       }
     } catch (e) { /* Messung darf nie etwas blockieren */ }
   };
+  /* Update 93 §2.1/§4: Seitentyp für Meta (content_category) und den Anfrage-Trichter im Cockpit.
+     ViewContent nur mit „Marketing“; form_view und form_start (GA4) nur mit „Statistik“ oder „Marketing“ (über fgdTrack).
+     Keine Eingaben, keine Namen: nur Formularkennzeichen und Seite. */
+  const seitentyp = (p) => {
+    p = (p || '/').toLowerCase();
+    if (/^\/(standorte|gebiete)\/[^/]+/.test(p)) return 'Gebietsseite';
+    if (/^\/(angebote|immobilien)\//.test(p) || p === '/angebote' || p === '/kaufen' || p === '/mieten') return 'Angebot';
+    if (/bewertung/.test(p)) return 'Bewertung';
+    if (/finanzierung|investitionsrechner/.test(p)) return 'Finanzierung';
+    if (/^\/(blog|wissen|lexikon|ratgeber)\b/.test(p)) return 'Ratgeber';
+    return '';
+  };
+  const metaViewContent = () => {
+    try {
+      const kat = seitentyp(location.pathname);
+      if (kat && erlaubt('marketing') && typeof window.fbq === 'function') {
+        const name = (document.querySelector('h1')?.textContent || location.pathname).trim().slice(0, 80);
+        window.fbq('track', 'ViewContent', { content_category: kat, content_name: name });
+      }
+    } catch (e) { /* nie blockieren */ }
+  };
+  // nach der Wahl im Banner (cookieconsent feuert „cc:onConsent“), sonst direkt beim Laden
+  if (window.CookieConsent && window.CookieConsent.validConsent && window.CookieConsent.validConsent()) setTimeout(metaViewContent, 1500);
+  else window.addEventListener('cc:onConsent', () => setTimeout(metaViewContent, 1500), { once: true });
+  const formularArtVon = (form) => (form.dataset.formType || form.dataset.concern || form.getAttribute('aria-label') || 'kontakt').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
+  document.querySelectorAll('[data-fgd-lead-form], [data-fgd-wizard], [data-fgd-search-form]').forEach((form) => {
+    const art = formularArtVon(form);
+    const daten = { form_type: art, seite: location.pathname.slice(0, 80) };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { fgdTrack('form_view', daten); io.disconnect(); } }, { threshold: 0.4 });
+      io.observe(form);
+    }
+    form.addEventListener('focusin', () => {
+      fgdTrack('form_start', daten);
+      const eigenes = /bewert/.test(art) || seitentyp(location.pathname) === 'Bewertung' ? 'BewertungGestartet' : 'FormularGestartet';
+      fgdTrack(eigenes, daten);
+      if (erlaubt('marketing') && typeof window.fbq === 'function') window.fbq('trackCustom', eigenes, { content_name: art });
+    }, { once: true });
+  });
   const cookieWert = (name) => { const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; };
 
   /* ---------- Kopfhöhe für ältere Stylesheets (Sticky-Seitenleisten) ---------- */
@@ -606,6 +645,7 @@
         street: adresse[0], house_number: adresse[1], zip_code: adresse[2], city: adresse[3],
         timeframe: fd.get('timeframe') || '', contact_preference: fd.get('contact_preference') || (fd.get('phone') ? 'Telefon' : 'E-Mail'),
         message, privacy_consent: fd.get('privacy_consent') === 'true', property_details: details,
+        ...(fd.get('markt_update') === 'true' ? { markt_update: true } : {}), // Update 94 §1.3 d: nur wenn angehakt
         source_url: location.href,
         utm_source: params.get('utm_source') || '', utm_medium: params.get('utm_medium') || '', utm_campaign: params.get('utm_campaign') || '',
         utm_content: params.get('utm_content') || '', utm_term: params.get('utm_term') || ''

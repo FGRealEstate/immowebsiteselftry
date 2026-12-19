@@ -40,6 +40,7 @@ function herkunftAus(daten) {
     utm_campaign: utm("utm_campaign"),
     utm_content: utm("utm_content"),
     utm_term: utm("utm_term"),
+    fbclid: utm("fbclid"),
     referrer: text(h.referrer, 300) || null,
     landing_page: landing || null,
     // nur mit Statistik-Einwilligung gefüllt (fg-herkunft.js schickt sonst null)
