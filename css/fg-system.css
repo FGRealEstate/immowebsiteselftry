@@ -3821,3 +3821,7 @@ main > .fgs-section.fgs-rail + .fgs-section.fgs-place-sources { background-image
 .fgs-rev-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 28px; }
 .fgs-rev-filter .fgs-chip.is-active { background: var(--fgs-navy); border-color: var(--fgs-navy); color: #fff; }
 .fgs-mq[hidden] { display: none; }
+
+/* Update 94 §1.3 a: Hinweis zu Meta unter jedem Anfrageformular, klein und ruhig */
+.fgs .fg-meta-hinweis, .fg-meta-hinweis { margin: 14px 0 0 !important; font: 400 12px/1.5 var(--fgs-sans, inherit) !important; color: var(--fgs-ink-3, #6b7080) !important; max-width: 62ch; }
+.fgs .fg-meta-hinweis a, .fg-meta-hinweis a { color: inherit !important; text-decoration: underline; text-underline-offset: 2px; }
