@@ -788,6 +788,8 @@ module.exports = function(eleventyConfig) {
     const hinweise = [];
     const fehler = require("./scripts/adressen").pruefe(dir.output, { plan: JSON.parse(fs.readFileSync("_data/blogplan.json", "utf8")), hinweise });
     for (const h of hinweise) console.log("Hinweis " + h);
+    const kommas = require("./scripts/kommas").pruefe(); // Update 106 §1.3
+    if (kommas.length) throw new Error(`Kommaprüfung (scripts/kommas.js):\n` + kommas.join("\n"));
     if (fehler.length) throw new Error(`Adressenprüfung (scripts/adressen.js): ${fehler.length} Fehler\n` + fehler.join("\n"));
     console.log("Adressenprüfung: Sitemap, Canonicals, llms.txt, Links und Blog stimmen überein.");
   });
