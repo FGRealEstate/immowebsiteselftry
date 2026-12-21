@@ -3830,7 +3830,7 @@ main > .fgs-section.fgs-rail + .fgs-section.fgs-place-sources { background-image
 .fgs-kurz { max-width: 760px; border-left: 3px solid #D1B464; padding: 2px 0 2px 20px; }
 .fgs-kurz p { margin: 0; line-height: 1.6; }
 .fgs-kurz .fgs-kurz-titel { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
-.fgs-pagehead .fgs-kurz { margin: 0 0 24px; }
+.fgs-pagehead .fgs-kurz { margin: 24px 0; }
 .fgs-quelle { font-size: 13px; color: var(--fgs-ink-2); }
 
 /* Update 107 §5: Bauzinsen-Seite */
