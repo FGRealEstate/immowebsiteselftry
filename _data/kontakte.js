@@ -38,7 +38,7 @@ module.exports = {
     profile: profile("Timon Fischer"),
     // Kurzbio wörtlich aus Update 8 §1.2 (29.10.2026); dieselben Stellen wie bei Lennart.
     // Update 13 §2: Timon hat keinen Abschluss; „Mathematiker aus Dresden“ gestrichen, ebenso ausbildung (Profilzeile, hasCredential).
-    bio: "Timon kümmert sich um die Finanzierungen. Er rechnet mit Ihnen durch, was eine Immobilie im Monat kostet und welche Bank dafür infrage kommt. Meist übernimmt er auch die Vermarktung der Immobilien, und in seinen Gebieten begleitet er Verkäufe und Vermietungen.",
+    bio: "Timon kümmert sich um die Finanzierungen. Er rechnet mit Ihnen durch, was eine Immobilie im Monat kostet und welche Bank dafür infrage kommt. Meist übernimmt er auch die Vermarktung der Immobilien und in seinen Gebieten begleitet er Verkäufe und Vermietungen.",
     // Part 3 corrections (31.10.2026), Änderung 3: letzter Satz ergänzt (Vermarktung meist bei Timon)
     gebiet: "Ansprechpartner für Nord- und Ost-Berlin, Nordbrandenburg, Leipzig und Dresden"
   }

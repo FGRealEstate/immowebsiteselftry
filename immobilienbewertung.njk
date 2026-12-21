@@ -88,8 +88,8 @@ service:
   <div class="fgs-wrap">
     <div class="fgs-persoenlich">
       <p class="fgs-persoenlich-bilder" aria-hidden="true">
-        <span class="fgs-avatar">{{ pic(("/images/team/" + (kontakte.timon.name | slugify) + "-rund") | bild, "", "56px") }}</span>
-        <span class="fgs-avatar">{{ pic(("/images/team/" + (kontakte.lennart.name | slugify) + "-rund") | bild, "", "56px") }}</span>
+        <span class="fgs-avatar">{{ pic(("/images/team/" + (kontakte.timon.name | slugify) + "-rund") | bild, "Porträt von " + kontakte.timon.name, "56px") }}</span>
+        <span class="fgs-avatar">{{ pic(("/images/team/" + (kontakte.lennart.name | slugify) + "-rund") | bild, "Porträt von " + kontakte.lennart.name, "56px") }}</span>
       </p>
       <p class="fgs-persoenlich-satz">Timon Fischer oder Lennart Geserich melden sich persönlich bei Ihnen, meist noch am selben Tag.</p>
       <p class="fgs-trust-hell"><a href="/bewertungen/"><span aria-hidden="true">★</span> {{ google.rating }} bei Google · {{ google.count }} Bewertungen · Büro in Berlin-Steglitz</a></p>

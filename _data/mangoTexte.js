@@ -131,7 +131,7 @@ module.exports = {
       "url": "/wissen/woran-orientiert-sich-der-bauzins",
       "title": "Woran sich Bauzinsen wirklich orientieren, nicht am EZB-Leitzins",
       "description": "Warum die deutsche Bundesanleihe Ihre Bauzinsen bestimmt, welche Rolle die Geopolitik spielt und warum Banken Zinsänderungen unterschiedlich schnell weitergeben.",
-      "h1": "Woran sich Bauzinsen orientieren, und warum es eben nicht der Leitzins ist",
+      "h1": "Woran sich Bauzinsen orientieren und warum es eben nicht der Leitzins ist",
       "html": [
         "<h2>Die deutsche Bundesanleihe</h2>",
         "<p>Maßgeblich ist die Rendite der deutschen Bundesanleihe mit entsprechender Laufzeit, üblicherweise zehn Jahre, aktuell liegt sie bei rund 3 bis 3,1 Prozent.</p>",

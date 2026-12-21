@@ -93,6 +93,11 @@ function htmlValue(input) {
     return cleaned;
 }
 
+// Update 106 §4: Texte aus Propstack beim Bauen glätten, damit sie in Propstack nicht angefasst werden müssen
+function ohneStriche(text, ersatz) {
+    return text == null ? text : String(text).replace(/\s+[–—]\s+|\s+-\s+(?=[A-ZÄÖÜ])/g, ersatz).replace(/\s*!{2,}/g, "");
+}
+
 function numberValue(input) {
     let raw = rawValue(input);
     if (isEmpty(raw)) return null;
@@ -1381,7 +1386,9 @@ function buildUnit(unit) {
     // Update 27 A2 (01.11.2026): erster Buchstabe groß („bezugsfreie Wohnung …“ → „Bezugsfreie Wohnung …“), überall, wo der Titel
     // erscheint (Karte, H1, Browser-Tab, Alt-Text, JSON-LD); der Rest bleibt, wie Timon ihn schreibt. Die Adresse ändert sich nicht
     // (slugify schreibt alles klein).
-    const title = grossAnfang(getPublicTitle(unit, marketingType, propertyType));
+    let title = ohneStriche(grossAnfang(getPublicTitle(unit, marketingType, propertyType)), ": ");
+    const gegend = getDistrictName(unit) || getOrtsteil(unit);
+    if (gegend && /^(Mietwohnung|Wohnung|Haus|Immobilie) in Berlin$/.test(title)) title = title.replace("Berlin", gegend);
     const slug = slugify(`${title}-${unit.id}`);
 
     const priceRaw = firstNumber(unit, [
@@ -1478,6 +1485,7 @@ function buildUnit(unit) {
     addDescription(descriptions, "Sonstiges", unit.other_note);
     addDescription(descriptions, "Sonstiges", unit.other_information);
     addDescription(descriptions, "Sonstiges", unit.miscellaneous);
+    for (const d of descriptions) if (d.value) d.value = ohneStriche(d.value, ", ");
 
     const features = [];
     addBooleanFeature(features, "Keller", unit.cellar);

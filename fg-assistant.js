@@ -93,7 +93,7 @@
     {
       id:'kaufnebenkosten',cat:'kosten',q:'Welche Kaufnebenkosten fallen beim Immobilienkauf an?',
       keys:['kaufnebenkosten','nebenkosten kauf','grunderwerbsteuer notar grundbuch makler','was kommt zum kaufpreis dazu'],
-      answer:`Zusätzlich zum Kaufpreis sollten Sie typischerweise mit <strong>Grunderwerbsteuer</strong>, <strong>Notar- und Grundbuchkosten</strong> sowie – falls provisionspflichtig – <strong>Maklerkosten</strong> rechnen. Die Grunderwerbsteuer hängt vom Bundesland ab. Notar und Grundbuch liegen in vielen Standardfällen grob in einer Größenordnung um 2 % des Kaufpreises, können aber je nach Vertrag und Finanzierung abweichen. Für eine Finanzierungsplanung sollten die Nebenkosten separat und nicht nur pauschal betrachtet werden.`,
+      answer:`Zusätzlich zum Kaufpreis sollten Sie typischerweise mit <strong>Grunderwerbsteuer</strong>, <strong>Notar- und Grundbuchkosten</strong> sowie, falls provisionspflichtig, <strong>Maklerkosten</strong> rechnen. Die Grunderwerbsteuer hängt vom Bundesland ab. Notar und Grundbuch liegen in vielen Standardfällen grob in einer Größenordnung um 2 % des Kaufpreises, können aber je nach Vertrag und Finanzierung abweichen. Für eine Finanzierungsplanung sollten die Nebenkosten separat und nicht nur pauschal betrachtet werden.`,
       tool:'purchaseCosts'
     },
     {

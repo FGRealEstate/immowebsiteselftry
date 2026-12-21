@@ -160,7 +160,7 @@ eleventyComputed:
     <div class="fgs-head"><h2 id="trio-titel">Was wir {{ g.inOrt }} für Sie tun</h2></div>
   </div>
   <div class="fgs-wrap fgs-trio">
-    {%- set gewerbe %}{% if freigaben.gewerbe and gewerbeAchsen[g.slug] %}<p>Für Hallen, Logistik- und Gewerbeflächen {{ gewerbeAchsen[g.slug] }} gibt es eine eigene Seite: <a href="/gewerbeimmobilien/">Gewerbeimmobilien im Berliner Umland und in Dresden</a>.</p>{% endif %}{% endset %}
+    {%- set gewerbe %}{% if freigaben.gewerbe and gewerbeAchsen[g.slug] %}<p>Für Hallen, Logistik- und Gewerbeflächen {{ gewerbeAchsen[g.slug] }} gibt es eine eigene Seite: <a href="/gewerbeimmobilien/">Gewerbeimmobilien</a>.</p>{% endif %}{% endset %}
     {{ spalte("verkaufen", g.verkaufen, textlink("/verkaufen", "So verkaufen wir Immobilien"), gewerbe) }}
     {{ spalte("kaufen", g.kaufen, textlink("/ankaufsberatung", "Ankaufsberatung") + textlink("/kapitalanlage", "Kapitalanlage"), "") }}
     {{ spalte("finanzieren", g.finanzieren, textlink("/finanzierungsberatung", "Finanzierungsberatung"), "") }}

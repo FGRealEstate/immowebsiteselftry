@@ -301,7 +301,7 @@
     <blockquote class="fgs-rq-text"><p>{% if teile.length == 2 %}{{ teile[0] }}<mark>{{ s.zitat }}</mark>{{ teile[1] }}{% else %}{{ r.text }}{% endif %}</p></blockquote>
     <figcaption class="fgs-rq-foot">
       {%- if s.berater %}{% set k = kontakte[s.berater] %}
-      <span class="fgs-rq-by"><span class="fgs-rq-face">{{ pic(("/images/team/" + (k.name | slugify) + "-navy") | bild, "", "72px") }}</span>Beraten von {{ k.name }}</span>
+      <span class="fgs-rq-by"><span class="fgs-rq-face">{{ pic(("/images/team/" + (k.name | slugify) + "-navy") | bild, "Porträt von " + k.name, "72px") }}</span>Beraten von {{ k.name }}</span>
       {%- endif %}
       <span class="fgs-rq-who">{{ r.author }} · {{ r.dateLabel }} · <a class="fgs-rev-google" href="{{ google.mapsUrl }}" target="_blank" rel="noopener" aria-label="Bewertung von {{ r.author }} auf Google ansehen (öffnet ein neues Fenster)">Google<span aria-hidden="true"> ↗</span></a></span>
       <span class="fgs-rq-chip">{{ s.thema }}</span>
@@ -331,7 +331,7 @@
       <span class="fgs-feat-who">{{ r.author }}</span>
       <a class="fgs-feat-google" href="{{ google.bewertungenUrl }}" target="_blank" rel="noopener" aria-label="Bewertung von {{ r.author }} auf Google ansehen (öffnet ein neues Fenster)"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.91c1.7-1.57 2.69-3.88 2.69-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.91-2.26c-.8.54-1.84.86-3.05.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.96 10.71A5.41 5.41 0 0 1 3.68 9c0-.59.1-1.17.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.04l3-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58A8.65 8.65 0 0 0 9 0 9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z"/></svg>Google-Bewertung</a>
       {%- if s.berater %}{% set k = kontakte[s.berater] %}
-      <span class="fgs-feat-by"><span class="fgs-rq-face">{{ pic(("/images/team/" + (k.name | slugify) + "-navy") | bild, "", "66px") }}</span>Beraten von {{ k.name }}</span>
+      <span class="fgs-feat-by"><span class="fgs-rq-face">{{ pic(("/images/team/" + (k.name | slugify) + "-navy") | bild, "Porträt von " + k.name, "66px") }}</span>Beraten von {{ k.name }}</span>
       {%- endif %}
     </figcaption>
   </figure>
@@ -537,7 +537,7 @@
 <div class="fgs-obj-media fgs-media{{ ' fgs-reveal' if eager != 'hoch' }}{{ (' ' + extraKlasse) if extraKlasse }}"{% if n > 1 %} data-karussell{% endif %}>
   <a class="fgs-obj-track" href="{{ url }}" tabindex="-1" aria-hidden="true" draggable="false">
     {%- for f in fotos %}{% set _set = f.url | propstackSrcset %}
-    <span class="fgs-obj-slide"><span class="fgs-obj-frame"{% if f.fokus or f.zoom %} style="{% if f.fokus %}--fgs-pos: {{ f.fokus }};{% endif %}{% if f.zoom %} --fgs-zoom: {{ f.zoom }};{% endif %}"{% endif %}><img src="{{ f.url | propstackFoto }}"{% if _set %} srcset="{{ _set }}"{% endif %} alt="{{ alt if loop.first else '' }}" sizes="{{ sizes }}" width="1200" height="800"{% if loop.first and eager == "hoch" %} fetchpriority="high"{% elif not (loop.first and eager) %} loading="lazy"{% endif %} decoding="async" draggable="false"></span></span>
+    <span class="fgs-obj-slide"><span class="fgs-obj-frame"{% if f.fokus or f.zoom %} style="{% if f.fokus %}--fgs-pos: {{ f.fokus }};{% endif %}{% if f.zoom %} --fgs-zoom: {{ f.zoom }};{% endif %}"{% endif %}><img src="{{ f.url | propstackFoto }}"{% if _set %} srcset="{{ _set }}"{% endif %} alt="{{ alt if loop.first else (((o.karte_ort or o.ortsteil or o.location) if o else alt) + ", Foto " + loop.index) }}" sizes="{{ sizes }}" width="1200" height="800"{% if loop.first and eager == "hoch" %} fetchpriority="high"{% elif not (loop.first and eager) %} loading="lazy"{% endif %} decoding="async" draggable="false"></span></span>
     {%- endfor %}
   </a>
   {%- set badges = [] %}{% if o.reserviert %}{% set _ = badges.push("Reserviert") %}{% endif %}
@@ -746,7 +746,7 @@
         {% if f23.avif %}<source type="image/avif" media="(min-width: 768px)" srcset="{{ f23.avif }}" sizes="(min-aspect-ratio: 2/3) 108vw, 62vh">{% endif %}
         <source media="(min-width: 768px)" srcset="{{ f23.srcset }}" sizes="(min-aspect-ratio: 2/3) 108vw, 62vh">
         {% if fHandy.avif %}<source type="image/avif" srcset="{{ fHandy.avif }}" sizes="(min-aspect-ratio: 9/16) 108vw, 52vh">{% endif %}
-        {{ picImg(fHandy, "", "(min-aspect-ratio: 9/16) 108vw, 52vh") }}
+        {{ picImg(fHandy, { kloeden: "Häuser an der Klödenstraße in Berlin-Kreuzberg", tiergarten: "Straße des 17. Juni im Berliner Tiergarten" }[c.foto] if c.foto else "Humboldt Forum und Fernsehturm in Berlin-Mitte", "(min-aspect-ratio: 9/16) 108vw, 52vh") }}
       </picture>
     </div>
     {#- Update 23 A3: kein Pause-Knopf mehr (Update 22 §8.5); der Zoom läuft nur ohne Wunsch nach reduzierter Bewegung #}
@@ -772,7 +772,7 @@
           {%- for e in c.kontakte %}
           {%- set ek = kontakte[e.kontakt] %}{% set eProfile = ek.profile | navHref %}
           <div class="fgs-closing-one">
-            <span class="fgs-closing-face">{{ pic(("/images/team/" + (ek.name | lower | replace(" ", "-")) + "-navy") | bild, "", "112px") }}</span>
+            <span class="fgs-closing-face">{{ pic(("/images/team/" + (ek.name | lower | replace(" ", "-")) + "-navy") | bild, "Porträt von " + ek.name, "112px") }}</span>
             <p class="fgs-closing-who">{{ ek.name }} · {{ ek.role }}{% if e.gebiet %} · {{ e.gebiet }}{% endif %}{% if eProfile != page.url and eProfile != "#" %} · <a href="{{ eProfile }}">Profil</a>{% endif %}</p>
             {%- set ekPhone = ek.phone or nav.phone %}
             <a class="fgs-closing-phone" href="{{ ekPhone.href }}">{{ ekPhone.display }}</a>
@@ -782,7 +782,7 @@
       </div>
       {%- else %}
       <div class="fgs-closing-person">
-        <span class="fgs-closing-face">{{ pic(("/images/team/" + datei + "-navy") | bild, "", "112px") }}</span>
+        <span class="fgs-closing-face">{{ pic(("/images/team/" + datei + "-navy") | bild, "Porträt von " + k.name, "112px") }}</span>
         <p class="fgs-closing-who">{{ k.name }} · {{ k.role }}{% if c.gebiet %} · {{ c.gebiet }}{% endif %}{% set kProfile = k.profile | navHref %}{% if kProfile != page.url and kProfile != "#" %} · <a href="{{ kProfile }}">Profil</a>{% endif %}</p>
         <a class="fgs-closing-phone" href="{{ kPhone.href }}">{{ kPhone.display }}</a>
         {%- if c.buchung %}

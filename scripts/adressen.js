@@ -28,6 +28,8 @@ const schluessel = (p) => p.replace(/\/+$/, "") || "/"; // Netlify vergleicht Re
 
 // Update 57 §6 / Update 62 §4: Titel endet genau einmal auf „ | Fischer & Geserich“; davor kein weiterer Markenteil als Endung.
 const ENDUNG = " | Fischer & Geserich";
+// Update 106 §2: Titel aus _data/seotexte.json stehen ohne Endung, Google ergänzt den Namen
+const OHNE_ENDUNG = new Set(Object.values(require("../_data/seotexte.json")).map((e) => e.title).filter(Boolean));
 function titelEndungOk(titel) {
   if (!titel.endsWith(ENDUNG)) return false;
   const vorn = titel.slice(0, -ENDUNG.length);
@@ -117,7 +119,7 @@ function pruefe(dir, { plan, hinweise = [] } = {}) {
       .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
     // Update 62 §4: Der Name darf vorn im Titel stehen („Partner von Fischer & Geserich | Fischer & Geserich“, Brief), aber nicht
     // als zweite Endung davor (alte Endung „– Fischer & Geserich …“ oder „| Fischer & Geserich“ doppelt).
-    if (!titelEndungOk(titel)) fehler.push(`Titel: ${loc} „${titel}“ endet nicht genau einmal auf „ | Fischer & Geserich“`);
+    if (!OHNE_ENDUNG.has(titel) && !titelEndungOk(titel)) fehler.push(`Titel: ${loc} „${titel}“ endet nicht genau einmal auf „ | Fischer & Geserich“`);
     if (titel.length > 60) hinweise.push(`Titel: ${loc} hat ${titel.length} Zeichen`);
     if (titelSeiten.has(titel)) hinweise.push(`Titel: „${titel}“ doppelt (${titelSeiten.get(titel)} und ${loc})`);
     titelSeiten.set(titel, loc);
