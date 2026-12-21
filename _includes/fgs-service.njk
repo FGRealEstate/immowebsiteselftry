@@ -21,6 +21,9 @@ customSchema: true
 {% set s = service %}
 {% set pageUrl = "https://fg-realestate.de" + (page.url | ohneHtml) %}
 {% set faqItems = s.faq | serviceFaq(mangoTexte.faq, serviceArea.text) %}
+{#- Update 107 §4: kurzKey im Kopf der Seite → Kasten unter dem Titelbild, die fünf Fragen vorn in Liste und FAQPage #}
+{%- set kurzSeite = kurzantworten[kurzKey] if kurzKey else false %}
+{%- if kurzSeite %}{% set faqItems = kurzSeite.faq.concat(faqItems) %}{% endif %}
 {% set heroBild = s.hero.name | bild %}
 {% set heroWidths = s.hero.widths or [960, 1600, 2000] %}{# Schema-Bild wie bisher in fgd-service.njk #}
 {% set heroSchemaSrc = "/images/seiten/" + s.hero.name + "-" + (1600 if 1600 in heroWidths else heroWidths | last) + ".webp" %}
@@ -38,6 +41,10 @@ customSchema: true
   vertrauen: google if s.vertrauen else false,
   person: kontakte[s.contact] if s.contact else false
 }) }}
+
+{%- if kurzSeite %}
+<section class="fgs-section" aria-label="Kurz gesagt"><div class="fgs-wrap">{% include "kurz.njk" %}</div></section>
+{%- endif %}
 
 {# 1a. Design-Pass 2 §4.2: Eckdaten direkt unter dem Titelbild, eine Reihe mit 3 bis 4 Angaben, die schon auf der Seite stehen
     (service.keyfacts: [{ label, wert }]); Bezeichnung 15 px, Wert Marcellus 26 px #}

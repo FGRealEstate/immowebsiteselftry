@@ -42,6 +42,8 @@ pg:
       <h2 id="artikel-titel">Alle Artikel</h2>
       <p class="fgs-small">{{ blogArtikel.length }} Artikel, der neueste zuerst</p>
     </div>
+    {#- Update 107 §5 -#}
+    <p>Immer aktuell: <a href="/blog/bauzinsen-aktuell/">Bauzinsen aktuell und Prognose 2026</a>, mit den Zahlen der Europäischen Zentralbank nach Zinsbindung.</p>
     {% set lead = liste[0] %}
     {% if lead %}
     <a class="fgs-blog-lead" href="{{ lead.url }}"{{ katId(lead) }}>

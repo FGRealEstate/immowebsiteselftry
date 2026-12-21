@@ -54,7 +54,7 @@ faqListe:
 {% from "fgs-objekt-icons.njk" import objektIcon %}
 {% from "fgs-macros.njk" import heroSlides, leistungsSlider, rail, card, offer, angebot, quote, facts, faq, closing, textlink, pic, triptych, band, partner, stimme, stimmeGross, sterne, kurzstimme with context %}
 {% set valuationHref = nav.valuation | navHref %}
-{% set faqItems = faqListe %}
+{% set faqItems = kurzantworten.home.faq.concat(faqListe) %}
 {%- set kartenOrte = [] -%}
 {%- for slug in ["berlin", "leipzig", "dresden"] -%}
 {%- set _ = kartenOrte.push(gebiete | findBy("slug", slug)) -%}
@@ -91,6 +91,10 @@ faqListe:
   person: kontakte.lennart,
   satz: { text: "Ob ein Kauf oder Verkauf aufgeht, entscheidet sich selten am Preis allein. Deshalb rechnen wir Finanzierung, Lage und Ihr Ziel von Anfang an zusammen.", href: "/ueber-uns", label: "Mehr über uns" }
 }) }}
+
+{#- Update 107 §4: erster Abschnitt unter dem Titelbild -#}
+{%- set kurzSeite = kurzantworten.home %}
+<section class="fgs-section" aria-label="Kurz gesagt"><div class="fgs-wrap">{% include "kurz.njk" %}</div></section>
 
 {# Design-Pass 3 §3.2 Teil 2 und §3.4: Leistungs-Slider direkt nach dem angehefteten Titelbild; ersetzt das Triptychon
    „Wobei wir Sie begleiten“. Kicker, Titel, Text und Buttons wörtlich aus dem Brief.

@@ -3825,3 +3825,18 @@ main > .fgs-section.fgs-rail + .fgs-section.fgs-place-sources { background-image
 /* Update 94 §1.3 a: Hinweis zu Meta unter jedem Anfrageformular, klein und ruhig */
 .fgs .fg-meta-hinweis, .fg-meta-hinweis { margin: 14px 0 0 !important; font: 400 12px/1.5 var(--fgs-sans, inherit) !important; color: var(--fgs-ink-3, #6b7080) !important; max-width: 62ch; }
 .fgs .fg-meta-hinweis a, .fg-meta-hinweis a { color: inherit !important; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Update 107 §4: „Kurz gesagt“ und Quellenangabe in den Antworten */
+.fgs-kurz { max-width: 760px; border-left: 3px solid #D1B464; padding: 2px 0 2px 20px; }
+.fgs-kurz p { margin: 0; line-height: 1.6; }
+.fgs-kurz .fgs-kurz-titel { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.fgs-pagehead .fgs-kurz { margin: 0 0 24px; }
+.fgs-quelle { font-size: 13px; color: var(--fgs-ink-2); }
+
+/* Update 107 §5: Bauzinsen-Seite */
+.fgs-bauzinsen .fgs-wrap > * { max-width: 760px; }
+.fgs-bauzinsen h2 { margin-top: 48px; }
+.fgs-tabelle { overflow-x: auto; margin: 24px 0 12px; }
+.fgs-tabelle table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.fgs-tabelle th, .fgs-tabelle td { padding: 10px 12px 10px 0; border-bottom: 1px solid rgba(8, 8, 47, 0.14); text-align: left; font-size: 15px; }
+.fgs-tabelle td, .fgs-tabelle thead th + th { text-align: right; white-space: nowrap; }

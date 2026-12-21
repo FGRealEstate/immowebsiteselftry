@@ -213,12 +213,12 @@ module.exports = {
       {
         "id": "B1",
         "q": "Was ist ein Restnutzungsdauergutachten und wann lohnt es sich?",
-        "a": "Ein Restnutzungsdauergutachten stellt fest, wie lange Ihre Immobilie wirtschaftlich noch nutzbar ist, und liegt dieser Zeitraum unter der pauschalen Annahme des Finanzamts, verkürzt sich Ihr Abschreibungszeitraum, Ihre jährliche AfA steigt entsprechend. Für Sie als Kapitalanleger ist das in der Regel der erste sinnvolle Schritt nach dem Kauf, weil sich der Effekt über Ihre gesamte Haltedauer auswirkt, also über sehr viele Jahre."
+        "a": "Ein Restnutzungsdauergutachten stellt fest, wie lange Ihre Immobilie wirtschaftlich noch nutzbar ist. Liegt dieser Zeitraum unter der pauschalen Annahme des Finanzamts, verkürzt sich Ihr Abschreibungszeitraum und Ihre jährliche AfA steigt. Für Sie als Kapitalanleger ist das in der Regel der erste sinnvolle Schritt nach dem Kauf, weil sich der Effekt über Ihre gesamte Haltedauer auswirkt, also über sehr viele Jahre."
       },
       {
         "id": "B2",
         "q": "Kann ich die Miete nach dem Kauf erhöhen?",
-        "a": "Im laufenden Mietverhältnis führen drei Wege zum Ziel, eine einvernehmliche Mieterhöhung im Gespräch mit dem Mieter, die gesetzliche Kappungsgrenze oder eine Modernisierungsumlage, und deutlich einfacher wird es, sobald ein Mieterwechsel ansteht, weil die Wohnung dann neu bewertet und neu vermietet werden kann. Welcher Weg für Sie passt, hängt vom aktuellen Mietniveau und von Ihrem Zeithorizont ab, eine Modernisierung rechnet sich übrigens seltener, als viele glauben."
+        "a": "Im laufenden Mietverhältnis führen drei Wege zum Ziel, eine einvernehmliche Mieterhöhung im Gespräch mit dem Mieter, die gesetzliche Kappungsgrenze oder eine Modernisierungsumlage. Deutlich einfacher wird es bei einem Mieterwechsel, weil die Wohnung dann neu bewertet und neu vermietet werden kann. Welcher Weg für Sie passt, hängt vom aktuellen Mietniveau und von Ihrem Zeithorizont ab, eine Modernisierung rechnet sich übrigens seltener, als viele glauben."
       },
       {
         "id": "B3",

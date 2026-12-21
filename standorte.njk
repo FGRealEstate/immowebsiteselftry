@@ -36,6 +36,8 @@ eleventyComputed:
     {#- Update 23 B1: keine sichtbaren Brotkrumen mehr; die BreadcrumbList im JSON-LD unten bleibt. -#}
     <p class="fgs-label">Gebiete</p>
     <h1 id="seitentitel">{{ u.h1 }}</h1>
+    {%- set kurzSeite = kurzantworten.standorte %}
+    {% include "kurz.njk" %}
     <p class="fgs-lead">{{ u.kurzantwort | nbsp | escape | fn | safe }}</p>
     <div class="fgs-btns">
       <a class="fgs-btn fgs-btn--primary" href="{{ valuationHref }}">Kostenlose Bewertung</a>
@@ -53,6 +55,7 @@ eleventyComputed:
     <div class="fgs-head fgs-region-head">
       <h2 id="region-{{ r.key }}-titel">{{ r.name }}</h2>
       <p>{{ r.text | nbsp | escape | fn | safe }}</p>
+      {%- if r.kurz %}<p>{{ r.kurz }}</p>{% endif %}
       {#- Teil B (31.10.2026): Berlin und Brandenburg nennen beide Personen (r.kontakte = [{ kontakt, teil }]), wie Update 13 §7 Punkt 2 #}
       <p class="fgs-small">{{ r.anzahl + (1 if r.uebersicht else 0) }} Seiten · Ansprechpartner: {% if r.kontakte %}{% for e in r.kontakte %}<a href="#ansprechpartner">{{ kontakte[e.kontakt].name }}</a> ({{ e.teil }}){% if not loop.last %}, {% endif %}{% endfor %}{% else %}<a href="#ansprechpartner">{{ k.name }}</a>{% endif %}</p>
       {%- if r.uebersicht %}
@@ -125,6 +128,7 @@ eleventyComputed:
 
 {# 5. S7 Häufige Fragen #}
 {%- set faqItems = [] %}
+{%- for item in kurzantworten.standorte.faq %}{% set neu = faqItems.push(item) %}{% endfor %}
 {%- for item in u.faq | faqFrei %}{% set neu = faqItems.push({ q: item.frage, a: item.antwort | nbsp | fn }) %}{% endfor %}
 {{ faq(faqItems, "Fragen zu unseren Gebieten", "Ihre Frage ist nicht dabei? Rufen Sie uns an oder schreiben Sie uns.") }}
 
@@ -200,7 +204,12 @@ eleventyComputed:
       "@id": "{{ pageUrl }}#faq",
       "isPartOf": { "@id": "{{ pageUrl }}" },
       "mainEntity": [
-        {% for item in u.faq | faqFrei %}{
+        {% for item in kurzantworten.standorte.faq %}{
+          "@type": "Question",
+          "name": {{ item.q | dump | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | striptags | dump | safe }} }
+        },
+        {% endfor %}{% for item in u.faq | faqFrei %}{
           "@type": "Question",
           "name": {{ item.frage | dump | safe }},
           "acceptedAnswer": { "@type": "Answer", "text": {{ item.antwort | nofn | striptags | dump | safe }} }

@@ -20,7 +20,7 @@ module.exports = {
     profile: profile("Lennart Geserich"),
     // Kurzbio wörtlich aus Update 8 §1.2 (Timons Dokument, 29.10.2026); erscheint auf Über uns, Bibliothek, den Gebietsseiten,
     // unter seinen Blogartikeln, auf seinem Profil und als description im Person-Markup
-    bio: "Lennart ist ausgebildeter Immobilienkaufmann und arbeitet seit rund zehn Jahren in der Immobilienbranche. Er verkauft und vermietet Ihre Immobilie, von der Wertermittlung bis zur Schlüsselübergabe, und führt die ersten Gespräche mit neuen Kaufinteressenten.",
+    bio: "Lennart ist ausgebildeter Immobilienkaufmann und arbeitet seit rund zehn Jahren in der Immobilienbranche. Er verkauft und vermietet Ihre Immobilie von der Wertermittlung bis zur Schlüsselübergabe. Mit neuen Kaufinteressenten führt er die ersten Gespräche selbst.",
     // Part 3 corrections (31.10.2026), Änderung 2: Halbsatz zu den ersten Gesprächen mit Kaufinteressenten ergänzt
     // Teil B (31.10.2026): Gebiete nach Update 13 §7; erscheint als Rollenzeile auf der Startseite
     gebiet: "Ansprechpartner für Süd- und West-Berlin und Südbrandenburg",

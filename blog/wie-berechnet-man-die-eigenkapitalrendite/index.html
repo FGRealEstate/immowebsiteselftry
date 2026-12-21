@@ -76,9 +76,6 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-   {"@type": "Question", "name": "Welche Formel gilt für die Eigenkapitalrendite bei Immobilien?", "acceptedAnswer": {"@type": "Answer", "text": "Eigenkapitalrendite = (Cashflow nach Steuern + Tilgung + Wertsteigerung) ÷ eingesetztes Eigenkapital × 100. Zum Eigenkapital zählen auch die Kaufnebenkosten, die Sie selbst bezahlen."}},
-   {"@type": "Question", "name": "Wie sieht eine Beispielrechnung zur EK-Rendite aus?", "acceptedAnswer": {"@type": "Answer", "text": "Eine Wohnung kostet 200.000 Euro und der Käufer setzt 43.140 Euro Eigenkapital ein. Cashflow nach Steuern (minus 932 Euro) plus Tilgung (2.750 Euro) ergibt 1.818 Euro. Geteilt durch 43.140 Euro sind das 4,2 Prozent ohne Wertsteigerung."}},
-   {"@type": "Question", "name": "Ist die Eigenkapitalrendite mit Darlehen immer höher?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Im Beispiel liegt sie ohne Wertsteigerung bei 4,2 Prozent mit Darlehen und bei rund 2,7 Prozent ohne Darlehen. Fällt der Wert um ein Prozent, sinkt die finanzierte Rendite auf minus 0,4 Prozent."}},
    {
     "@type": "Question",
     "name": "Wie berechnet man die Eigenkapitalrendite einer Immobilie?",
@@ -101,6 +98,30 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
     "acceptedAnswer": {
      "@type": "Answer",
      "text": "Ja. Die Tilgung fließt zwar ab, reduziert aber die Schulden um denselben Betrag und erhöht damit Ihr Vermögen. Ohne sie wäre die Rendite einer finanzierten Immobilie systematisch zu niedrig gerechnet."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Welche Formel gilt für die Eigenkapitalrendite bei Immobilien?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Eigenkapitalrendite = (Cashflow nach Steuern + Tilgung + Wertsteigerung) ÷ eingesetztes Eigenkapital × 100. Zum Eigenkapital zählen auch die Kaufnebenkosten, die Sie selbst bezahlen."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Wie sieht eine Beispielrechnung zur EK-Rendite aus?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Eine Wohnung kostet 200.000 Euro und der Käufer setzt 43.140 Euro Eigenkapital ein. Cashflow nach Steuern (minus 932 Euro) plus Tilgung (2.750 Euro) ergibt 1.818 Euro. Geteilt durch 43.140 Euro sind das 4,2 Prozent ohne Wertsteigerung."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Ist die Eigenkapitalrendite mit Darlehen immer höher?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nein. Im Beispiel liegt sie ohne Wertsteigerung bei 4,2 Prozent mit Darlehen und bei rund 2,7 Prozent ohne Darlehen. Fällt der Wert um ein Prozent, sinkt die finanzierte Rendite auf minus 0,4 Prozent."
     }
    }
   ]
@@ -154,7 +175,7 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
       <div class="where">Wie berechnet man die Eigenkapitalrendite?</div>
       <div class="sb-right">
         <details class="cat-menu"><summary>Kategorien<span class="caret"></span></summary><nav>
-          <a href="../">Alle Artikel</a><a href="../#finanzierung">Finanzierung</a><a href="../#steuern">Steuern</a><a href="../#kauf-kapitalanlage" class="on">Kauf &amp; Kapitalanlage</a>
+          <a href="../">Alle Artikel</a><a href="../#finanzierung">Finanzierung</a><a href="../#steuern">Steuern</a><a href="../#kauf-kapitalanlage" class="on">Kauf &amp; Kapitalanlage</a><a href="../#vermietung">Vermietung</a><a href="../#verkauf">Verkauf</a>
         </nav></details>
         <button class="icon-btn theme-btn" type="button" aria-label="Dunkler Lesemodus" aria-pressed="false" title="Lesemodus"><svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       </div>
@@ -173,7 +194,7 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
   <a class="tag" href="../#kauf-kapitalanlage">Kauf &amp; Kapitalanlage</a>
   <h1>Wie berechnet man die Eigen&shy;kapitalrendite einer Immobilie?</h1>
   <p class="dateline"><span>Stand: Oktober 2026</span><span class="by">Von <a class="by-link" href="https://fg-realestate.de/team/timon-fischer/">Timon Fischer</a>, Geschäftsführer · Finanzierung</span></p>
-  <span class="pill">4 Min. Lesezeit</span>
+  <span class="pill">5 Min. Lesezeit</span>
 </div>
 
 <div class="cols">
@@ -239,7 +260,7 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
     <p>Wir zeigen unseren Kunden die Eigenkapitalrendite immer zuerst ohne Wertsteigerung, dann mit vorsichtigen Annahmen. Wenn eine Investition nur mit zwei Prozent Wertsteigerung pro Jahr aufgeht, hängt sie an einer Annahme, die niemand garantieren kann. Solide ist sie, wenn sie schon ohne Wertsteigerung Vermögen aufbaut.</p>
     </section>
 
-    <div class="qa" id="fragen"><p class="qa-h">Häufige Fragen</p><details open><summary>Wie berechnet man die Eigenkapitalrendite einer Immobilie?</summary><div><p>Cashflow nach Steuern plus Tilgung plus Wertsteigerung, geteilt durch das eingesetzte Eigenkapital einschließlich Kaufnebenkosten. Im Beispiel ergibt das bei 43.140&nbsp;Euro Eigenkapital im ersten Jahr 4,2&nbsp;Prozent ohne Wertsteigerung und 8,9&nbsp;Prozent mit einem Prozent Wertsteigerung.</p></div></details><details><summary>Was ist der Leverage-Effekt bei Immobilien?</summary><div><p>Der Effekt, dass Fremdkapital die Rendite auf das eigene Kapital verstärkt, weil Wertveränderungen der ganzen Immobilie auf ein kleines Eigenkapital wirken. Er wirkt in beide Richtungen: Bei Wertverlust oder wenn der Zins über der Nettomietrendite liegt, verschlechtert er das Ergebnis.</p></div></details><details><summary>Gehört die Tilgung in die Eigenkapitalrendite?</summary><div><p>Ja. Die Tilgung fließt zwar ab, reduziert aber die Schulden um denselben Betrag und erhöht damit Ihr Vermögen. Ohne sie wäre die Rendite einer finanzierten Immobilie systematisch zu niedrig gerechnet.</p></div></details><details><summary>Welche Formel gilt für die Eigenkapitalrendite bei Immobilien?</summary><div><p>Eigenkapitalrendite = (Cashflow nach Steuern + Tilgung + Wertsteigerung) ÷ eingesetztes Eigenkapital × 100. Zum Eigenkapital zählen auch die Kaufnebenkosten, die Sie selbst bezahlen.</p></div></details><details><summary>Wie sieht eine Beispielrechnung zur EK-Rendite aus?</summary><div><p>Eine Wohnung kostet 200.000&nbsp;Euro und der Käufer setzt 43.140&nbsp;Euro Eigenkapital ein. Cashflow nach Steuern (minus 932&nbsp;Euro) plus Tilgung (2.750&nbsp;Euro) ergibt 1.818&nbsp;Euro. Geteilt durch 43.140&nbsp;Euro sind das 4,2&nbsp;Prozent ohne Wertsteigerung.</p></div></details><details><summary>Ist die Eigenkapitalrendite mit Darlehen immer höher?</summary><div><p>Nein. Im Beispiel liegt sie ohne Wertsteigerung bei 4,2&nbsp;Prozent mit Darlehen und bei rund 2,7&nbsp;Prozent ohne Darlehen. Fällt der Wert um ein&nbsp;Prozent, sinkt die finanzierte Rendite auf minus 0,4&nbsp;Prozent.</p></div></details></div>
+    <div class="qa" id="fragen"><p class="qa-h">Häufige Fragen</p><details open><summary>Wie berechnet man die Eigenkapitalrendite einer Immobilie?</summary><div><p>Cashflow nach Steuern plus Tilgung plus Wertsteigerung, geteilt durch das eingesetzte Eigenkapital einschließlich Kaufnebenkosten. Im Beispiel ergibt das bei 43.140&nbsp;Euro Eigenkapital im ersten Jahr 4,2&nbsp;Prozent ohne Wertsteigerung und 8,9&nbsp;Prozent mit einem Prozent Wertsteigerung.</p></div></details><details><summary>Was ist der Leverage-Effekt bei Immobilien?</summary><div><p>Der Effekt, dass Fremdkapital die Rendite auf das eigene Kapital verstärkt, weil Wertveränderungen der ganzen Immobilie auf ein kleines Eigenkapital wirken. Er wirkt in beide Richtungen: Bei Wertverlust oder wenn der Zins über der Nettomietrendite liegt, verschlechtert er das Ergebnis.</p></div></details><details><summary>Gehört die Tilgung in die Eigenkapitalrendite?</summary><div><p>Ja. Die Tilgung fließt zwar ab, reduziert aber die Schulden um denselben Betrag und erhöht damit Ihr Vermögen. Ohne sie wäre die Rendite einer finanzierten Immobilie systematisch zu niedrig gerechnet.</p></div></details><details><summary>Welche Formel gilt für die Eigenkapitalrendite bei Immobilien?</summary><div><p>Eigenkapitalrendite = (Cashflow nach Steuern + Tilgung + Wertsteigerung) ÷ eingesetztes Eigenkapital × 100. Zum Eigenkapital zählen auch die Kaufnebenkosten, die Sie selbst bezahlen.</p></div></details><details><summary>Wie sieht eine Beispielrechnung zur EK-Rendite aus?</summary><div><p>Eine Wohnung kostet 200.000&nbsp;Euro und der Käufer setzt 43.140&nbsp;Euro Eigenkapital ein. Cashflow nach Steuern (minus 932&nbsp;Euro) plus Tilgung (2.750&nbsp;Euro) ergibt 1.818&nbsp;Euro. Geteilt durch 43.140&nbsp;Euro sind das 4,2&nbsp;Prozent ohne Wertsteigerung.</p></div></details><details><summary>Ist die Eigenkapitalrendite mit Darlehen immer höher?</summary><div><p>Nein. Im Beispiel liegt sie ohne Wertsteigerung bei 4,2&nbsp;Prozent mit Darlehen und bei rund 2,7&nbsp;Prozent ohne Darlehen. Fällt der Wert um ein Prozent, sinkt die finanzierte Rendite auf minus 0,4&nbsp;Prozent.</p></div></details></div>
 
     <aside class="cta" aria-label="Erstgespräch Ankaufsberatung buchen"><h3>Die Eigenkapitalrendite Ihres Vorhabens</h3><p>In der Ankaufsberatung rechnen wir sie mit Ihnen ohne und mit Wertsteigerung, über die gesamte geplante Haltedauer.</p><a class="btn" href="https://fg-realestate.de/finanzierungsberatung">Erstgespräch Ankaufsberatung buchen</a></aside>
 
