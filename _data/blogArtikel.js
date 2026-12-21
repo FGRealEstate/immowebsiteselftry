@@ -78,6 +78,7 @@ function artikel(post) {
     .replace(/<a (?:class="[^"]*" )?href="\.\.\/([a-z0-9-]+)\/[^"]*"[^>]*>([\s\S]*?)<\/a>/g,
       (m, ziel, linktext) => (erscheint.has(ziel) ? m : linktext));
 
+  const bodyMitLexikon = lexikonVerlinken(bodyNeu);
   const css = (kopf.match(/<style>\n?([\s\S]*?)<\/style>/) || [, ""])[1].trim();
   const skripte = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   const fest = skripte.find((s) => s.includes(SKRIPT_ENDE));
@@ -128,7 +129,7 @@ function artikel(post) {
     toc,
     woerter,
     zeigeToc: woerter > 1200,
-    body: bodyNeu,
+    body: bodyMitLexikon,
     css,
     js,
     jsonld
@@ -136,6 +137,36 @@ function artikel(post) {
 }
 
 const erscheint = new Set(posts.map((p) => p.slug));
+
+// Update 106 §5.5: Die erste Erwähnung eines Lexikonbegriffs in einem Absatz führt zum Eintrag. Höchstens 15 je Artikel,
+// zuerst die Begriffe mit den wenigsten Links, damit möglichst jeder Eintrag aus mindestens zwei Artikeln erreichbar ist.
+const lexikonZaehler = {};
+function lexikonVerlinken(body) {
+  const { muster } = require("./lexikonLinks.js");
+  const begriffe = require("./labContent.js")().lexicon
+    .map((e) => ({ slug: e.slug, re: muster(e.term), lang: e.term.length }))
+    .filter((e) => !body.includes(`lexikon/${e.slug}/`))
+    .sort((a, b) => (lexikonZaehler[a.slug] || 0) - (lexikonZaehler[b.slug] || 0) || b.lang - a.lang);
+  let frei = 15;
+  for (const e of begriffe) {
+    if (!frei) break;
+    let gesetzt = false;
+    body = body.replace(/(<p\b[^>]*>)([\s\S]*?)(<\/p>)/g, (ganz, auf, innen, zu) => {
+      if (gesetzt || /class="(?:dateline|quelle|source|note-src)/.test(auf)) return ganz;
+      // Nur Text außerhalb von Links und Tags
+      const teile = innen.split(/(<a\b[\s\S]*?<\/a>|<[^>]+>)/);
+      for (let i = 0; i < teile.length && !gesetzt; i += 2) {
+        const m = teile[i].match(e.re);
+        if (!m) continue;
+        teile[i] = `${teile[i].slice(0, m.index)}<a href="/lexikon/${e.slug}/">${m[0]}</a>${teile[i].slice(m.index + m[0].length)}`;
+        gesetzt = true;
+      }
+      return auf + teile.join("") + zu;
+    });
+    if (gesetzt) { frei--; lexikonZaehler[e.slug] = (lexikonZaehler[e.slug] || 0) + 1; }
+  }
+  return body;
+}
 
 module.exports = () => posts.map(artikel);
 // Update 44 §2.1: dieselbe Zuordnung Kategorie → Leistungsseiten für „Mehr dazu im Wissen“ (_data/wissen.js)

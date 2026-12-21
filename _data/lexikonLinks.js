@@ -96,3 +96,4 @@ module.exports = () => {
   for (const slug of Object.keys(LEISTUNG_JE_BEGRIFF)) if (!out[slug]) throw new Error(`lexikonLinks: ${slug} gibt es im Lexikon nicht`);
   return out;
 };
+module.exports.muster = muster; // Update 106 §5.5: auch für die Links aus den Artikeln (_data/blogArtikel.js)
