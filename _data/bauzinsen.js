@@ -16,7 +16,7 @@ const zeile = (s) => (s.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g) || []).map((f) => 
 
 async function holen(code) {
   const url = `https://data-api.ecb.europa.eu/service/data/MIR/${schluessel(code).slice(4)}?lastNObservations=13&format=csvdata`;
-  const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
+  const res = await fetch(url, { signal: AbortSignal.timeout(60000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const [kopf, ...zeilen] = (await res.text()).trim().split(/\r?\n/);
   const k = zeile(kopf);
@@ -39,7 +39,7 @@ const euro = (n) => `${n.toLocaleString("de-DE", { minimumFractionDigits: 2, max
 module.exports = async () => {
   let reihen, abgerufen, ausCache = false;
   try {
-    const geholt = await Promise.all(REIHEN.map((r) => holen(r.code)));
+    const geholt = await Promise.all(REIHEN.map((r) => holen(r.code).catch(() => holen(r.code))));
     reihen = Object.fromEntries(REIHEN.map((r, i) => [r.code, geholt[i]]));
     abgerufen = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
   } catch (e) {
