@@ -968,7 +968,7 @@
   }
   const SHARED_KB=Array.isArray(window.FG_SHARED_KNOWLEDGE)?window.FG_SHARED_KNOWLEDGE:[];
   // Beschriftung passend zum Ziel: Lexikon, Blog oder Leistungsseite (seit /wissen/ offline ist).
-  function sharedLinkLabel(url){url=String(url||'');if(url.startsWith('/lexikon/'))return 'Im Lexikon nachlesen';if(url.startsWith('/blog/'))return 'Im Blog weiterlesen';return 'Mehr dazu';}
+  function sharedLinkLabel(url){url=String(url||'');if(url.startsWith('/lexikon/'))return 'Im Lexikon nachlesen';if(url.startsWith('/blog/'))return 'Im Ratgeber weiterlesen';return 'Mehr dazu';}
   function scoreShared(entry,query){
     const nq=normalize(query), title=normalize(entry.title||''), summary=normalize(entry.summary||''), keys=normalize((entry.keywords||[]).join(' '));
     let score=0; if(title===nq)score+=130; if(nq.length>5&&(title.includes(nq)||nq.includes(title)))score+=52;

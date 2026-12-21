@@ -66,10 +66,10 @@ Die Fischer & Geserich Real Estate GmbH ist ein inhabergeführtes Unternehmen mi
 
 ## Wissen
 
-- [Blog](https://fg-realestate.de/blog/): Finanzierung und Immobilienmarkt erklärt, mit Rechenbeispielen und Quellen
+- [Ratgeber](https://fg-realestate.de/blog/): Finanzierung und Immobilienmarkt erklärt, mit Rechenbeispielen und Quellen
 - [Lexikon](https://fg-realestate.de/lexikon/): Begriffe zu Kauf, Finanzierung, Bewertung, Vermietung und Steuern
 
-### Artikel im Blog
+### Artikel im Ratgeber
 {% for post in blog %}
 - [{{ post.titel | replace("&nbsp;", " ") | replace("&amp;", "&") | safe }}](https://fg-realestate.de{{ post.url }}): {{ post.kurz | replace("&nbsp;", " ") | replace("&amp;", "&") | safe }}
 {%- endfor %}

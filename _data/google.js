@@ -11,9 +11,10 @@ module.exports = {
   // Places API braucht ein Cloud-Projekt mit Abrechnung, daher kein täglicher Abruf: Zahl kommt mit jedem Freitags-Update.
   // Update 76 §5.4 (11.12.2026): Google Maps zeigt 5,0 bei 28 Bewertungen (Peer hat die Zahl 28 freigegeben). Die 28. ist neu seit dem
   // 16.11. und steht noch nicht unter reviews (Wortlaut noch nicht aus dem Profil übernommen, nie umformulieren).
-  count: 28,
-  checked: "2026-12-11",
-  checkedLabel: "11.12.2026",
+  // Update 106 §1.1 (22.12.2026): Google Maps zeigt 5,0 bei 30 Bewertungen.
+  count: 30,
+  checked: "2026-12-22",
+  checkedLabel: "22.12.2026",
   // Update 78 §2.1 (11.12.2026): Die Seite zeigt keine festen Altersangaben („vor 3 Tagen“) mehr, die veralten. Google nennt nur relative
   // Zeiten; sie sind hier in Monat und Jahr umgerechnet (aus dem Stand 16.11.2026 bzw. 11.12.2026, auf den Monat genau gerundet).
   url: "https://www.google.com/maps/search/?api=1&query=Fischer%20und%20Geserich%20Real%20Estate%20GmbH&query_place_id=ChIJ5bO7X_XZbiMRHH1Rwa62QAw",

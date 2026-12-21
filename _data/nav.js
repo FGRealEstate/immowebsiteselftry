@@ -76,10 +76,10 @@ const menu = [
     ]
   },
   {
-    label: "Wissen",
+    label: "Ratgeber",
     href: "/blog/",
     items: [
-      { label: "Blog", note: "Artikel mit Rechnung", href: "/blog/" },
+      { label: "Ratgeber", note: "Artikel mit Rechnung", href: "/blog/" },
       { label: "Lexikon", note: "Begriffe erklärt", href: "/lexikon/" },
       { label: "Investment Lab", note: "Rechner und Analysen", href: "/investment-lab" }
     ]

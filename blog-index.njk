@@ -3,15 +3,15 @@ layout: fgs-page.njk
 fgsHero: false
 fgsBlog: true
 permalink: blog/index.html
-title: "Blog: Finanzierung, Kauf, Kapitalanlage"
-description: "Der Blog von Fischer & Geserich: Finanzierung und Immobilienmarkt verständlich erklärt, mit Rechenbeispielen, Quellen und Einschätzungen aus der Praxis."
+title: "Ratgeber: Finanzierung, Kauf, Kapitalanlage"
+description: "Der Ratgeber von Fischer & Geserich: Finanzierung und Immobilienmarkt verständlich erklärt, mit Rechenbeispielen, Quellen und Einschätzungen aus der Praxis."
 canonicalPath: /blog/
 ogImage: "https://fg-realestate.de/blog/og.jpg"
-ogImageAlt: "Blog von Fischer & Geserich Real Estate"
+ogImageAlt: "Ratgeber von Fischer & Geserich Real Estate"
 pg:
-  crumb: Blog
+  crumb: Ratgeber
   kicker: "Finanzierung und Immobilienmarkt verständlich erklärt"
-  h1: "Blog zu Immobilienfinanzierung, Kauf und Kapitalanlage"
+  h1: "Ratgeber zu Immobilienfinanzierung, Kauf und Kapitalanlage"
   intro: "Hier erklären wir Themen, bei denen sich beim Kauf, bei der Finanzierung und bei der Vermietung einer Immobilie viel Geld sparen oder verlieren lässt. Jeder Artikel nennt seine Quellen und rechnet mit Beispielzahlen."
   buttons:
     - { label: "Zu den Artikeln", href: "#artikel" }
@@ -32,6 +32,8 @@ pg:
 {% from "fgs-macros.njk" import textlink %}
 {% set liste = blogArtikel | sort(true, false, "datePublished") %}
 {% set gesehen = [] %}
+{#- Update 106 §1.9: Datum auf jeder Karte, gleiche Regel wie im Artikelkopf #}
+{%- macro stand(p) -%}{% if p.dateModified and (p.dateModified | truncate(10, true, '')) != (p.datePublished | truncate(10, true, '')) %}Aktualisiert am {{ p.dateModified | deDatumLang }}{% else %}Veröffentlicht am {{ p.datePublished | deDatumLang }}{% endif %}{%- endmacro -%}
 {%- macro katId(p) -%}{% if p.katId not in gesehen %}{% set _ = gesehen.push(p.katId) %} id="{{ p.katId }}"{% endif %}{%- endmacro -%}
 
 <section class="fgs-section" id="artikel" aria-labelledby="artikel-titel">
@@ -45,7 +47,7 @@ pg:
     <a class="fgs-blog-lead" href="{{ lead.url }}"{{ katId(lead) }}>
       <span class="fgs-media"><img src="{{ lead.url }}{{ lead.lead.src }}" alt="{{ lead.lead.alt }}" width="{{ lead.lead.width }}" height="{{ lead.lead.height }}" sizes="(min-width: 1100px) 700px, 100vw" decoding="async"></span>
       <div class="fgs-blog-lead-body">
-        <p class="fgs-small">{{ lead.katLabel | safe }} · {{ lead.minuten }} Min. Lesezeit</p>
+        <p class="fgs-small">{{ lead.katLabel | safe }} · {{ lead.minuten }} Min. Lesezeit · {{ stand(lead) }}</p>
         <h3>{{ lead.titel }}</h3>
         <p>{{ lead.kurz | safe }}</p>
         <span class="fgs-link">Artikel lesen{% include "fgs-arrow.njk" %}</span>
@@ -58,7 +60,7 @@ pg:
       <a class="fgd-blog-card" href="{{ p.url }}"{{ katId(p) }}>
         <span class="fgd-blog-card-bild"><img src="{{ p.slug | blogThumb }}" alt="{{ p.lead.alt }}" width="720" height="480" loading="lazy" decoding="async"></span>
         <span class="fgd-blog-card-body">
-          <span class="fgd-blog-card-meta"><b>{{ p.katLabel | safe }}</b>{{ p.minuten }} Min. Lesezeit</span>
+          <span class="fgd-blog-card-meta"><b>{{ p.katLabel | safe }}</b>{{ p.minuten }} Min. Lesezeit · {{ stand(p) }}</span>
           <strong>{{ p.titel }}</strong>
           <span class="fgd-blog-card-text">{{ p.kurz | safe }}</span>
           <span class="fgs-link">Artikel lesen{% include "fgs-arrow.njk" %}</span>
