@@ -35,7 +35,7 @@ description: "Bauzinsen nach Zinsbindung laut Statistik der Europäischen Zentra
     <p>Wohin sich die Bauzinsen 2026 bewegen, kann niemand sicher sagen. Planen Sie deshalb mit Spielraum. So verändert sich die Monatsrate bei 300.000 Euro Darlehen und 2 % anfänglicher Tilgung:</p>
     <div class="fgs-tabelle"><table>
       <thead><tr><th scope="col">Zins</th><th scope="col">Monatsrate</th></tr></thead>
-      <tbody>{% for r in b.raten %}<tr><th scope="row">{{ r.zins }}{% if r.heute %} (heute, 5 bis 10 Jahre Zinsbindung){% endif %}</th><td>{{ r.rate }}</td></tr>{% endfor %}</tbody>
+      <tbody>{% for r in b.raten %}<tr><th scope="row">{{ r.zins }}{% if r.heute %} ({{ b.monat }}, 5 bis 10 Jahre Zinsbindung){% endif %}</th><td>{{ r.rate }}</td></tr>{% endfor %}</tbody>
     </table></div>
     <p>Wie Sie Ihre eigene Finanzierung so prüfen, lesen Sie im <a href="/blog/zinsaenderungsstress-testen/">Ratgeber zum Stresstest</a>. Ob Ihre Rate auch mit einem höheren Zins tragbar ist, rechnet Timon Fischer im kostenlosen Erstgespräch mit Ihnen durch.</p>
     <div class="fgs-btns"><a class="fgs-btn fgs-btn--primary" href="/finanzierungsberatung">Finanzierungsberatung ansehen</a></div>

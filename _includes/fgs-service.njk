@@ -102,7 +102,7 @@ customSchema: true
 {# 5. S4 Verwandte Leistungen: drei Bildkarten, Lexikon und Blog als eine Zeile im Kopf #}
 {%- set lexLinks = [] %}{% for slug in s.related.lexikon %}{% set e = labContent.lexicon | lexEntry(slug) %}{% if e %}{% set _ = lexLinks.push('<a href="/lexikon/' + e.slug + '/">' + e.term + '</a>') %}{% endif %}{% endfor %}
 {%- set blogLinks = [] %}{% for slug in s.related.blog %}{% for post in blog %}{% if post.slug == slug %}{% set _ = blogLinks.push('<a href="' + post.url + '">' + post.titel + '</a>') %}{% endif %}{% endfor %}{% endfor %}
-{%- set weiterZeile %}{% if lexLinks.length %}Im Lexikon erklärt: {{ lexLinks | join(", ") | safe }}{% endif %}{% if lexLinks.length and blogLinks.length %} · {% endif %}{% if blogLinks.length %}Im Blog: {{ blogLinks | join(", ") | safe }}{% endif %}{% endset %}
+{%- set weiterZeile %}{% if lexLinks.length %}Im Lexikon erklärt: {{ lexLinks | join(", ") | safe }}{% endif %}{% if lexLinks.length and blogLinks.length %} · {% endif %}{% if blogLinks.length %}Im Ratgeber: {{ blogLinks | join(", ") | safe }}{% endif %}{% endset %}
 {%- set karten = s.related.services.slice(0, 3) %}
 {% call rail({ id: "verwandt", titel: "Verwandte Leistungen", zusatz: weiterZeile | trim, grid3: true }) %}
   {%- for r in karten %}

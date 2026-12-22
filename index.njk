@@ -284,7 +284,7 @@ faqListe:
     {
       "@type": "Question",
       "name": {{ item.q | dump | safe }},
-      "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | dump | safe }} }
+      "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | striptags | dump | safe }} }
     }{% if not loop.last %},{% endif %}
     {% endfor %}
   ]

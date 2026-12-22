@@ -66,7 +66,7 @@ pg:
 <section class="fgs-section" id="blog" aria-labelledby="blog-titel">
   <div class="fgs-wrap">
     <div class="fgs-head">
-      <h2 id="blog-titel">Fotos in den Blogartikeln</h2>
+      <h2 id="blog-titel">Fotos in den Ratgeber-Artikeln</h2>
     </div>
     <div class="fgs-table-wrap">
       <table class="fgs-table fgs-credits">
@@ -93,11 +93,11 @@ pg:
     </div>
     <div class="fgs-cols-body fgs-prose">
       <p>Die Fotos von Timon Fischer, Lennart Geserich und Peter Csaszar sowie das Logo gehören Fischer &amp; Geserich. Die Fotos der Angebote kommen aus unserem Objektsystem Propstack. Auf der Partnerseite stammen das Teamfoto von Immovisory, das Hausfoto von Geserich Immobilien und die Fassade bei MS-Immobilienservice Schmidt von den Websites der Partner.</p>
-      <p>Die übrigen Bilder in den Blogartikeln sind mit KI erstellt; das steht auch am Ende jedes Artikels.</p>
+      <p>Die übrigen Bilder in den Ratgeber-Artikeln sind mit KI erstellt; das steht auch am Ende jedes Artikels.</p>
       {#- Update 7 Frage 10: Die Karte steht im Kapitel zu Lage und Anbindung (#lage-N), der alte Block #anbindung entfällt. -#}
       {%- set mitKarte = gebiete | selectattr("karte") %}
       <p>Die Kartenbilder auf den Seiten <a href="/ueber-uns#buero">Über uns</a>{% for g in mitKarte %}{{ " und " if loop.last else ", " }}<a href="{{ g.url }}#lage-{{ g.kartenKapitel + 1 }}">{{ g.nameLang }}</a>{% endfor %} haben wir aus Daten von OpenStreetMap gezeichnet. Kartendaten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>, Lizenz <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License (ODbL)</a>.</p>
-      <p>Die Creative-Commons-Lizenzen erlauben, die Fotos zu zeigen und zu bearbeiten, wenn Urheber, Lizenz und Quelle genannt werden. Diese Angaben stehen für alle Seiten und Blogartikel hier in der vollständigen Liste. Fragen zu einem Bild beantworten wir gern über das <a href="/kontakt">Kontaktformular</a>.</p>
+      <p>Die Creative-Commons-Lizenzen erlauben, die Fotos zu zeigen und zu bearbeiten, wenn Urheber, Lizenz und Quelle genannt werden. Diese Angaben stehen für alle Seiten und Ratgeber-Artikel hier in der vollständigen Liste. Fragen zu einem Bild beantworten wir gern über das <a href="/kontakt">Kontaktformular</a>.</p>
     </div>
   </div>
 </section>

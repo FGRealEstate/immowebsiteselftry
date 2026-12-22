@@ -94,7 +94,7 @@ customSchema: true
         <h3>{% if s.related.blog and s.related.blog.length %}Ratgeber und Lexikon{% else %}Im Lexikon erklärt{% endif %}</h3>
         <ul class="fgd-linklist">
           {% for slug in s.related.lexikon %}{% set e = labContent.lexicon | lexEntry(slug) %}{% if e %}<li><a href="/lexikon/{{ e.slug }}/"><span><strong>{{ e.term }}</strong><small>Lexikon</small></span>{{ icon("arrow") | safe }}</a></li>{% endif %}{% endfor %}
-          {% for slug in s.related.blog %}{% for post in blog %}{% if post.slug == slug %}<li><a href="{{ post.url }}"><span><strong>{{ post.titel }}</strong><small>Blog</small></span>{{ icon("arrow") | safe }}</a></li>{% endif %}{% endfor %}{% endfor %}
+          {% for slug in s.related.blog %}{% for post in blog %}{% if post.slug == slug %}<li><a href="{{ post.url }}"><span><strong>{{ post.titel }}</strong><small>Ratgeber</small></span>{{ icon("arrow") | safe }}</a></li>{% endif %}{% endfor %}{% endfor %}
         </ul>
       </div>
     </div>
