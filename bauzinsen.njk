@@ -1,5 +1,5 @@
 ---
-sticky: { label: "Gespräch vereinbaren", href: "/kontakt", kontakt: timon, ziel: gespraech }  # Update 111: Leiste am Handy
+sticky: { label: "Finanzierung anfragen", href: "/finanzierungsberatung#anfrage", kontakt: timon, ziel: finanzierung }  # Update 111: Leiste am Handy
 layout: base.njk
 fgDesign: true
 fgSystem: true
@@ -76,11 +76,13 @@ description: "Bauzinsen nach Zinsbindung laut Statistik der Europäischen Zentra
     <p class="fgs-small">Eigene Rechnung mit dem EZB-Wert für {{ b.monat }}. Rate = Darlehen × (Zins + Tilgung) ÷ 12.</p>
     <p>Prüfen Sie vor der Unterschrift, ob die höhere Rate noch in Ihr Budget passt. Das ist besonders wichtig, wenn Ihre Zinsbindung kurz ist oder am Ende viel Restschuld bleibt. Wie Sie dabei vorgehen, lesen Sie im <a href="/blog/zinsaenderungsstress-testen/">Ratgeber zum Stresstest</a>.</p>
 
+    {% set weiterThema = "finanzierung" %}{% include "fgs-weiter.njk" %}
+
     <h2>Zinsbindung, Anschluss und Forward-Darlehen</h2>
     <p>Die Höhe des Zinses ist nur ein Teil der Entscheidung. Eine lange Zinsbindung macht Ihre Rate planbar. Eine kurze lässt Sie früher von sinkenden Zinsen profitieren, dafür tragen Sie das Risiko steigender Zinsen. Welche Länge zu welchem Vorhaben passt, steht im Ratgeber <a href="/blog/zinsbindung-strategisch-waehlen/">Zinsbindung und Forward-Darlehen</a>.</p>
     <p>Endet Ihre Zinsbindung in den nächsten Jahren, brauchen Sie für die Restschuld eine <a href="/lexikon/anschlussfinanzierung/">Anschlussfinanzierung</a>. Sie können bei Ihrer Bank bleiben, zu einer anderen wechseln oder sich den Zins mit einem <a href="/lexikon/forward-darlehen/">Forward-Darlehen</a> im Voraus sichern. Den Ablauf beschreibt der Ratgeber <a href="/blog/anschlussfinanzierung-planen/">Anschlussfinanzierung planen</a>.</p>
     <p>Ob Ihre Rate auch mit einem höheren Zins tragbar ist, rechnet Timon Fischer im kostenlosen Erstgespräch mit Ihnen durch.</p>
-    <div class="fgs-btns"><a class="fgs-btn fgs-btn--primary" href="/finanzierungsberatung">Finanzierungsberatung ansehen</a></div>
+    <div class="fgs-btns"><a class="fgs-btn fgs-btn--primary" href="/finanzierungsberatung#anfrage">Finanzierung anfragen</a></div>
 
     <h2>Woher die Zahlen kommen</h2>
     <p>Die Banken melden ihre Zinsen für neue Wohnungsbaukredite jeden Monat, die EZB veröffentlicht daraus Durchschnitte. Diese Seite übernimmt die Werte täglich aus dem Datenportal der EZB. Der jüngste Monat ist zunächst vorläufig und kann sich noch leicht ändern. Bereitstellungszinsen, Sondertilgungen oder ein einzelnes Bankangebot bildet die Statistik nicht ab.</p>

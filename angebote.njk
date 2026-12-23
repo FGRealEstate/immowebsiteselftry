@@ -58,7 +58,9 @@ pg:
 {#- Update 22 §5: kein Angebot ohne Foto der Immobilie selbst. Angebote ohne Titelbild (cover) stehen nicht mehr im Raster. -#}
 {#- Update 64 H2: Standard „Neueste zuerst“ (vorher „Titel A–Z“): nach dem Anlagedatum in Propstack (angelegt), neueste oben.
     Das Skript unten behält diese Reihenfolge, solange keine andere Sortierung gewählt ist. -#}
-{% set units = unitsAlle | selectattr("cover") | sort(true, false, "angelegt") %}
+{#- Update 110 §1.3: Ausnahme nur für Angebote, die in data/listing-covers.json ausdrücklich „gestaltet“ sind (cover_source „Datei“) -#}
+{% set mitBild = [] %}{% for o in unitsAlle %}{% if o.cover or (o.cover_design and o.cover_source == "Datei") %}{% set _ = mitBild.push(o) %}{% endif %}{% endfor %}
+{% set units = mitBild | sort(true, false, "angelegt") %}
 {% set projects = projectsAlle | selectattr("cover") %}
 
 <section class="fgs-section fgs-offers" id="angebote" aria-labelledby="angebote-titel">
