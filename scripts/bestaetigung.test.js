@@ -26,6 +26,12 @@ test("Text, Ansprechpartner und Nummer", () => {
   assert.doesNotMatch(ohne, /Ihre Nachricht an uns/);
 });
 
+test("Kauf- und Mietgesuch ohne „Wenn es eilt“ (Jesu, 23.12.2026)", () => {
+  const g = b.mail({ art: "gesuch", name: "A B", gebiet: "timon", nachricht: "x" });
+  assert.doesNotMatch(g.text + g.html, /eilt/);
+  assert.match(b.mail({ art: "kontakt", name: "A B" }).text, /Wenn es eilt/);
+});
+
 test("Keine fremden Links und kein HTML in der Mail", () => {
   const m = b.mail({ art: "kontakt", name: "Klick http://x.ru", nachricht: "siehe www.beispiel.com" });
   assert.match(m.text, /^Guten Tag,/);

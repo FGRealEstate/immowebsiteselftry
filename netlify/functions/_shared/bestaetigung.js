@@ -70,14 +70,15 @@ function mail({ art, name, gebiet, nachricht }) {
   const anrede = n && n.length <= 80 && !LINK.test(n) ? `Guten Tag ${n},` : "Guten Tag,";
   const text0 = clean(nachricht).slice(0, NACHRICHT_MAX);
   const eigene = text0 && !LINK.test(text0) ? text0 : "";
-  const eilt = `Wenn es eilt, erreichen Sie uns unter ${person.nummer}.`;
+  // Jesu, 23.12.2026: Kauf- und Mietgesuch ohne „Wenn es eilt …“
+  const eilt = art === "gesuch" ? "" : `Wenn es eilt, erreichen Sie uns unter ${person.nummer}.`;
   const gruss = ["Freundliche Grüße", person.name, "Fischer & Geserich Real Estate GmbH"];
-  const text = [anrede, absatz(art, wer), eilt, ...(eigene ? [`Ihre Nachricht an uns:\n${eigene}`] : []), gruss.join("\n"), `--\n${SIGNATUR.join("\n")}`].join("\n\n");
+  const text = [anrede, absatz(art, wer), ...(eilt ? [eilt] : []), ...(eigene ? [`Ihre Nachricht an uns:\n${eigene}`] : []), gruss.join("\n"), `--\n${SIGNATUR.join("\n")}`].join("\n\n");
   const p = 'style="margin:0 0 16px"';
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#08082F">
 <p ${p}>${esc(anrede)}</p>
-<p ${p}>${esc(absatz(art, wer))}</p>
-<p ${p}>${esc(eilt)}</p>${eigene ? `
+<p ${p}>${esc(absatz(art, wer))}</p>${eilt ? `
+<p ${p}>${esc(eilt)}</p>` : ""}${eigene ? `
 <p ${p}>Ihre Nachricht an uns:<br>${esc(eigene).replace(/\r?\n/g, "<br>")}</p>` : ""}
 <p ${p}>${gruss.map(esc).join("<br>")}</p>
 <p style="margin:24px 0 0;font-size:13px;color:#555">${SIGNATUR.map(esc).join("<br>")}</p>
