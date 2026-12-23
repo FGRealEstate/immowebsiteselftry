@@ -1,6 +1,8 @@
 const { sendInternalNotification, escapeHtml, clean } = require("./_shared/mailer");
 const logsafe = require("./_shared/logsafe");
 const cockpit = require("./_shared/cockpit");
+const ansprechpartner = require("./_shared/ansprechpartner");
+const bestaetigung = require("./_shared/bestaetigung");
 
 exports.handler = async function (event) {
   if (event.httpMethod !== "POST") {
@@ -69,6 +71,9 @@ exports.handler = async function (event) {
 
       // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach Propstack und Postfach, blockiert nichts, ohne Variablen übersprungen)
     await cockpit.melden("website-question", data, { requestId: logsafe.requestId(event), weiterleitung: { postfach: "Mail" } });
+
+    // Update 118 §3: Bestätigung an den Absender (nur mit BESTAETIGUNG_FORMULARE=1); „Thema: …“ setzt das Kontaktformular davor
+    await bestaetigung.senden(sendInternalNotification, email, { art: "kontakt", name, gebiet: ansprechpartner.kontaktFuer({ sourceUrl }), nachricht: question.replace(/^Thema: [^\n]*\n?/, "") });
 
     return json(200, { success: true, message: "Vielen Dank. Ihre Frage wurde direkt an uns gesendet." });
   } catch (error) {

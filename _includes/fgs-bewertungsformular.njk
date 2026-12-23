@@ -37,7 +37,7 @@
               wenn es leer bzw. falsch ist (fg-design.js). fg-design.js und propstack-lead setzen daraus weiter „location“ zusammen. -#}
           <div class="fgd-field-row fgd-field-row--adresse">
             <label>Straße *<input name="street" required autocomplete="address-line1" data-fgd-fehlt="Bitte geben Sie die Straße ein."></label>
-            <label>Hausnummer *<input name="house_number" required data-fgd-fehlt="Bitte geben Sie die Hausnummer ein."></label>
+            <label>Hausnummer<input name="house_number" maxlength="20" aria-describedby="hausnummer-hinweis"><span class="fgd-form-hint" id="hausnummer-hinweis">Mit Hausnummer wird der Wert genauer.</span></label>
           </div>
           <div class="fgd-field-row fgd-field-row--ort">
             <label>Postleitzahl *<input name="zip_code" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" data-fgd-fehlt="Bitte geben Sie die Postleitzahl ein." data-fgd-falsch="Bitte geben Sie eine fünfstellige Postleitzahl ein."></label>

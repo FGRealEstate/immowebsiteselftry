@@ -715,7 +715,7 @@
         object_type: fd.get('object_type') || '', location: fd.get('location') || adressText, budget: fd.get('budget') || '',
         street: adresse[0], house_number: adresse[1], zip_code: adresse[2], city: adresse[3],
         timeframe: fd.get('timeframe') || '', contact_preference: fd.get('contact_preference') || (fd.get('phone') ? 'Telefon' : 'E-Mail'),
-        message, privacy_consent: fd.get('privacy_consent') === 'true', property_details: details,
+        message, message_text: String(fd.get('message') || '').trim(), privacy_consent: fd.get('privacy_consent') === 'true', property_details: details,
         ...(fd.get('markt_update') === 'true' ? { markt_update: true } : {}), // Update 94 §1.3 d: nur wenn angehakt
         source_url: location.href,
         utm_source: params.get('utm_source') || '', utm_medium: params.get('utm_medium') || '', utm_campaign: params.get('utm_campaign') || '',
@@ -771,7 +771,7 @@
     // Links aus Update 19 nutzen alte Typen
     const ALT = { wohnung: 'etw', haus: 'efh' };
     const typ = ALT[params.get('typ')] || params.get('typ') || '';
-    ['k', 'typ', 'wf', 'gf', 'bj', 'mi', 'fl', 'n', 'a'].forEach((key) => { if (form.elements[key]) form.elements[key].value = params.get(key) || ''; });
+    ['k', 'typ', 'wf', 'gf', 'bj', 'mi', 'fl', 'n', 'oh', 'a'].forEach((key) => { if (form.elements[key]) form.elements[key].value = params.get(key) || ''; });
     const anruf = params.get('a') === '1';
     const mailText = card.querySelector('[data-fgd-nachfrage-mail]');
     const anrufText = card.querySelector('[data-fgd-nachfrage-anruf]');
@@ -792,7 +792,7 @@
       // zweimal: eine Bedingung kann an einer Frage hängen, die selbst gerade erst ein- oder ausgeblendet wurde
       for (let runde = 0; runde < 2; runde += 1) {
         form.querySelectorAll('[data-nf-frage]').forEach((el) => {
-          let aus = !passt(el) || (el.dataset.nfOhne && params.get(el.dataset.nfOhne));
+          let aus = !passt(el) || (el.dataset.nfOhne && params.get(el.dataset.nfOhne)) || (el.dataset.nfNur && !params.get(el.dataset.nfNur));
           if (!aus && el.dataset.nfWenn) {
             const [name, werte] = el.dataset.nfWenn.split('=');
             aus = !werte.split('|').includes(wert(name));

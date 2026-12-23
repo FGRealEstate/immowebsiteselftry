@@ -78,7 +78,7 @@ function toPayload(name, fd, query, referer) {
         concern: get("concern") || query.get("concern") || "",
         object_type: get("object_type") || "", location: get("location") || "", budget: get("budget") || "",
         timeframe: get("timeframe") || "", contact_preference: get("contact_preference") || (get("phone") ? "Telefon" : "E-Mail"),
-        message, privacy_consent: get("privacy_consent") === "true", property_details: details,
+        message, message_text: trimmed(get("message")), privacy_consent: get("privacy_consent") === "true", property_details: details,
         source_url: ref.href,
         ...utmFrom(ref.params),
       },
@@ -136,7 +136,7 @@ function toPayload(name, fd, query, referer) {
     // k, typ und die signierten Angaben aus Schritt 1 setzt sonst das Skript aus der Adresse der Seite.
     const { KATALOG } = require("./nachfrage");
     const payload = { company_website: get("company_website") };
-    for (const key of ["k", "typ", "wf", "gf", "bj", "mi", "fl", "n", "a"]) payload[key] = get(key) || ref.params.get(key) || "";
+    for (const key of ["k", "typ", "wf", "gf", "bj", "mi", "fl", "n", "oh", "a"]) payload[key] = get(key) || ref.params.get(key) || "";
     for (const frage of KATALOG) if (trimmed(get(frage.key))) payload[frage.key] = trimmed(get(frage.key));
     return { name, payload };
   }

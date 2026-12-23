@@ -3,6 +3,8 @@
 # am 15.11. live getestet: eine Weiterleitung, dann 200). Keine Regel „/x/ /x“: Netlify vergleicht Regeln ohne
 # Schrägstrich am Ende, die Regel träfe auch /x selbst und liefe im Kreis.
 /index.html / 301!
+# Update 118 §1.3: alte Netlify-Adresse auf dieselbe Seite der Domain. Deploy-Vorschauen haben eigene Adressen und sind nicht betroffen.
+https://comforting-tapioca-3d640d.netlify.app/* https://fg-realestate.de/:splat 301!
 /agb.html /agb 301!
 /angebote.html /angebote 301!
 /ankaufsberatung.html /ankaufsberatung 301!

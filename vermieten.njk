@@ -31,16 +31,13 @@ service:
   summaryQ: "Wie vermietet Fischer & Geserich eine Immobilie?"
   summary:
     - "In vier Schritten: Wir legen Miethöhe und Zielgruppe fest, bereiten Unterlagen und Anzeige vor, bündeln die Besichtigungen und prüfen die Interessenten, dann begleiten wir Mietvertrag und Übergabe."
-    - "Beauftragen Sie uns als Eigentümer, zahlen Sie die Provision, und zwar nur, wenn ein Mietvertrag zustande kommt. Umfang und Vergütung vereinbaren wir vorher. Die Mietverträge schließt Lennart Geserich, Head of Sales & Vermietung. Besichtigungen und die Abstimmung mit Ihnen übernehmen je nach Lage Lennart Geserich oder Timon Fischer."
+    - "Beauftragen Sie uns als Eigentümer, zahlen Sie die Provision, und zwar nur, wenn ein Mietvertrag zustande kommt. Umfang und Vergütung vereinbaren wir vorher. Um die Mietverträge kümmert sich Lennart Geserich, Head of Sales & Vermietung. Besichtigungen und die Abstimmung mit Ihnen übernehmen je nach Lage Lennart Geserich oder Timon Fischer."
   faqTitle: "Häufige Fragen zur Vermietung"
   faq:
     - q: "Wie hoch darf die Miete in Berlin sein?"
       a: "Bei einer neuen Vermietung höchstens 10 Prozent über der ortsüblichen Vergleichsmiete aus dem Berliner Mietspiegel 2026. Die Mietpreisbremse gilt in ganz Berlin bis Ende 2029. Ausnahmen gibt es unter anderem für Neubauten, die nach dem 1. Oktober 2014 erstmals genutzt wurden, für die erste Vermietung nach einer umfassenden Modernisierung und bei einer höheren Vormiete. Wir prüfen das für Ihre Wohnung, bevor die Anzeige online geht."
     - q: "Wie prüfen Sie Mieter?"
       a: "Wir lassen uns von Interessenten, die die Wohnung nehmen möchten, Selbstauskunft, Einkommensnachweise und Bonitätsauskunft geben und prüfen sie. Danach legen wir Ihnen die passenden Interessenten mit ihren Unterlagen vor. Wer die Wohnung bekommt, entscheiden Sie."
-    # Update 117 C1.8: Lennart bestätigt diese Antwort vor dem Release
-    - q: "Ich wohne nicht in Berlin. Können Sie meine Wohnung trotzdem vermieten?"
-      a: "Ja. Sie müssen nicht vor Ort sein. Wir übernehmen Besichtigungen und Übergabe und stimmen alles per Telefon oder E-Mail mit Ihnen ab."
     - q: "Übernimmt Fischer & Geserich auch die Vermietung nach einem Kauf?"
       a: "Ja. Gerade bei Kapitalanlagen kann die Vermietung Teil der Betreuung nach dem Kauf sein. Umfang und Vergütung werden vorher transparent vereinbart."
     - q: "Wer zahlt den Makler bei der Vermietung?"
@@ -83,7 +80,7 @@ service:
         <tr><th scope="row">Fotos, Grundriss und Anzeige</th><td>ab wann vermietet wird</td></tr>
         <tr><th scope="row">Anfragen sortieren und Besichtigungen</th><td>ob Haustiere erlaubt sind</td></tr>
         <tr><th scope="row">Einkommen und Bonität prüfen</th><td>wer die Wohnung bekommt</td></tr>
-        <tr><th scope="row">Mietvertrag und Übergabe mit Protokoll</th><td><span aria-hidden="true">–</span><span class="fgs-sr">nichts weiter</span></td></tr>
+        <tr><th scope="row">Mietvertrag und Übergabe mit Protokoll</th><td>den Mietvertrag unterschreiben</td></tr>
       </tbody>
     </table>
   </div>
@@ -114,7 +111,7 @@ service:
     <div class="fgd-form-card" id="anfrage">
       <h2>Vermietung anfragen</h2>
       <p>Pflichtfelder sind mit * markiert.</p>
-      <form method="post" action="/.netlify/functions/propstack-lead?concern=Immobilie%20vermieten" class="fgd-form" data-fgd-lead-form data-concern="Immobilie vermieten" novalidate>
+      <form method="post" action="/.netlify/functions/propstack-lead?concern=Immobilie%20vermieten" class="fgd-form" data-fgd-lead-form data-concern="Immobilie vermieten" data-danke-person="lennart" novalidate>
         <fieldset>
           <legend>Ihre Immobilie</legend>
           <div class="fgd-field-row">

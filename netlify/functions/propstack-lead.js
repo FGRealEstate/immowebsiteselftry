@@ -1,5 +1,6 @@
 const { sendInternalNotification } = require("./_shared/mailer");
 const nachfrage = require("./_shared/nachfrage");
+const bestaetigung = require("./_shared/bestaetigung");
 const logsafe = require("./_shared/logsafe");
 const zustellung = require("./_shared/zustellung");
 const ansprechpartner = require("./_shared/ansprechpartner");
@@ -173,8 +174,11 @@ exports.handler = async function (event) {
     }
 
     // Antwort an den Browser: nur success, message und wer sich meldet
-    const wer = lead.concernType === "finance" ? "timon"
-      : ansprechpartner.kontaktFuer({ sourceUrl: lead.sourceUrl, zip: lead.zipCode, city: lead.city, orte: [lead.location] });
+    const gebiet = ansprechpartner.kontaktFuer({ sourceUrl: lead.sourceUrl, zip: lead.zipCode, city: lead.city, orte: [lead.location] });
+    const art = bestaetigung.artFuer({ anliegen: lead.rawConcern, formType: lead.propertyDetails && lead.propertyDetails.form_type });
+    const wer = art ? bestaetigung.personFuer(art, gebiet) : gebiet;
+    // Update 118 §3: Bestätigung an den Absender (alle Formulare außer der Bewertung, nur mit BESTAETIGUNG_FORMULARE=1)
+    if (art) await bestaetigung.senden(sendInternalNotification, lead.email, { art, name: lead.fullName, gebiet, nachricht: "message_text" in data ? data.message_text : lead.message });
     return zustellung.oeffentlich(200, { success: true, message: "Ihre Anfrage wurde erfolgreich übermittelt.", ansprechpartner: wer });
   } catch (error) {
     console.error("PROPSTACK LEAD ERROR:", { requestId, ...logsafe.error(error) });
@@ -211,7 +215,7 @@ async function sendValuationConfirmation(lead, contactId, data, propertyId) {
           contactId,
           propertyId,
           objectType,
-          schritt1: nachfrage.schritt1Angaben(lead.propertyDetails || {}),
+          schritt1: nachfrage.schritt1Angaben(lead.propertyDetails || {}, lead.houseNumber),
           anruf: nachfrage.perAnruf(lead.contactPreference),
         })
       : "";

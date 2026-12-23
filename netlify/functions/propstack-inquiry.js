@@ -3,6 +3,8 @@ const logsafe = require("./_shared/logsafe");
 const zustellung = require("./_shared/zustellung");
 const ansprechpartner = require("./_shared/ansprechpartner");
 const cockpit = require("./_shared/cockpit");
+const bestaetigung = require("./_shared/bestaetigung");
+const { sendInternalNotification } = require("./_shared/mailer");
 
 const PROPSTACK_BASE_URL = require("./_shared/propstack-basis").basis();
 
@@ -170,8 +172,12 @@ exports.handler = async function (event) {
       },
     });
 
+    // Update 118 §3: Bestätigung an den Absender (nur mit BESTAETIGUNG_FORMULARE=1)
+    const gebiet = ansprechpartner.kontaktFuer({ sourceUrl: "", orte: [objectTitle] });
+    await bestaetigung.senden(sendInternalNotification, email, { art: "kontakt", name: fullName, gebiet, nachricht: message });
+
     // Antwort an den Browser: nur success und message
-    return zustellung.oeffentlich(200, { success: true, message: "Objektanfrage erfolgreich übermittelt.", ansprechpartner: ansprechpartner.kontaktFuer({ sourceUrl: "", orte: [objectTitle] }) });
+    return zustellung.oeffentlich(200, { success: true, message: "Objektanfrage erfolgreich übermittelt.", ansprechpartner: gebiet });
   } catch (error) {
     console.error("PROPSTACK INQUIRY ERROR:", { requestId, ...logsafe.error(error) });
     return zustellung.oeffentlich(500, { success: false, error: "Die Anfrage konnte gerade nicht gesendet werden." });

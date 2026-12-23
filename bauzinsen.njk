@@ -9,7 +9,7 @@ fgsMotion: false
 customSchema: true
 permalink: blog/bauzinsen-aktuell/index.html
 canonicalPath: /blog/bauzinsen-aktuell/
-title: "Bauzinsen aktuell und Prognose 2026: Zinsen nach Zinsbindung"
+title: "Bauzinsen aktuell: Zinsen heute und Ausblick 2027"
 description: "Bauzinsen nach Zinsbindung laut Statistik der Europäischen Zentralbank. Dazu: was sie bewegt und was steigende Zinsen für Ihre Rate bedeuten."
 ---
 {#- Update 107 §5: Zahlen, erster Absatz und Datenstand aus _data/bauzinsen.js (EZB), Text freigegeben mit den Änderungen aus Update 107 -#}
@@ -19,7 +19,7 @@ description: "Bauzinsen nach Zinsbindung laut Statistik der Europäischen Zentra
 <article class="fgs-section fgs-bauzinsen" aria-labelledby="seitentitel">
   <div class="fgs-wrap">
     <p class="fgs-label"><a href="/blog/">Ratgeber</a></p>
-    <h1 id="seitentitel">Bauzinsen aktuell und Prognose 2026</h1>
+    <h1 id="seitentitel">Bauzinsen aktuell und Ausblick 2027</h1>
     <p class="fgs-small">Von {{ timon.name }}, {{ timon.role }} · Zahlen für {{ b.monat }}, abgerufen am {{ b.abgerufen }}</p>
     <p class="fgs-lead">Die Bauzinsen lagen in Deutschland im {{ b.monat }} im Neugeschäft zwischen {{ b.heute[0] }} und {{ b.heute[1] }}, je nach Zinsbindung. {{ b.richtung }}, damals waren es {{ b.vorjahr[0] }} bis {{ b.vorjahr[1] }}.</p>
 
@@ -113,7 +113,7 @@ description: "Bauzinsen nach Zinsbindung laut Statistik der Europäischen Zentra
     {
       "@type": "Article",
       "@id": "https://fg-realestate.de/blog/bauzinsen-aktuell/#artikel",
-      "headline": "Bauzinsen aktuell und Prognose 2026",
+      "headline": "Bauzinsen aktuell und Ausblick 2027",
       "description": {{ description | dump | safe }},
       "datePublished": "2026-12-22",
       "dateModified": {{ b.abgerufenIso | dump | safe }},

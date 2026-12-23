@@ -24,7 +24,7 @@ robots: "noindex, nofollow"
 {%- macro frage(f) -%}
 {%- set id = "nf-" + f.key -%}
 {%- set titel = f.frage + (" (" + f.einheit + ")" if f.einheit else "") -%}
-<div class="fgs-nf-frage fgs-nf-frage--{{ f.art }}" data-nf-frage="{{ f.key }}"{% if f.typenAttr %} data-nf-typen="{{ f.typenAttr }}"{% endif %}{% if f.ohne %} data-nf-ohne="{{ f.ohne }}"{% endif %}{% if f.wennAttr %} data-nf-wenn="{{ f.wennAttr }}"{% endif %}>
+<div class="fgs-nf-frage fgs-nf-frage--{{ f.art }}" data-nf-frage="{{ f.key }}"{% if f.typenAttr %} data-nf-typen="{{ f.typenAttr }}"{% endif %}{% if f.ohne %} data-nf-ohne="{{ f.ohne }}"{% endif %}{% if f.nur %} data-nf-nur="{{ f.nur }}"{% endif %}{% if f.wennAttr %} data-nf-wenn="{{ f.wennAttr }}"{% endif %}>
 {%- if f.art == "wahl" %}
   <div class="fgd-group" role="radiogroup" aria-labelledby="{{ id }}-l">
     <p class="fgd-group-label" id="{{ id }}-l"{% if f.frageMfh %} data-nf-mfh="{{ f.frageMfh }}"{% endif %}>{{ f.frage }}</p>
@@ -51,7 +51,7 @@ robots: "noindex, nofollow"
   <label>{{ f.frage }}<textarea name="{{ f.key }}" rows="4" maxlength="3000"></textarea></label>
 {%- else %}
   <label><span{% if f.frageMfh %} data-nf-mfh="{{ f.frageMfh }}"{% endif %}>{{ titel }}</span>
-    <input name="{{ f.key }}"{% if f.art == "jahr" %} inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="z.&nbsp;B. 1995"{% elif f.art == "zahl" %} inputmode="numeric" maxlength="12"{% else %} inputmode="decimal" maxlength="20"{% endif %}{% if f.hilfe %} aria-describedby="{{ id }}-h"{% endif %}>
+    <input name="{{ f.key }}"{% if f.art == "jahr" %} inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="z.&nbsp;B. 1995"{% elif f.art == "zahl" %} inputmode="numeric" maxlength="12"{% elif f.art == "kurztext" %} maxlength="20"{% else %} inputmode="decimal" maxlength="20"{% endif %}{% if f.hilfe %} aria-describedby="{{ id }}-h"{% endif %}>
     {%- if f.hilfe %}<span class="fgd-form-hint" id="{{ id }}-h">{{ f.hilfe }}</span>{% endif %}
   </label>
 {%- endif %}
@@ -72,7 +72,7 @@ robots: "noindex, nofollow"
       <p class="fgs-nf-weg" data-fgd-nachfrage-mail>Je mehr Sie hier angeben, desto genauer können wir Ihnen den Wert per E-Mail nennen.</p>
       <p class="fgs-nf-weg" data-fgd-nachfrage-anruf hidden>Sie haben einen Anruf gewählt. Diese Fragen gehen wir gern auch am Telefon mit Ihnen durch. Sie müssen hier also nichts ausfüllen.</p>
       <form method="post" action="/.netlify/functions/bewertung-nachfrage" class="fgd-form" data-fgd-nachfrage-form novalidate>
-        {%- for key in ["k", "typ", "wf", "gf", "bj", "mi", "fl", "n", "a"] %}
+        {%- for key in ["k", "typ", "wf", "gf", "bj", "mi", "fl", "n", "oh", "a"] %}
         <input type="hidden" name="{{ key }}" value="">
         {%- endfor %}
         {%- for b in bewertungFragen.bereiche %}

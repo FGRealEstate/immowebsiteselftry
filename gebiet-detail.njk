@@ -155,6 +155,18 @@ eleventyComputed:
       <div class="fgs-links">{{ links | safe }}</div>
     </article>
 {%- endmacro %}
+{#- Update 118 §1.1: eigener Abschnitt zur kostenlosen Bewertung (Steglitz-Zehlendorf) #}
+{%- if g.bewertung %}
+<section class="fgs-section" id="bewertung" aria-labelledby="bewertung-titel">
+  <div class="fgs-wrap fgs-cols fgs-cols--57">
+    <div class="fgs-cols-head"><h2 id="bewertung-titel">{{ g.bewertung.h2 }}</h2></div>
+    <div class="fgs-cols-body">
+      <p class="fgs-lead">{{ g.bewertung.text | nbsp }}</p>
+      {{ textlink(g.bewertung.link, g.bewertung.linkText) }}
+    </div>
+  </div>
+</section>
+{%- endif %}
 <section class="fgs-section fgs-place-trio" aria-labelledby="trio-titel">
   <div class="fgs-wrap">
     <div class="fgs-head"><h2 id="trio-titel">Was wir {{ g.inOrt }} für Sie tun</h2></div>
@@ -164,7 +176,7 @@ eleventyComputed:
     {#- Update 111 A4: Berlin und seine Bezirke zur Bewertung für Mehrfamilienhäuser; Update 117 C1.9: Vermietung in den vier Städten #}
     {%- set verkaufLinks = textlink("/verkaufen", "So verkaufen wir Immobilien") %}
     {%- if "/standorte/berlin/" in g.url %}{% set verkaufLinks = verkaufLinks + textlink("/immobilienbewertung/mehrfamilienhaus/", "Mehrfamilienhaus bewerten lassen") %}{% endif %}
-    {%- if g.slug in ["berlin", "potsdam", "leipzig", "dresden"] %}{% set verkaufLinks = verkaufLinks + textlink("/vermieten", "Wohnung " + g.inOrt + " vermieten lassen") %}{% endif %}
+    {%- if g.slug in ["berlin", "potsdam", "leipzig", "dresden"] or "/standorte/berlin/" in g.url %}{% set verkaufLinks = verkaufLinks + textlink("/vermieten", "Wohnung " + g.inOrt + " vermieten lassen") %}{% endif %}
     {{ spalte("verkaufen", g.verkaufen, verkaufLinks, gewerbe) }}
     {{ spalte("kaufen", g.kaufen, textlink("/ankaufsberatung", "Ankaufsberatung") + textlink("/kapitalanlage", "Kapitalanlage"), "") }}
     {{ spalte("finanzieren", g.finanzieren, textlink("/finanzierungsberatung", "Finanzierungsberatung"), "") }}
@@ -269,6 +281,18 @@ eleventyComputed:
         einzelnen Objekts); der ganze Absatz steht unverändert als Erstes im Akkordeon „Alle Zahlen für … mit Quellen“. -#}
     {%- if g.standHinweis %}
     <p class="fgs-small fgs-facts-stand fgs-facts-stand-hinweis">{{ g.standHinweis | letzteSaetze(2) | nbsp | escape | safe }}</p>{% endif %}
+    {#- Update 118 §1.3: amtliche Veränderung gegenüber dem Vorjahr, ohne eigene Prognose (Falkensee, Steglitz-Zehlendorf, Pankow) #}
+    {%- if g.vorjahr %}
+    <div class="fgs-vorjahr">
+      <h3 id="vorjahr">Veränderung gegenüber dem Vorjahr</h3>
+      <table class="fgs-vorjahr-tabelle" aria-labelledby="vorjahr">
+        <thead><tr><td></td><th scope="col">{{ g.vorjahr.spalten[0] }}</th><th scope="col">{{ g.vorjahr.spalten[1] }}</th><th scope="col">Veränderung</th></tr></thead>
+        <tbody>{% for z in g.vorjahr.zeilen %}
+          <tr><th scope="row">{{ z.label | nbsp }}</th><td data-label="{{ g.vorjahr.spalten[0] }}">{{ z.vorjahr | nbsp }}</td><td data-label="{{ g.vorjahr.spalten[1] }}">{{ z.aktuell | nbsp }}</td><td data-label="Veränderung">{{ z.veraenderung | nbsp }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+      <p class="fgs-small">{{ g.vorjahr.text | nbsp | escape | fn | safe }} Die Veränderung in Prozent haben wir berechnet.</p>
+    </div>{% endif %}
     <details class="fgs-more fgs-more--facts" id="alle-zahlen">
       <summary><span class="fgs-more-title">Alle Zahlen für {{ g.fuerOrt }} mit Quellen</span><span class="fgs-more-line">Kaufpreise sind tatsächlich gezahlte Preise, keine Angebotspreise aus Portalen.</span></summary>
       {%- if g.standHinweis %}

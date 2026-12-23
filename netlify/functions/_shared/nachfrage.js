@@ -15,7 +15,7 @@
  * Angaben aus Schritt 1, die Schritt 2 nicht noch einmal fragt und für die berechneten Zeilen braucht:
  * wf (Wohnfläche m²), gf (Grundstück m²), bj (Baujahr), mi (Nettokaltmiete im Monat €), fl (Gewerbe-/Nutzfläche m²),
  * n (Nutzung, Kürzel siehe NUTZUNG). Die Signatur (HMAC mit NACHFRAGE_SECRET) deckt Kontakt, Objekt, Typ und diese
- * Angaben; a=1 (Anruf gewählt) steuert nur den Hinweistext und ist nicht signiert. Keine Namen, keine E-Mail-Adresse.
+ * Angaben; oh=1 heißt: ohne Hausnummer (Update 118); a=1 (Anruf gewählt) steuert nur den Hinweistext und ist nicht signiert. Keine Namen, keine E-Mail-Adresse.
  * Alte Links aus Update 19 (k = <Kontakt-ID>.<Signatur>, typ = wohnung|haus|mfh|grundstueck|gewerbe, gf=1) gelten weiter;
  * sie haben kein Objekt, die Notiz geht dann nur an den Kontakt.
  *
@@ -97,6 +97,8 @@ const MODERNISIERUNG = [
  */
 const KATALOG = [
   // ---- Das Gebäude ----
+  // Update 118 §1.1: Die Hausnummer ist in Schritt 1 freiwillig; Schritt 2 fragt sie nur, wenn sie fehlt (Link: oh=1)
+  { key: "hausnummer", frage: "Hausnummer", hilfe: "Mit Hausnummer wird der Wert genauer.", art: "kurztext", typen: ALLE, nur: "oh", bereich: "gebaeude", abschnitt: "grundstueck" },
   { key: "gebaeudeart", frage: "Gebäudeart", art: "wahl", typen: ["efh", "rh", "zfh"], bereich: "gebaeude", abschnitt: "gebaeude",
     optionen: [{ wert: "freistehend", typen: ["efh", "zfh"] }, { wert: "Doppelhaushälfte", typen: ["efh", "zfh"] }, "Reihenendhaus", "Reihenmittelhaus"] },
   { key: "bauweise", frage: "Bauweise", art: "wahl", typen: HAUS, bereich: "gebaeude", abschnitt: "gebaeude",
@@ -223,6 +225,7 @@ function ohneFragen() {
 function gefragt(frage, typ, s1 = {}) {
   if (typ && !frage.typen.includes(typ)) return false;
   if (frage.ohne && clean(s1[frage.ohne])) return false;
+  if (frage.nur && !clean(s1[frage.nur])) return false;
   if (frage.key === "gebaeudeart" && typ === "dhh") return false;
   return true;
 }
@@ -245,7 +248,7 @@ function signatur(secret, contactId) {
   return hmac(secret, `nachfrage-v1:${contactId}`);
 }
 
-const S1_SCHLUESSEL = ["wf", "gf", "bj", "mi", "fl", "n"];
+const S1_SCHLUESSEL = ["wf", "gf", "bj", "mi", "fl", "n", "oh"]; // leere Schlüssel stehen nicht in der Signatur, ältere Links gelten weiter
 function s1Text(s1) {
   return S1_SCHLUESSEL.filter((k) => clean(s1 && s1[k])).map((k) => `${k}=${clean(s1[k])}`).join("&");
 }
@@ -265,7 +268,7 @@ function geheimnis(env) {
  * Angaben aus Schritt 1 für den Link (property_details des Bewertungsformulars). Nur Zahlen und das Nutzungs-Kürzel,
  * normalisiert, damit die Signatur stabil ist.
  */
-function schritt1Angaben(details) {
+function schritt1Angaben(details, hausnummer) {
   const d = details || {};
   const nr = (key, ganz) => {
     const n = zahl(d[key]);
@@ -280,6 +283,7 @@ function schritt1Angaben(details) {
     mi: nr("seller-rent-monthly"),
     fl: nr("seller-commercial-area"),
     n: NUTZUNG_KUERZEL[clean(d["seller-usage"])] || "",
+    oh: hausnummer !== undefined && !clean(hausnummer) ? "1" : "",
   };
 }
 
@@ -406,6 +410,8 @@ function pruefeAntworten(d) {
       if (v !== "ja") return `Unbekannte Angabe bei „${name}“.`;
     } else if (frage.art === "jahr") {
       if (!/^\d{4}$/.test(v)) return `Bitte geben Sie bei „${name}“ das Jahr vierstellig an.`;
+    } else if (frage.art === "kurztext") {
+      if (v.length > 20 || !/^[0-9A-Za-zÄÖÜäöüß .,\/+-]+$/.test(v)) return `Bitte prüfen Sie Ihre Angabe bei „${name}“.`;
     } else if (frage.art === "text") {
       if (v.length > 3000) return "Der Hinweis ist zu lang.";
     } else {
@@ -583,6 +589,8 @@ function propstackFelder({ antworten, typ, s1 = {} }) {
   const hausart = HAUSART_CODE[v("gebaeudeart")];
   if (["efh", "rh"].includes(typ) && hausart) p.rs_category = hausart;
 
+  setze(p, "house_number", v("hausnummer"));
+
   // Energie
   if (["Ja, Verbrauchsausweis", "Ja, Bedarfsausweis"].includes(v("energieausweis"))) {
     setze(p, "energy_efficiency_class", KLASSE_CODE[v("effizienzklasse")]);
@@ -692,6 +700,7 @@ function seite() {
 }
 
 module.exports = {
+  SIGNATUR,
   PFAD, TYPEN, TYP_NAME, NUTZUNG, KATALOG, BEREICHE, ABSCHNITTE, MIETE_HILFE,
   typFuer, typAusLink, gefragt, ohneFragen, geheimnis, link, pruefen, schritt1Angaben, istBewertung, adresseText, perAnruf,
   bestaetigung, pruefeAntworten, notiz, propstackFelder, mieten, zahl, zeitText, seite, optionFuer,
