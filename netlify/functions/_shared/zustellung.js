@@ -171,8 +171,9 @@ async function rueckfallMail({ formular, requestId, text, replyTo, protokoll: p,
 }
 
 /** Antwort an den Browser: nur success und message bzw. error. */
-function oeffentlich(statusCode, { success, message, error }) {
-  const body = success ? { success: true, message } : { success: false, error };
+// Update 117 A3: dazu, wer sich meldet („timon“ oder „lennart“, _shared/ansprechpartner.js), damit die Bestätigung die richtige Person zeigt
+function oeffentlich(statusCode, { success, message, error, ansprechpartner }) {
+  const body = success ? { success: true, message, ...(ansprechpartner ? { ansprechpartner } : {}) } : { success: false, error };
   return { statusCode, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
 }
 

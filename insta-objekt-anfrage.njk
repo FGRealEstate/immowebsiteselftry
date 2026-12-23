@@ -136,7 +136,7 @@ eleventyExcludeFromCollections: true
         </form>
         <div class="fgd-form-done" data-insta-done tabindex="-1" hidden>
           <h3>Vielen Dank, Ihre Anfrage ist da</h3>
-          <p>Wir prüfen Ihre Auswahl persönlich und melden uns mit den Informationen zu den ausgewählten Immobilien. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
+          <p data-fgd-danke-zusatz>Sie bekommen die Informationen zu den ausgewählten Immobilien.</p>
           {{ textlink("/angebote", "Alle aktuellen Angebote") }}
         </div>
       </div>
@@ -220,7 +220,7 @@ eleventyExcludeFromCollections: true
     e.preventDefault();
     var selected = getSelectedObjects();
     if (!selected.length) { show('objekte'); return; }
-    if (!form.reportValidity()) return;
+    if (!form.checkValidity()) { if (window.fgdFormFehler) fgdFormFehler(form); form.reportValidity(); return; }
     var submitButton = form.querySelector('button[type="submit"]');
     var original = submitButton.innerHTML;
     var fd = new FormData(form);
@@ -255,6 +255,8 @@ eleventyExcludeFromCollections: true
       });
       var result = await res.json().catch(function () { return {}; });
       if (!res.ok || !result.success) throw new Error(result.error || 'Übermittlung fehlgeschlagen');
+      if (window.fgdLead) fgdLead(form);
+      if (window.fgdDanke) fgdDanke(done, { vorname: fd.get('first_name'), person: result.ansprechpartner });
       form.reset();
       choices.forEach(function (c) { c.checked = false; });
       renderSelection();

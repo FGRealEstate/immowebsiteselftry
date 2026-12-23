@@ -335,6 +335,7 @@
   function calculateAndRender(scroll=true){
     lastResult = calculate(); renderResults(lastResult); if(resultsBox) resultsBox.classList.add('is-visible');
     if(lastResult.warnings.length) showWarnings(lastResult.warnings); else hideWarnings();
+    if(scroll && window.fgdRechner) window.fgdRechner('investitionsrechner');
     if(scroll) setTimeout(()=>resultsBox?.scrollIntoView({behavior:'smooth', block:'start'}), 80);
   }
 

@@ -1205,7 +1205,7 @@
     const q=e.target.closest('[data-fg-ai-question]'); if(q){answerQuery(q.dataset.fgAiQuestion);return;}
     const cat=e.target.closest('[data-fg-ai-category]'); if(cat){categoryIntro(cat.dataset.fgAiCategory);return;}
     const tool=e.target.closest('[data-fg-ai-tool]'); if(tool){renderTool(tool.dataset.fgAiTool,tool.dataset.prefill||'');return;}
-    const calc=e.target.closest('[data-calc]'); if(calc){const card=calc.closest('[data-tool-card]');const t=calc.dataset.calc;if(t==='purchaseCosts')calcPurchase(card);if(t==='loanRate')calcLoan(card);if(t==='yield')calcYield(card);if(t==='budget')calcBudget(card);saveSession();return;}
+    const calc=e.target.closest('[data-calc]'); if(calc){const card=calc.closest('[data-tool-card]');const t=calc.dataset.calc;if(window.fgdRechner)window.fgdRechner('assistent_'+t);if(t==='purchaseCosts')calcPurchase(card);if(t==='loanRate')calcLoan(card);if(t==='yield')calcYield(card);if(t==='budget')calcBudget(card);saveSession();return;}
   });
 
   nav.addEventListener('click',e=>{

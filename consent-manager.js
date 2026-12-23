@@ -165,8 +165,10 @@
       target = /CHqdXdox7UqN08gNHOu7dw2/.test(href) ? 'erstgespraech'
         : /E3HmmWlWKECvphgdD7qQqg2/.test(href) ? 'finanzierungsberatung' : 'andere';
     }
+    // Update 117 A2: WhatsApp (sobald es den Link gibt) und die Seite, auf der geklickt wurde
+    if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) { name = 'whatsapp_click'; target = 'whatsapp'; }
     if (!name) return;
-    window.gtag('event', name, { send_to: GA4_ID, link_target: target });
+    window.gtag('event', name, { send_to: GA4_ID, link_target: target, seite: location.pathname.slice(0, 80) });
   }, true);
 
   start();

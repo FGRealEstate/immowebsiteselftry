@@ -172,8 +172,10 @@ exports.handler = async function (event) {
       await sendValuationConfirmation(lead, contactId, data, propertyId);
     }
 
-    // Antwort an den Browser: nur success und message
-    return zustellung.oeffentlich(200, { success: true, message: "Ihre Anfrage wurde erfolgreich übermittelt." });
+    // Antwort an den Browser: nur success, message und wer sich meldet
+    const wer = lead.concernType === "finance" ? "timon"
+      : ansprechpartner.kontaktFuer({ sourceUrl: lead.sourceUrl, zip: lead.zipCode, city: lead.city, orte: [lead.location] });
+    return zustellung.oeffentlich(200, { success: true, message: "Ihre Anfrage wurde erfolgreich übermittelt.", ansprechpartner: wer });
   } catch (error) {
     console.error("PROPSTACK LEAD ERROR:", { requestId, ...logsafe.error(error) });
     // Fehlermeldung an den Browser: eigener Text

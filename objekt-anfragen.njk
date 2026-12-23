@@ -82,7 +82,7 @@ pg:
       </form>
       <div class="fgd-form-done" data-object-done tabindex="-1" hidden>
         <h3>Vielen Dank, Ihre Anfrage ist da</h3>
-        <p>Sie ist dem Objekt <strong data-object-done-title></strong> zugeordnet. Wir melden uns persönlich bei Ihnen. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
+        <p data-fgd-danke-zusatz>Sie ist dem Objekt <strong data-object-done-title></strong> zugeordnet.</p>
         {{ textlink("/angebote", "Weitere Angebote ansehen") }}
       </div>
     </div>
@@ -116,7 +116,7 @@ pg:
   }
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (!form.checkValidity()) { if (window.fgdFormFehler) fgdFormFehler(form); form.reportValidity(); return; }
     var submit = form.querySelector('button[type="submit"]');
     var original = submit.innerHTML;
     submit.disabled = true;
@@ -133,10 +133,13 @@ pg:
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
       });
       if (!response.ok) throw new Error('Request failed');
+      var result = await response.json().catch(function () { return {}; });
+      if (window.fgdLead) fgdLead(form);
+      document.querySelector('[data-object-done-title]').textContent = '„' + objectTitle + '“';
+      if (window.fgdDanke) fgdDanke(done, { vorname: fd.get('first_name'), person: result.ansprechpartner });
       form.reset();
       fill();
       form.hidden = true;
-      document.querySelector('[data-object-done-title]').textContent = '„' + objectTitle + '“';
       done.hidden = false;
       done.focus();
     } catch (error) {

@@ -47,7 +47,34 @@
   if (window.CookieConsent && window.CookieConsent.validConsent && window.CookieConsent.validConsent()) setTimeout(metaViewContent, 1500);
   else window.addEventListener('cc:onConsent', () => setTimeout(metaViewContent, 1500), { once: true });
   const formularArtVon = (form) => (form.dataset.formType || form.dataset.concern || form.getAttribute('aria-label') || 'kontakt').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
-  document.querySelectorAll('[data-fgd-lead-form], [data-fgd-wizard], [data-fgd-search-form]').forEach((form) => {
+  /* Update 117 A2: ein Name je Formular in allen Ereignissen (form_view, form_start, form_step, form_error, generate_lead) und immer die Seite.
+     Nie Eingaben, nur Kennzeichen: Formular, Schrittnummer, Feldname, Rechner. */
+  const seite = () => location.pathname.slice(0, 80);
+  const formFehler = (form, feld) => {
+    const el = feld || [...form.elements].find((x) => x.willValidate && !x.checkValidity());
+    if (el) fgdTrack('form_error', { form_type: formularArtVon(form), feld: String(el.name || el.id || 'ohne_namen').slice(0, 60), seite: seite() });
+  };
+  window.fgdTrack = fgdTrack;
+  window.fgdFormFehler = formFehler;
+  window.fgdRechner = (rechner) => fgdTrack('calculator_use', { rechner: String(rechner || 'rechner').slice(0, 60), seite: seite() });
+  window.fgdLead = (form) => fgdTrack('generate_lead', { form_type: formularArtVon(form), seite: seite() });
+
+  /* Update 117 A3: Bestätigung am Ort des Formulars. Inhalt aus <template id="fgd-danke"> (_includes/fgd-danke.njk).
+     person: „timon“, „lennart“ oder leer (dann beide). Der Terminknopf erscheint nur bei der Person, deren Kalender er öffnet.
+     Was in [data-fgd-danke-zusatz] der Seite steht (z. B. zum indikativen Marktwert), bleibt darunter stehen. */
+  window.fgdDanke = (box, { vorname, person } = {}) => {
+    const vorlage = document.getElementById('fgd-danke');
+    if (!box || !vorlage) return;
+    const zusatz = box.querySelector('[data-fgd-danke-zusatz]');
+    const neu = vorlage.content.cloneNode(true);
+    const name = String(vorname || '').trim();
+    neu.querySelector('[data-danke-titel]').textContent = name ? `Danke, ${name}. Ihre Anfrage ist da.` : 'Danke. Ihre Anfrage ist da.';
+    const wer = person === 'timon' || person === 'lennart' ? person : 'beide';
+    neu.querySelectorAll('[data-danke-fuer]').forEach((el) => { if (!el.dataset.dankeFuer.split(' ').includes(wer)) el.remove(); });
+    box.replaceChildren(neu);
+    if (zusatz) box.querySelector('[data-danke-text]').after(zusatz);
+  };
+  document.querySelectorAll('[data-fgd-lead-form], [data-fgd-wizard], [data-fgd-search-form], [data-faq-question-form], [data-fgd-eigenes-formular]').forEach((form) => {
     const art = formularArtVon(form);
     const daten = { form_type: art, seite: location.pathname.slice(0, 80) };
     if ('IntersectionObserver' in window) {
@@ -348,7 +375,7 @@
   });
   faqForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!faqForm.reportValidity()) return;
+    if (!faqForm.checkValidity()) { formFehler(faqForm); faqForm.reportValidity(); return; }
     const submit = faqForm.querySelector('button[type="submit"]');
     const original = submit.innerHTML;
     submit.disabled = true;
@@ -366,8 +393,15 @@
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || 'Versand fehlgeschlagen');
+      window.fgdLead(faqForm);
       faqForm.reset();
-      if (faqStatus) { faqStatus.className = 'fgd-status is-success'; faqStatus.textContent = 'Vielen Dank. Ihre Frage wurde direkt an uns gesendet.'; faqStatus.hidden = false; }
+      const box = faqForm.parentElement.querySelector('[data-faq-question-done]');
+      if (box) {
+        window.fgdDanke(box, { vorname: String(payload.name || '').trim().split(/\s+/)[0] });
+        faqForm.hidden = true;
+        box.hidden = false;
+        box.focus();
+      } else if (faqStatus) { faqStatus.className = 'fgd-status is-success'; faqStatus.textContent = 'Vielen Dank. Ihre Frage wurde direkt an uns gesendet.'; faqStatus.hidden = false; }
     } catch (error) {
       if (faqStatus) { faqStatus.className = 'fgd-status is-error'; faqStatus.textContent = 'Die Nachricht konnte gerade nicht versendet werden. Bitte schreiben Sie an info@fg-realestate.de.'; faqStatus.hidden = false; }
     } finally {
@@ -492,6 +526,7 @@
     el.setAttribute('aria-invalid', 'true');
   };
   const fgdFeldHinweise = (bad) => {
+    if (bad[0] && bad[0].form) formFehler(bad[0].form, bad[0]);
     bad.filter((el) => el.dataset.fgdFehlt).forEach(fgdHinweis);
     // Update 111: Auswahl ohne Angabe: ein Hinweis unter der Gruppe statt der Sprechblase des Browsers
     bad.filter((el) => el.type === 'radio').forEach((el) => {
@@ -566,6 +601,7 @@
     const forward = () => {
       if (!check(current)) return;
       fgdTrack('bewertung_schritt', { schritt_nr: current + 1, schritt_name: steps[current].dataset.fgdStep || '' });
+      fgdTrack('form_step', { form_type: formularArtVon(form), schritt: current + 1, seite: seite() });
       show(current + 1, true);
     };
     if (progress) progress.hidden = false;
@@ -597,6 +633,10 @@
        wie „Reihenhaus“ wählt die Objektart vor und öffnet Schritt 2. „Haus“ heißt Einfamilienhaus, mit „Zurück“ änderbar. Das
        change-Ereignis blendet wie bei einer Auswahl von Hand die passenden Felder der nächsten Schritte ein. */
     const OBJEKTART = { wohnung: 'Eigentumswohnung', haus: 'Einfamilienhaus', mehrfamilienhaus: 'Mehrfamilienhaus', grundstueck: 'Grundstück', grundstuck: 'Grundstück' };
+    // Update 117 B3: ?ort= füllt den Ort vor (Kacheln auf den Gebietsseiten); nur Buchstaben, Leerzeichen, Punkt und Bindestrich
+    const ort = (new URLSearchParams(location.search).get('ort') || '').trim();
+    const ortFeld = form.elements.city;
+    if (ort && ort.length <= 60 && /^[A-Za-zÄÖÜäöüß .\-]+$/.test(ort) && ortFeld && !ortFeld.value) ortFeld.value = ort;
     const gewuenscht = (new URLSearchParams(location.search).get('objektart') || '').trim().toLowerCase();
     if (gewuenscht) {
       const wert = (OBJEKTART[gewuenscht] || gewuenscht).toLowerCase();
@@ -674,9 +714,11 @@
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok || !result.success) throw new Error(result.error || 'Versand fehlgeschlagen');
-        const formularArt = (form.dataset.formType || form.dataset.concern || (toQuestion ? 'frage' : 'kontakt')).toLowerCase().replace(/[^a-z0-9äöüß]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
+        const formularArt = formularArtVon(form);
         fgdTrack('generate_lead', { form_type: formularArt, seite: location.pathname.slice(0, 80), meta_event_id: metaEventId || undefined });
         if (marketing && typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: formularArt }, { eventID: metaEventId });
+        // Finanzierung immer Timon, sonst nach der Gebietsregel (Antwort der Funktion); ohne Ort beide
+        window.fgdDanke(done, { vorname: fd.get('first_name'), person: form.dataset.dankePerson || result.ansprechpartner });
         form.reset();
         showDone();
       } catch (error) {
@@ -834,7 +876,7 @@
     }
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
+      if (!form.checkValidity()) { formFehler(form); form.reportValidity(); return; }
       const fd = new FormData(form);
       const submit = form.querySelector('button[type="submit"]');
       const original = submit.innerHTML;
@@ -862,6 +904,8 @@
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok || !result.success) throw new Error(result.error || 'Versand fehlgeschlagen');
+        window.fgdLead(form);
+        window.fgdDanke(done, { vorname: fd.get('first_name'), person: result.ansprechpartner });
         form.reset();
         showDone();
       } catch (error) {
@@ -898,7 +942,7 @@
       out.innerHTML = kpi('Möglicher Kaufpreis', eur(price), 'erste Orientierung', true)
         + kpi('Darlehensrahmen', eur(loan)) + kpi('Gesamtbudget inkl. Nebenkosten', eur(price * (1 + c))) + kpi('Monatliche Rate', eur(rate));
     };
-    form.addEventListener('submit', (event) => { event.preventDefault(); run(); });
+    form.addEventListener('submit', (event) => { event.preventDefault(); run(); window.fgdRechner('kaufpreisrahmen'); });
     run();
   });
 
