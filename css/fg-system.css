@@ -3856,24 +3856,41 @@ main > .fgs-section.fgs-rail + .fgs-section.fgs-place-sources { background-image
   .fgs-tabelle thead th { font-size: 12px; line-height: 1.35; vertical-align: bottom; }
   .fgs-tabelle thead th + th { white-space: normal; }
 }
-.fgs-verlauf { margin: 28px 0 0; }
-.fgs-verlauf svg { display: block; width: 100%; height: auto; overflow: visible; }
-.fgs-verlauf svg.is-breit { display: none; }
-@media (min-width: 600px) { .fgs-verlauf svg.is-breit { display: block; } .fgs-verlauf svg.is-handy { display: none; } }
+/* Update 117: vier Reihen, je Reihe Farbe und Strichart. Palette mit dem dataviz-Prüfskript gegen --fgs-bg geprüft (alle Paare).
+   Für einen dunklen Hintergrund (#0B0B1E) geprüft: bis1 #D61F1F, bis5 #19B38C, bis10 #B87A3D, ab10 #3D7AB8. */
+.fgs-verlauf {
+  --verlauf-bis1: #993333; --verlauf-bis5: #138669; --verlauf-bis10: #A87400; --verlauf-ab10: #2A4FA8;
+  --verlauf-raster: rgba(8, 8, 47, .1); --verlauf-flaeche: var(--fgs-bg);
+  margin: 28px 0 0;
+}
+.fgs-verlauf .is-bis1 { --reihe: var(--verlauf-bis1); --strich: 2 5; }
+.fgs-verlauf .is-bis5 { --reihe: var(--verlauf-bis5); --strich: 10 4 2 4; }
+.fgs-verlauf .is-bis10 { --reihe: var(--verlauf-bis10); --strich: 7 5; }
+.fgs-verlauf .is-ab10 { --reihe: var(--verlauf-ab10); --strich: none; }
+.fgs-verlauf-bild { display: block; width: 100%; height: auto; overflow: visible; }
+.fgs-verlauf-bild.is-breit { display: none; }
+@media (min-width: 600px) { .fgs-verlauf-bild.is-breit { display: block; } .fgs-verlauf-bild.is-handy { display: none; } }
 .fgs-verlauf text { font: 400 12px var(--fgs-sans); fill: var(--fgs-ink-2); font-variant-numeric: tabular-nums; }
+.fgs-verlauf .name { fill: var(--fgs-ink); }
 .fgs-verlauf .wert { font-weight: 600; font-size: 13px; fill: var(--fgs-ink); }
-.fgs-verlauf .raster { stroke: rgba(8, 8, 47, .1); }
-.fgs-verlauf .linie { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.fgs-verlauf .linie.is-lang { stroke: #2A4FA8; } .fgs-verlauf .linie.is-mittel { stroke: #A87400; }
-.fgs-verlauf .punkt { stroke: var(--fgs-bg); stroke-width: 2; }
-.fgs-verlauf .punkt.is-lang { fill: #2A4FA8; } .fgs-verlauf .punkt.is-mittel { fill: #A87400; }
-.fgs-verlauf .feld rect { fill: transparent; } .fgs-verlauf .feld line { stroke: var(--fgs-ink); stroke-opacity: 0; }
-.fgs-verlauf .feld:hover line { stroke-opacity: .35; }
+.fgs-verlauf .raster { stroke: var(--verlauf-raster); }
+.fgs-verlauf .linie { fill: none; stroke: var(--reihe); stroke-dasharray: var(--strich); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.fgs-verlauf .punkt { fill: var(--reihe); stroke: var(--verlauf-flaeche); stroke-width: 2; }
+.fgs-verlauf .hilfe { fill: none; stroke: var(--fgs-ink-2); stroke-opacity: .5; }
+.fgs-verlauf .flaeche { fill: transparent; }
+.fgs-verlauf .tipp { visibility: hidden; pointer-events: none; }
+.fgs-verlauf .feld:hover .tipp { visibility: visible; }
+.fgs-verlauf .tipp > line:first-child { stroke: var(--fgs-ink); stroke-opacity: .35; }
+.fgs-verlauf .kasten { fill: var(--verlauf-flaeche); stroke: var(--fgs-line); }
+.fgs-verlauf figcaption { margin-top: 12px; }
 .fgs-verlauf-legende { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0 0 16px; padding: 0; font-size: 14px; }
 .fgs-verlauf-legende li { display: flex; align-items: center; gap: 8px; margin: 0; }
-.fgs-verlauf-legende li::before { content: ""; width: 18px; height: 2px; background: #2A4FA8; } .fgs-verlauf-legende li.is-mittel::before { background: #A87400; }
 .fgs-verlauf-tabelle { margin-top: 20px; }
 .fgs-verlauf-tabelle summary { cursor: pointer; font-size: 15px; font-weight: 500; padding: 10px 0; }
+.fgs-bauzinsen .fgd-blog-author { margin-top: 72px; }
+.fgs-bauzinsen .fgd-blog-author h2 { margin: 0 0 10px; font-size: 24px; }
+.fgs-bauzinsen .fgd-blog-author ul { list-style: none; padding: 0; }
+.fgs-lex-faq > h3 { font-size: 20px; }
 
 /* Update 110: Telefonnummer im Schlussblock immer in einer Zeile */
 .fgs-closing-phone { white-space: nowrap; }

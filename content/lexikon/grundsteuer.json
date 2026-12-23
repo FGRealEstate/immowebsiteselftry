@@ -8,11 +8,205 @@
   "keywords": [
     "grundsteuer"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-23",
   "category": "Steuern",
-  "formula": null,
+  "formula": "Grundsteuer = Grundsteuerwert × Steuermesszahl × Hebesatz",
   "sources": [],
   "assistantAnswer": "Laufende Steuer auf Grundbesitz. Grundsteuer ist eine laufende Objektsteuer auf Grundbesitz. Bei vermietetem Wohnraum kann sie bei wirksamer Betriebskostenvereinbarung grundsätzlich umlagefähig sein.",
   "explanation": "Grundsteuer ist eine laufende Objektsteuer auf Grundbesitz. Bei vermietetem Wohnraum kann sie bei wirksamer Betriebskostenvereinbarung grundsätzlich umlagefähig sein.",
-  "practiceExample": "600 € Grundsteuer p.a. entsprechen 50 € monatlich; bei Leerstand trägt der Eigentümer die Belastung selbst."
+  "practiceExample": "600 € Grundsteuer p.a. entsprechen 50 € monatlich; bei Leerstand trägt der Eigentümer die Belastung selbst.",
+  "ausbau": {
+    "einordnung": [
+      "Die Grundsteuer ist eine jährliche Steuer auf Grundbesitz, also auf Grundstücke, Häuser und Eigentumswohnungen.[[1]] Sie geht an die Gemeinden und bringt ihnen bundesweit rund 16 Mrd. € im Jahr.[[2]]",
+      "Zahlen muss sie der Eigentümer. Gehört die Immobilie mehreren Personen, haftet jede für den ganzen Betrag.[[3]] Maßgebend sind die Verhältnisse zu Beginn des Kalenderjahres.[[4]]",
+      "Berechnet wird die Steuer in drei Schritten. Das Finanzamt stellt den Grundsteuerwert fest. Bei Wohnungen zählen dafür unter anderem der Bodenrichtwert, eine statistische Miete, die Fläche und das Alter des Gebäudes. Der Wert wird mit der gesetzlichen Steuermesszahl malgenommen, das ergibt den Messbetrag. Darauf wendet die Gemeinde ihren Hebesatz an.[[2]]",
+      "Seit dem 1. Januar 2025 gelten die neuen Regeln der Grundsteuerreform.[[2]] Berlin und Brandenburg rechnen nach dem Bundesmodell.[[5]] Der Bundesfinanzhof hält dieses Modell nach drei Urteilen vom 12. November 2025 für verfassungsgemäß.[[7]] Beim Bundesverfassungsgericht sind dazu noch zwei Beschwerden anhängig (1 BvR 472/26 und 1 BvR 551/26, Stand 23.12.2026).[[6]]"
+    ],
+    "beispiel": [
+      "Angenommen, das Finanzamt hat für Ihre Eigentumswohnung einen Grundsteuerwert von 150.000 € festgestellt. Die Steuermesszahl für Wohnungen beträgt in Berlin[[5]] und Brandenburg[[8]] 0,31 ‰. Der Messbetrag ist dann 150.000 € × 0,31 ‰ = 46,50 €.",
+      "Berlin: Der Hebesatz liegt seit 2025 bei 470 %. 46,50 € × 470 % = 218,55 € im Jahr, also rund 18 € im Monat.[[5]]",
+      "Potsdam: Der Hebesatz der Grundsteuer B liegt seit 2025 bei 330 %,[[9]] auch 2026.[[10]] 46,50 € × 330 % = 153,45 € im Jahr, also rund 13 € im Monat.",
+      "Der Vergleich zeigt nur, was der Hebesatz ausmacht. Den Grundsteuerwert Ihrer Immobilie finden Sie im Bescheid des Finanzamts."
+    ],
+    "abschnitte": [
+      {
+        "h2": "Ist die Grundsteuer auf Mieter umlagefähig?",
+        "absaetze": [
+          "Ja, wenn der Mietvertrag es vorsieht. Bei Wohnraum müssen Vermieter und Mieter vereinbaren, dass der Mieter die Betriebskosten trägt.[[11]] Die Grundsteuer steht ausdrücklich in der Liste der <a href=\"/lexikon/betriebskosten/\">Betriebskosten</a> (§ 2 Nr. 1 BetrKV).[[12]] Fehlt die Vereinbarung, zahlt der Vermieter sie selbst.",
+          "Zahlt der Mieter monatliche Vorauszahlungen, rechnen Sie einmal im Jahr ab. Die Abrechnung muss spätestens zwölf Monate nach Ende des Abrechnungszeitraums beim Mieter sein.[[11]] Steht die Wohnung leer, gibt es keinen Mieter, der die Kosten übernimmt. Dann bleibt die Grundsteuer beim Eigentümer."
+        ]
+      },
+      {
+        "h2": "Kann ich die Grundsteuer absetzen?",
+        "absaetze": [
+          "Als Vermieter ja. Steuern vom Grundbesitz sind Werbungskosten, soweit das Gebäude dazu dient, Einnahmen zu erzielen.[[13]] Vermieten Sie nur einen Teil des Hauses, gilt das nur für diesen Teil.",
+          "Wohnen Sie selbst in der Immobilie, können Sie die Grundsteuer nicht als Werbungskosten absetzen. Sie gehört dann zu den privaten Lebenshaltungskosten.[[14]]"
+        ]
+      },
+      {
+        "h2": "Wann wird die Grundsteuer fällig?",
+        "absaetze": [
+          "In der Regel zahlen Sie in vier gleichen Teilen: am 15. Februar, 15. Mai, 15. August und 15. November. Auf Antrag können Sie den ganzen Betrag am 1. Juli zahlen. Der Antrag muss bis zum 30. September des Vorjahres gestellt sein.[[15]]"
+        ]
+      },
+      {
+        "h2": "Wo kann ich die Grundsteuer berechnen?",
+        "absaetze": [
+          "Für Berlin gibt es einen <a href=\"https://www.berlin.de/sen/finanzen/steuern/artikel.1417089.php\" target=\"_blank\" rel=\"noopener noreferrer\">Rechner der Senatsverwaltung für Finanzen</a>. Ermäßigungen, etwa für Denkmäler, berücksichtigt er nicht. Ihre Eingaben gehen dabei an den Anbieter Calconic.[[16]]",
+          "In Brandenburg nehmen Sie den Messbetrag aus dem Bescheid des Finanzamts und multiplizieren ihn mit dem Hebesatz Ihrer Gemeinde. Eine erste Orientierung gibt das <a href=\"https://finanzamt.brandenburg.de/fa/de/themen/grundsteuer/hebesatzregister/\" target=\"_blank\" rel=\"noopener noreferrer\">Hebesatzregister der Finanzämter</a>. Die Werte dort sind unverbindlich und gelten für 2025. Verbindlich ist, was die Gemeinde beschlossen hat.[[17]]"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wer zahlt die Grundsteuer nach dem Verkauf einer Immobilie?",
+        "a": "Die Gemeinde setzt die Steuer nach den Verhältnissen zu Beginn des Kalenderjahres fest.[[4]] Verkäufer und Käufer teilen sie untereinander auf: Nach dem Gesetz trägt der Käufer die Lasten ab der Übergabe.[[18]] Im Kaufvertrag kann etwas anderes stehen."
+      },
+      {
+        "q": "Wie oft wird der Grundsteuerwert neu festgestellt?",
+        "a": "Alle sieben Jahre.[[19]] Die nächste allgemeine Feststellung ist auf den 1. Januar 2029 vorgesehen.[[2]] Den Hebesatz kann die Gemeinde unabhängig davon ändern."
+      },
+      {
+        "q": "Kann mir die Grundsteuer bei Leerstand erlassen werden?",
+        "a": "Zum Teil, bei bebauten Grundstücken. Sinkt der normale Rohertrag um mehr als die Hälfte und haben Sie das nicht zu vertreten, werden 25 % der Grundsteuer erlassen. Fällt der Ertrag ganz aus, sind es 50 %.[[20]] Den Antrag stellen Sie bis zum 31. März des folgenden Jahres.[[21]]"
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 2 GrStG",
+        "url": "https://www.gesetze-im-internet.de/grstg_1973/__2.html",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "Bundesfinanzministerium: Fragen und Antworten zur neuen Grundsteuer",
+        "url": "https://www.bundesfinanzministerium.de/Content/DE/FAQ/faq-die-neue-grundsteuer.html",
+        "stand": "Stand 03.07.2026, abgerufen 23.12.2026"
+      },
+      {
+        "name": "§ 10 GrStG",
+        "url": "https://www.gesetze-im-internet.de/grstg_1973/__10.html",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "§ 9 GrStG",
+        "url": "https://www.gesetze-im-internet.de/grstg_1973/__9.html",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "Senatsverwaltung für Finanzen Berlin: FAQ Grundsteuer",
+        "url": "https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/faq-steuern/artikel.9031.php",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "Finanzämter des Landes Brandenburg: Grundsteuer",
+        "url": "https://finanzamt.brandenburg.de/fa/de/themen/grundsteuer/",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "Bundesfinanzhof, Pressemitteilung 078/25 zu den Urteilen vom 12.11.2025",
+        "url": "https://www.bundesfinanzhof.de/de/presse/pressemeldungen/detail/bundesfinanzhof-haelt-grundsteuer-bundesmodell-fuer-verfassungskonform/",
+        "stand": "Stand 10.12.2025, abgerufen 23.12.2026"
+      },
+      {
+        "name": "§ 15 GrStG",
+        "url": "https://www.gesetze-im-internet.de/grstg_1973/__15.html",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "Landeshauptstadt Potsdam: Hebesatzsatzung, Lesefassung ab 01.01.2025",
+        "url": "https://www.potsdam.de/system/files/document/Hebesatzsatzung%202014%20inkl%20%C3%84nderung%203.pdf",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "Landeshauptstadt Potsdam: Haushaltssatzung 2026, Sonderamtsblatt vom 15.05.2026",
+        "url": "https://www.potsdam.de/system/files/document/2026-05-15-Sonderamtsblatt%2011_0.pdf",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "§ 556 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__556.html",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "§ 2 BetrKV",
+        "url": "https://www.gesetze-im-internet.de/betrkv/__2.html",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "§ 9 EStG",
+        "url": "https://www.gesetze-im-internet.de/estg/__9.html",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "§ 12 EStG",
+        "url": "https://www.gesetze-im-internet.de/estg/__12.html",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "§ 28 GrStG",
+        "url": "https://www.gesetze-im-internet.de/grstg_1973/__28.html",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "Senatsverwaltung für Finanzen Berlin: Grundsteuer-Rechner",
+        "url": "https://www.berlin.de/sen/finanzen/steuern/artikel.1417089.php",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "Finanzämter des Landes Brandenburg: Hebesatzregister 2025",
+        "url": "https://finanzamt.brandenburg.de/fa/de/themen/grundsteuer/hebesatzregister/",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "§ 446 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__446.html",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "§ 221 BewG",
+        "url": "https://www.gesetze-im-internet.de/bewg/__221.html",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "§ 34 GrStG",
+        "url": "https://www.gesetze-im-internet.de/grstg_1973/__34.html",
+        "stand": "abgerufen 23.12.2026"
+      },
+      {
+        "name": "§ 35 GrStG",
+        "url": "https://www.gesetze-im-internet.de/grstg_1973/__35.html",
+        "stand": "abgerufen 23.12.2026"
+      }
+    ],
+    "pruefung": [
+      {
+        "zahl": "rund 16 Mrd. € im Jahr; drei Schritte; nächste Feststellung 1.1.2029",
+        "fundstelle": "BMF, Fragen und Antworten, Stand 03.07.2026"
+      },
+      {
+        "zahl": "0,31 ‰ Wohnen, 470 % seit 2025, Beispiel 150.000 € = 218,55 €",
+        "fundstelle": "Senatsverwaltung für Finanzen Berlin, FAQ Grundsteuer (amtliches Beispiel)"
+      },
+      {
+        "zahl": "330 % Potsdam, Grundsteuer B, 2025 und 2026",
+        "fundstelle": "Hebesatzsatzung, Haushaltssatzung 2026"
+      },
+      {
+        "zahl": "Beispiel Potsdam 153,45 €; 18 € und 13 € im Monat",
+        "fundstelle": "Rechnung: 46,50 × 3,30; 218,55 ÷ 12 = 18,21; 153,45 ÷ 12 = 12,79"
+      },
+      {
+        "zahl": "Zwei Verfahren beim Bundesverfassungsgericht",
+        "fundstelle": "Finanzämter Brandenburg, gelesen 23.12.2026"
+      },
+      {
+        "zahl": "25 % und 50 % Erlass, Antrag bis 31. März",
+        "fundstelle": "§ 34 und § 35 GrStG"
+      },
+      {
+        "zahl": "Fälligkeiten 15.02., 15.05., 15.08., 15.11.; 1. Juli; 30. September",
+        "fundstelle": "§ 28 GrStG"
+      }
+    ]
+  }
 }
