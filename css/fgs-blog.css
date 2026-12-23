@@ -4,8 +4,8 @@
    geändert nur .fgd-wrap → .fgs-wrap, .fgd-kicker → .fgs-label, .fgd-textlink → .fgs-link (Markup der Hülle im System).
    Die --fgd-* Werte zeigen auf die Werte des Systems, damit Schrift, Farben und Linien gleich sind; Angleichungen am Ende. */
 .fgs {
-  --fgd-navy: var(--fgs-navy); --fgd-navy-2: #11113D; --fgd-gold: var(--fgs-gold); --fgd-gold-ink: var(--fgs-gold-text);
-  --fgd-paper: var(--fgs-bg); --fgd-stone: #EFEBE1; --fgd-white: #FFFFFF; --fgd-ink: var(--fgs-ink); --fgd-muted: var(--fgs-ink-2);
+  --fgd-navy: var(--fgs-navy); --fgd-gold: var(--fgs-gold); --fgd-gold-ink: var(--fgs-gold-text);
+  --fgd-paper: var(--fgs-bg); --fgd-stone: var(--fgs-stone); --fgd-white: var(--fgs-surface); --fgd-ink: var(--fgs-ink); --fgd-muted: var(--fgs-ink-2);
   --fgd-line: var(--fgs-line); --fgd-on-navy: var(--fgs-on-navy); --fgd-line-navy: var(--fgs-line-navy);
   --fgd-serif: var(--fgs-serif); --fgd-sans: var(--fgs-sans); --fgd-header-h: var(--fgs-header-h); --fgd-radius: var(--fgs-r); --fgd-ease: var(--fgs-ease);
 }
@@ -18,7 +18,7 @@
 .fgd-blog-hero .fgs-wrap { display: grid; gap: 32px 64px; align-items: center; }
 @media (min-width: 1000px) { .fgd-blog-hero .fgs-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); } }
 .fgd-blog-hero .fgs-label a { text-decoration: none; }
-.fgd-blog-hero .fgs-label a:hover { color: var(--fgd-navy); }
+.fgd-blog-hero .fgs-label a:hover { color: var(--fgs-ink); }
 .fgd-blog-hero h1 { font-size: clamp(32px, 3.3vw, 48px); line-height: 1.12; }
 .fgd-blog-dateline { display: flex; flex-wrap: wrap; gap: 6px 0; margin-top: 26px !important; font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fgd-muted); }
 .fgd-blog-dateline span { white-space: nowrap; }
@@ -40,7 +40,7 @@
 .fgd-blog-toc { font-size: 15px; line-height: 1.45; }
 .fgd-blog-toc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--fgd-gold-ink); }
 .fgd-blog-toc summary::-webkit-details-marker { display: none; }
-.fgd-blog-toc summary::after { content: "+"; font-size: 20px; font-weight: 400; line-height: 1; letter-spacing: 0; color: var(--fgd-navy); }
+.fgd-blog-toc summary::after { content: "+"; font-size: 20px; font-weight: 400; line-height: 1; letter-spacing: 0; color: var(--fgs-ink); }
 .fgd-blog-toc details[open] summary::after { content: "–"; }
 .fgd-blog-toc details { background: var(--fgd-white); border-top: 2px solid var(--fgd-gold); }
 .fgd-blog-toc ol { margin: 0; padding: 0 18px 12px; list-style: none; counter-reset: toc; }
@@ -56,11 +56,11 @@
   .fgd-blog-toc ol { padding: 0; }
   .fgd-blog-toc a { grid-template-columns: 28px minmax(0, 1fr); padding: 7px 0 7px 12px; border-top: 0; border-left: 2px solid var(--fgd-line); color: var(--fgd-muted) !important; }
   .fgd-blog-toc a:hover { color: var(--fgd-ink) !important; }
-  .fgd-blog-toc a[aria-current] { color: var(--fgd-navy) !important; border-left-color: var(--fgd-gold); font-weight: 600; }
+  .fgd-blog-toc a[aria-current] { color: var(--fgs-ink) !important; border-left-color: var(--fgd-gold); font-weight: 600; }
 }
 
 /* Autorenkasten am Ende des Artikels */
-.fgd-blog-author { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--fgd-navy); }
+.fgd-blog-author { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--fgs-ink); }
 .fgd-blog-author-k { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--fgd-gold-ink); margin: 0 0 8px !important; }
 .fgd-blog-body .fgd-blog-author h2 { font-size: 24px; margin: 0 0 10px; counter-increment: none; }
 .fgd-blog-body .fgd-blog-author h2::before { content: none; }
@@ -83,7 +83,7 @@
 @media (min-width: 700px) { .fgd-blog-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .fgd-blog-cards:not(.fgd-blog-cards--compact) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .fgd-blog-card { display: flex; flex-direction: column; background: var(--fgd-white); border: 1px solid var(--fgd-line); text-decoration: none !important; color: var(--fgd-ink) !important; transition: transform 400ms var(--fgs-ease), box-shadow 400ms var(--fgs-ease); }
-.fgd-blog-card:hover { transform: translateY(-3px); box-shadow: 0 22px 40px rgba(8, 8, 47, .08); }
+.fgd-blog-card:hover { transform: translateY(-3px); box-shadow: 0 22px 40px rgba(var(--fgs-shadow-rgb), .08); }
 .fgd-blog-card img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--fgd-stone); }
 .fgd-blog-card-body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 22px 24px 26px; }
 /* Update 7, Frage 5: keine Großbuchstaben-Labels auf Karten; Kategorie und Lesezeit als schlichte Zeile, 15 px */
@@ -98,20 +98,21 @@
 /* Übersicht: Themen und Gruppen */
 .fgd-blog-cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 40px; }
 .fgd-blog-cats a { padding: 7px 14px; font-size: 14px; font-weight: 500; text-decoration: none; color: var(--fgd-ink) !important; border: 1px solid var(--fgd-line); background: var(--fgd-white); }
-.fgd-blog-cats a:hover { border-color: var(--fgd-navy); }
+.fgd-blog-cats a:hover { border-color: var(--fgs-ink); }
 .fgd-blog-group + .fgd-blog-group { margin-top: clamp(48px, 6vw, 80px); }
-.fgd-blog-group-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px; padding-bottom: 14px; margin-bottom: 28px; border-bottom: 1px solid var(--fgd-navy); }
+.fgd-blog-group-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px; padding-bottom: 14px; margin-bottom: 28px; border-bottom: 1px solid var(--fgs-ink); }
 .fgd-blog-group-head p { font-size: 15px; color: var(--fgd-muted); }
-.fgd-blog-group-head a { color: var(--fgd-navy) !important; text-decoration: underline; text-decoration-color: var(--fgd-gold); text-underline-offset: 3px; }
+.fgd-blog-group-head a { color: var(--fgs-ink) !important; text-decoration: underline; text-decoration-color: var(--fgd-gold); text-underline-offset: 3px; }
 .fgd-blog-index #artikel-titel + p, .fgd-blog-index .fgd-head { margin-bottom: 36px; }
 
 /* -------------------------------------------------------------------------
    Artikeltext. Die Bausteine kommen aus der Blog-Vorlage (Blogs/design-muster/muster.css),
    hier auf den Artikel begrenzt und auf die Markenfarben gesetzt: Navy trägt Linien und
-   Balken, Gold die Hervorhebung, Navy-Grau die Zwischenstufe. Kein Blau, kein Dunkelmodus.
+   Balken, Gold die Hervorhebung, Navy-Grau die Zwischenstufe. Kein Blau.
+   Dunkelmodus seit Update 117: eigene Werte unter .fgd-blog-body, die Grafiken der Artikel lesen nur diese Variablen.
    ------------------------------------------------------------------------- */
 .fgd-blog-body {
-  --brand-navy: #08082F; --brand-gold: #D1B464; --brand-sky: #D1B464;
+  --brand-navy: var(--fgs-on-gold); --brand-gold: var(--fgs-gold); --brand-sky: var(--fgs-gold);
   --navy: #08082F; --on-navy: #FFFFFF; --gold: #D1B464; --gold-ink: #876200;
   --bg: #F4F1E8; --ink: #15151C; --muted: #4A4A55; --rule: #D9D3C3; --soft: #FFFFFF;
   --c1: #A9A28F; --mid: #5B5A70; --illu: #ECE8DD;
@@ -119,8 +120,19 @@
   --c-ki: #08082F; --on-ki: #FFFFFF; --c-hum: #E4D29E; --on-hum: #08082F; --c-mid: #5B5A70;
   --dot-now: #FFFFFF; --dot-now-line: #08082F; --dot-fut: #08082F; --db-bar: #9C9BB0;
   --btn-bg: #D1B464; --btn-ink: #08082F; --warn: #876200;
+  --on-mid: #FFFFFF;
   --font: var(--fgd-sans); --text: 680px;
   line-height: 1.7; counter-reset: sec;
+}
+@media screen and (prefers-color-scheme: dark) {
+  .fgd-blog-body {
+    --navy: #F4F1E8; --on-navy: #08082F; --gold-ink: #D9BE76;
+    --bg: #0B0B1E; --ink: #F4F1E8; --muted: #C3C1D0; --rule: #3A3A5E; --soft: #16163A;
+    --c1: #8A88A6; --mid: #A9A7C2; --illu: #1D1D46;
+    --accent: #F4F1E8; --accent-ink: #F4F1E8; --on-accent: #08082F;
+    --c-ki: #F4F1E8; --on-ki: #08082F; --c-hum: #B5984C; --on-hum: #08082F; --c-mid: #A9A7C2; --on-mid: #08082F;
+    --dot-now: #0B0B1E; --dot-now-line: #F4F1E8; --dot-fut: #F4F1E8; --db-bar: #7F7DA0; --warn: #D9BE76;
+  }
 }
 .fgd-blog-body svg [fill="#08082f" i] { fill: var(--navy); } .fgd-blog-body svg [stroke="#08082f" i] { stroke: var(--navy); }
 .fgd-blog-body svg [fill="#16162e" i] { fill: var(--ink); } .fgd-blog-body svg [stroke="#16162e" i] { stroke: var(--ink); }
@@ -245,7 +257,7 @@
 .fgd-blog-body .tiles p { margin: 0 !important; }
 .fgd-blog-body .parts { margin: 1.4em 0 1.8em; padding: 0; counter-reset: pt; }
 .fgd-blog-body .parts li { position: relative; padding: 12px 0 12px 54px; border-bottom: 1px solid var(--rule); counter-increment: pt; }
-.fgd-blog-body .parts li::before { content: counter(pt); position: absolute; left: 0; top: 12px; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: .95rem; line-height: 1; }
+.fgd-blog-body .parts li::before { content: counter(pt); position: absolute; left: 0; top: 12px; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--on-navy); display: grid; place-items: center; font-weight: 600; font-size: .95rem; line-height: 1; }
 .fgd-blog-body .picks { margin: 1.6em 0 2em; counter-reset: pk; }
 .fgd-blog-body .picks > div { position: relative; padding: 14px 0 14px 58px; border-bottom: 1px solid var(--rule); counter-increment: pk; }
 .fgd-blog-body .picks > div:first-child { border-top: 2px solid var(--ink); }
@@ -290,7 +302,7 @@
 .fgd-blog-body .check input:checked::after { content: ""; width: 5px; height: 10px; border: solid var(--on-ki); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
 .fgd-blog-body .check input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
 .fgd-blog-body .check span b { display: block; }
-.fgd-blog-body .letter { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: center; background: var(--navy); color: #fff; padding: 28px 32px; margin: 2.4em 0; border-top: 3px solid var(--gold); }
+.fgd-blog-body .letter { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: center; background: var(--fgs-navy); color: var(--fgs-white); padding: 28px 32px; margin: 2.4em 0; border-top: 3px solid var(--gold); }
 .fgd-blog-body .letter svg { width: 120px; height: auto; display: block; }
 .fgd-blog-body .letter h3 { margin: 0; font-size: 24px; line-height: 1.2; }
 .fgd-blog-body .letter p { margin: 6px 0 16px !important; font-size: .98rem; line-height: 1.45; color: var(--fgd-on-navy); }
@@ -328,12 +340,12 @@
 .fgd-blog-body .pos .pos-by img { width: 30px; height: 30px; border-radius: 50%; background: var(--brand-navy); padding: 4px; }
 
 /* Gesprächsangebot im Artikel */
-.fgd-blog-body .cta { margin: 2.6em 0; padding: 30px 32px; background: var(--navy); color: #fff; position: relative; overflow: hidden; border-top: 3px solid var(--gold); }
-.fgd-blog-body .cta::after { content: ""; position: absolute; right: -60px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%; border: 28px solid rgba(209, 180, 100, .14); }
-.fgd-blog-body .cta h3 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; position: relative; color: #fff; }
+.fgd-blog-body .cta { margin: 2.6em 0; padding: 30px 32px; background: var(--fgs-navy); color: var(--fgs-white); position: relative; overflow: hidden; border-top: 3px solid var(--gold); }
+.fgd-blog-body .cta::after { content: ""; position: absolute; right: -60px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%; border: 28px solid rgba(var(--fgs-gold-rgb), .14); }
+.fgd-blog-body .cta h3 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; position: relative; color: var(--fgs-white); }
 .fgd-blog-body .cta p { margin: 0 0 22px !important; font-size: .98rem; line-height: 1.55; color: var(--fgd-on-navy); position: relative; max-width: 540px; }
 .fgd-blog-body .cta a.btn { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--btn-bg); color: var(--btn-ink); font-weight: 600; font-size: 15px; text-decoration: none; border-radius: var(--fgd-radius); }
-.fgd-blog-body .cta a.btn:hover { background: #fff; color: var(--navy); }
+.fgd-blog-body .cta a.btn:hover { background: var(--fgs-white); color: var(--fgs-on-gold); }
 
 /* Ende: Quellen und Hinweise */
 .fgd-blog-body .end { border-top: 1px solid var(--rule); margin-top: 2.5em; padding-top: 1.4em; }
@@ -385,10 +397,10 @@
 @media (max-width: 460px) { .fgd-blog-body .src-grid { grid-template-columns: 1fr; } }
 
 /* Hinweis am Ende der Finanzierungsartikel (Update 5, Abschnitt 2), verlinkt auf das Widget, lädt selbst nichts */
-.fgd-blog-widgetlink { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin: 40px 0 0; padding: 22px 24px; background: var(--fgd-navy); color: #fff; text-decoration: none; }
-.fgd-blog-widgetlink strong { display: block; font-family: var(--fgd-serif); font-weight: 400; font-size: clamp(21px, 2vw, 25px); color: #fff; }
+.fgd-blog-widgetlink { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin: 40px 0 0; padding: 22px 24px; background: var(--fgd-navy); color: var(--fgs-white); text-decoration: none; }
+.fgd-blog-widgetlink strong { display: block; font-family: var(--fgd-serif); font-weight: 400; font-size: clamp(21px, 2vw, 25px); color: var(--fgs-white); }
 .fgd-blog-widgetlink small { display: block; margin-top: 4px; font-size: 15px; color: var(--fgd-on-navy); }
-.fgd-blog-body a.fgd-blog-widgetlink { color: #fff; text-decoration: none; }
+.fgd-blog-body a.fgd-blog-widgetlink { color: var(--fgs-white); text-decoration: none; }
 .fgd-blog-widgetlink .fgd-icon { width: 26px; height: 26px; color: var(--fgd-gold); transition: transform 400ms var(--fgs-ease); }
 .fgd-blog-widgetlink:hover .fgd-icon { transform: translateX(4px); }
 
@@ -456,8 +468,8 @@
 .fgs .fgd-blog-body .cta::after { content: none; }
 .fgs .fgd-blog-body .cta h3 { color: var(--fgs-ink); font-size: var(--fgs-h3); }
 .fgs .fgd-blog-body .cta p { color: var(--fgs-ink-2); font-size: var(--fgs-body); }
-.fgs .fgd-blog-body .cta a.btn { min-height: 56px; padding: 0 28px; background: var(--fgs-gold); color: var(--fgs-navy); font: 500 16px/1.2 var(--fgs-sans); border-radius: var(--fgs-r); }
-.fgs .fgd-blog-body .cta a.btn:hover { background: #DCC37D; color: var(--fgs-navy); }
+.fgs .fgd-blog-body .cta a.btn { min-height: 56px; padding: 0 28px; background: var(--fgs-gold); color: var(--fgs-on-gold); font: 500 16px/1.2 var(--fgs-sans); border-radius: var(--fgs-r); }
+.fgs .fgd-blog-body .cta a.btn:hover { background: var(--fgs-gold-hover); color: var(--fgs-on-gold); }
 @media (max-width: 860px) { .fgs .fgd-blog-body .cta { padding: 24px 0; margin-left: 0; margin-right: 0; } }
 
 /* Update 7 §3.9 (28.10.2026): Lesetext im Blog mindestens 15 px. Klein bleiben Bildnachweise (.sec-img figcaption, .credit), die Quellenliste (.quellen ul)
@@ -481,7 +493,7 @@
 .fgs .fgd-blog-body .ftab:focus-visible { outline: 2px solid var(--fgs-gold-text); outline-offset: 3px; }
 /* Update 64 F: rundes Porträt vor „Von …“ (36 px, Navy-Studio) und Datum in der zweiten Zeile vor der Lesezeit */
 .fgd-blog-by-bild { display: inline-block; vertical-align: middle; margin: -3px 10px 0 0; line-height: 0; text-decoration: none !important; }
-.fgd-blog-by-bild img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #08082f; }
+.fgd-blog-by-bild img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--fgs-navy); }
 /* Update 64, Prüfung 320 px: zwei Grafiken liefen 10 px über den Rand (Reiter der Prüfgrafik, Due Diligence; Stationen der
    Beispielzahl „+262 € pro Monat“ und die Frage mit „Vorfälligkeitsentschädigung“, Anschlussfinanzierung). html davor, weil der Stil der Grafik danach im Artikel steht. */
 @media (max-width: 359px) {

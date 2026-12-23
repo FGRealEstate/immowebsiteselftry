@@ -11,7 +11,7 @@
 <div class="fgd-form-card" id="{{ sp.id or 'suchprofil' }}">
   <h2>{{ sp.title }}</h2>
   <p>{{ sp.intro }} Pflichtfelder sind mit * markiert.</p>
-  <form method="post" action="/.netlify/functions/propstack-search-profile?marketing_type={{ sp.marketing }}" class="fgd-form" data-fgd-search-form data-marketing-type="{{ sp.marketing }}" novalidate>
+  <form method="post" action="/.netlify/functions/propstack-search-profile?marketing_type={{ sp.marketing }}" class="fgd-form" data-form-type="{{ "mietgesuch" if sp.marketing == "RENT" or sp.marketing == "Miete" else "kaufgesuch" }}" data-fgd-search-form data-marketing-type="{{ sp.marketing }}" novalidate>
     <input type="hidden" name="marketing_type" value="{{ sp.marketing }}">
     <fieldset>
       <legend>Ihre Suche</legend>

@@ -78,7 +78,7 @@
     const art = formularArtVon(form);
     const daten = { form_type: art, seite: location.pathname.slice(0, 80) };
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { fgdTrack('form_view', daten); io.disconnect(); } }, { threshold: 0.4 });
+      const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { fgdTrack('form_view', daten); io.disconnect(); } }, { rootMargin: '0px 0px -40% 0px' }); // Oberkante im oberen Teil des Bildschirms; ein Anteil des Formulars wäre bei langen Formularen am Handy nie erreicht
       io.observe(form);
     }
     form.addEventListener('focusin', () => {
