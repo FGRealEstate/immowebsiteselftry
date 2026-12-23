@@ -64,6 +64,14 @@ eleventyComputed:
         {% for p in a.absaetze %}<p>{{ p | nbsp | fn | safe }}</p>{% endfor %}
       </section>
       {% endfor %}
+      {#- Update 117: optionale Fragen (ausbau.faq: [{ q, a }]), dieselbe Liste wie im FAQPage-Markup unten -#}
+      {% if ab.faq %}
+      <section class="fgs-chapter fgs-lex-faq" aria-labelledby="fragen">
+        <h2 id="fragen">Häufige Fragen</h2>
+        {% for f in ab.faq %}<h3>{{ f.q }}</h3>
+        <p>{{ f.a | nbsp | fn | safe }}</p>{% endfor %}
+      </section>
+      {% endif %}
       <section class="fgs-chapter" aria-labelledby="quellen">
         <h2 id="quellen">Quellen und Rechtsgrundlagen</h2>
         <ol class="fgs-lex-sources">
@@ -139,6 +147,17 @@ eleventyComputed:
       "inDefinedTermSet": { "@id": "https://fg-realestate.de/lexikon/#begriffe" },
       "mainEntityOfPage": { "@id": "{{ pageUrl }}" }
     },
+    {%- if entry.ausbau and entry.ausbau.faq %}
+    {
+      "@type": "FAQPage",
+      "@id": "{{ pageUrl }}#fragen",
+      "mainEntity": [
+        {%- for f in entry.ausbau.faq %}
+        { "@type": "Question", "name": {{ f.q | json | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | nbsp | nofn | json | safe }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    },
+    {%- endif %}
     {
       "@type": "BreadcrumbList",
       "@id": "{{ pageUrl }}#breadcrumb",
