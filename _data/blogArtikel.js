@@ -129,11 +129,18 @@ function artikel(post) {
     toc,
     woerter,
     zeigeToc: woerter > 1200,
-    body: bodyMitLexikon,
+    body: ebenen(bodyMitLexikon),
     css,
     js,
     jsonld
   };
+}
+
+// Update 110: Die Grafik über dem Text hat eine H3 vor der ersten H2. Aussehen und Text bleiben, nur die Ebene stimmt jetzt.
+function ebenen(body) {
+  const h2 = body.search(/<h2\b/);
+  const bis = h2 < 0 ? body.length : h2;
+  return body.slice(0, bis).replace(/<h3\b(?![^>]*aria-level)/g, '<h3 aria-level="2"') + body.slice(bis);
 }
 
 const erscheint = new Set(posts.map((p) => p.slug));

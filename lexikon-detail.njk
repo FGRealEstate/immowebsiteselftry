@@ -34,7 +34,7 @@ eleventyComputed:
   <div class="fgs-wrap">
     {#- Update 23 B1: keine sichtbaren Brotkrumen mehr; die BreadcrumbList im JSON-LD unten bleibt. -#}
     <p class="fgs-label">Immobilienlexikon · {{ entry.category or "Begriff" }}</p>
-    <h1 id="seiten-titel">{{ entry.term }}</h1>
+    <h1 id="seiten-titel" style="--fgs-h1-wort: {{ (entry.term | string).split(" ") | sort(true, false, "length") | first | length }}">{{ entry.term }}</h1>
     <p class="fgs-lead">{{ entry.definition }}</p>
   </div>
 </section>

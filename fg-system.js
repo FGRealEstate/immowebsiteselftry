@@ -900,3 +900,26 @@
     window.print();
   });
 })();
+
+/* Update 110: Fuß am Handy. Leistungen, Gebiete und Ratgeber klappen auf, der Kontakt bleibt immer sichtbar. */
+(() => {
+  const grid = document.querySelector('.fgs-footer-grid');
+  if (!grid || !window.matchMedia) return;
+  const handy = window.matchMedia('(max-width: 767px)');
+  const teile = Array.from(grid.children).filter((d) => !d.classList.contains('fgs-footer-contact')).map((d) => ({ h: d.querySelector('h2'), liste: d.querySelector('h2 + *') })).filter((t) => t.h && t.liste);
+  teile.forEach((t, i) => { t.text = t.h.textContent; t.liste.id = t.liste.id || `fuss-${i + 1}`; });
+  const stelle = () => {
+    grid.classList.toggle('is-klappbar', handy.matches);
+    teile.forEach((t) => {
+      if (!handy.matches) { t.h.textContent = t.text; t.liste.hidden = false; return; }
+      const knopf = document.createElement('button');
+      knopf.type = 'button'; knopf.className = 'fgs-footer-knopf'; knopf.textContent = t.text;
+      knopf.setAttribute('aria-expanded', 'false'); knopf.setAttribute('aria-controls', t.liste.id);
+      t.liste.hidden = true;
+      knopf.addEventListener('click', () => { const auf = knopf.getAttribute('aria-expanded') !== 'true'; knopf.setAttribute('aria-expanded', String(auf)); t.liste.hidden = !auf; });
+      t.h.replaceChildren(knopf);
+    });
+  };
+  stelle();
+  handy.addEventListener('change', stelle);
+})();

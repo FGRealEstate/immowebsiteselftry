@@ -104,7 +104,7 @@
 <picture>
   {%- if b.hoch %}{% if b.hoch.avif %}<source type="image/avif" media="(max-aspect-ratio: 11/10)" {{ a }}srcset="{{ b.hoch.avif }}" sizes="(max-aspect-ratio: 4/5) 80vh, 100vw" width="{{ b.hoch.w }}" height="{{ b.hoch.h }}">{% endif %}<source media="(max-aspect-ratio: 11/10)" {{ a }}srcset="{{ b.hoch.srcset }}" sizes="(max-aspect-ratio: 4/5) 80vh, 100vw" width="{{ b.hoch.w }}" height="{{ b.hoch.h }}">{% endif %}
   {%- if b.avif %}<source type="image/avif" {{ a }}srcset="{{ b.avif }}" sizes="100vw">{% endif %}
-  {%- if eager %}{{ picImg(b, alt, "100vw", true) }}{% else %}<img data-src="{{ b.src }}" data-srcset="{{ b.srcset }}" sizes="100vw" width="{{ b.w }}" height="{{ b.h }}" alt="{{ alt }}" decoding="async">{% endif %}
+  {%- if eager %}{{ picImg(b, alt, "100vw", true) }}{% else %}<img fetchpriority="low" data-src="{{ b.src }}" data-srcset="{{ b.srcset }}" sizes="100vw" width="{{ b.w }}" height="{{ b.h }}" alt="{{ alt }}" decoding="async">{% endif %}
 </picture>
 {%- endmacro %}
 {% macro heroSlides(h) -%}
@@ -322,7 +322,7 @@
     den Berater nennt. Die Pull-Quote wiederholt eine Stelle aus dem Text und ist für Screenreader ausgeblendet. -#}
 {% macro stimmeGross(r, s, n, gesamt) -%}
 {%- set teile = r.text.split(s.zitat) -%}
-<li class="fgs-feat-item{% if n == 1 %} is-aktiv{% endif %}" role="group" aria-roledescription="Bewertung" aria-label="{{ n }} von {{ gesamt }}">
+<div class="fgs-feat-item{% if n == 1 %} is-aktiv{% endif %}" role="group" aria-roledescription="Bewertung" aria-label="{{ n }} von {{ gesamt }}">
   <figure>
     <p class="fgs-label fgs-feat-kicker">{{ s.thema }}</p>
     <p class="fgs-feat-pull" aria-hidden="true"><span class="fgs-rq-qm">„</span>{{ s.zitat }}<span class="fgs-rq-qm">“</span></p>
@@ -335,7 +335,7 @@
       {%- endif %}
     </figcaption>
   </figure>
-</li>
+</div>
 {%- endmacro %}
 
 {#- Design-Pass 3 §3.9: Karte im Laufband der kurzen Bewertungen. kopie: zweiter Satz für die nahtlose Schleife

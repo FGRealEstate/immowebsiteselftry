@@ -14,6 +14,7 @@ description: "Bauzinsen nach Zinsbindung laut Statistik der Europäischen Zentra
 {#- Update 107 §5: Zahlen, erster Absatz und Datenstand aus _data/bauzinsen.js (EZB), Text freigegeben mit den Änderungen aus Update 107 -#}
 {%- set b = bauzinsen %}
 {%- set timon = kontakte.timon %}
+{% from "fgs-macros.njk" import closing with context %}
 <article class="fgs-section fgs-bauzinsen" aria-labelledby="seitentitel">
   <div class="fgs-wrap">
     <p class="fgs-label"><a href="/blog/">Ratgeber</a></p>
@@ -28,6 +29,28 @@ description: "Bauzinsen nach Zinsbindung laut Statistik der Europäischen Zentra
     </table></div>
     <p class="fgs-small">Quelle: Europäische Zentralbank, Zinsstatistik MIR, Wohnungsbaukredite an private Haushalte in Deutschland, vereinbarter Jahreszins im Neugeschäft{% if b.vorlaeufig %}, {{ b.monat }} vorläufig{% endif %}. Das sind Durchschnitte aller Banken und kein Angebot. Reihen: {% for q in b.quellen %}<a href="{{ q.url }}" rel="noopener">{{ q.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
 
+    {%- if b.verlauf %}
+    {#- Update 110: Verlauf aus denselben EZB-Zahlen; zwei Fassungen, damit die Schrift am Handy lesbar bleibt -#}
+    <h2 id="verlauf">So haben sich die Bauzinsen entwickelt</h2>
+    <figure class="fgs-verlauf" aria-labelledby="verlauf">
+      <ul class="fgs-verlauf-legende" role="list"><li class="is-lang">über 10 Jahre</li><li class="is-mittel">über 5 bis 10 Jahre</li></ul>
+      {%- for g in b.verlauf.bilder %}
+      <svg class="is-{{ g.art }}" viewBox="0 0 {{ g.w }} {{ g.h }}" role="img" aria-label="Bauzinsen von {{ b.verlauf.von }} bis {{ b.verlauf.bis }}. Zuletzt: über 10 Jahre {{ g.linien[0].ende.wert }}, über 5 bis 10 Jahre {{ g.linien[1].ende.wert }}.">
+        {%- for r in g.raster %}<line class="raster" x1="{{ g.l }}" x2="{{ g.rechts }}" y1="{{ r.y }}" y2="{{ r.y }}"/><text x="{{ g.l - 8 }}" y="{{ r.y + 4 }}" text-anchor="end">{{ r.text }}</text>{% endfor %}
+        {%- for m in g.monate %}{% if m.zeigen %}<text x="{{ m.x }}" y="{{ g.h - 8 }}" text-anchor="middle">{{ m.text }}</text>{% endif %}{% endfor %}
+        {%- for n in g.linien %}<polyline class="linie is-{{ n.klasse }}" points="{{ n.punkte }}"/><circle class="punkt is-{{ n.klasse }}" cx="{{ n.ende.x }}" cy="{{ n.ende.y }}" r="4.5"/><text class="wert" x="{{ n.ende.x + 10 }}" y="{{ n.ende.y + 4 }}">{{ n.ende.wert }}</text>{% endfor %}
+        {%- for f in g.felder %}<g class="feld"><title>{{ f.titel }}</title><rect x="{{ f.x }}" y="0" width="{{ f.w }}" height="{{ g.unten }}"/><line x1="{{ f.mitte }}" x2="{{ f.mitte }}" y1="14" y2="{{ g.unten }}"/></g>{% endfor %}
+      </svg>
+      {%- endfor %}
+    </figure>
+    <details class="fgs-verlauf-tabelle"><summary>Alle Monate als Tabelle</summary>
+      <div class="fgs-tabelle"><table>
+        <thead><tr><th scope="col">Monat</th>{% for l in b.labels %}<th scope="col">{{ l }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for z in b.verlauf.zeilen %}<tr><th scope="row">{{ z.monat }}</th>{% for w in z.werte %}<td>{{ w }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table></div>
+    </details>
+    {%- endif %}
+
     <h2>Was die Bauzinsen bewegt</h2>
     <p>Langfristige Bauzinsen folgen vor allem den Renditen langlaufender Anleihen und Pfandbriefe, kurze Bindungen hängen stärker am Leitzins der EZB. Mehr dazu lesen Sie unter <a href="/blog/woran-orientiert-sich-der-bauzins/">Woran sich Bauzinsen orientieren</a>.</p>
 
@@ -41,6 +64,11 @@ description: "Bauzinsen nach Zinsbindung laut Statistik der Europäischen Zentra
     <div class="fgs-btns"><a class="fgs-btn fgs-btn--primary" href="/finanzierungsberatung">Finanzierungsberatung ansehen</a></div>
   </div>
 </article>
+
+{#- Update 110: derselbe Abschluss wie unter den übrigen Finanzierungsartikeln (blog-artikel.njk), ohne „aus diesem Artikel“ -#}
+{% call closing({ kontakt: "timon", satz: "Ihre Zahlen statt Beispielwerte?", button: "gespraech" }) %}
+  <p>Wie die Rechnung für Ihr Vorhaben aussieht, gehen wir gern mit Ihnen durch. Das erste Gespräch kostet Sie nichts.</p>
+{% endcall %}
 
 <script type="application/ld+json">
 {

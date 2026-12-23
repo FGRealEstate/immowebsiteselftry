@@ -42,11 +42,11 @@
     </div>
     {%- if gross.length %}
     <div class="fgs-feat" data-fgs-feat role="region" aria-roledescription="Karussell" aria-label="Ausgewählte Bewertungen">
-      <ul class="fgs-feat-list" role="list">
+      <div class="fgs-feat-list">
         {%- for paar in gross %}
         {{ stimmeGross(paar[0], paar[1], loop.index, gross.length) }}
         {%- endfor %}
-      </ul>
+      </div>
       {%- if gross.length > 1 %}
       <div class="fgs-feat-nav">
         <p class="fgs-feat-zahl" aria-hidden="true"><span data-fgs-feat-n>01</span> / {{ "0" if gross.length < 10 }}{{ gross.length }}</p>

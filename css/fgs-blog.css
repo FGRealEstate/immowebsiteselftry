@@ -497,3 +497,13 @@
   .fgd-blog-dateline .fgd-blog-datum { flex-basis: 100%; }
   .fgd-blog-dateline .fgd-blog-datum + span:last-child::before { content: none; }
 }
+
+/* Update 110: Rechnungstabellen passen aufs Handy, die letzte Spalte war abgeschnitten */
+@media (max-width: 479px) {
+  .fgd-blog-body .ftab.bill { padding: 16px 12px 10px; }
+  .fgd-blog-body .ftab.bill table { font-size: 14px; }
+  .fgd-blog-body .ftab.bill :is(th, td) { padding-right: 8px; white-space: normal; overflow-wrap: break-word; }
+  .fgd-blog-body .ftab.bill :is(th, td):last-child { padding-right: 0; }
+  .fgd-blog-body .ftab.bill th { font-size: 12px; letter-spacing: 0; text-transform: none; }
+  .fgd-blog-body .ftab.bill tr.total td { font-size: 14px; }
+}

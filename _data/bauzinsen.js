@@ -36,6 +36,40 @@ const monat = (m) => `${MONATE[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}`;
 const prozent = (n) => `${n.toFixed(2).replace(".", ",")} %`;
 const euro = (n) => `${n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 
+// Update 110: Verlauf der zwei längeren Zinsbindungen als SVG-Maße, einmal fürs Handy und einmal breit (Schrift bleibt so lesbar).
+const KURZ = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."];
+function verlauf(reihen) {
+  const linien = [{ code: "P", klasse: "lang" }, { code: "O", klasse: "mittel" }];
+  const monate = Object.keys(reihen.O).filter((m) => reihen.P[m]).sort().slice(-13);
+  // nur zeichnen, wenn kein Monat fehlt
+  const nr = (m) => Number(m.slice(0, 4)) * 12 + Number(m.slice(5));
+  if (monate.length < 13 || nr(monate[12]) - nr(monate[0]) !== 12) return null;
+  const alle = linien.flatMap((l) => monate.map((m) => reihen[l.code][m][0]));
+  const schritt = 0.25;
+  const min = Math.floor((Math.min(...alle) - 0.05) / schritt) * schritt;
+  const max = Math.ceil((Math.max(...alle) + 0.05) / schritt) * schritt;
+  const bild = (art, w, h, jeder) => {
+    const l = 52, r = 62, o = 14, u = 30;
+    const x = (i) => +(l + (i * (w - l - r)) / 12).toFixed(1);
+    const y = (v) => +(o + ((max - v) * (h - o - u)) / (max - min)).toFixed(1);
+    const raster = [];
+    for (let v = min; v <= max + 0.001; v += schritt) raster.push({ y: y(v), text: prozent(v) });
+    return {
+      art, w, h, l, rechts: w - r, unten: h - u,
+      raster: raster.length > 5 ? raster.filter((g, i) => i % 2 === 0) : raster,
+      monate: monate.map((m, i) => ({ x: x(i), text: `${KURZ[+m.slice(5) - 1]} ${m.slice(2, 4)}`, zeigen: (12 - i) % jeder === 0 })),
+      linien: linien.map((n) => ({
+        klasse: n.klasse,
+        punkte: monate.map((m, i) => `${x(i)},${y(reihen[n.code][m][0])}`).join(" "),
+        ende: { x: x(12), y: y(reihen[n.code][monate[12]][0]), wert: prozent(reihen[n.code][monate[12]][0]) }
+      })),
+      felder: monate.map((m, i) => ({ x: +(x(i) - (w - l - r) / 24).toFixed(1), w: +((w - l - r) / 12).toFixed(1), mitte: x(i), titel: `${monat(m)}: über 10 Jahre ${prozent(reihen.P[m][0])}, über 5 bis 10 Jahre ${prozent(reihen.O[m][0])}` }))
+    };
+  };
+  return { von: monat(monate[0]), bis: monat(monate[12]), bilder: [bild("handy", 342, 260, 4), bild("breit", 760, 320, 2)],
+    zeilen: monate.map((m) => ({ monat: monat(m), werte: REIHEN.map((r) => (reihen[r.code][m] ? prozent(reihen[r.code][m][0]) : "–")) })).reverse() };
+}
+
 module.exports = async () => {
   let reihen, abgerufen, ausCache = false;
   try {
@@ -57,6 +91,8 @@ module.exports = async () => {
     ausCache,
     abgerufen: abgerufen.split("-").reverse().join("."),
     abgerufenIso: abgerufen,
+    verlauf: verlauf(reihen),
+    labels: REIHEN.map((r) => r.label),
     monat: monat(neu),
     vorlaeufig: REIHEN.some((r) => reihen[r.code][neu][1] === "P"),
     heute: spanne(neu),

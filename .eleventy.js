@@ -446,8 +446,19 @@ module.exports = function(eleventyConfig) {
     throw new Error(`[bild] ${file}: unbekanntes WebP-Format ${typ}`);
   };
   // Design-Pass 3 §2.6 Punkt 6 („AVIF with a WebP fallback“): eine WebP-Reihe „/pfad-960.webp 960w, …“ als AVIF-Reihe, wenn
-  // tools/avif.py für jede Breite eine AVIF-Datei geschrieben hat, die nicht älter ist als ihr WebP. Fehlt eine, bleibt es
+  // tools/avif.py für jede Breite eine AVIF-Datei geschrieben hat, die zum heutigen WebP gehört. Fehlt eine, bleibt es
   // beim WebP (""), sonst wählte der Browser aus einer lückenhaften Reihe eine falsche Breite.
+  // Update 110: Zeitstempel sagen nach einem frischen Git-Checkout nichts aus (AVIF fiel zufällig weg). Maßgeblich ist jetzt
+  // _data/avifStand.json: SHA-1 des WebP, zu dem das AVIF gehört (scripts/avif-stand.js --schreiben nach tools/avif.py).
+  const avifStand = JSON.parse(fs.readFileSync("./_data/avifStand.json", "utf8"));
+  const avifOk = new Map();
+  const avifAktuell = (avif, webp) => {
+    if (!avifOk.has(webp)) {
+      avifOk.set(webp, fs.existsSync(avif) && fs.existsSync(webp)
+        && avifStand[webp.slice(2)] === require("crypto").createHash("sha1").update(fs.readFileSync(webp)).digest("hex"));
+    }
+    return avifOk.get(webp);
+  };
   const avifSet = (srcset) => {
     const teile = String(srcset || "").split(",").map((s) => s.trim()).filter(Boolean);
     if (!teile.length || !teile.every((s) => /\.webp(\s|$)/.test(s))) return "";
@@ -455,7 +466,7 @@ module.exports = function(eleventyConfig) {
     const aktuell = (s, i) => {
       const avif = `.${s.split(/\s+/)[0]}`;
       const webp = `.${teile[i].split(/\s+/)[0]}`;
-      return fs.existsSync(avif) && fs.existsSync(webp) && fs.statSync(avif).mtimeMs >= fs.statSync(webp).mtimeMs;
+      return avifAktuell(avif, webp);
     };
     return neu.every(aktuell) ? neu.join(", ") : "";
   };
