@@ -1278,20 +1278,9 @@ function getProjectStatusName(project) {
     );
 }
 
-/* Update 76 (Timon, 11.12.2026): Nur was in Propstack auf „Vermarktung“ steht, gehört auf die Website. „Im Angebot“ zählt nicht mehr. */
-/* 24.12.2026 (Timon, 23.12.2026: „berlichingenstraße kannst du drauf lassen“): Das Projekt 563901 steht in Propstack auf „Im Angebot“,
-   seine Wohnungen stehen auf „Vermarktung“. Es bleibt deshalb auf der Website, solange es „Im Angebot“ ist. Für alle anderen gilt Update 76. */
-const PROJEKTE_AUCH_IM_ANGEBOT = new Set(["563901"]);
-
-function isPublicMarketingProject(project) {
-    const status = getProjectStatusName(project);
-    if (status && PROJEKTE_AUCH_IM_ANGEBOT.has(String(project.id)) && normalizeText(status).includes("imangebot")) return true;
-    if (!status) return false;
-
-    const normalizedStatus = normalizeText(status);
-    return normalizedStatus.includes("vermarktung") || normalizedStatus.includes("vermarkten");
-}
-
+/* Regel (Jesu, 24.12.2026, ersetzt die Projektprüfung aus Update 76): Es entscheidet der Status der Wohnung, nicht der des Projekts.
+   Steht eine Wohnung auf „Vermarktung“ (isPublicMarketingObject), ist sie online; ein Projekt ist online, solange mindestens eine
+   seiner Wohnungen es ist. Das Cockpit zählt nach derselben Regel. */
 function getProjectReference(unit) {
     const nestedCandidates = [
         unit.project,
@@ -1803,17 +1792,9 @@ async function propstackLaden() {
             if (nameKey) projectLookup.set(nameKey, project);
         }
 
-        const publicProjects = rawProjects.filter((project) => project && project.archived !== true && isPublicMarketingProject(project));
-        const publicProjectKeys = new Set();
-        for (const project of publicProjects) {
-            const key = projectKey(project);
-            if (key) publicProjectKeys.add(String(key));
-            const nameKey = normalizeText(textValue(project.name) || textValue(project.title));
-            if (nameKey) publicProjectKeys.add(nameKey);
-        }
-
+        const publicProjects = rawProjects.filter((project) => project && project.archived !== true);
         // Projekte sind in Propstack Über-Objekte. Zusätzlich zur allgemeinen Einheitenliste
-        // laden wir die Einheiten jedes öffentlichen Projekts noch einmal gezielt nach.
+        // laden wir die Einheiten jedes Projekts noch einmal gezielt nach.
         // Das verhindert, dass eine unvollständige/anders gefilterte Listenantwort dazu führt,
         // dass auf der Website z. B. nur 3 statt 7 vermarktete Einheiten erscheinen.
         for (const project of publicProjects) {
@@ -1847,13 +1828,6 @@ async function propstackLaden() {
 
             const idKey = ref.id ? String(ref.id) : null;
             const nameKey = ref.name ? normalizeText(ref.name) : null;
-            const nestedProjectPublic = ref.raw ? isPublicMarketingProject(ref.raw) : false;
-            const isProjectPublic = nestedProjectPublic || (idKey && publicProjectKeys.has(idKey)) || (nameKey && publicProjectKeys.has(nameKey));
-
-            // Zentrale Freigabe: Eine Einheit eines Projekts erscheint nur,
-            // wenn das Projekt selbst den Status "Vermarktung" hat.
-            if (!isProjectPublic) continue;
-
             const groupingKey = idKey || nameKey;
             if (!groupingKey) continue;
 
@@ -1864,7 +1838,7 @@ async function propstackLaden() {
         const projects = [];
         for (const [key, units] of projectUnitsByKey.entries()) {
             const project = projectLookup.get(key) || units[0]?.project_ref?.raw;
-            if (!project || !isPublicMarketingProject(project)) continue;
+            if (!project || project.archived === true) continue;
             if (angebotsschutzGreift(project, "Projekt")) continue;
             projects.push(buildProject(project, units));
         }
@@ -1889,7 +1863,7 @@ async function propstackLaden() {
         const locations = [...new Set(properties.map((property) => property.location).filter(Boolean))];
 
         console.log("PROPSTACK EINZELOBJEKTE:", standaloneProperties.length);
-        console.log("PROPSTACK PROJEKTE (Status Vermarktung):", projects.length);
+        console.log("PROPSTACK PROJEKTE (mit Wohnung in Vermarktung):", projects.length);
         console.log("PROPSTACK PROJEKTEINHEITEN:", projectProperties.length);
         // Neueste Verkäufe zuerst (sold_date ist ein Sortierfeld der API), ohne Datum nach Titel
         references.sort((a, b) => String(b.sold_date || "").localeCompare(String(a.sold_date || "")) || a.title.localeCompare(b.title, "de"));
