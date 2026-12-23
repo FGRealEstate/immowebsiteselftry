@@ -2964,10 +2964,9 @@ html.fgs-js .fgs :is(a.fgs-card, a.fgs-obj, a.fgs-offer-link, a.fgs-blog-lead) .
    Lesbarkeit: Band „Was ist Ihre Immobilie wert?“ (nur Startseite, Makro band). Überschrift und Satz lagen rechts auf heller Fassade
    und am Himmel: schlechteste 10 % des Hintergrunds bei 1440 px 2,5 : 1 (Überschrift) und 3,3 : 1 (Satz). Mit dem dichteren
    Schleier 3,7 und 5,8 : 1, bei 390 px 4,2 und 7,8 : 1. ---------- */
-/* 24.12.2026 (Peer): der ovale Fleck hinter dem Text war als Fleck zu sehen. Jetzt ein Verlauf über das ganze Bild, links am dichtesten. */
+/* 24.12.2026 (Peer): der ovale Fleck hinter dem Text war als Fleck zu sehen. Jetzt am Computer wie am Handy ein gleichmäßiger Schleier über das ganze Foto (Jesu). */
 section.fgs-band .fgs-band-text::before { content: none; }
-section.fgs-band::after { background: linear-gradient(to right, rgba(var(--fgs-veil-rgb), .74) 0%, rgba(var(--fgs-veil-rgb), .68) 40%, rgba(var(--fgs-veil-rgb), .5) 68%, rgba(var(--fgs-veil-rgb), .34) 100%); }
-@media (max-width: 767px) { section.fgs-band::after { background: rgba(var(--fgs-veil-rgb), .66); } }
+section.fgs-band::after { background: rgba(var(--fgs-veil-rgb), .66); }
 /* Leistungsbühne: Folien ohne eigenen Wert (Verkauf, Ankauf) .48 statt .38 Navy. Satz und Kicker lagen auf hellen Fenstern und Ästen bei
    3,6 bis 4,4 : 1, jetzt mindestens 4,7 : 1. Finanzierung behält ihre .58 aus index.njk. */
 .fgs-svc-media::after { background: rgba(var(--fgs-veil-rgb), var(--fgs-svc-nav)); }
@@ -4099,7 +4098,7 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
   .fgs .fgs-pblock-marke img { background: var(--fgs-white); box-shadow: 0 0 0 10px var(--fgs-white); border-radius: 1px; }
   /* Schrift auf Fotos: kräftigerer Schatten */
   .fgs-band-text h2 { text-shadow: 0 0 3px rgba(var(--fgs-veil-rgb), .8), 0 0 22px rgba(var(--fgs-veil-rgb), .85); }
-  .fgs-band:has(.fgs-band-text)::after { background: linear-gradient(to top, rgba(var(--fgs-veil-rgb), .7) 0%, rgba(var(--fgs-veil-rgb), 0) 50%), rgba(var(--fgs-veil-rgb), .38); }
+  .fgs-band:not(section):has(.fgs-band-text)::after { background: linear-gradient(to top, rgba(var(--fgs-veil-rgb), .7) 0%, rgba(var(--fgs-veil-rgb), 0) 50%), rgba(var(--fgs-veil-rgb), .38); }
   .fgs-svc-tab-name { filter: drop-shadow(0 0 3px rgba(var(--fgs-shadow-rgb), 1)) drop-shadow(0 0 8px rgba(var(--fgs-shadow-rgb), 1)); }
   .fgs :is(input, textarea)::placeholder { color: var(--fgs-placeholder-2); }
   /* Rundes Feld auf der Karte: beide wären #16163A */
