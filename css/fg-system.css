@@ -2056,7 +2056,8 @@ body.fgs, body.fgs-home, body.fgs-area, body.fgs-service { --fgs-sec: clamp(96px
 
 /* Sekundär auf Beige: durchsichtig, 1 px Navy-Rahmen, Navy-Schrift; Navy wischt herein, die Schrift wird beige */
 .fgs-btn--secondary, .fgs .fgd-form .fgd-wizard-nav .fgd-btn-line { background: transparent; border: 1px solid var(--fgs-ink); box-shadow: none; color: var(--fgs-ink) !important; }
-.fgs-btn--secondary:hover, .fgs .fgd-form .fgd-wizard-nav .fgd-btn-line:hover { background: transparent; color: var(--fgs-bg) !important; }
+/* 24.12.2026 (Peer): Die Füllung ist in beiden Modi Navy, die Schrift muss deshalb immer hell sein. --fgs-bg ist im Dunkelmodus fast schwarz. */
+.fgs-btn--secondary:hover, .fgs .fgd-form .fgd-wizard-nav .fgd-btn-line:hover, .fgs-header .fgs-btn--secondary:hover { background: transparent; color: var(--fgs-white) !important; }
 .fgs-btn--secondary:hover::before, .fgs .fgd-form .fgd-wizard-nav .fgd-btn-line:hover::before { transform: scaleX(1); }
 
 /* Sekundär auf Fotos und Navy: Glas (Weiß 8 %, Unschärfe 20 px, 1 px Rahmen Weiß 35 %, weiße Schrift); beim Darüberfahren 16 % */
