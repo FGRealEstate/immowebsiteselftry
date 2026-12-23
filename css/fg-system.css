@@ -4072,7 +4072,11 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
 /* Update 117 B1: Telefonnummer im Kopf ab 768 px sichtbar (hebt die Regel aus dem Design-Sprint auf). Damit Logo, Menü, Nummer und
    Knopf ab 1280 px nebeneinander passen, sind Knopf und Menüpunkte im Kopf etwas schmaler. */
 @media (min-width: 768px) { .fgs-header .fgs-header-phone { display: inline-flex !important; align-items: center; min-height: 44px; font-variant-numeric: tabular-nums; } }
-@media (min-width: 1280px) { .fgs-header .fgs-btn { padding: 0 20px; } .fgs-header .fgs-nav-trigger { padding: 0 6px; } .fgs-header .fgs-nav-trigger::after { left: 6px; right: 6px; } }
+/* 24.12.2026: Mit der Nummer war der Kopf 43 px breiter als der Container, bei 1280 px ragte der Knopf aus dem Bild. Knopf ohne Pfeil und schmaler;
+   unter 1328 px zusätzlich weniger Seitenrand. Prüfung: pruefskripte/kopfbreite.js */
+@media (min-width: 1280px) { .fgs-header .fgs-header-actions { gap: 12px; } .fgs-header .fgs-btn { padding: 0 16px; letter-spacing: .1em; } .fgs-header .fgs-btn::after { content: none; } }
+@media (min-width: 1280px) and (max-width: 1327px) { .fgs-header .fgs-header-bar { padding-inline: 40px; } }
+@media (min-width: 1280px) { .fgs-header .fgs-nav-trigger { padding: 0 6px; } .fgs-header .fgs-nav-trigger::after { left: 6px; right: 6px; } }
 
 /* Update 117 A3: nach dem Senden steht nur noch die Bestätigung, ohne „Pflichtfelder sind mit * markiert“ */
 .fgs .fgd-form-card:has(> form[hidden]) > :is(h2, h3) + p { display: none; }
