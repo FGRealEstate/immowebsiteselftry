@@ -28,6 +28,35 @@
   --fgs-on-navy: rgba(255, 255, 255, .78);
   --fgs-line-navy: rgba(255, 255, 255, .16);
 
+  /* Update 117 (Dunkelmodus): je Rolle eine Variable, unten im Block „Dunkelmodus“ die dunklen Werte.
+     --fgs-navy ist nur noch Fläche. Für Schrift und Linien gilt --fgs-ink. */
+  --fgs-surface: #FFFFFF;         /* Karten, Kästen */
+  --fgs-surface-2: #ECECF3;       /* zweite Kartenfläche */
+  --fgs-on-ink: #FFFFFF;          /* Schrift auf --fgs-ink als Fläche (gewählte Filter, Knopf beim Überfahren) */
+  --fgs-navy-2: #23235A;          /* helleres Ende der Navy-Verläufe */
+  --fgs-sand: #ECE6D8;
+  --fgs-stone: #EFEBE1;           /* Platz eines Fotos, bis es da ist */
+  --fgs-error: #A3262A;
+  --fgs-error-2: #B42318;
+  --fgs-chart-1: #2A4FA8;
+  --fgs-chart-2: #A87400;
+  --fgs-chart-3: #876200; /* dritte Linie im Investitionsrechner, dunkel blau statt eines zweiten Golds */
+  --fgs-chart-text: #667085;
+  --fgs-line-hover: #CFC6AE;
+  --fgs-placeholder: rgba(74, 74, 99, .7);
+  --fgs-placeholder-2: #8A8A94;
+  --fgs-ink-rgb: 8, 8, 47;        /* Linien und Tönungen in Schriftfarbe */
+  --fgs-shadow-rgb: 8, 8, 47;
+  /* in beiden Modi gleich: Schrift auf Gold und Weiß, Weiß auf Navy und Fotos, Schleier über Fotos, Gold */
+  --fgs-on-gold: #08082F;
+  --fgs-white: #FFFFFF;
+  --fgs-white-rgb: 255, 255, 255;
+  --fgs-paper-rgb: 247, 244, 236;
+  --fgs-veil-rgb: 8, 8, 47;
+  --fgs-gold-rgb: 209, 180, 100;
+  --fgs-gold-hover: #DCC37D;
+  --fgs-gold-hover-2: #DEC683;
+
   --fgs-serif: "Marcellus", Georgia, "Times New Roman", serif;
   --fgs-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
@@ -55,6 +84,41 @@
 @media (min-width: 1100px) { :root { --fgs-pad: 64px; --fgs-sec: 136px; --fgs-header-h: 88px; } }
 @media (min-width: 768px) and (max-width: 1099px) { :root { --fgs-sec: 112px; } }
 
+/* ---------- Dunkelmodus (Update 117, Teil B): folgt dem Gerät, kein Schalter ----------
+   „screen“, damit Ausdrucke hell bleiben. Neue Bausteine nehmen nur die Rollen oben, nie feste Werte. */
+:root { color-scheme: light dark; }
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --fgs-bg: #0B0B1E;
+    --fgs-ink: #F4F1E8;
+    --fgs-ink-2: #C3C1D0;
+    --fgs-line: rgba(244, 241, 232, .16);
+    --fgs-gold-text: #D9BE76;
+    --fgs-navy: #16163A;
+    --fgs-surface: #16163A;
+    --fgs-surface-2: #1D1D46;
+    --fgs-on-ink: #08082F;
+    --fgs-sand: #1D1D46;
+    --fgs-stone: #1D1D46;
+    --fgs-error: #FF9C96;
+    --fgs-error-2: #FF9C96;
+    --fgs-chart-1: #8FB0FF;
+    --fgs-chart-2: #E0B75A;
+    --fgs-chart-3: #8FB0FF;
+    --fgs-chart-text: #C3C1D0;
+    --fgs-line-hover: #6B6A8C;
+    --fgs-placeholder: rgba(195, 193, 208, .8);
+    --fgs-placeholder-2: #A3A1B5;
+    --fgs-ink-rgb: 244, 241, 232;
+    --fgs-shadow-rgb: 0, 0, 0;
+  }
+  /* Fremde Inhalte (Finanzierungsrechner, 360°-Rundgang) lassen sich nicht umfärben: heller Grund, helles Schema */
+  .fgs .fgd-widget-frame, .fgs-tour iframe { background: var(--fgs-white); color-scheme: light; }
+  /* Autofill: sonst setzt der Browser sein eigenes Blau oder Gelb */
+  .fgs :is(input, select, textarea):-webkit-autofill { -webkit-text-fill-color: var(--fgs-ink); caret-color: var(--fgs-ink); transition: background-color 99999s linear 0s; }
+}
+@media print { :root { color-scheme: light; } }
+
 /* ---------- Grundlage ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--fgs-header-h) + 16px); }
@@ -74,7 +138,7 @@ body.fgs {
 .fgs [hidden] { display: none !important; }
 :where(.fgs) a { color: inherit; }
 :where(.fgs) button { font: inherit; color: inherit; }
-.fgs ::selection { background: rgba(209, 180, 100, .35); }
+.fgs ::selection { background: rgba(var(--fgs-gold-rgb), .35); }
 
 /* 3.2: keine fetten Wörter in Absätzen */
 .fgs p strong, .fgs p b, .fgs li strong, .fgs li b, .fgs dd strong { font-weight: inherit; }
@@ -101,7 +165,7 @@ body.fgs {
 /* ohne Gewicht (:where), damit Menü, Fuß, Karten und Inhaltsverzeichnis ihre eigenen Linkfarben behalten */
 :where(.fgs-prose, .fgs p, .fgs li, .fgs dd, .fgs td) a {
   color: var(--fgs-ink); text-decoration: underline; text-decoration-thickness: 1px;
-  text-underline-offset: 3px; text-decoration-color: rgba(8, 8, 47, .35); transition: text-decoration-color 400ms var(--fgs-ease), color 400ms var(--fgs-ease);
+  text-underline-offset: 3px; text-decoration-color: rgba(var(--fgs-ink-rgb), .35); transition: text-decoration-color 400ms var(--fgs-ease), color 400ms var(--fgs-ease);
 }
 :where(.fgs-prose, .fgs p, .fgs li, .fgs dd, .fgs td) a:hover { color: var(--fgs-gold-text); text-decoration-color: currentColor; }
 
@@ -110,7 +174,7 @@ body.fgs {
   outline: 2px solid var(--fgs-gold-text); outline-offset: 3px;
 }
 
-.fgs-skip { position: absolute; left: 16px; top: -100px; z-index: 10000; padding: 12px 18px; background: var(--fgs-navy); color: #fff !important; border-radius: var(--fgs-r); font-size: 15px; }
+.fgs-skip { position: absolute; left: 16px; top: -100px; z-index: 10000; padding: 12px 18px; background: var(--fgs-navy); color: var(--fgs-white) !important; border-radius: var(--fgs-r); font-size: 15px; }
 .fgs-skip:focus { top: 16px; }
 .fgs-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
@@ -146,12 +210,12 @@ body.fgs {
   font: 500 16px/1.2 var(--fgs-sans); letter-spacing: .01em; text-decoration: none !important; white-space: nowrap;
   cursor: pointer; transition: background-color 400ms var(--fgs-ease), color 400ms var(--fgs-ease), border-color 400ms var(--fgs-ease);
 }
-.fgs-btn--primary { background: var(--fgs-gold); color: var(--fgs-navy) !important; }
-.fgs-btn--primary:hover { background: #DCC37D; }
-.fgs-btn--secondary { background: transparent; border-color: var(--fgs-navy); color: var(--fgs-navy) !important; }
-.fgs-btn--secondary:hover { background: var(--fgs-navy); color: #fff !important; }
-.fgs-on-dark .fgs-btn--secondary, .fgs-btn--secondary.fgs-btn--light { border-color: rgba(255, 255, 255, .7); color: #fff !important; }
-.fgs-on-dark .fgs-btn--secondary:hover, .fgs-btn--secondary.fgs-btn--light:hover { background: #fff; color: var(--fgs-navy) !important; }
+.fgs-btn--primary { background: var(--fgs-gold); color: var(--fgs-on-gold) !important; }
+.fgs-btn--primary:hover { background: var(--fgs-gold-hover); }
+.fgs-btn--secondary { background: transparent; border-color: var(--fgs-ink); color: var(--fgs-ink) !important; }
+.fgs-btn--secondary:hover { background: var(--fgs-ink); color: var(--fgs-on-ink) !important; }
+.fgs-on-dark .fgs-btn--secondary, .fgs-btn--secondary.fgs-btn--light { border-color: rgba(var(--fgs-white-rgb), .7); color: var(--fgs-white) !important; }
+.fgs-on-dark .fgs-btn--secondary:hover, .fgs-btn--secondary.fgs-btn--light:hover { background: var(--fgs-white); color: var(--fgs-on-gold) !important; }
 .fgs-btns { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 
 .fgs-link {
@@ -162,11 +226,11 @@ body.fgs {
 }
 .fgs-link:hover { background-size: 100% 1px; }
 .fgs-link svg { width: 22px; height: 12px; flex: none; }
-.fgs-on-dark .fgs-link { color: #fff !important; }
+.fgs-on-dark .fgs-link { color: var(--fgs-white) !important; }
 .fgs-arrow { display: inline-block; width: 22px; height: 12px; }
 
 /* ---------- Bilder (3.5, 3.6) ---------- */
-.fgs-media { display: block; position: relative; overflow: hidden; border-radius: var(--fgs-r); background: rgba(8, 8, 47, .04); }
+.fgs-media { display: block; position: relative; overflow: hidden; border-radius: var(--fgs-r); background: rgba(var(--fgs-ink-rgb), .04); }
 .fgs-media img { width: 100%; height: 100%; object-fit: cover; }
 .fgs-ratio-34 { aspect-ratio: 3 / 4; }
 .fgs-ratio-45 { aspect-ratio: 4 / 5; }
@@ -187,7 +251,7 @@ html.fgs-js .fgs-reveal.is-in img { opacity: 1; transform: none; }
 }
 body.fgs { padding-top: var(--fgs-header-h); }
 body.fgs-has-hero { padding-top: 0; }
-body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) { background: transparent; border-color: transparent; color: #fff; }
+body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) { background: transparent; border-color: transparent; color: var(--fgs-white); }
 .fgs-header-bar { height: 100%; display: flex; align-items: center; gap: 20px; }
 .fgs-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; flex: none; }
 .fgs-brand img { width: 34px; height: 40px; }
@@ -209,8 +273,8 @@ body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) { background: tran
 /* Kopf passt in die 1200 px des Containers (qa/sprint/kanten.py); Telefon erst ab 1440 px, darunter im Menü und im Abschlussband */
 @media (max-width: 1439px) { .fgs-header-phone { display: none; } }
 .fgs-header .fgs-btn--secondary { border-color: currentColor; color: inherit !important; }
-.fgs-header .fgs-btn--secondary:hover { background: var(--fgs-navy); border-color: var(--fgs-navy); color: #fff !important; }
-body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) .fgs-btn--secondary:hover { background: #fff; border-color: #fff; color: var(--fgs-navy) !important; }
+.fgs-header .fgs-btn--secondary:hover { background: var(--fgs-ink); border-color: var(--fgs-ink); color: var(--fgs-on-ink) !important; }
+body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) .fgs-btn--secondary:hover { background: var(--fgs-white); border-color: var(--fgs-white); color: var(--fgs-on-gold) !important; }
 .fgs-burger { display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; padding: 0; position: relative; color: inherit; }
 .fgs-burger span { position: absolute; left: 10px; right: 10px; height: 1px; background: currentColor; transition: transform 400ms var(--fgs-ease), opacity 400ms var(--fgs-ease); }
 .fgs-burger span:nth-child(1) { top: 16px; } .fgs-burger span:nth-child(2) { top: 22px; } .fgs-burger span:nth-child(3) { top: 28px; }
@@ -234,14 +298,14 @@ body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) .fgs-btn--secondar
 .fgs-panel-links a:hover, .fgs-panel-links a[aria-current="page"] { color: var(--fgs-gold-text); }
 /* Design-Pass 2 §6: Gebiete als vier Fotokacheln, Region und Zahl der Gebietsseiten auf dem Foto */
 .fgs-panel-tiles { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--fgs-gap); }
-.fgs-panel-tile { display: block; position: relative; text-decoration: none; color: #fff; border-radius: var(--fgs-r); }
+.fgs-panel-tile { display: block; position: relative; text-decoration: none; color: var(--fgs-white); border-radius: var(--fgs-r); }
 .fgs-panel-tile .fgs-media { aspect-ratio: 4 / 3; }
-.fgs-panel-tile .fgs-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 8, 47, .86) 0%, rgba(8, 8, 47, .58) 50%, rgba(8, 8, 47, 0) 88%); }
+.fgs-panel-tile .fgs-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(var(--fgs-veil-rgb), .86) 0%, rgba(var(--fgs-veil-rgb), .58) 50%, rgba(var(--fgs-veil-rgb), 0) 88%); }
 .fgs-panel-tile .fgs-media img { transition: transform 400ms var(--fgs-ease); }
 .fgs-panel-tile:hover .fgs-media img { transform: scale(1.04); }
 .fgs-panel-tile-text { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 1; display: grid; gap: 4px; }
-.fgs-panel-tile-name { font-family: var(--fgs-serif); font-size: 28px; line-height: 1.15; color: #fff; }
-.fgs-panel-tile-count { font-size: 15px; line-height: 1.4; color: #fff; }
+.fgs-panel-tile-name { font-family: var(--fgs-serif); font-size: 28px; line-height: 1.15; color: var(--fgs-white); }
+.fgs-panel-tile-count { font-size: 15px; line-height: 1.4; color: var(--fgs-white); }
 .fgs-panel-tile[aria-current="page"] .fgs-panel-tile-name { text-decoration: underline; text-decoration-color: var(--fgs-gold); text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .fgs-panel-foot { grid-column: 1 / -1; max-width: none; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--fgs-line); display: flex; justify-content: space-between; gap: 24px; font-size: 15px; }
 .fgs-panel-foot span { color: var(--fgs-ink-2); }
@@ -250,35 +314,35 @@ body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) .fgs-btn--secondar
    und Dialoge ab 10000 liegen darüber). Oben Logo und Schließen, Hauptpunkte Marcellus 30 px mit goldenem „+“/„−“, 20 px
    Abstand, Unterpunkte 17 px Weiß 80 %. Blendet in 0,25 s ein, die Hauptpunkte versetzt um 40 ms. Die Seite steht. */
 .fgs-mobile {
-  position: fixed; inset: 0; z-index: 9995; display: flex; flex-direction: column; background: var(--fgs-navy); color: #fff;
+  position: fixed; inset: 0; z-index: 9995; display: flex; flex-direction: column; background: var(--fgs-navy); color: var(--fgs-white);
   overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--fgs-pad) 32px; opacity: 0; transition: opacity 400ms var(--fgs-ease);
 }
 .fgs-mobile[hidden] { display: none; }
 .fgs-mobile.is-in { opacity: 1; }
 .fgs-mobile-top { position: sticky; top: 0; z-index: 2; flex: none; height: var(--fgs-header-h); display: flex; align-items: center; justify-content: space-between; background: var(--fgs-navy); }
-.fgs-mobile-top .fgs-brand { color: #fff; }
-.fgs-mobile-close { position: relative; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: #fff; cursor: pointer; }
+.fgs-mobile-top .fgs-brand { color: var(--fgs-white); }
+.fgs-mobile-close { position: relative; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--fgs-white); cursor: pointer; }
 .fgs-mobile-close span { position: absolute; left: 10px; right: 10px; top: 21px; height: 1.5px; background: currentColor; transform: rotate(45deg); }
 .fgs-mobile-close span + span { transform: rotate(-45deg); }
 .fgs-mobile nav { margin-top: 12px; }
 .fgs-mobile nav > details { opacity: 0; transform: translateY(10px); transition: opacity 400ms var(--fgs-ease), transform 400ms var(--fgs-ease); transition-delay: calc(var(--i, 0) * 40ms + 60ms); }
 .fgs-mobile.is-in nav > details { opacity: 1; transform: none; }
-.fgs-mobile summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; font: 400 30px/1.2 var(--fgs-serif); color: #fff; cursor: pointer; }
+.fgs-mobile summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; font: 400 30px/1.2 var(--fgs-serif); color: var(--fgs-white); cursor: pointer; }
 .fgs-mobile summary::-webkit-details-marker { display: none; }
 .fgs-mobile summary::after { content: "+"; flex: none; width: 24px; text-align: center; font: 300 30px/1 var(--fgs-sans); color: var(--fgs-gold); }
 .fgs-mobile details[open] summary::after { content: "\2212"; }
 .fgs-mobile ul { list-style: none; padding: 4px 0 14px; }
-.fgs-mobile li a { display: block; padding: 8px 0; font-size: 17px; line-height: 1.4; color: rgba(255, 255, 255, .8); text-decoration: none; }
+.fgs-mobile li a { display: block; padding: 8px 0; font-size: 17px; line-height: 1.4; color: rgba(var(--fgs-white-rgb), .8); text-decoration: none; }
 .fgs-mobile li a:hover, .fgs-mobile li a[aria-current="page"] { color: var(--fgs-gold); }
 .fgs-mobile ul.fgs-mobile-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-bottom: 8px; }
-.fgs-mobile .fgs-mobile-tiles a.fgs-panel-tile { padding: 0; font-size: inherit; color: #fff; }
+.fgs-mobile .fgs-mobile-tiles a.fgs-panel-tile { padding: 0; font-size: inherit; color: var(--fgs-white); }
 .fgs-mobile .fgs-panel-tile-text { left: 12px; right: 12px; bottom: 10px; gap: 2px; }
 .fgs-mobile .fgs-panel-tile-name { font-size: 22px; }
 .fgs-mobile .fgs-panel-tile-count { font-size: 14px; }
-.fgs-mobile a.fgs-mobile-all { font-weight: 500; color: #fff; }
+.fgs-mobile a.fgs-mobile-all { font-weight: 500; color: var(--fgs-white); }
 .fgs-mobile-contact { margin-top: auto; padding-top: 40px; display: grid; gap: 12px; }
 .fgs-mobile-contact .fgs-btn { width: 100%; }
-.fgs-mobile-address { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .7); }
+.fgs-mobile-address { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: rgba(var(--fgs-white-rgb), .7); }
 .fgs-mobile :focus-visible { outline: 2px solid var(--fgs-gold); outline-offset: 3px; }
 html.fgs-menu-open, body.fgs-menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .fgs-mobile, .fgs-mobile nav > details { transition: none; } }
@@ -292,7 +356,7 @@ html.fgs-menu-open, body.fgs-menu-open { overflow: hidden; }
 
 /* ---------- S1 Titelbild ---------- */
 /* Höhe 92 % (mobil 70 %); reicht sie für den Text nicht, wächst das Bild mit, statt den Titel oben abzuschneiden */
-.fgs-hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(600px, 92vh, 1080px); min-height: clamp(600px, 92svh, 1080px); color: #fff; overflow: hidden; background: var(--fgs-navy); }
+.fgs-hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(600px, 92vh, 1080px); min-height: clamp(600px, 92svh, 1080px); color: var(--fgs-white); overflow: hidden; background: var(--fgs-navy); }
 @media (max-width: 767px) { .fgs-hero { min-height: max(520px, 70vh); min-height: max(520px, 70svh); } }
 .fgs-hero-media { position: absolute; inset: 0; }
 .fgs-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fgs-hero-pos, 50% 50%); transform-origin: 50% 50%; }
@@ -303,24 +367,24 @@ html.fgs-js .fgs-hero-media img { animation: fgs-zoom 800ms var(--fgs-ease) both
 .fgs-hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(to bottom, rgba(8, 8, 47, .4) 0, rgba(8, 8, 47, 0) 160px),
-    linear-gradient(90deg, rgba(8, 8, 47, .75) 0%, rgba(8, 8, 47, 0) 60%);
+    linear-gradient(to bottom, rgba(var(--fgs-veil-rgb), .4) 0, rgba(var(--fgs-veil-rgb), 0) 160px),
+    linear-gradient(90deg, rgba(var(--fgs-veil-rgb), .75) 0%, rgba(var(--fgs-veil-rgb), 0) 60%);
 }
 /* Mobil derselbe Verlauf von unten nach oben, hinter dem Text */
-@media (max-width: 767px) { .fgs-hero::after { background: linear-gradient(to bottom, rgba(8, 8, 47, .4) 0, rgba(8, 8, 47, 0) 160px), linear-gradient(to top, rgba(8, 8, 47, .75) 0%, rgba(8, 8, 47, 0) 60%); } }
+@media (max-width: 767px) { .fgs-hero::after { background: linear-gradient(to bottom, rgba(var(--fgs-veil-rgb), .4) 0, rgba(var(--fgs-veil-rgb), 0) 160px), linear-gradient(to top, rgba(var(--fgs-veil-rgb), .75) 0%, rgba(var(--fgs-veil-rgb), 0) 60%); } }
 .fgs-hero-content { position: relative; z-index: 1; padding-top: calc(var(--fgs-header-h) + 40px); padding-bottom: clamp(48px, 9vh, 104px); }
 .fgs-hero-text { max-width: 1000px; }
 /* Design-Pass 2, Entscheidungen 29.10.2026, Blatt 6: Kicker auf jedem Titel mit Foto weiß 85 %; Gold bleibt auf hellem Grund */
-.fgs-hero .fgs-label { color: rgba(255, 255, 255, .85); }
-.fgs-hero h1 { margin-top: 18px; color: #fff; }
+.fgs-hero .fgs-label { color: rgba(var(--fgs-white-rgb), .85); }
+.fgs-hero h1 { margin-top: 18px; color: var(--fgs-white); }
 /* Update 7 §3.2: Hero-H1 ohne Silbentrennung, mobil höchstens 34 px; zweiter Teil der H1 als eigene Zeile in Lead-Größe */
 .fgs .fgs-hero h1 { -webkit-hyphens: none; hyphens: none; overflow-wrap: normal; }
 @media (max-width: 767px) { .fgs .fgs-hero h1 { font-size: min(34px, calc((100vw - 2 * var(--fgs-pad)) / (var(--fgs-h1-wort, 18) * .53))); } }
-.fgs-h1-sub { display: block; margin-top: 16px; font-family: var(--fgs-serif); font-size: var(--fgs-lead); line-height: 1.4; color: #fff; }
-.fgs-hero-sentence { margin-top: 24px; font-size: var(--fgs-lead); line-height: 1.55; color: rgba(255, 255, 255, .92); max-width: 52ch !important; }
+.fgs-h1-sub { display: block; margin-top: 16px; font-family: var(--fgs-serif); font-size: var(--fgs-lead); line-height: 1.4; color: var(--fgs-white); }
+.fgs-hero-sentence { margin-top: 24px; font-size: var(--fgs-lead); line-height: 1.55; color: rgba(var(--fgs-white-rgb), .92); max-width: 52ch !important; }
 .fgs-hero .fgs-btns { margin-top: 36px; }
-.fgs-trust { margin-top: 28px !important; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .82); letter-spacing: .01em; }
-.fgs-trust a { color: inherit !important; text-decoration-color: rgba(255, 255, 255, .4) !important; }
+.fgs-trust { margin-top: 28px !important; font-size: 13px; line-height: 1.5; color: rgba(var(--fgs-white-rgb), .82); letter-spacing: .01em; }
+.fgs-trust a { color: inherit !important; text-decoration-color: rgba(var(--fgs-white-rgb), .4) !important; }
 @media (max-width: 767px) { .fgs-hero .fgs-btns { margin-top: 28px; } .fgs-hero .fgs-btn { width: 100%; } }
 
 /* Kopf ohne Titelbild (Rechtstexte, Lexikon): ruhige Titelzeile */
@@ -332,7 +396,7 @@ html.fgs-js .fgs-hero-media img { animation: fgs-zoom 800ms var(--fgs-ease) both
    Silbentrennung nur als Rückfall für Breiten, in denen ein Wort nicht in eine Zeile passt. */
 .fgs-pagehead--lex h1 { font-size: min(var(--fgs-h1), 52px); max-width: 20ch; -webkit-hyphens: none; hyphens: none; hyphenate-limit-chars: 12 9 5; overflow-wrap: break-word; }
 .fgs-crumbs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 13px; color: var(--fgs-ink-2); }
-.fgs-crumbs li + li::before { content: "/"; margin-right: 10px; color: rgba(8, 8, 47, .3); }
+.fgs-crumbs li + li::before { content: "/"; margin-right: 10px; color: rgba(var(--fgs-ink-rgb), .3); }
 .fgs-crumbs a { color: inherit !important; text-decoration: none !important; }
 .fgs-crumbs a:hover { color: var(--fgs-ink) !important; }
 
@@ -571,24 +635,24 @@ html:not(.fgs-js) .fgs-faq-more { display: none; }
    Design-Pass 3 §3.11 und Nachtrag Punkt 2: navy Band, darin ein Rahmen (mobil randlos, Tablet 40 px, Desktop 64 px Abstand,
    mindestens 86 vh hoch) mit Foto unter navy 50 % und langsamem Zoom (1 → 1,08 in 16 s, hin und zurück; nur solange der
    Rahmen im Bild ist, fg-system.js). Inhalt mittig: H2, Text, goldener Button, darunter rundes Porträt, Name, Telefon. */
-.fgs-closing { background: var(--fgs-navy); color: #fff; }
+.fgs-closing { background: var(--fgs-navy); color: var(--fgs-white); }
 @media (min-width: 768px) { .fgs-closing { padding: var(--fgs-pad); } }
 .fgs-closing-frame { position: relative; isolation: isolate; overflow: hidden; min-height: 86vh; display: grid; place-items: center; text-align: center; }
 .fgs-closing-media { position: absolute; inset: 0; z-index: -1; background: var(--fgs-navy); }
 /* navy 50 % laut Brief; dazu eine weiche Abdunklung hinter der Textmitte, damit auch der kleine Text über der hellen Fassade lesbar bleibt (Kontrast gemessen, PLAN.md §3.11) */
-.fgs-closing-media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 58% at 50% 50%, rgba(8, 8, 47, .5), rgba(8, 8, 47, 0) 100%), rgba(8, 8, 47, .5); }
+.fgs-closing-media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 58% at 50% 50%, rgba(var(--fgs-veil-rgb), .5), rgba(var(--fgs-veil-rgb), 0) 100%), rgba(var(--fgs-veil-rgb), .5); }
 .fgs-closing-media img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
 /* Update 23 A3: Zoom nur bei prefers-reduced-motion: no-preference (fg-system.js setzt is-zooming ebenfalls nur dann) */
 @media (prefers-reduced-motion: no-preference) { .fgs-closing-frame.is-zooming .fgs-closing-media img { animation: fgs-closing-zoom 16s ease-in-out infinite alternate; } }
 @keyframes fgs-closing-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
 .fgs-closing-inner { width: 100%; max-width: 860px; padding: 88px var(--fgs-pad); }
-.fgs-closing-sentence { margin-inline: auto !important; font-family: var(--fgs-serif); font-size: var(--fgs-h2); line-height: 1.18; color: #fff; max-width: 20ch !important; text-wrap: balance; }
+.fgs-closing-sentence { margin-inline: auto !important; font-family: var(--fgs-serif); font-size: var(--fgs-h2); line-height: 1.18; color: var(--fgs-white); max-width: 20ch !important; text-wrap: balance; }
 .fgs-closing .fgs-btns { margin-top: 40px; justify-content: center; }
 .fgs-closing-person { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.fgs-closing-face { position: relative; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--fgs-navy); box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); }
+.fgs-closing-face { position: relative; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--fgs-navy); box-shadow: 0 0 0 1px rgba(var(--fgs-white-rgb), .3); }
 .fgs-closing-face img { position: absolute; left: 50%; top: -7px; width: 92px; max-width: none; height: auto; transform: translateX(-50%); }
-.fgs-closing-who { margin: 4px 0 0 !important; font-size: 13px; color: rgba(255, 255, 255, .86); }
-.fgs-closing-phone { color: #fff !important; font: 400 18px/1.4 var(--fgs-sans); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .35); padding-bottom: 2px; }
+.fgs-closing-who { margin: 4px 0 0 !important; font-size: 13px; color: rgba(var(--fgs-white-rgb), .86); }
+.fgs-closing-phone { color: var(--fgs-white) !important; font: 400 18px/1.4 var(--fgs-sans); text-decoration: none; border-bottom: 1px solid rgba(var(--fgs-white-rgb), .35); padding-bottom: 2px; }
 .fgs-closing-phone:hover { border-color: var(--fgs-gold); }
 /* Teil B (31.10.2026): zwei Ansprechpartner im Abschlussband (Berlin-Übersicht, Gewerbe) und auf der Berlin-Übersicht */
 .fgs-closing-duo { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 40px; }
@@ -612,26 +676,26 @@ html:not(.fgs-js) .fgs-faq-more { display: none; }
 @media (max-width: 599px) { .fgs .fgd-field-row { grid-template-columns: 1fr; } }
 .fgs .fgd-form label { display: grid; gap: 8px; font: 500 15px/1.4 var(--fgs-sans); color: var(--fgs-ink); }
 .fgs .fgd-form input:not([type="checkbox"]):not([type="radio"]), .fgs .fgd-form select, .fgs .fgd-form textarea {
-  width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid rgba(8, 8, 47, .35); border-radius: 0;
+  width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid rgba(var(--fgs-ink-rgb), .35); border-radius: 0;
   background: transparent; color: var(--fgs-ink); font: 400 18px/1.45 var(--fgs-sans); appearance: none; -webkit-appearance: none;
   transition: border-color 400ms var(--fgs-ease);
 }
 .fgs .fgd-form select { background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 6px center / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) right 0 center / 6px 6px no-repeat; padding-right: 24px; }
 .fgs .fgd-form textarea { min-height: 96px; resize: vertical; }
-.fgs .fgd-form input::placeholder, .fgs .fgd-form textarea::placeholder { color: rgba(74, 74, 99, .7); }
+.fgs .fgd-form input::placeholder, .fgs .fgd-form textarea::placeholder { color: var(--fgs-placeholder); }
 .fgs .fgd-form input:focus, .fgs .fgd-form select:focus, .fgs .fgd-form textarea:focus { outline: none; border-bottom-color: var(--fgs-ink); box-shadow: 0 1px 0 0 var(--fgs-ink); }
-.fgs .fgd-form [aria-invalid="true"], .fgs .fgd-form .is-invalid { border-bottom-color: #A3262A !important; }
+.fgs .fgd-form [aria-invalid="true"], .fgs .fgd-form .is-invalid { border-bottom-color: var(--fgs-error) !important; }
 .fgs .fgd-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
 .fgs .fgd-consent { display: flex !important; grid-template-columns: none; gap: 14px !important; align-items: flex-start; font: 400 14px/1.55 var(--fgs-sans) !important; color: var(--fgs-ink-2) !important; }
 .fgs .fgd-consent input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--fgs-ink); }
 .fgs .fgd-form .fgd-btn, .fgs .fgd-form button[type="submit"] {
   justify-self: start; display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 28px; border: 0; border-radius: var(--fgs-r);
-  background: var(--fgs-gold); color: var(--fgs-navy) !important; font: 500 16px/1.2 var(--fgs-sans); cursor: pointer;
+  background: var(--fgs-gold); color: var(--fgs-on-gold) !important; font: 500 16px/1.2 var(--fgs-sans); cursor: pointer;
 }
-.fgs .fgd-form .fgd-btn:hover, .fgs .fgd-form button[type="submit"]:hover { background: #DCC37D; }
+.fgs .fgd-form .fgd-btn:hover, .fgs .fgd-form button[type="submit"]:hover { background: var(--fgs-gold-hover); }
 .fgs .fgd-form .fgd-btn svg { width: 20px; height: 20px; }
 .fgs .fgd-status { font-size: 15px; line-height: 1.5; padding: 14px 0; border-top: 1px solid var(--fgs-line); border-bottom: 1px solid var(--fgs-line); }
-.fgs .fgd-status.is-error, .fgs .fgd-status[data-state="error"] { color: #A3262A; }
+.fgs .fgd-status.is-error, .fgs .fgd-status[data-state="error"] { color: var(--fgs-error); }
 .fgs .fgd-form-done { padding: 32px 0; border-top: 1px solid var(--fgs-ink); }
 .fgs .fgd-form-done h3 { font-size: var(--fgs-h3); }
 .fgs .fgd-form-done p { margin-top: 12px; }
@@ -640,26 +704,26 @@ html:not(.fgs-js) .fgs-faq-more { display: none; }
 /* Update 14 §2: Platzhalter des Rechners der Finanzierungsplattform (fgd-widget.njk, Finanzierung). Die Regeln standen nur in
    fg-design.css, das keine Seite lädt; „Rechner laden“ erschien als grauer Standardknopf. Übernommen mit den Werten dieser Datei.
    Der Knopf sieht aus wie die Hauptknöpfe (.fgs-btn--primary): Gold mit Navy-Schrift (Update 15, statt Navy aus Update 14). */
-.fgs .fgd-widget { max-width: 960px; background: #fff; border: 1px solid var(--fgs-line); border-top: 2px solid var(--fgs-gold); }
+.fgs .fgd-widget { max-width: 960px; background: var(--fgs-surface); border: 1px solid var(--fgs-line); border-top: 2px solid var(--fgs-gold); }
 .fgs .fgd-widget-ph { display: grid; justify-items: start; gap: 14px; padding: clamp(24px, 3.4vw, 44px); min-height: 220px; align-content: center; }
 .fgs .fgd-widget-ph[hidden], .fgs .fgd-widget-frame[hidden] { display: none; }
 .fgs .fgd-widget-ph p { margin: 0; max-width: 640px; color: var(--fgs-ink-2); font-size: 16px; }
 .fgs .fgd-widget-ph .fgd-widget-ph-k { font-family: var(--fgs-serif); font-size: clamp(22px, 2vw, 28px); line-height: 1.2; color: var(--fgs-ink); }
-.fgs .fgd-widget-ph a { color: var(--fgs-navy); text-decoration: underline; text-decoration-color: var(--fgs-gold); text-underline-offset: 3px; }
+.fgs .fgd-widget-ph a { color: var(--fgs-ink); text-decoration: underline; text-decoration-color: var(--fgs-gold); text-underline-offset: 3px; }
 .fgs .fgd-widget-ph .fgd-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   min-height: 56px; padding: 0 28px; border: 1px solid transparent; border-radius: var(--fgs-r);
-  background: var(--fgs-gold); color: var(--fgs-navy) !important; font: 500 16px/1.2 var(--fgs-sans); letter-spacing: .01em;
+  background: var(--fgs-gold); color: var(--fgs-on-gold) !important; font: 500 16px/1.2 var(--fgs-sans); letter-spacing: .01em;
   cursor: pointer; transition: background-color 400ms var(--fgs-ease);
 }
-.fgs .fgd-widget-ph .fgd-btn:hover { background: #DCC37D; }
+.fgs .fgd-widget-ph .fgd-btn:hover { background: var(--fgs-gold-hover); }
 .fgs .fgd-widget-frame { min-height: 220px; }
 .fgs .fgd-widget-frame iframe { display: block; width: 100%; max-width: 100%; border: 0; }
 /* Update 32 §4.4: „Rechner wird geladen …“ über dem Rahmen; nach etwa 8 s Hinweis mit Direktlink (fgd-widget.njk, fg-design.js) */
 .fgs .fgd-widget-status { padding: 14px clamp(20px, 3vw, 32px); border-bottom: 1px solid var(--fgs-line); background: var(--fgs-bg); }
 .fgs .fgd-widget-status[hidden], .fgs .fgd-widget-status p[hidden] { display: none; }
 .fgs .fgd-widget-status p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--fgs-ink-2); font-size: 16px; line-height: 1.5; }
-.fgs .fgd-widget-status a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fgs-navy); font-weight: 500; text-decoration: underline; text-decoration-color: var(--fgs-gold); text-underline-offset: 3px; }
+.fgs .fgd-widget-status a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fgs-ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--fgs-gold); text-underline-offset: 3px; }
 .fgs .fgd-widget-note { font-size: 14px; }
 .fgs .fgd-widget-spin { flex: none; width: 16px; height: 16px; border: 2px solid var(--fgs-line); border-top-color: var(--fgs-gold); border-radius: 50%; animation: fgd-widget-spin 900ms linear infinite; }
 @keyframes fgd-widget-spin { to { transform: rotate(360deg); } }
@@ -671,13 +735,13 @@ html:not(.fgs-js) .fgs-faq-more { display: none; }
 /* ---------- Fuß (5.7): navy, vier Spalten ---------- */
 .fgs-footer { background: var(--fgs-navy); color: var(--fgs-on-navy); padding-block: 96px 40px; font-size: 15px; line-height: 1.6; }
 .fgs-footer a { color: inherit; text-decoration: none; }
-.fgs-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.fgs-footer a:hover { color: var(--fgs-white); text-decoration: underline; text-underline-offset: 3px; }
 .fgs-footer-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 56px; border-bottom: 1px solid var(--fgs-line-navy); }
-.fgs-footer .fgs-brand { color: #fff; }
-.fgs-footer-claim { font-family: var(--fgs-serif); font-size: 26px; line-height: 1.3; color: #fff; max-width: 30ch; }
+.fgs-footer .fgs-brand { color: var(--fgs-white); }
+.fgs-footer-claim { font-family: var(--fgs-serif); font-size: 26px; line-height: 1.3; color: var(--fgs-white); max-width: 30ch; }
 .fgs-footer-grid { display: grid; grid-template-columns: 3fr 5fr 2.4fr 3fr; gap: 48px var(--fgs-gap); padding-block: 56px; }
 .fgs-footer h2 { font: 500 12px/1.4 var(--fgs-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--fgs-gold); margin-bottom: 20px; }
-.fgs-footer h3 { font: 500 15px/1.4 var(--fgs-sans); color: #fff; margin: 0 0 8px; }
+.fgs-footer h3 { font: 500 15px/1.4 var(--fgs-sans); color: var(--fgs-white); margin: 0 0 8px; }
 .fgs-footer ul { list-style: none; }
 .fgs-footer li + li { margin-top: 6px; }
 .fgs-footer-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--fgs-gap); }
@@ -701,7 +765,7 @@ html:not(.fgs-js) .fgs-faq-more { display: none; }
 .fgs .fgd-assistant-launcher {
   position: fixed; right: 20px; bottom: 20px; z-index: 850; display: inline-flex; align-items: center; gap: 10px;
   height: 48px; padding: 0 18px 0 14px; border: 1px solid var(--fgs-line-navy); border-radius: var(--fgs-r);
-  background: var(--fgs-navy); color: #fff; font: 500 14px/1 var(--fgs-sans); cursor: pointer;
+  background: var(--fgs-navy); color: var(--fgs-white); font: 500 14px/1 var(--fgs-sans); cursor: pointer;
 }
 .fgs .fgd-assistant-launcher .fgd-icon { color: var(--fgs-gold); }
 .fgs .fgd-assistant-launcher.is-loading { opacity: .7; cursor: progress; }
@@ -726,7 +790,7 @@ html:not(.fgs-js) .fgs-faq-more { display: none; }
   .fgs .fgd-assistant-launcher { right: 24px; bottom: 24px; width: 48px; height: 48px; padding: 0; border-radius: 50%; justify-content: center; transition: opacity 200ms var(--fgs-ease), visibility 0s linear 0s; }
   .fgs .fgd-assistant-launcher span {
     position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); white-space: nowrap;
-    padding: 8px 12px; border-radius: var(--fgs-r); background: var(--fgs-navy); color: #fff; font: 500 14px/1 var(--fgs-sans);
+    padding: 8px 12px; border-radius: var(--fgs-r); background: var(--fgs-navy); color: var(--fgs-white); font: 500 14px/1 var(--fgs-sans);
     opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 150ms var(--fgs-ease), visibility 0s linear 150ms;
   }
   .fgs .fgd-assistant-launcher:hover span, .fgs .fgd-assistant-launcher:focus-visible span { opacity: 1; visibility: visible; transition: opacity 150ms var(--fgs-ease), visibility 0s linear 0s; }
@@ -754,7 +818,7 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
 }
 .fgs sup.fgd-fn { font-size: .72em; line-height: 0; vertical-align: super; margin-left: 1px; }
 .fgs sup.fgd-fn a { text-decoration: none !important; color: var(--fgs-gold-text) !important; padding: 0 1px; }
-.fgs-closing-who a { color: #fff !important; }
+.fgs-closing-who a { color: var(--fgs-white) !important; }
 .fgs-toc .fgs-small { margin: 0; }
 .fgs-split-text h3 { margin-top: 40px; }
 .fgs-split-text h3 + p { margin-top: 12px; }
@@ -780,10 +844,10 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
 .fgs-split-text .fgs-lead + h3 { margin-top: 40px; }
 /* S8 mit Anliegen als Glas-Pillen (Design-Pass 3 §3.11): zwei Reihen, je ein Link */
 .fgs-closing-body { margin-top: 20px; }
-.fgs-closing-body > p { color: rgba(255, 255, 255, .86); max-width: 54ch; margin-inline: auto !important; }
+.fgs-closing-body > p { color: rgba(var(--fgs-white-rgb), .86); max-width: 54ch; margin-inline: auto !important; }
 .fgs-closing-links { list-style: none; margin: 32px auto 0 !important; max-width: 600px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0; }
-.fgs-closing-links a { display: inline-block; padding: 12px 20px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; background: rgba(255, 255, 255, .06); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff !important; font: 400 14px/1.3 var(--fgs-sans); text-decoration: none !important; transition: background-color 400ms var(--fgs-ease); }
-.fgs-closing-links a:hover, .fgs-closing-links a:focus-visible { background: rgba(255, 255, 255, .18); }
+.fgs-closing-links a { display: inline-block; padding: 12px 20px; border: 1px solid rgba(var(--fgs-white-rgb), .3); border-radius: 999px; background: rgba(var(--fgs-white-rgb), .06); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--fgs-white) !important; font: 400 14px/1.3 var(--fgs-sans); text-decoration: none !important; transition: background-color 400ms var(--fgs-ease); }
+.fgs-closing-links a:hover, .fgs-closing-links a:focus-visible { background: rgba(var(--fgs-white-rgb), .18); }
 
 /* ---------- CP2: Leistungsseiten (5.2, fgs-service.njk) ---------- */
 /* „Das Wichtigste in Kürze“ (5.2: in S2-Größe): Brotkrumen, darunter H2 und Antwort als Einleitung über 8 Spalten.
@@ -975,12 +1039,12 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
 .fgs .fgd-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--fgs-line); border-left: 1px solid var(--fgs-line); }
 .fgs .fgd-form .fgd-choice { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 14px; border-right: 1px solid var(--fgs-line); border-bottom: 1px solid var(--fgs-line); font: 400 16px/1.35 var(--fgs-sans); cursor: pointer; overflow-wrap: anywhere; -webkit-hyphens: manual; hyphens: manual; transition: background-color 400ms var(--fgs-ease); } /* Timon 31.10.2026 „formatierung?“: mit hyphens: none galten die &shy; im Markup nicht, „Eigentumswohnung“ ragte bei 390–430 px in die Nachbarzelle */
 .fgs .fgd-form .fgd-choice input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--fgs-ink); }
-.fgs .fgd-form .fgd-choice:hover { background: rgba(8, 8, 47, .03); }
-.fgs .fgd-form .fgd-choice:has(input:checked) { background: rgba(209, 180, 100, .16); }
+.fgs .fgd-form .fgd-choice:hover { background: rgba(var(--fgs-ink-rgb), .03); }
+.fgs .fgd-form .fgd-choice:has(input:checked) { background: rgba(var(--fgs-gold-rgb), .16); }
 .fgs .fgd-form .fgd-choice:has(input:focus-visible) { outline: 2px solid var(--fgs-ink); outline-offset: -2px; }
 .fgs .fgd-wizard-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 8px; }
-.fgs .fgd-form .fgd-wizard-nav .fgd-btn-line { background: transparent; box-shadow: inset 0 0 0 1px var(--fgs-navy); }
-.fgs .fgd-form .fgd-wizard-nav .fgd-btn-line:hover { background: var(--fgs-navy); color: #fff !important; }
+.fgs .fgd-form .fgd-wizard-nav .fgd-btn-line { background: transparent; box-shadow: inset 0 0 0 1px var(--fgs-ink); }
+.fgs .fgd-form .fgd-wizard-nav .fgd-btn-line:hover { background: var(--fgs-ink); color: var(--fgs-on-ink) !important; }
 .fgs-wizard-note { margin-top: 32px; max-width: 68ch; }
 @media (max-width: 899px) { .fgs .fgd-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fgs-steps--row { grid-template-columns: 1fr; row-gap: 32px; } .fgs-wizard { margin-top: 72px; } }
 /* Vermieten: vier Schritte eines echten Ablaufs in einer Reihe, darunter die Anmerkung */
@@ -1166,7 +1230,7 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
 .fgs-lex-search { grid-column: 9 / span 4; display: grid; gap: 8px; }
 @media (max-width: 899px) { .fgs-lex-tools h2, .fgs-lex-search { grid-column: 1 / -1; } }
 .fgs-lex-search label { font: 500 15px/1.4 var(--fgs-sans); }
-.fgs-lex-search input { width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid rgba(8, 8, 47, .35); border-radius: 0; background: transparent; color: var(--fgs-ink); font: 400 18px/1.45 var(--fgs-sans); -webkit-appearance: none; appearance: none; }
+.fgs-lex-search input { width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid rgba(var(--fgs-ink-rgb), .35); border-radius: 0; background: transparent; color: var(--fgs-ink); font: 400 18px/1.45 var(--fgs-sans); -webkit-appearance: none; appearance: none; }
 .fgs-lex-search input:focus { outline: none; border-bottom-color: var(--fgs-ink); box-shadow: 0 1px 0 0 var(--fgs-ink); }
 .fgs-lex-search b { font-weight: 500; color: var(--fgs-ink); }
 .fgs-lex-az { position: sticky; top: var(--fgs-header-h); z-index: 2; margin-top: 56px; background: var(--fgs-bg); border-top: 1px solid var(--fgs-ink); border-bottom: 1px solid var(--fgs-line); }
@@ -1267,7 +1331,7 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
 @media (max-width: 1099px) { .fgs-invest-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 599px) { .fgs-invest-fields { grid-template-columns: minmax(0, 1fr); } }
 .fgs-invest-fields label { display: grid; gap: 8px; align-content: end; font: 500 15px/1.4 var(--fgs-sans); color: var(--fgs-ink); }
-.fgs-invest-fields input[type="number"] { width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid rgba(8, 8, 47, .35); border-radius: 0; background: transparent; color: var(--fgs-ink); font: 400 18px/1.45 var(--fgs-sans); }
+.fgs-invest-fields input[type="number"] { width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid rgba(var(--fgs-ink-rgb), .35); border-radius: 0; background: transparent; color: var(--fgs-ink); font: 400 18px/1.45 var(--fgs-sans); }
 .fgs-invest-fields input[type="number"]:focus { outline: none; border-bottom-color: var(--fgs-ink); box-shadow: 0 1px 0 0 var(--fgs-ink); }
 .fgs-invest-range { grid-column: 1 / -1; display: block !important; }
 .fgs-invest-range b { font-weight: 500; }
@@ -1352,9 +1416,9 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
 /* S8 mit den zwei Zusagen aus dem bisherigen Bewertungsband, ohne Symbole */
 .fgs-closing-points { list-style: none; margin: 32px auto 0 !important; max-width: 720px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--fgs-gap); }
 .fgs-closing-points li { border-top: 1px solid var(--fgs-line-navy); padding-top: 20px; }
-.fgs-closing-points h3 { font-family: var(--fgs-sans); font-size: 17px; line-height: 1.4; color: #fff; letter-spacing: 0; }
+.fgs-closing-points h3 { font-family: var(--fgs-sans); font-size: 17px; line-height: 1.4; color: var(--fgs-white); letter-spacing: 0; }
 .fgs-closing-points p { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--fgs-on-navy); }
-.fgs-closing-points a { color: #fff !important; }
+.fgs-closing-points a { color: var(--fgs-white) !important; }
 @media (max-width: 599px) { .fgs-closing-points { grid-template-columns: 1fr; } }
 
 /* ---------- CP3: Übersicht /standorte/ (5.3, standorte.njk) ---------- */
@@ -1413,7 +1477,7 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
 .fgs-pick-facts { display: flex !important; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 15px; color: var(--fgs-ink-2); }
 .fgs-pick-facts:empty { display: none !important; }
 .fgs-pick-state { display: flex !important; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; font-size: 15px; font-weight: 500; }
-.fgs-pick-state input { width: 20px; height: 20px; margin: 0; accent-color: var(--fgs-navy); cursor: pointer; }
+.fgs-pick-state input { width: 20px; height: 20px; margin: 0; accent-color: var(--fgs-ink); cursor: pointer; }
 .fgs-pick-state input:focus-visible { outline: 2px solid var(--fgs-ink); outline-offset: 3px; }
 .fgs-pick-state .is-on, .fgs-pick:has(input:checked) .fgs-pick-state .is-off { display: none; }
 .fgs-pick:has(input:checked) .fgs-pick-state .is-on { display: inline; }
@@ -1499,18 +1563,18 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
    Der Kicker steht auf diesen Fotos weiß statt gold (Gold käme hier nur auf 2,7:1). */
 .fgs-hero--full::after {
   background:
-    linear-gradient(to bottom, rgba(8, 8, 47, .4) 0, rgba(8, 8, 47, 0) 160px),
-    linear-gradient(90deg, rgba(8, 8, 47, .75) 0%, rgba(8, 8, 47, 0) 60%),
-    linear-gradient(to top, rgba(8, 8, 47, .7) 0%, rgba(8, 8, 47, 0) 50%);
+    linear-gradient(to bottom, rgba(var(--fgs-veil-rgb), .4) 0, rgba(var(--fgs-veil-rgb), 0) 160px),
+    linear-gradient(90deg, rgba(var(--fgs-veil-rgb), .75) 0%, rgba(var(--fgs-veil-rgb), 0) 60%),
+    linear-gradient(to top, rgba(var(--fgs-veil-rgb), .7) 0%, rgba(var(--fgs-veil-rgb), 0) 50%);
 }
-@media (max-width: 767px) { .fgs-hero--full::after { background: linear-gradient(to bottom, rgba(8, 8, 47, .4) 0, rgba(8, 8, 47, 0) 160px), linear-gradient(to top, rgba(8, 8, 47, .75) 0%, rgba(8, 8, 47, 0) 60%); } }
+@media (max-width: 767px) { .fgs-hero--full::after { background: linear-gradient(to bottom, rgba(var(--fgs-veil-rgb), .4) 0, rgba(var(--fgs-veil-rgb), 0) 160px), linear-gradient(to top, rgba(var(--fgs-veil-rgb), .75) 0%, rgba(var(--fgs-veil-rgb), 0) 60%); } }
 .fgs-hero--full .fgs-hero-text, .fgs-band-text { position: relative; }
 .fgs-hero--full .fgs-hero-text::before, .fgs-band-text::before {
   content: ""; position: absolute; inset: -90px -140px -70px -200px; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(8, 8, 47, .5) 40%, rgba(8, 8, 47, 0));
+  background: radial-gradient(closest-side, rgba(var(--fgs-veil-rgb), .5) 40%, rgba(var(--fgs-veil-rgb), 0));
 }
-.fgs-hero--full .fgs-label { color: rgba(255, 255, 255, .85); }
-@media (max-width: 767px) { .fgs-hero--full .fgs-hero-text::before { inset: -140px calc(-1 * var(--fgs-pad)) -40px; background: linear-gradient(to bottom, rgba(8, 8, 47, 0), rgba(8, 8, 47, .45) 140px, rgba(8, 8, 47, .45)); } }
+.fgs-hero--full .fgs-label { color: rgba(var(--fgs-white-rgb), .85); }
+@media (max-width: 767px) { .fgs-hero--full .fgs-hero-text::before { inset: -140px calc(-1 * var(--fgs-pad)) -40px; background: linear-gradient(to bottom, rgba(var(--fgs-veil-rgb), 0), rgba(var(--fgs-veil-rgb), .45) 140px, rgba(var(--fgs-veil-rgb), .45)); } }
 
 /* §3.2 Aussage zentriert (Marcellus 36 px, höchstens 900 px breit), darunter vier Grundsätze in einer Reihe */
 .fgs-statement-centre { margin-inline: auto; max-width: 900px; text-align: center; font-family: var(--fgs-serif); font-size: var(--fgs-statement); line-height: 1.38; color: var(--fgs-ink); text-wrap: balance; }
@@ -1523,15 +1587,15 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
 
 /* §3.3 Ansprechpartner: zwei Porträts 4:5, je halbe Containerbreite, Name und Rolle unten auf dem Foto */
 .fgs-team-duo { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fgs-gap); }
-.fgs-person { display: block; color: #fff; text-decoration: none; }
+.fgs-person { display: block; color: var(--fgs-white); text-decoration: none; }
 .fgs-person .fgs-media { aspect-ratio: 4 / 5; }
 .fgs-person .fgs-media::after, .fgs-card--onphoto .fgs-media::after, .fgs-tri .fgs-media::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, rgba(8, 8, 47, .7) 0%, rgba(8, 8, 47, 0) 50%);
+  background: linear-gradient(to top, rgba(var(--fgs-veil-rgb), .7) 0%, rgba(var(--fgs-veil-rgb), 0) 50%);
 }
 .fgs-person-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 32px 32px; }
-.fgs-person-name { font-family: var(--fgs-serif); font-size: clamp(26px, calc(26px + 6 * (100vw - 390px) / 1050), 32px); line-height: 1.15; color: #fff; }
-.fgs-person-text p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, .9); max-width: 40ch; }
+.fgs-person-name { font-family: var(--fgs-serif); font-size: clamp(26px, calc(26px + 6 * (100vw - 390px) / 1050), 32px); line-height: 1.15; color: var(--fgs-white); }
+.fgs-person-text p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: rgba(var(--fgs-white-rgb), .9); max-width: 40ch; }
 .fgs-person:hover .fgs-person-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .fgs-team-foot { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 40px; }
 .fgs-team-foot p { font-size: var(--fgs-lead); line-height: 1.5; max-width: 52ch; }
@@ -1540,13 +1604,13 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
 /* §3.4 Triptychon: drei Felder Kante an Kante über die ganze Breite, 80 vh, Zoom auf 1,04 beim Darüberfahren */
 .fgs-section--bleed-end { padding-bottom: 0; }
 .fgs-triptych { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 56px; }
-.fgs-tri { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 80vh; min-height: 520px; overflow: hidden; color: #fff; text-decoration: none; background: var(--fgs-navy); }
+.fgs-tri { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 80vh; min-height: 520px; overflow: hidden; color: var(--fgs-white); text-decoration: none; background: var(--fgs-navy); }
 .fgs-tri .fgs-media { position: absolute; inset: 0; border-radius: 0; }
 .fgs .fgs-tri .fgs-media img, html.fgs-js .fgs-tri .fgs-reveal.is-in img { transition: transform 800ms var(--fgs-ease), opacity 800ms var(--fgs-ease); }
 .fgs .fgs-tri:hover .fgs-media img, html.fgs-js .fgs-tri:hover .fgs-reveal.is-in img { transform: scale(1.04); }
 .fgs-tri-text { position: relative; z-index: 2; padding: 0 clamp(24px, 3vw, 48px) 48px; }
-.fgs-tri-title { font-family: var(--fgs-serif); font-size: clamp(28px, calc(28px + 8 * (100vw - 390px) / 1050), 36px); line-height: 1.15; color: #fff; }
-.fgs-tri-text p { margin-top: 14px; font-size: 16px; line-height: 1.55; color: rgba(255, 255, 255, .9); max-width: 40ch; }
+.fgs-tri-title { font-family: var(--fgs-serif); font-size: clamp(28px, calc(28px + 8 * (100vw - 390px) / 1050), 36px); line-height: 1.15; color: var(--fgs-white); }
+.fgs-tri-text p { margin-top: 14px; font-size: 16px; line-height: 1.55; color: rgba(var(--fgs-white-rgb), .9); max-width: 40ch; }
 .fgs-tri:hover .fgs-tri-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 /* unter 1024 px passt „Immobilienfinanzierung“ nicht in ein Drittel: Fotos untereinander */
 @media (max-width: 1023px) {
@@ -1561,20 +1625,20 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
 /* Name unten im Fluss auf dem Verlauf */
 .fgs-card--onphoto .fgs-media { aspect-ratio: 3 / 4; display: flex; flex-direction: column; justify-content: flex-end; }
 .fgs-card--onphoto .fgs-media img { position: absolute; inset: 0; }
-.fgs-card-name { position: relative; z-index: 2; margin: 0; padding: 0 24px 12px; font-family: var(--fgs-serif); font-size: clamp(26px, calc(26px + 6 * (100vw - 390px) / 1050), 32px); line-height: 1.12; color: #fff; overflow-wrap: break-word; -webkit-hyphens: none; hyphens: none; }
+.fgs-card-name { position: relative; z-index: 2; margin: 0; padding: 0 24px 12px; font-family: var(--fgs-serif); font-size: clamp(26px, calc(26px + 6 * (100vw - 390px) / 1050), 32px); line-height: 1.12; color: var(--fgs-white); overflow-wrap: break-word; -webkit-hyphens: none; hyphens: none; }
 .fgs-card--onphoto .fgs-card-meta { margin-top: 14px !important; }
 .fgs .fgs-card--onphoto:hover .fgs-media img, html.fgs-js .fgs-card--onphoto:hover .fgs-reveal.is-in img { transform: scale(1.04); }
 .fgs-card--onphoto:hover .fgs-card-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 
 /* §2 Regel 3, §3.6: Foto über die ganze Breite, Text weiß darauf, Navy 70 % bis 0 % über die untere Hälfte */
-.fgs-band { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(480px, calc(var(--fgs-band-h, 85) * 1vh)); min-height: max(480px, calc(var(--fgs-band-h, 85) * 1svh)); color: #fff; overflow: hidden; background: var(--fgs-navy); }
+.fgs-band { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(480px, calc(var(--fgs-band-h, 85) * 1vh)); min-height: max(480px, calc(var(--fgs-band-h, 85) * 1svh)); color: var(--fgs-white); overflow: hidden; background: var(--fgs-navy); }
 .fgs-band-media { position: absolute; inset: 0; border-radius: 0; }
 .fgs-band-media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fgs-band-pos, 50% 50%); }
-.fgs-band::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(8, 8, 47, .7) 0%, rgba(8, 8, 47, 0) 50%); }
+.fgs-band::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(var(--fgs-veil-rgb), .7) 0%, rgba(var(--fgs-veil-rgb), 0) 50%); }
 .fgs-band-content { position: relative; z-index: 1; padding-bottom: clamp(56px, 8vh, 88px); }
-.fgs-band-text { max-width: 760px; text-shadow: 0 1px 12px rgba(8, 8, 47, .35); }
-.fgs-band-text h2 { color: #fff; }
-.fgs-band-text > p { margin-top: 20px; font-size: var(--fgs-lead); line-height: 1.5; color: rgba(255, 255, 255, .94); }
+.fgs-band-text { max-width: 760px; text-shadow: 0 1px 12px rgba(var(--fgs-shadow-rgb), .35); }
+.fgs-band-text h2 { color: var(--fgs-white); }
+.fgs-band-text > p { margin-top: 20px; font-size: var(--fgs-lead); line-height: 1.5; color: rgba(var(--fgs-white-rgb), .94); }
 .fgs-band-text .fgs-btns { margin-top: 32px; text-shadow: none; }
 @media (max-width: 767px) { .fgs-band .fgs-btn { width: 100%; } }
 
@@ -1655,8 +1719,8 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
 /* §5.1 Titelbild 100 vh: die Ortszeile (Label) lag mit der Abdunklung der Startseite am hellen Bildrand knapp unter 4,5 : 1
    (Handy: Oranienburg und Leipzig-West 4,3; 1440 px: Oder-Spree 4,4). Hinter dem Textblock daher .55 statt .45 (Handy) und
    .6 statt .5 (ab 768 px), nur auf den Gebietsseiten */
-@media (min-width: 768px) { .fgs-area .fgs-hero--full .fgs-hero-text::before { background: radial-gradient(closest-side, rgba(8, 8, 47, .6) 40%, rgba(8, 8, 47, 0)); } }
-@media (max-width: 767px) { .fgs-area .fgs-hero--full .fgs-hero-text::before { background: linear-gradient(to bottom, rgba(8, 8, 47, 0), rgba(8, 8, 47, .55) 140px, rgba(8, 8, 47, .55)); } }
+@media (min-width: 768px) { .fgs-area .fgs-hero--full .fgs-hero-text::before { background: radial-gradient(closest-side, rgba(var(--fgs-veil-rgb), .6) 40%, rgba(var(--fgs-veil-rgb), 0)); } }
+@media (max-width: 767px) { .fgs-area .fgs-hero--full .fgs-hero-text::before { background: linear-gradient(to bottom, rgba(var(--fgs-veil-rgb), 0), rgba(var(--fgs-veil-rgb), .55) 140px, rgba(var(--fgs-veil-rgb), .55)); } }
 
 /* §5.1 H1 in zwei Teilen: im Quelltext „Immobilie verkaufen, kaufen und finanzieren im Landkreis Oberhavel“, sichtbar der Ortsname
    in H1-Größe oben und der Dienst darunter in Lead-Größe */
@@ -1792,7 +1856,7 @@ figure.fgs-band { margin: 0; }
 @media (max-width: 767px) { .fgs-ways { grid-template-columns: 1fr; } }
 /* Handy: Überschrift und zwei Sätze nehmen gut die Hälfte des Fotos ein; die H2 lag am hellen Horizont bei 2,7 : 1. Dahinter daher
    dieselbe Abdunklung wie im Titelbild der Gebietsseiten (.55) */
-@media (max-width: 767px) { .fgs-photo-chapter .fgs-band-text::before { inset: -140px calc(-1 * var(--fgs-pad)) -40px; background: linear-gradient(to bottom, rgba(8, 8, 47, 0), rgba(8, 8, 47, .55) 140px, rgba(8, 8, 47, .55)); } }
+@media (max-width: 767px) { .fgs-photo-chapter .fgs-band-text::before { inset: -140px calc(-1 * var(--fgs-pad)) -40px; background: linear-gradient(to bottom, rgba(var(--fgs-veil-rgb), 0), rgba(var(--fgs-veil-rgb), .55) 140px, rgba(var(--fgs-veil-rgb), .55)); } }
 
 /* §4.5 Ablauf als Reihe ab 1.240 px (darunter reichen sechs Spalten nicht für „Wertermittlung“ in 22 px): Nummer, Titel, erster
    Satz; das Feld unter der Reihe zeigt den Rest des geöffneten Schritts, eine goldene Linie über dem Feld steht unter seiner Spalte.
@@ -1904,8 +1968,8 @@ figure.fgs-band { margin: 0; }
    Gemessen mit scratchpad/dpd/kicker/mess.py: alle 82 Messungen (41 Hero-Seiten, 1440 und 390 px) ab 4,5 : 1.
    Oben 120 statt 90 px wie im Muster: Über uns hat seit Update 8 §1.1 ein längeres Intro, der Kicker stand sonst bei 4,41 : 1 */
 .fgs-hero:not(.fgs-hero--full) .fgs-hero-text { position: relative; }
-.fgs-hero:not(.fgs-hero--full) .fgs-hero-text::before { content: ""; position: absolute; inset: -120px -140px -70px -200px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(8, 8, 47, .7) 45%, rgba(8, 8, 47, 0)); }
-@media (max-width: 767px) { .fgs-hero .fgs-hero-text::before { inset: -140px calc(-1 * var(--fgs-pad)) -40px !important; background: linear-gradient(to bottom, rgba(8, 8, 47, 0), rgba(8, 8, 47, .7) 140px, rgba(8, 8, 47, .7)) !important; } }
+.fgs-hero:not(.fgs-hero--full) .fgs-hero-text::before { content: ""; position: absolute; inset: -120px -140px -70px -200px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(var(--fgs-veil-rgb), .7) 45%, rgba(var(--fgs-veil-rgb), 0)); }
+@media (max-width: 767px) { .fgs-hero .fgs-hero-text::before { inset: -140px calc(-1 * var(--fgs-pad)) -40px !important; background: linear-gradient(to bottom, rgba(var(--fgs-veil-rgb), 0), rgba(var(--fgs-veil-rgb), .7) 140px, rgba(var(--fgs-veil-rgb), .7)) !important; } }
 
 /* Update 9 (29.10.2026): Bildnachweise dieser Seite. Ein geschlossener Aufklapper direkt über der Fußzeile über die Breite des
    Containers, 13 px Inter in der gedämpften Textfarbe, ohne Hintergrund, nur eine Haarlinie oben; er soll nicht wie ein Abschnitt
@@ -1961,7 +2025,7 @@ body.fgs, body.fgs-home, body.fgs-area, body.fgs-service { --fgs-sec: clamp(96px
 
 /* Text unter einer zentrierten H2: Inter 17 px, Zeilenhöhe 1,75, höchstens 620 px, zentriert, Navy 80 % */
 .fgs-head--centre > p:not(.fgs-label), .fgs-rail--centre .fgs-head > p:not(.fgs-label) {
-  font-size: 17px; line-height: 1.75; max-width: 620px; margin-inline: auto; color: rgba(8, 8, 47, .8);
+  font-size: 17px; line-height: 1.75; max-width: 620px; margin-inline: auto; color: rgba(var(--fgs-ink-rgb), .8);
 }
 
 /* §2.3 Buttons. Gemeinsame Grundform: 52 px hoch, 0 34 px Innenabstand, eckig, Inter 13 px 600 in Großbuchstaben mit
@@ -1987,24 +2051,24 @@ body.fgs, body.fgs-home, body.fgs-area, body.fgs-service { --fgs-sec: clamp(96px
 .fgs-btn:hover::after, .fgs .fgd-btn:hover svg, .fgs .fgd-form button[type="submit"]:hover svg { transform: translateX(4px); }
 
 /* Primär: Gold mit Navy-Schrift; beim Darüberfahren wischt Navy von links herein, die Schrift wird gold */
-.fgs-btn--primary, .fgs .fgd-form .fgd-btn, .fgs .fgd-form button[type="submit"], .fgs .fgd-widget-ph .fgd-btn { background: var(--fgs-gold); border: 1px solid var(--fgs-gold); color: var(--fgs-navy) !important; }
+.fgs-btn--primary, .fgs .fgd-form .fgd-btn, .fgs .fgd-form button[type="submit"], .fgs .fgd-widget-ph .fgd-btn { background: var(--fgs-gold); border: 1px solid var(--fgs-gold); color: var(--fgs-on-gold) !important; }
 .fgs-btn--primary:hover, .fgs .fgd-form .fgd-btn:hover, .fgs .fgd-form button[type="submit"]:hover, .fgs .fgd-widget-ph .fgd-btn:hover { background: var(--fgs-gold); color: var(--fgs-gold) !important; }
 .fgs-btn--primary:hover::before, .fgs .fgd-form .fgd-btn:hover::before, .fgs .fgd-form button[type="submit"]:hover::before, .fgs .fgd-widget-ph .fgd-btn:hover::before { transform: scaleX(1); }
 
 /* Sekundär auf Beige: durchsichtig, 1 px Navy-Rahmen, Navy-Schrift; Navy wischt herein, die Schrift wird beige */
-.fgs-btn--secondary, .fgs .fgd-form .fgd-wizard-nav .fgd-btn-line { background: transparent; border: 1px solid var(--fgs-navy); box-shadow: none; color: var(--fgs-navy) !important; }
+.fgs-btn--secondary, .fgs .fgd-form .fgd-wizard-nav .fgd-btn-line { background: transparent; border: 1px solid var(--fgs-ink); box-shadow: none; color: var(--fgs-ink) !important; }
 .fgs-btn--secondary:hover, .fgs .fgd-form .fgd-wizard-nav .fgd-btn-line:hover { background: transparent; color: var(--fgs-bg) !important; }
 .fgs-btn--secondary:hover::before, .fgs .fgd-form .fgd-wizard-nav .fgd-btn-line:hover::before { transform: scaleX(1); }
 
 /* Sekundär auf Fotos und Navy: Glas (Weiß 8 %, Unschärfe 20 px, 1 px Rahmen Weiß 35 %, weiße Schrift); beim Darüberfahren 16 % */
 .fgs-on-dark .fgs-btn--secondary, .fgs-btn--secondary.fgs-btn--light, .fgs-btn--glass,
 body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) .fgs-btn--secondary {
-  background: rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, .35); color: #fff !important;
+  background: rgba(var(--fgs-white-rgb), .08); -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(var(--fgs-white-rgb), .35); color: var(--fgs-white) !important;
 }
 .fgs-on-dark .fgs-btn--secondary:hover, .fgs-btn--secondary.fgs-btn--light:hover, .fgs-btn--glass:hover,
 body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) .fgs-btn--secondary:hover {
-  background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .35); color: #fff !important;
+  background: rgba(var(--fgs-white-rgb), .16); border-color: rgba(var(--fgs-white-rgb), .35); color: var(--fgs-white) !important;
 }
 .fgs-on-dark .fgs-btn--secondary::before, .fgs-btn--secondary.fgs-btn--light::before, .fgs-btn--glass::before,
 body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) .fgs-btn--secondary::before { content: none; }
@@ -2022,9 +2086,9 @@ body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) :focus-visible { o
 /* §2.4 Kopf. Über dem Titelbild ein Glasstreifen (Navy 18 %, Unschärfe 16 px) mit weißem Logo und Menü; nach 80 px Scrollen
    sofort Grundton mit 1 px Haarlinie Navy 8 % und Navy-Schrift (kein Überblenden). Ab 600 px beim Scrollen nach unten
    ausgeblendet, beim Scrollen nach oben wieder da (translateY, 0,45 s). fg-system.js setzt is-scrolled und is-hidden. */
-.fgs-header { border-bottom-color: rgba(8, 8, 47, .08); transition: transform 400ms var(--fgs-ease); }
+.fgs-header { border-bottom-color: rgba(var(--fgs-ink-rgb), .08); transition: transform 400ms var(--fgs-ease); }
 body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) {
-  background: rgba(8, 8, 47, .18); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: transparent; color: #fff;
+  background: rgba(var(--fgs-veil-rgb), .18); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: transparent; color: var(--fgs-white);
 }
 .fgs-header.is-hidden { transform: translateY(-100%); }
 .fgs-nav-trigger, .fgs-header-phone { font: 500 14px/1 var(--fgs-sans); letter-spacing: .02em; }
@@ -2065,26 +2129,26 @@ body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) {
 @media (max-width: 767px) { .fgs-promises { grid-template-columns: minmax(0, 1fr); row-gap: 32px; margin-top: 56px; } .fgs-partners-more { margin-top: 32px; } }
 
 /* Grund der Porträtkarten (§3.3, auch Über uns und Profile nach §4.3): Korn 4 % als zweite Ebene über dem Verlauf, unter dem Porträt */
-:root { --fgs-portrait-ground: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 20%, #23235A 0%, #08082F 70%); }
+:root { --fgs-portrait-ground: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 20%, var(--fgs-navy-2) 0%, var(--fgs-navy) 70%); }
 .fgs-partner {
-  position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; isolation: isolate; color: #fff; text-decoration: none;
+  position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; isolation: isolate; color: var(--fgs-white); text-decoration: none;
   background: var(--fgs-portrait-ground);
 }
 .fgs-partner-media { position: absolute; inset: 0; z-index: 0; }
 /* Unter dem Glasfeld ein Navy-Verlauf über dem unteren Teil des Porträts: Hemd und Anzug sind hell, weiße und goldene Schrift
    auf Glas allein käme dort nicht auf 4,5 : 1 */
-.fgs-partner-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 8, 47, .92) 0%, rgba(8, 8, 47, .75) 38%, rgba(8, 8, 47, 0) 62%); }
+.fgs-partner-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(var(--fgs-veil-rgb), .92) 0%, rgba(var(--fgs-veil-rgb), .75) 38%, rgba(var(--fgs-veil-rgb), 0) 62%); }
 .fgs-partner-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 30%; transition: transform 800ms var(--fgs-ease); }
 .fgs-partner-panel {
   position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 1; display: flex; flex-direction: column; align-items: flex-start;
-  padding: 16px 18px 16px; background: rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, .18); transition: transform 400ms var(--fgs-ease);
+  padding: 16px 18px 16px; background: rgba(var(--fgs-white-rgb), .08); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  border: 1px solid rgba(var(--fgs-white-rgb), .18); transition: transform 400ms var(--fgs-ease);
 }
 .fgs-partner-region { font: 500 12px/1.4 var(--fgs-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--fgs-gold); }
-.fgs .fgs-partner-name { margin-top: 6px; font-family: var(--fgs-serif); font-size: 30px; line-height: 1.1; text-transform: none; letter-spacing: 0; color: #fff; }
-.fgs-partner-role { margin-top: 2px; font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, .75); }
-.fgs-partner-text { margin-top: 8px; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, .9); }
-.fgs-partner-panel .fgs-link { margin-top: 10px; color: #fff !important; }
+.fgs .fgs-partner-name { margin-top: 6px; font-family: var(--fgs-serif); font-size: 30px; line-height: 1.1; text-transform: none; letter-spacing: 0; color: var(--fgs-white); }
+.fgs-partner-role { margin-top: 2px; font-size: 14px; line-height: 1.4; color: rgba(var(--fgs-white-rgb), .75); }
+.fgs-partner-text { margin-top: 8px; font-size: 14px; line-height: 1.45; color: rgba(var(--fgs-white-rgb), .9); }
+.fgs-partner-panel .fgs-link { margin-top: 10px; color: var(--fgs-white) !important; }
 .fgs-partner:hover .fgs-partner-media img { transform: scale(1.03); }
 .fgs-partner:hover .fgs-partner-panel { transform: translateY(-6px); }
 .fgs-partner:hover .fgs-link { background-size: 100% 1px; }
@@ -2123,7 +2187,7 @@ body.fgs-has-hero .fgs-header:not(.is-scrolled):not(.is-open) {
 .fgs-rq-qm { color: var(--fgs-gold-text); }
 .fgs-rq-text { margin: 28px 0 0; max-width: 680px; }
 .fgs-rq-text p { font: 400 16px/1.7 var(--fgs-sans); color: var(--fgs-ink-2); max-width: none; }
-.fgs-rq-text mark { color: inherit; background: linear-gradient(transparent 62%, rgba(209, 180, 100, .45) 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.fgs-rq-text mark { color: inherit; background: linear-gradient(transparent 62%, rgba(var(--fgs-gold-rgb), .45) 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 html.fgs-js .fgs-rq-text p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
 html.fgs-js .fgs-rq.is-open .fgs-rq-text p { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
 .fgs-rq .fgs-quote-more { margin-top: 14px; }
@@ -2140,7 +2204,7 @@ html.fgs-js .fgs-rq.is-open .fgs-rq-text p { display: block; -webkit-line-clamp:
 .fgs-ticker-track { display: flex; width: max-content; list-style: none; animation: fgs-ticker 60s linear infinite; }
 @media (hover: hover) { .fgs-ticker:hover .fgs-ticker-track { animation-play-state: paused; } } /* Update 23 A3: nur mit Maus; auf dem Handy bliebe :hover nach dem Tippen kleben, dort hält touchstart an */
 @keyframes fgs-ticker { to { transform: translateX(-50%); } }
-.fgs-ticker-card { flex: 0 0 min(400px, 82vw); margin-right: 16px; padding: 26px 28px; background: rgba(8, 8, 47, .04); border: 1px solid var(--fgs-line); }
+.fgs-ticker-card { flex: 0 0 min(400px, 82vw); margin-right: 16px; padding: 26px 28px; background: rgba(var(--fgs-ink-rgb), .04); border: 1px solid var(--fgs-line); }
 .fgs-ticker-card figure { height: 100%; display: flex; flex-direction: column; }
 .fgs-ticker-card blockquote { margin: 0; }
 .fgs-ticker-card blockquote p { font: 400 21px/1.4 var(--fgs-serif); color: var(--fgs-ink); max-width: none; }
@@ -2175,10 +2239,10 @@ html.fgs-js .fgs-rq.is-open .fgs-rq-text p { display: block; -webkit-line-clamp:
 .fgs-obj-media img { transition: transform 800ms var(--fgs-ease); }
 html.fgs-js .fgs-obj-media.fgs-reveal img { transition: opacity 800ms var(--fgs-ease), transform 800ms var(--fgs-ease); }
 .fgs-obj:hover .fgs-obj-frame img, html.fgs-js .fgs-obj:hover .fgs-obj-media.fgs-reveal.is-in img { transform: scale(1.04); }
-.fgs-obj-design { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; position: relative; overflow: hidden; border-radius: var(--fgs-r); background: radial-gradient(120% 100% at 30% 20%, #23235A 0%, #08082F 70%); }
-.fgs-obj-design::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(209, 180, 100, .45); pointer-events: none; }
+.fgs-obj-design { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; position: relative; overflow: hidden; border-radius: var(--fgs-r); background: radial-gradient(120% 100% at 30% 20%, var(--fgs-navy-2) 0%, var(--fgs-navy) 70%); }
+.fgs-obj-design::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(var(--fgs-gold-rgb), .45); pointer-events: none; }
 .fgs .fgs-obj-design img { width: auto; height: 58px; object-fit: contain; }
-.fgs-obj-design-ort { padding: 0 36px; font: 400 24px/1.2 var(--fgs-serif); letter-spacing: .06em; text-transform: uppercase; text-align: center; color: #fff; }
+.fgs-obj-design-ort { padding: 0 36px; font: 400 24px/1.2 var(--fgs-serif); letter-spacing: .06em; text-transform: uppercase; text-align: center; color: var(--fgs-white); }
 .fgs-obj-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 20px; font: 400 22px/1.3 var(--fgs-serif); }
 .fgs-obj-ort { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fgs-obj-preis { flex: none; white-space: nowrap; }
@@ -2214,7 +2278,7 @@ html.fgs-js .fgs-obj-media.fgs-reveal img { transition: opacity 800ms var(--fgs-
 /* §3.7 F&G in Zahlen (Startseite): Zahlen in Marcellus 88 px, Trennlinien 1 px Gold zu 40 %. Beim Hochzählen steht der
    Text in einem Feld so breit wie die Endzahl (fg-system.js, .is-counting); breitere Zwischenwerte („0“ ist in Marcellus
    70 px breit, „4“ 50 px) ragen mittig darüber hinaus, statt die Spalten zu verschieben. */
-.fgs-facts-sec--count .fgs-facts > .fgs-fact { border-color: rgba(209, 180, 100, .4); }
+.fgs-facts-sec--count .fgs-facts > .fgs-fact { border-color: rgba(var(--fgs-gold-rgb), .4); }
 .fgs-facts-sec--count .fgs-fact-figure { font-size: clamp(44px, calc(44px + 44 * (100vw - 390px) / 1050), 88px); }
 .fgs-count-now.is-counting { display: inline-flex; justify-content: center; white-space: nowrap; }
 /* Eine Zeile ab 1240 px: Die vier Endzahlen sind zusammen 12,08-mal so breit wie die Schriftgröße (gemessen), dazu
@@ -2250,7 +2314,7 @@ html.fgs-js .fgs-obj-media.fgs-reveal img { transition: opacity 800ms var(--fgs-
   .fgs-facts-sec--count .fgs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .fgs-facts-sec--count .fgs-fact, .fgs-facts-sec--count .fgs-fact:first-child, .fgs-facts-sec--count .fgs-fact:nth-child(odd) { padding: 0 12px; }
   .fgs-facts-sec--count .fgs-fact:nth-child(odd) { border-left: 0; padding-left: 0; }
-  .fgs-facts-sec--count .fgs-fact:nth-child(even) { padding-right: 0; border-left: 1px solid rgba(209, 180, 100, .4); } /* die allgemeinen Handy-Regeln nehmen sonst jede senkrechte Linie weg */
+  .fgs-facts-sec--count .fgs-fact:nth-child(even) { padding-right: 0; border-left: 1px solid rgba(var(--fgs-gold-rgb), .4); } /* die allgemeinen Handy-Regeln nehmen sonst jede senkrechte Linie weg */
   .fgs-facts-sec--count .fgs-fact-figure { font-size: 56px; }
 }
 /* Update 75 §2.1: die Endzahl steht einmal im Text (kein verstecktes Doppel mehr); bis die Reihe im Bild ist, ist sie nur unsichtbar. */
@@ -2285,11 +2349,11 @@ html.fgs-js .fgs-obj-media.fgs-reveal img { transition: opacity 800ms var(--fgs-
   .fgs-ix.is-covered { opacity: 0; visibility: hidden; }
   /* Längere Indexe (Gebietsseiten mit bis zu 17 H2) scrollen in sich; unten läuft die Liste dann sichtbar aus */
   .fgs-ix.is-more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent); }
-  .fgs-ix ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid rgba(8, 8, 47, .12); }
+  .fgs-ix ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid rgba(var(--fgs-ink-rgb), .12); }
   .fgs-ix a {
     position: relative; display: block; padding: 6px 0 6px 16px;
     font-family: var(--fgs-sans); font-size: 12.5px; font-weight: 400; line-height: 1.35; letter-spacing: 0;
-    color: rgba(8, 8, 47, .62) !important; text-decoration: none !important; overflow-wrap: break-word; transition: color 400ms var(--fgs-ease);
+    color: rgba(var(--fgs-ink-rgb), .62) !important; text-decoration: none !important; overflow-wrap: break-word; transition: color 400ms var(--fgs-ease);
   }
   .fgs-ix a::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--fgs-gold); opacity: 0; transition: opacity 400ms var(--fgs-ease); }
   .fgs-ix a:hover, .fgs-ix a.is-current { color: var(--fgs-ink) !important; }
@@ -2411,7 +2475,7 @@ html.fgs-js .fgs-hero--slides.is-laeuft .fgs-slide.is-on img, html.fgs-js .fgs-h
    Auf dem Handy steht der Text über die ganze Breite unten, dort bleibt der Verlauf von unten wie auf allen Titelbildern. */
 @media (min-width: 768px) {
   /* Update 64 B1: Navy links 75 % statt 55 % (Potsdam: Laternen hinter der H1), bis 0 bei 60 % der Breite, für alle vier Folien */
-  .fgs-hero--slides::after { background: linear-gradient(to bottom, rgba(8, 8, 47, .4) 0, rgba(8, 8, 47, 0) 160px), linear-gradient(90deg, rgba(8, 8, 47, .75) 0%, rgba(8, 8, 47, 0) 60%); }
+  .fgs-hero--slides::after { background: linear-gradient(to bottom, rgba(var(--fgs-veil-rgb), .4) 0, rgba(var(--fgs-veil-rgb), 0) 160px), linear-gradient(90deg, rgba(var(--fgs-veil-rgb), .75) 0%, rgba(var(--fgs-veil-rgb), 0) 60%); }
   .fgs-hero--slides .fgs-hero-text::before { content: none; }
 }
 /* Fortschritt unten links: fünf Segmente 40 × 2 px, 8 px Abstand, das aktuelle füllt sich in 6 s weiß. Ort unten rechts.
@@ -2425,22 +2489,22 @@ html.fgs-js .fgs-hero--slides.is-laeuft .fgs-slide.is-on img, html.fgs-js .fgs-h
 }
 .fgs-slides-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .fgs-slides-progress { display: flex; flex: 0 1 auto; min-width: 0; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.fgs-slides-progress li { flex: 0 1 auto; width: 40px; min-width: 16px; height: 2px; background: rgba(255, 255, 255, .3); overflow: hidden; }
-.fgs-slides-progress i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+.fgs-slides-progress li { flex: 0 1 auto; width: 40px; min-width: 16px; height: 2px; background: rgba(var(--fgs-white-rgb), .3); overflow: hidden; }
+.fgs-slides-progress i { display: block; height: 100%; background: var(--fgs-white); transform: scaleX(0); transform-origin: 0 50%; }
 .fgs-hero--slides.is-laeuft .fgs-slides-progress li.is-on i { animation: fgs-segment 6s linear both; }
 .fgs-hero--slides:not(.is-laeuft) .fgs-slides-progress { visibility: hidden; }
 @keyframes fgs-segment { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.fgs .fgs-slides-ort { flex: none; margin: 0; white-space: nowrap; font: 400 12px/1.2 var(--fgs-sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+.fgs .fgs-slides-ort { flex: none; margin: 0; white-space: nowrap; font: 400 12px/1.2 var(--fgs-sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(var(--fgs-white-rgb), .8); }
 
 /* §3.2 Teil 1, ohne Anheften (Handy, reduzierte Bewegung, ohne JavaScript): der Satz steht unter dem Titelbild auf Navy,
    Marcellus 26 px weiß, darunter „Mehr über uns“ aus Glas. Update 27 A4: statt reinem Navy das erste Foto der Diaschau,
    12 px weich und mit Navy 70 % abgedunkelt (die 96-px-Fassung aus dem Makro, im Hochformat die Hochkant-Fassung) */
 .fgs-pin-dark { display: none; }
-.fgs-pin-statement { position: relative; isolation: isolate; overflow: hidden; background: var(--fgs-navy); color: #fff; padding-block: clamp(64px, 12vw, 120px); text-align: center; }
+.fgs-pin-statement { position: relative; isolation: isolate; overflow: hidden; background: var(--fgs-navy); color: var(--fgs-white); padding-block: clamp(64px, 12vw, 120px); text-align: center; }
 .fgs-pin-statement::before { content: ""; position: absolute; inset: -36px; z-index: -2; background: var(--fgs-satz-q, none) 50% 50% / cover no-repeat; filter: blur(12px); }
-.fgs-pin-statement::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(8, 8, 47, .7); }
+.fgs-pin-statement::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(var(--fgs-veil-rgb), .7); }
 @media (max-aspect-ratio: 11/10) { .fgs-pin-statement::before { background-image: var(--fgs-satz-h, none); } }
-.fgs .fgs-pin-sentence { margin: 0 auto; max-width: 880px; font-family: var(--fgs-serif); font-size: 26px; line-height: 1.3; color: #fff; text-wrap: balance; }
+.fgs .fgs-pin-sentence { margin: 0 auto; max-width: 880px; font-family: var(--fgs-serif); font-size: 26px; line-height: 1.3; color: var(--fgs-white); text-wrap: balance; }
 .fgs-pin-statement .fgs-btn { margin-top: 32px; }
 @media (min-width: 768px) { .fgs .fgs-pin-sentence { font-size: 38px; } }
 /* Angeheftet (ab 768 px mit Bewegung): 230 vh Weg, die Bühne steht 100 vh; fgs-motion.js blendet per Scrollweg den Titel aus,
@@ -2449,7 +2513,7 @@ html.fgs-js .fgs-hero--slides.is-laeuft .fgs-slide.is-on img, html.fgs-js .fgs-h
   html.fgs-mo .fgs-pin { height: 230vh; }
   html.fgs-mo .fgs-pin-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
   html.fgs-mo .fgs-pin .fgs-hero { height: 100%; min-height: 0; }
-  html.fgs-mo .fgs-pin-dark { display: block; position: absolute; inset: 0; background: rgba(8, 8, 47, .7); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; pointer-events: none; }
+  html.fgs-mo .fgs-pin-dark { display: block; position: absolute; inset: 0; background: rgba(var(--fgs-veil-rgb), .7); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; pointer-events: none; }
   html.fgs-mo .fgs-pin-statement { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 0; background: none; opacity: 0; pointer-events: none; }
   html.fgs-mo .fgs-pin-statement::before, html.fgs-mo .fgs-pin-statement::after { display: none; }
   /* Update 27 A4: Fortschrittslinien, Pause-Zeichen und Ort blenden in 300 ms aus, sobald der Satz einblendet (is-satz aus
@@ -2464,7 +2528,7 @@ html.fgs-js .fgs-hero--slides.is-laeuft .fgs-slide.is-on img, html.fgs-js .fgs-h
 
 /* §3.2 Teil 2 Leistungs-Slider: 100 vh, Foto randlos mit Navy 38 %, Kicker, Titel, Satz und Glas-Button mittig; Pfeile und
    320 px Fortschritt unten im Rahmen. Ab 768 px mit Bewegung ist der Rahmen zuerst 6 vw eingerückt (fgs-motion.js). */
-.fgs-svc { position: relative; height: 100vh; height: 100svh; min-height: 560px; background: var(--fgs-bg); color: #fff; }
+.fgs-svc { position: relative; height: 100vh; height: 100svh; min-height: 560px; background: var(--fgs-bg); color: var(--fgs-white); }
 .fgs-svc-frame { position: relative; height: 100%; overflow: hidden; background: var(--fgs-navy); }
 @media (min-width: 768px) { html.fgs-mo .fgs-svc-frame { clip-path: inset(0% 6vw 0% 6vw); } }
 /* Update 22 §1: nur die aktive Folie nimmt Klicks an; die anderen sind unsichtbar, sobald sie ausgeblendet sind */
@@ -2473,20 +2537,20 @@ html.fgs-js .fgs-hero--slides.is-laeuft .fgs-slide.is-on img, html.fgs-js .fgs-h
 .fgs-svc-media { position: absolute; inset: 0; }
 .fgs-svc-media > picture { display: block; height: 100%; }
 .fgs-svc-media img { width: 100%; height: 100%; object-fit: cover; }
-.fgs-svc-media::after { content: ""; position: absolute; inset: 0; background: rgba(8, 8, 47, var(--fgs-svc-navy, .38)); }  /* Update 22 §8.4: je Folie einstellbar */
+.fgs-svc-media::after { content: ""; position: absolute; inset: 0; background: rgba(var(--fgs-veil-rgb), var(--fgs-svc-nav)); }  /* Update 22 §8.4: je Folie einstellbar */
 .fgs-svc-text { position: relative; z-index: 1; max-width: 1040px; padding: 0 var(--fgs-pad) 72px; text-align: center; }
-.fgs .fgs-svc-kicker { margin: 0; font: 500 12px/1.4 var(--fgs-sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
+.fgs .fgs-svc-kicker { margin: 0; font: 500 12px/1.4 var(--fgs-sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(var(--fgs-white-rgb), .85); }
 /* 52 px; auf schmalen Fenstern so viel kleiner, dass das längste Wort (--fgs-wort, Zeichen) in Versalien in die Zeile passt,
    z. B. „Vermarktung“ mit 11 Zeichen (gemessen: 0,7 em je Zeichen). Update 25 §3.5: „Immobilien&shy;finanzierung“ trennt auf dem
    Handy an der einen gesetzten Stelle und bleibt groß; „manual“ trennt nur dort, wo ein &shy; steht, nie automatisch. */
-.fgs .fgs-svc-title { margin: 20px 0 0; font-family: var(--fgs-serif); font-size: min(52px, calc((100vw - 2 * var(--fgs-pad)) / (var(--fgs-wort, 22) * .71))); line-height: 1.1; text-transform: uppercase; color: #fff; -webkit-hyphens: manual; hyphens: manual; }
-.fgs .fgs-svc-satz { margin: 20px auto 0; max-width: 620px; font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, .92); }
+.fgs .fgs-svc-title { margin: 20px 0 0; font-family: var(--fgs-serif); font-size: min(52px, calc((100vw - 2 * var(--fgs-pad)) / (var(--fgs-wort, 22) * .71))); line-height: 1.1; text-transform: uppercase; color: var(--fgs-white); -webkit-hyphens: manual; hyphens: manual; }
+.fgs .fgs-svc-satz { margin: 20px auto 0; max-width: 620px; font-size: 17px; line-height: 1.6; color: rgba(var(--fgs-white-rgb), .92); }
 .fgs-svc-text .fgs-btn { margin-top: 32px; }
 .fgs-svc-nav { position: absolute; left: 50%; bottom: clamp(24px, 5vh, 48px); z-index: 2; display: flex; align-items: center; gap: 16px; transform: translateX(-50%); }
-.fgs-svc-btn { width: 52px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; padding: 0; background: none; color: #fff; cursor: pointer; }
+.fgs-svc-btn { width: 52px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; padding: 0; background: none; color: var(--fgs-white); cursor: pointer; }
 .fgs-svc-btn svg { width: 30px; height: 14px; }
-.fgs-svc-progress { width: 320px; max-width: calc(100vw - 2 * var(--fgs-pad) - 136px); height: 2px; background: rgba(255, 255, 255, .3); overflow: hidden; }
-.fgs-svc-progress span { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+.fgs-svc-progress { width: 320px; max-width: calc(100vw - 2 * var(--fgs-pad) - 136px); height: 2px; background: rgba(var(--fgs-white-rgb), .3); overflow: hidden; }
+.fgs-svc-progress span { display: block; height: 100%; background: var(--fgs-white); transform: scaleX(0); transform-origin: 0 50%; }
 .fgs-svc.is-laeuft .fgs-svc-progress span { animation: fgs-segment 7s linear both; }
 .fgs-svc.is-pause .fgs-svc-progress span { animation-play-state: paused; }
 
@@ -2502,35 +2566,35 @@ html.fgs-js .fgs-hero--slides.is-laeuft .fgs-slide.is-on img, html.fgs-js .fgs-h
    380 × 260 (Titelbild der Hauptseite, Verlauf Navy von unten, Bereichsname Marcellus 28 px, „Zur Übersicht →“ 13 px gold,
    versal), rechts die Links in zwei Spalten, 32 px Abstand, ohne Linien: Titel Marcellus 22 px Weiß, Zeile darunter 14 px
    Weiß 60 %, beim Darüberfahren wächst eine 1 px goldene Linie von links (0,25 s). Fokus: goldener Rahmen. ---------- */
-.fgs-header.is-open, body.fgs-has-hero .fgs-header.is-open { background: var(--fgs-navy); color: #fff; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.fgs-header.is-open .fgs-btn--secondary { border-color: rgba(255, 255, 255, .7); }
-.fgs-header.is-open .fgs-btn--secondary:hover { background: #fff; border-color: #fff; color: var(--fgs-navy) !important; }
+.fgs-header.is-open, body.fgs-has-hero .fgs-header.is-open { background: var(--fgs-navy); color: var(--fgs-white); border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.fgs-header.is-open .fgs-btn--secondary { border-color: rgba(var(--fgs-white-rgb), .7); }
+.fgs-header.is-open .fgs-btn--secondary:hover { background: var(--fgs-white); border-color: var(--fgs-white); color: var(--fgs-on-gold) !important; }
 .fgs-header.is-open :focus-visible, .fgs-panel :focus-visible { outline: 2px solid var(--fgs-gold); outline-offset: 4px; }
-.fgs-nav-dim { position: fixed; inset: 0; z-index: 899; background: rgba(8, 8, 47, .45); opacity: 0; visibility: hidden; transition: opacity 400ms var(--fgs-ease), visibility 0s linear 0.4s; }
+.fgs-nav-dim { position: fixed; inset: 0; z-index: 899; background: rgba(var(--fgs-veil-rgb), .45); opacity: 0; visibility: hidden; transition: opacity 400ms var(--fgs-ease), visibility 0s linear 0.4s; }
 body.fgs-nav-open .fgs-nav-dim { opacity: 1; visibility: visible; transition: opacity 400ms var(--fgs-ease); }
-.fgs-panel { background: var(--fgs-navy); color: #fff; border: 0; transform: translateY(-8px); transition: opacity 400ms var(--fgs-ease), transform 400ms var(--fgs-ease), visibility 0s linear 0.4s; }
+.fgs-panel { background: var(--fgs-navy); color: var(--fgs-white); border: 0; transform: translateY(-8px); transition: opacity 400ms var(--fgs-ease), transform 400ms var(--fgs-ease), visibility 0s linear 0.4s; }
 .fgs-nav-item.is-open .fgs-panel { transition: opacity 400ms var(--fgs-ease), transform 400ms var(--fgs-ease); }
 .fgs-panel-inner { padding-block: 56px; display: grid; grid-template-columns: 380px minmax(0, 1fr); column-gap: 72px; align-items: start; }
-.fgs-panel-card { position: relative; display: block; width: 380px; height: 260px; overflow: hidden; border-radius: var(--fgs-r); color: #fff; text-decoration: none; background: rgba(255, 255, 255, .06); }
+.fgs-panel-card { position: relative; display: block; width: 380px; height: 260px; overflow: hidden; border-radius: var(--fgs-r); color: var(--fgs-white); text-decoration: none; background: rgba(var(--fgs-white-rgb), .06); }
 .fgs-panel-card .fgs-media { position: absolute; inset: 0; aspect-ratio: auto; }
 .fgs-panel-card .fgs-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--fgs-ease); }
 .fgs-panel-card:hover .fgs-media img { transform: scale(1.04); }
-.fgs-panel-card .fgs-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 8, 47, .92) 0%, rgba(8, 8, 47, .55) 45%, rgba(8, 8, 47, 0) 85%); }
+.fgs-panel-card .fgs-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(var(--fgs-veil-rgb), .92) 0%, rgba(var(--fgs-veil-rgb), .55) 45%, rgba(var(--fgs-veil-rgb), 0) 85%); }
 .fgs-panel-card-text { position: absolute; left: 24px; right: 24px; bottom: 22px; z-index: 1; display: grid; gap: 8px; }
-.fgs-panel-card-name { font: 400 28px/1.15 var(--fgs-serif); color: #fff; }
+.fgs-panel-card-name { font: 400 28px/1.15 var(--fgs-serif); color: var(--fgs-white); }
 .fgs-panel-card-more { font: 500 13px/1.2 var(--fgs-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--fgs-gold); }
 .fgs-panel-links { grid-column: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; row-gap: 32px; align-content: start; }
-.fgs-panel-links a { padding: 0; border: 0; color: #fff; }
-.fgs-panel-links a:hover, .fgs-panel-links a[aria-current="page"] { color: #fff; }
-.fgs-panel-links .fgs-panel-link-title { display: inline; margin: 0; font: 400 22px/1.3 var(--fgs-serif); color: #fff; background: linear-gradient(var(--fgs-gold), var(--fgs-gold)) left bottom / 0 1px no-repeat; padding-bottom: 3px; transition: background-size 400ms var(--fgs-ease); }
+.fgs-panel-links a { padding: 0; border: 0; color: var(--fgs-white); }
+.fgs-panel-links a:hover, .fgs-panel-links a[aria-current="page"] { color: var(--fgs-white); }
+.fgs-panel-links .fgs-panel-link-title { display: inline; margin: 0; font: 400 22px/1.3 var(--fgs-serif); color: var(--fgs-white); background: linear-gradient(var(--fgs-gold), var(--fgs-gold)) left bottom / 0 1px no-repeat; padding-bottom: 3px; transition: background-size 400ms var(--fgs-ease); }
 .fgs-panel-links a:hover .fgs-panel-link-title, .fgs-panel-links a:focus-visible .fgs-panel-link-title, .fgs-panel-links a[aria-current="page"] .fgs-panel-link-title { background-size: 100% 1px; }
-.fgs-panel-links .fgs-panel-link-note { display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, .6); }
+.fgs-panel-links .fgs-panel-link-note { display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; color: rgba(var(--fgs-white-rgb), .6); }
 .fgs-panel-links li, .fgs-panel-tiles li { opacity: 0; transform: translateY(6px); transition: opacity 400ms var(--fgs-ease), transform 400ms var(--fgs-ease); transition-delay: calc(var(--i, 0) * 30ms + 60ms); }
 .fgs-nav-item.is-open .fgs-panel-links li, .fgs-nav-item.is-open .fgs-panel-tiles li { opacity: 1; transform: none; }
 .fgs-panel-tiles { grid-column: 1 / -1; }
 .fgs-panel-foot { border-top: 0; margin-top: 28px; padding-top: 0; }
-.fgs-panel-foot a.fgs-link { color: #fff !important; }
-.fgs-panel-foot span { color: rgba(255, 255, 255, .6); }
+.fgs-panel-foot a.fgs-link { color: var(--fgs-white) !important; }
+.fgs-panel-foot span { color: rgba(var(--fgs-white-rgb), .6); }
 @media (prefers-reduced-motion: reduce) { .fgs-nav-dim, .fgs-panel, .fgs-panel-links li, .fgs-panel-tiles li, .fgs-panel-link-title { transition: none !important; } }
 
 /* ---------- Update 22 §3 (31.10.2026): Ansprechpartner-Karten ohne Feld auf dem Gesicht. Porträt oben 4 : 5 auf dem Porträtgrund
@@ -2580,9 +2644,9 @@ html.fgs-js .fgs-rq-text p { -webkit-line-clamp: 4; line-clamp: 4; }
 /* Update 23 A3 (statt der runden 36-px-Knöpfe aus Update 22 §8.5): Diaschau-Pause als 12-px-Zeichen, weiß 50 %, am rechten Ende
    der Fortschrittslinien in derselben Zeile. Die Klickfläche ist 24 × 24 px (WCAG 2.5.8), das Zeichen sitzt 12 px hinter der
    letzten Linie. Symbol wechselt mit .is-gestoppt; ohne laufende Diaschau (reduzierte Bewegung, ohne JavaScript) kein Zeichen. */
-.fgs-slides-toggle { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: -10px; padding: 0; border: 0; border-radius: 2px; background: none; color: rgba(255, 255, 255, .5); cursor: pointer; pointer-events: auto; transition: color 400ms var(--fgs-ease); }
-.fgs-slides-toggle:hover { color: rgba(255, 255, 255, .9); }
-.fgs-slides-toggle:focus-visible { outline: 2px solid var(--fgs-gold); outline-offset: 0; color: #fff; }
+.fgs-slides-toggle { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: -10px; padding: 0; border: 0; border-radius: 2px; background: none; color: rgba(var(--fgs-white-rgb), .5); cursor: pointer; pointer-events: auto; transition: color 400ms var(--fgs-ease); }
+.fgs-slides-toggle:hover { color: rgba(var(--fgs-white-rgb), .9); }
+.fgs-slides-toggle:focus-visible { outline: 2px solid var(--fgs-gold); outline-offset: 0; color: var(--fgs-white); }
 .fgs-pause-icon { width: 12px; height: 12px; fill: currentColor; }
 .fgs-slides-toggle .fgs-pause-play, .fgs-slides-toggle.is-gestoppt .fgs-pause-bars { display: none; }
 .fgs-slides-toggle.is-gestoppt .fgs-pause-play { display: inline; }
@@ -2723,7 +2787,7 @@ body.fgs .fgd-blog-hero, body.fgs .fgd-blog-cols { padding-block: var(--fgs-sec)
   .fgs .fgd-form .fgd-field-row--adresse { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
   .fgs .fgd-form .fgd-field-row--ort { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 }
-.fgs .fgd-form .fgd-feld-hinweis { font: 400 14px/1.45 var(--fgs-sans); color: #A3262A; }
+.fgs .fgd-form .fgd-feld-hinweis { font: 400 14px/1.45 var(--fgs-sans); color: var(--fgs-error); }
 /* Ein zweizeiliger Hinweis in der schmalen PLZ-Spalte soll das Ort-Feld daneben nicht nach unten schieben */
 .fgs .fgd-form .fgd-field-row--adresse > label, .fgs .fgd-form .fgd-field-row--ort > label { align-content: start; }
 
@@ -2866,7 +2930,7 @@ html.fgs-js .fgs :is(a.fgs-card, a.fgs-obj, a.fgs-offer-link, a.fgs-blog-lead) .
 }
 /* Die Textfarbe bleibt: Karten in Listen wurden über :where(… .fgs li) a:hover beim Darüberfahren goldbraun. */
 .fgs :is(a.fgs-card, a.fgs-obj, a.fgs-offer-link, a.fgs-blog-lead, a.fgd-blog-card):hover { color: var(--fgs-ink); }
-.fgs :is(a.fgs-partner, a.fgs-card.fgs-card--onphoto, a.fgs-panel-card, a.fgs-panel-tile):hover { color: #fff; }
+.fgs :is(a.fgs-partner, a.fgs-card.fgs-card--onphoto, a.fgs-panel-card, a.fgs-panel-tile):hover { color: var(--fgs-white); }
 .fgs .fgd-blog-card:hover strong { color: var(--fgs-ink); }
 /* Pfeil: Karten mit „Zum Profil →“, „Artikel lesen →“ usw. schieben diesen Pfeil 8 px; der Text darunter wird nicht mehr
    zusätzlich unterstrichen. Karten ohne solchen Link bekommen hinter dem Titel einen Pfeil, der sich 8 px einschiebt; er nimmt
@@ -2900,10 +2964,10 @@ html.fgs-js .fgs :is(a.fgs-card, a.fgs-obj, a.fgs-offer-link, a.fgs-blog-lead) .
    Lesbarkeit: Band „Was ist Ihre Immobilie wert?“ (nur Startseite, Makro band). Überschrift und Satz lagen rechts auf heller Fassade
    und am Himmel: schlechteste 10 % des Hintergrunds bei 1440 px 2,5 : 1 (Überschrift) und 3,3 : 1 (Satz). Mit dem dichteren
    Schleier 3,7 und 5,8 : 1, bei 390 px 4,2 und 7,8 : 1. ---------- */
-section.fgs-band .fgs-band-text::before { background: radial-gradient(closest-side, rgba(8, 8, 47, .62) 55%, rgba(8, 8, 47, 0)); }
+section.fgs-band .fgs-band-text::before { background: radial-gradient(closest-side, rgba(var(--fgs-veil-rgb), .62) 55%, rgba(var(--fgs-veil-rgb), 0)); }
 /* Leistungsbühne: Folien ohne eigenen Wert (Verkauf, Ankauf) .48 statt .38 Navy. Satz und Kicker lagen auf hellen Fenstern und Ästen bei
    3,6 bis 4,4 : 1, jetzt mindestens 4,7 : 1. Finanzierung behält ihre .58 aus index.njk. */
-.fgs-svc-media::after { background: rgba(8, 8, 47, var(--fgs-svc-navy, .48)); }
+.fgs-svc-media::after { background: rgba(var(--fgs-veil-rgb), var(--fgs-svc-nav)); }
 /* Pfeile der Karussells: das Zeichen endet an der Inhaltskante (vorher 11 px davor, Knopf-Innenabstand), wie die Knöpfe daneben. */
 .fgs-rail-nav { margin-inline-end: -11px; }
 /* Fuß ab 1100 px: „Wissen & Unternehmen“ braucht 235 px, die Spalte hat 161 bis 202 px und bricht um. Alle Spaltentitel stehen deshalb
@@ -2941,10 +3005,10 @@ section.fgs-band .fgs-band-text::before { background: radial-gradient(closest-si
 @media (min-width: 768px) { .fgs-closing-frame { min-height: max(720px, min(100vh, 900px)); } }
 /* §2 Verlauf statt flachem Navy: unten links navy 85 %, oben rechts navy 15 %. Die zwei Zwischenstufen halten die Schrift über
    hellen Fenstern bei mindestens 4,5 : 1 (gemessen bei 1440, 1024 und 390 px, PLAN.md Update 25); linear fiel sie bis 3 : 1. */
-.fgs-closing-media::after { background: linear-gradient(to top right, rgba(8, 8, 47, .85) 0%, rgba(8, 8, 47, .8) 45%, rgba(8, 8, 47, .62) 66%, rgba(8, 8, 47, .15) 100%); }
+.fgs-closing-media::after { background: linear-gradient(to top right, rgba(var(--fgs-veil-rgb), .85) 0%, rgba(var(--fgs-veil-rgb), .8) 45%, rgba(var(--fgs-veil-rgb), .62) 66%, rgba(var(--fgs-veil-rgb), .15) 100%); }
 /* Auf dem Handy ist der Rahmen hoch und schmal, und der Inhalt reicht fast bis oben; dort liegt die Überschrift im hellen Teil
    des Verlaufs. Darum die Zwischenstufen weiter nach oben rechts (Endpunkte unverändert). */
-@media (max-width: 767px) { .fgs-closing-media::after { background: linear-gradient(to top right, rgba(8, 8, 47, .85) 0%, rgba(8, 8, 47, .8) 50%, rgba(8, 8, 47, .68) 84%, rgba(8, 8, 47, .15) 100%); } }
+@media (max-width: 767px) { .fgs-closing-media::after { background: linear-gradient(to top right, rgba(var(--fgs-veil-rgb), .85) 0%, rgba(var(--fgs-veil-rgb), .8) 50%, rgba(var(--fgs-veil-rgb), .68) 84%, rgba(var(--fgs-veil-rgb), .15) 100%); } }
 /* §2 Platzhalter: dasselbe Foto in 40 px Breite (platzhalter.json, als CSS-Variable aus dem Makro), vergrößert und weichgezeichnet
    unter dem Foto. fg-system.js blendet das Foto ein, sobald es geladen ist. */
 .fgs-closing-media::before { content: ""; position: absolute; inset: -48px; z-index: -1; background: var(--fgs-ph-h, none) center / cover no-repeat; filter: blur(24px); }
@@ -2962,7 +3026,7 @@ section.fgs-band .fgs-band-text::before { background: radial-gradient(closest-si
 .fgs-closing .fgs-closing-inner { max-width: 100%; padding: clamp(56px, 6.667vw, 96px) clamp(24px, 6.667vw, 96px); }
 .fgs-closing-inner > :not(.fgs-closing-body), .fgs-closing-body > :not(.fgs-closing-links) { max-width: 760px; }
 .fgs-closing-sentence { margin-inline: 0 !important; max-width: 760px !important; font-size: clamp(44px, calc(32.11px + 3.048vw), 76px); line-height: 1.05; }
-.fgs-closing-body > p { margin-inline: 0 !important; font-size: 20px; line-height: 1.5; color: rgba(255, 255, 255, .85); }
+.fgs-closing-body > p { margin-inline: 0 !important; font-size: 20px; line-height: 1.5; color: rgba(var(--fgs-white-rgb), .85); }
 /* §2 Anliegen als Textlinks: 17 px, weiß, kleiner Pfeil, 28 px Abstand; beim Darüberfahren wächst eine goldene Linie darunter und
    der Pfeil rückt 4 px nach rechts. Unter 768 px fünf Zeilen mit Haarlinien dazwischen. */
 .fgs-closing-links { margin: 32px 0 0 !important; max-width: none; justify-content: flex-start; gap: 12px 28px; }
@@ -2972,7 +3036,7 @@ section.fgs-band .fgs-band-text::before { background: radial-gradient(closest-si
 .fgs-closing-links a:hover svg, .fgs-closing-links a:focus-visible svg { transform: translateX(4px); }
 @media (max-width: 767px) {
   .fgs-closing-links { flex-direction: column; gap: 0; }
-  .fgs-closing-links li + li { border-top: 1px solid rgba(255, 255, 255, .22); }
+  .fgs-closing-links li + li { border-top: 1px solid rgba(var(--fgs-white-rgb), .22); }
   .fgs-closing-links a { display: flex; justify-content: space-between; padding: 14px 0; }
 }
 .fgs-closing-points { margin: 32px 0 0 !important; }
@@ -3022,24 +3086,24 @@ section.fgs-band .fgs-band-text::before { background: radial-gradient(closest-si
 .fgs-gallery[data-gallery]:focus-visible { outline: 2px solid var(--fgs-gold); outline-offset: 4px; }
 .fgs-gallery-all, .fgs-gallery-tag { position: absolute; z-index: 2; font: 500 14px/1.2 var(--fgs-sans); letter-spacing: .01em; border-radius: 999px; }
 /* unten links: unten rechts liegt der Knopf „F&G Assistent“ */
-.fgs-gallery-all { left: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2vw, 28px); min-height: 44px; padding: 12px 20px; border: 0; background: rgba(247, 244, 236, .94); color: var(--fgs-ink); cursor: pointer; box-shadow: 0 2px 16px rgba(8, 8, 47, .18); transition: background-color 200ms var(--fgs-ease); }
-.fgs-gallery-all:hover { background: #fff; }
+.fgs-gallery-all { left: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2vw, 28px); min-height: 44px; padding: 12px 20px; border: 0; background: rgba(var(--fgs-paper-rgb), .94); color: var(--fgs-on-gold); cursor: pointer; box-shadow: 0 2px 16px rgba(var(--fgs-shadow-rgb), .18); transition: background-color 200ms var(--fgs-ease); }
+.fgs-gallery-all:hover { background: var(--fgs-white); }
 .fgs-gallery-all:focus-visible { outline: 2px solid var(--fgs-gold); outline-offset: 3px; }
-.fgs-gallery-tag { left: clamp(12px, 2vw, 28px); top: clamp(12px, 2vw, 28px); padding: 8px 14px; background: var(--fgs-ink); color: #fff; }
+.fgs-gallery-tag { left: clamp(12px, 2vw, 28px); top: clamp(12px, 2vw, 28px); padding: 8px 14px; background: var(--fgs-ink); color: var(--fgs-on-ink); }
 .fgs-gallery-tag[hidden] { display: none; }
 @media (max-width: 599px) { .fgs-gallery-all { font-size: 13px; padding: 10px 14px; } }
 
 html.fgs-lb-offen { overflow: hidden; }
 html.fgs-lb-offen body { position: fixed; left: 0; right: 0; overflow: hidden; }
-.fgs-lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8, 8, 47, .96); color: #fff; overscroll-behavior: contain; }
-.fgs-lb::backdrop { background: rgba(8, 8, 47, .96); }
+.fgs-lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(var(--fgs-veil-rgb), .96); color: var(--fgs-white); overscroll-behavior: contain; }
+.fgs-lb::backdrop { background: rgba(var(--fgs-veil-rgb), .96); }
 .fgs-lb-stage { position: absolute; inset: 64px clamp(8px, 7vw, 104px); display: flex; align-items: center; justify-content: center; }
 .fgs-lb-img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; user-select: none; -webkit-user-select: none; }
 .fgs-lb-count { position: absolute; left: clamp(16px, 3vw, 32px); top: 18px; margin: 0; display: flex; align-items: center; gap: 12px; font: 400 15px/28px var(--fgs-sans); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-.fgs-lb-tag { padding: 2px 12px; border: 1px solid rgba(255, 255, 255, .4); border-radius: 999px; font-size: 13px; letter-spacing: .02em; }
+.fgs-lb-tag { padding: 2px 12px; border: 1px solid rgba(var(--fgs-white-rgb), .4); border-radius: 999px; font-size: 13px; letter-spacing: .02em; }
 .fgs-lb-tag[hidden] { display: none; }
-.fgs-lb-btn { position: absolute; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 1px solid rgba(255, 255, 255, .28); border-radius: 50%; background: rgba(8, 8, 47, .55); color: #fff; cursor: pointer; transition: background-color 200ms var(--fgs-ease), border-color 200ms var(--fgs-ease); }
-.fgs-lb-btn:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .6); }
+.fgs-lb-btn { position: absolute; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 1px solid rgba(var(--fgs-white-rgb), .28); border-radius: 50%; background: rgba(var(--fgs-veil-rgb), .55); color: var(--fgs-white); cursor: pointer; transition: background-color 200ms var(--fgs-ease), border-color 200ms var(--fgs-ease); }
+.fgs-lb-btn:hover { background: rgba(var(--fgs-white-rgb), .14); border-color: rgba(var(--fgs-white-rgb), .6); }
 .fgs-lb-btn:focus-visible { outline: 2px solid var(--fgs-gold); outline-offset: 3px; }
 .fgs-lb-close { right: clamp(8px, 2vw, 24px); top: 4px; width: 56px; height: 56px; border-color: transparent; background: transparent; }
 .fgs-lb-close svg { width: 20px; height: 20px; }
@@ -3057,10 +3121,10 @@ html.fgs-lb-offen body { position: fixed; left: 0; right: 0; overflow: hidden; }
 
 /* Update 27 A5 (01.11.2026): „F&G in Zahlen“ auf der Startseite auf Navy (#08082F), damit nicht sechs beige Abschnitte
    hintereinander stehen. Zahlen weiß, „+“ und Sterne Gold, Text weiß 75 %; die Trennlinien bleiben Gold 40 % (Makro facts, navy). */
-.fgs-facts-sec--navy { background: #08082F; color: #fff; }
-.fgs .fgs-facts-sec--navy h2, .fgs-facts-sec--navy .fgs-fact-figure { color: #fff; }
+.fgs-facts-sec--navy { background: var(--fgs-navy); color: var(--fgs-white); }
+.fgs .fgs-facts-sec--navy h2, .fgs-facts-sec--navy .fgs-fact-figure { color: var(--fgs-white); }
 .fgs-facts-sec--navy .fgs-fact-plus, .fgs-facts-sec--navy .fgs-fact-stars { color: var(--fgs-gold); }
-.fgs-facts-sec--navy .fgs-fact-text, .fgs-facts-sec--navy .fgs-source, .fgs-facts-sec--navy .fgs-source a { color: rgba(255, 255, 255, .75) !important; }
+.fgs-facts-sec--navy .fgs-fact-text, .fgs-facts-sec--navy .fgs-source, .fgs-facts-sec--navy .fgs-source a { color: rgba(var(--fgs-white-rgb), .75) !important; }
 
 /* Update 27 A6 (01.11.2026): „Ihre Ansprechpartner“ ab 768 px mit höchstens 440 px breiten Karten, beide mittig; die vier
    Grundsätze bleiben. Nie hochgerechnet: Die Zuschnitte aus den Quellen sind 1326 px (Timon) und 1849 px (Lennart) breit,
@@ -3084,26 +3148,26 @@ html.fgs-lb-offen body { position: fixed; left: 0; right: 0; overflow: hidden; }
    Handy mit Umbruch mehr. Nach außen fällt es erst schnell, dann langsam ab, damit der Himmel und der Boden ihre Farbe behalten. */
 .fgs-svc-media::after {
   --band: 160px; --o: calc(50% - 36px - var(--band)); --u: calc(50% - 36px + var(--band));
-  background: linear-gradient(to bottom, rgba(8, 8, 47, 0) 0%, rgba(8, 8, 47, .05) calc(var(--o) * .35), rgba(8, 8, 47, .2) calc(var(--o) * .6), rgba(8, 8, 47, .45) calc(var(--o) * .82), rgba(8, 8, 47, .7) var(--o),
-    rgba(8, 8, 47, .7) var(--u), rgba(8, 8, 47, .45) calc(var(--u) + (100% - var(--u)) * .18), rgba(8, 8, 47, .2) calc(var(--u) + (100% - var(--u)) * .4), rgba(8, 8, 47, .05) calc(var(--u) + (100% - var(--u)) * .65), rgba(8, 8, 47, 0) 100%);
+  background: linear-gradient(to bottom, rgba(var(--fgs-veil-rgb), 0) 0%, rgba(var(--fgs-veil-rgb), .05) calc(var(--o) * .35), rgba(var(--fgs-veil-rgb), .2) calc(var(--o) * .6), rgba(var(--fgs-veil-rgb), .45) calc(var(--o) * .82), rgba(var(--fgs-veil-rgb), .7) var(--o),
+    rgba(var(--fgs-veil-rgb), .7) var(--u), rgba(var(--fgs-veil-rgb), .45) calc(var(--u) + (100% - var(--u)) * .18), rgba(var(--fgs-veil-rgb), .2) calc(var(--u) + (100% - var(--u)) * .4), rgba(var(--fgs-veil-rgb), .05) calc(var(--u) + (100% - var(--u)) * .65), rgba(var(--fgs-veil-rgb), 0) 100%);
 }
 @media (max-width: 767px) { .fgs-svc-media::after { --band: 210px; } }
 /* Pfeile und Fortschrittslinie stehen unten, wo der Verlauf bei 0 % ist; auf hellen Fotos fielen die Pfeile bis 1,8 : 1. Ein schmaler
    Navy-Schatten um die Linien hält sie lesbar, ohne Schicht über dem Foto. */
-.fgs-svc-btn svg, .fgs-svc-progress { filter: drop-shadow(0 0 2px rgba(8, 8, 47, .95)) drop-shadow(0 0 8px rgba(8, 8, 47, .7)); }
+.fgs-svc-btn svg, .fgs-svc-progress { filter: drop-shadow(0 0 2px rgba(var(--fgs-shadow-rgb), .95)) drop-shadow(0 0 8px rgba(var(--fgs-shadow-rgb), .7)); }
 /* §3 Schlussabschnitt, auf jeder Seite: Verlauf von links nach rechts statt der Schicht über dem ganzen Foto. Navy 82 % hinter der linken
    Textspalte, bei 60 % der Rahmenbreite 0 %, rechts davon keine Schicht. Damit die Spalte bei 1440 px links von 60 % endet, ist sie
    höchstens 600 px breit (vorher 760, die Anliegen eine Reihe bis 1074 px; jetzt zwei Reihen, die Knöpfe passen nebeneinander).
    --sp ist die rechte Kante der Spalte plus 16 px; ist der Rahmen schmal (Tablet), endet der Verlauf 120 px dahinter statt bei 60 %. */
 .fgs-closing-inner > :not(.fgs-closing-body), .fgs-closing .fgs-closing-body > * { max-width: 600px; }
 .fgs-closing-sentence { max-width: 600px !important; }
-.fgs-closing-media::after { --sp: calc(clamp(24px, 6.667vw, 96px) + 616px); background: linear-gradient(to right, rgba(8, 8, 47, .82) 0, rgba(8, 8, 47, .82) var(--sp), rgba(8, 8, 47, 0) max(60%, calc(var(--sp) + 120px))); }
+.fgs-closing-media::after { --sp: calc(clamp(24px, 6.667vw, 96px) + 616px); background: linear-gradient(to right, rgba(var(--fgs-veil-rgb), .82) 0, rgba(var(--fgs-veil-rgb), .82) var(--sp), rgba(var(--fgs-veil-rgb), 0) max(60%, calc(var(--sp) + 120px))); }
 /* Handy: die Spalte ist so breit wie der Rahmen. Der Verlauf liegt deshalb hinter dem Inhalt selbst, 82 % bis 40 px unter dessen
    Oberkante, darüber auf 0 %; über dem Inhalt (kurze Abschlüsse) bleibt das Foto frei. */
 @media (max-width: 767px) {
   .fgs-closing-media::after { background: none; }
   .fgs-closing .fgs-closing-inner { position: relative; z-index: 1; }
-  .fgs-closing .fgs-closing-inner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8, 8, 47, .82) calc(100% - 40px), rgba(8, 8, 47, 0)); pointer-events: none; }
+  .fgs-closing .fgs-closing-inner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(var(--fgs-veil-rgb), .82) calc(100% - 40px), rgba(var(--fgs-veil-rgb), 0)); pointer-events: none; }
 }
 
 /* ===== Update 26 §4 (01.11.2026): „Was Kunden über uns sagen“ auf der Startseite ===== */
@@ -3138,7 +3202,7 @@ html:not(.fgs-js) .fgs-feat-nav { display: none; }
 .fgs-feat-pull { margin: 0; max-width: 900px; font: 400 clamp(30px, calc(23.3px + 1.714vw), 48px)/1.18 var(--fgs-serif); color: var(--fgs-ink); text-wrap: balance; }
 .fgs-feat-text { margin: 24px 0 0; max-width: 760px; }
 .fgs-feat-text p { max-width: none; font: 400 19px/1.6 var(--fgs-sans); color: var(--fgs-ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
-.fgs-feat-text mark { color: inherit; background: linear-gradient(transparent 62%, rgba(209, 180, 100, .45) 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.fgs-feat-text mark { color: inherit; background: linear-gradient(transparent 62%, rgba(var(--fgs-gold-rgb), .45) 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .fgs-feat-item .fgs-feat-foot { margin-top: auto; padding-top: 32px; min-height: 72px; max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font: 400 15px/1.4 var(--fgs-sans); color: var(--fgs-ink-2); }
 .fgs-feat-who { color: var(--fgs-ink); font-weight: 500; }
 .fgs-feat-google { display: inline-flex; align-items: center; gap: 8px; color: var(--fgs-ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -3156,11 +3220,11 @@ html:not(.fgs-js) .fgs-feat-nav { display: none; }
 
 /* 4.3 Laufband: weiße Karten mit Haarlinie, 32 px Innenabstand, oben fünf Sterne (14 px); alle so hoch wie die höchste
    (Flex-Reihe streckt die Karten). */
-.fgs-reviews--26 .fgs-ticker-card { padding: 32px; background: #FFFFFF; border: 1px solid rgba(8, 8, 47, .10); }
+.fgs-reviews--26 .fgs-ticker-card { padding: 32px; background: var(--fgs-surface); border: 1px solid rgba(var(--fgs-ink-rgb), .10); }
 .fgs-ticker-card .fgs-sterne { margin-bottom: 18px; }
 
 /* Update 35 A4 (05.11.2026): „Erstgespräch buchen“ unter der Nummer im Schlussblock (nur Gebietsseiten ohne Kontaktkarte, Eberswalde) */
-.fgs-closing-booking { grid-column: 2; justify-self: start; color: #fff !important; font: 400 16px/1.4 var(--fgs-sans); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .35); padding-bottom: 2px; margin-top: 6px; }
+.fgs-closing-booking { grid-column: 2; justify-self: start; color: var(--fgs-white) !important; font: 400 16px/1.4 var(--fgs-sans); text-decoration: none; border-bottom: 1px solid rgba(var(--fgs-white-rgb), .35); padding-bottom: 2px; margin-top: 6px; }
 .fgs-closing-booking:hover { border-color: var(--fgs-gold); }
 /* Update 35 B2: „Stand: Monat Jahr“ direkt unter den Marktzahlen (Gebietsseiten, Eberswalde, Gebietsübersicht) */
 .fgs-facts-stand { margin: 20px 0 0 !important; color: var(--fgs-ink-2); }
@@ -3213,7 +3277,7 @@ html:not(.fgs-js) .fgs-feat-nav { display: none; }
 /* A10/E1: Telefonsymbol als Linie in Knöpfen und im Kopf, Farbe des Knopfs (currentColor) */
 .fgs-btn-icon { flex: none; width: 18px; height: 18px; }
 /* A6: Vertrauenszeile unter den Knöpfen im Titelbild, Inter 14 px, Weiß 85 % */
-.fgs-hero-trust { margin: 20px 0 0; font: 400 14px/1.45 var(--fgs-sans); letter-spacing: 0; color: rgba(255, 255, 255, .85); }
+.fgs-hero-trust { margin: 20px 0 0; font: 400 14px/1.45 var(--fgs-sans); letter-spacing: 0; color: rgba(var(--fgs-white-rgb), .85); }
 .fgs-hero-trust a { color: inherit !important; text-decoration: none; }
 .fgs-hero-trust a:hover, .fgs-hero-trust a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 /* A7 (Telefonnummer im Kopf ab 1280 px) und die engeren Menüabstände dafür am 24.11. entfernt: Peers Review T1, nur der Bewertungsknopf im Kopf. */
@@ -3224,7 +3288,7 @@ html:not(.fgs-js) .fgs-feat-nav { display: none; }
 @media (max-width: 767px) {
   .fgs-sticky {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 845; display: flex; gap: 8px;
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--fgs-navy); border-top: 1px solid rgba(209, 180, 100, .35);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--fgs-navy); border-top: 1px solid rgba(var(--fgs-gold-rgb), .35);
     transform: translateY(100%); visibility: hidden; transition: transform 300ms var(--fgs-ease), visibility 0s linear 300ms;
   }
   .fgs-sticky .fgs-btn { min-height: 48px; padding: 0 12px; gap: 8px; font-size: 15px; line-height: 1.15; white-space: normal; text-align: center; }
@@ -3241,24 +3305,24 @@ html.fg-embedded-calculator .fgs-sticky { display: none !important; }
 /* B2: Leistungs-Slider mit drei Reitern statt Pfeilen. Name in Inter 14 px, darunter eine 2-px-Linie, die sich beim aktiven
    Reiter in 7 s füllt (vorher die eine Fortschrittslinie zwischen den Pfeilen). Navy-Schatten wie bisher bei den Pfeilen. */
 .fgs-svc-tabs { gap: 8px; width: min(720px, calc(100% - 2 * var(--fgs-pad))); align-items: stretch; }
-.fgs-svc-tab { flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 8px 4px 0; border: 0; background: none; color: rgba(255, 255, 255, .78); font: 500 14px/1.25 var(--fgs-sans); letter-spacing: .02em; text-align: center; cursor: pointer; transition: color 300ms var(--fgs-ease); }
-.fgs-svc-tab-name { filter: drop-shadow(0 0 2px rgba(8, 8, 47, .95)) drop-shadow(0 0 8px rgba(8, 8, 47, .7)); }
-.fgs-svc-tab:hover, .fgs-svc-tab[aria-selected="true"] { color: #fff; }
-.fgs-svc-tab-bar { display: block; height: 2px; background: rgba(255, 255, 255, .3); overflow: hidden; filter: drop-shadow(0 0 2px rgba(8, 8, 47, .95)); }
-.fgs-svc-tab-bar i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+.fgs-svc-tab { flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 8px 4px 0; border: 0; background: none; color: rgba(var(--fgs-white-rgb), .78); font: 500 14px/1.25 var(--fgs-sans); letter-spacing: .02em; text-align: center; cursor: pointer; transition: color 300ms var(--fgs-ease); }
+.fgs-svc-tab-name { filter: drop-shadow(0 0 2px rgba(var(--fgs-shadow-rgb), .95)) drop-shadow(0 0 8px rgba(var(--fgs-shadow-rgb), .7)); }
+.fgs-svc-tab:hover, .fgs-svc-tab[aria-selected="true"] { color: var(--fgs-white); }
+.fgs-svc-tab-bar { display: block; height: 2px; background: rgba(var(--fgs-white-rgb), .3); overflow: hidden; filter: drop-shadow(0 0 2px rgba(var(--fgs-shadow-rgb), .95)); }
+.fgs-svc-tab-bar i { display: block; height: 100%; background: var(--fgs-white); transform: scaleX(0); transform-origin: 0 50%; }
 .fgs-svc.is-laeuft .fgs-svc-tab[aria-selected="true"] .fgs-svc-tab-bar i { animation: fgs-segment 7s linear both; }
 .fgs-svc.is-pause .fgs-svc-tab-bar i { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .fgs-svc-tab[aria-selected="true"] .fgs-svc-tab-bar i { transform: none; } }
 .fgs .fgs-svc-tab:focus-visible { outline: 2px solid var(--fgs-gold); outline-offset: 4px; }
 @media (max-width: 479px) { .fgs-svc-tabs { gap: 6px; } .fgs-svc-tab { font-size: 13px; letter-spacing: 0; } }
 /* B2: weicher dunkler Verlauf hinter dem Textblock (Villa), zusätzlich zum Band über die ganze Breite */
-.fgs-svc-slide--schatten .fgs-svc-text::before { content: ""; position: absolute; z-index: -1; inset: -12% -8% 0; background: radial-gradient(ellipse closest-side at 50% 46%, rgba(8, 8, 47, .55), rgba(8, 8, 47, .38) 55%, rgba(8, 8, 47, 0)); pointer-events: none; }
+.fgs-svc-slide--schatten .fgs-svc-text::before { content: ""; position: absolute; z-index: -1; inset: -12% -8% 0; background: radial-gradient(ellipse closest-side at 50% 46%, rgba(var(--fgs-veil-rgb), .55), rgba(var(--fgs-veil-rgb), .38) 55%, rgba(var(--fgs-veil-rgb), 0)); pointer-events: none; }
 /* B3: „Ihre Ansprechpartner“ ab 768 px auf dem Raster der H2 und der Grundsätze: zwei Karten je halbe Inhaltsbreite, die erste
    links bündig mit der H2, die zweite mit dem Satz rechts und dem dritten Grundsatz (vorher höchstens 440 px, mittig). Damit die
    Karten bei 588 px nicht höher als der Bildschirm werden, ist das Porträt dort quadratisch (Kopf oben im Bild). Die Zeile unter dem
    Namen 15 px, Weiß 90 % auf Navy (Kontrast rund 14 : 1, vorher 14 px in 75 %). Zuschnitte: Timon 1326 px, Lennart 1849 px breit,
    588 px brauchen 1176 px. */
-.fgs .fgs-partner-role { font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, .9); }
+.fgs .fgs-partner-role { font-size: 15px; line-height: 1.45; color: rgba(var(--fgs-white-rgb), .9); }
 @media (min-width: 768px) {
   #team .fgs-partners-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: normal; }
   /* Porträt-Format quadratisch (1 : 1) am 24.11. zurückgenommen: B3 verlangt nur Raster, Schriftgröße und Kontrast. */
@@ -3273,13 +3337,13 @@ html.fg-embedded-calculator .fgs-sticky { display: none !important; }
 .fgs-fact:hover .fgs-fact-link, .fgs-fact-link:focus-visible { text-decoration-color: currentColor; }
 .fgs-fact .fgs-source { position: relative; z-index: 1; }
 /* B5: Zahl der Gebiete unter dem Namen der Regionskarte, Inter 14 px, Weiß 85 % auf dem Verlauf */
-.fgs-card-anzahl { position: relative; z-index: 2; margin: -4px 0 0; padding: 0 24px 16px; font: 400 14px/1.4 var(--fgs-sans); letter-spacing: .02em; color: rgba(255, 255, 255, .85); }
+.fgs-card-anzahl { position: relative; z-index: 2; margin: -4px 0 0; padding: 0 24px 16px; font: 400 14px/1.4 var(--fgs-sans); letter-spacing: .02em; color: rgba(var(--fgs-white-rgb), .85); }
 /* B6: vier kleine Kacheln unter „Kostenlose Bewertung“ im Bildband (Startseite): Gold-Icon und Name, Navy-Glas auf dem Foto;
    ab 600 px vier nebeneinander, darunter 2 × 2 */
 .fgs-band-kacheln { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 640px; margin: 24px 0 0; padding: 0; text-shadow: none; }
-.fgs-band-kachel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 92px; padding: 14px 8px 12px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 4px; background: rgba(8, 8, 47, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff !important; font: 500 14px/1.25 var(--fgs-sans); text-align: center; text-decoration: none; transition: border-color 300ms var(--fgs-ease), background-color 300ms var(--fgs-ease); }
+.fgs-band-kachel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 92px; padding: 14px 8px 12px; border: 1px solid rgba(var(--fgs-white-rgb), .28); border-radius: 4px; background: rgba(var(--fgs-veil-rgb), .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--fgs-white) !important; font: 500 14px/1.25 var(--fgs-sans); text-align: center; text-decoration: none; transition: border-color 300ms var(--fgs-ease), background-color 300ms var(--fgs-ease); }
 .fgs-band-kachel .fgs-objekt-icon { color: var(--fgs-gold); }
-.fgs-band-kachel:hover, .fgs-band-kachel:focus-visible { border-color: var(--fgs-gold); background: rgba(8, 8, 47, .7); }
+.fgs-band-kachel:hover, .fgs-band-kachel:focus-visible { border-color: var(--fgs-gold); background: rgba(var(--fgs-veil-rgb), .7); }
 .fgs-band-kachel span { overflow-wrap: anywhere; }
 @media (max-width: 599px) { .fgs-band-kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .fgs-band-kachel { min-height: 80px; } }
 @media (prefers-reduced-motion: reduce) { .fgs-band-kachel { transition: none; } }
@@ -3289,14 +3353,14 @@ html.fg-embedded-calculator .fgs-sticky { display: none !important; }
 @media (min-width: 768px) { .fgs .fgd-choices.fgd-choices--kacheln { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .fgs .fgd-form .fgd-choices--kacheln .fgd-choice { position: relative; flex-direction: column; justify-content: center; gap: 10px; min-height: 112px; padding: 16px 8px 14px; text-align: center; -webkit-hyphens: manual; hyphens: manual; }
 .fgs .fgd-form .fgd-choices--kacheln .fgd-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.fgs .fgd-choices--kacheln .fgs-objekt-icon { width: 32px; height: 32px; color: var(--fgs-gold-text, #8a6d1f); }
+.fgs .fgd-choices--kacheln .fgs-objekt-icon { width: 32px; height: 32px; color: var(--fgs-gold-text); }
 @media (max-width: 479px) { .fgs .fgd-form .fgd-choices--kacheln .fgd-choice { min-height: 96px; padding: 12px 6px; font-size: 15px; } .fgs .fgd-choices--kacheln .fgs-objekt-icon { width: 28px; height: 28px; } }
 /* C2/C4: Bewertung, Formular direkt unter dem Titelbild; darüber die persönliche Zeile mit zwei runden Porträts (56 px, leicht
    überlappend), dem Satz und der Vertrauenszeile aus A6 in Dunkel (Grund hell) */
 .fgs-anfrage-oben .fgs-wizard { margin-top: 0 !important; }
 .fgs-persoenlich { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: center; max-width: 760px; margin: 0 0 32px; }
 .fgs-persoenlich-bilder { grid-row: span 2; display: flex; margin: 0; }
-.fgs-avatar { display: block; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--fgs-portrait-ground, #e9e6df); box-shadow: 0 0 0 2px var(--fgs-bg); }
+.fgs-avatar { display: block; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--fgs-portrait-ground); box-shadow: 0 0 0 2px var(--fgs-bg); }
 .fgs-avatar + .fgs-avatar { margin-left: -10px; }
 .fgs-avatar picture, .fgs-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fgs .fgs-persoenlich-satz { margin: 0; font: 400 17px/1.45 var(--fgs-sans); color: var(--fgs-ink); max-width: none; }
@@ -3310,10 +3374,10 @@ html.fg-embedded-calculator .fgs-sticky { display: none !important; }
    genug Deckung für die Schrift. Gilt für den Abschluss jeder Seite (dasselbe Bauteil). Handy unverändert. */
 @media (min-width: 768px) {
   /* 24.11.: nur Startseite, wie B9 verlangt (vorher jedes Abschlussband) */
-  .fgs-home .fgs-closing-media::after { background: linear-gradient(to right, rgba(8, 8, 47, .86) 0%, rgba(8, 8, 47, .8) 25%, rgba(8, 8, 47, .66) 42%, rgba(8, 8, 47, .42) 54%, rgba(8, 8, 47, .18) 63%, rgba(8, 8, 47, 0) 70%); }
+  .fgs-home .fgs-closing-media::after { background: linear-gradient(to right, rgba(var(--fgs-veil-rgb), .86) 0%, rgba(var(--fgs-veil-rgb), .8) 25%, rgba(var(--fgs-veil-rgb), .66) 42%, rgba(var(--fgs-veil-rgb), .42) 54%, rgba(var(--fgs-veil-rgb), .18) 63%, rgba(var(--fgs-veil-rgb), 0) 70%); }
 }
 /* B10: Fuß, Brandenburg: kleine Bezeichnungen „Landkreise“ und „Städte“ über den beiden Listen */
-.fgs .fgs-footer-gruppe { margin: 12px 0 6px; font: 500 12px/1.4 var(--fgs-sans); letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.fgs .fgs-footer-gruppe { margin: 12px 0 6px; font: 500 12px/1.4 var(--fgs-sans); letter-spacing: .12em; text-transform: uppercase; color: rgba(var(--fgs-white-rgb), .7); }
 .fgs .fgs-footer-gruppe + ul + .fgs-footer-gruppe, .fgs ul + .fgs-footer-gruppe { margin-top: 18px; }
 /* D1: Angebotsseite, erster Bildschirm mit Titel, Preis und Eckdaten. Galerie höchstens 60 % der Bildschirmhöhe (ab 1024 px),
    auf dem Handy höchstens 45 %. Ab 1024 px und fünf Bildern: ein großes Bild links, vier kleine rechts (2 × 2), 8 px Fuge; Zähler
@@ -3352,7 +3416,7 @@ html.fg-embedded-calculator .fgs-sticky { display: none !important; }
 .fgs-gruender-text .fgs-lead { max-width: 60ch; }
 .fgs-gruender-bilder { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .fgs-gruender { margin: 0; }
-.fgs-gruender-bild { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: #08082f; }
+.fgs-gruender-bild { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--fgs-navy); }
 .fgs-gruender-bild picture, .fgs-gruender-bild img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fgs-gruender figcaption { margin-top: 12px; }
 .fgs-gruender-name { display: block; font: 400 20px/1.25 var(--fgs-serif); color: var(--fgs-ink); }
@@ -3421,7 +3485,7 @@ html.fg-embedded-calculator .fgs-sticky { display: none !important; }
 /* Mit Kacheln auch auf dem Handy ohne Pfeilzeile: Wischen, Kacheln und ← → reichen, Preis und Eckdaten bleiben im ersten Bildschirm */
 .fgs-gallery--mosaik .fgs-gallery-bar { display: none; }
 /* §3.1 Zähler „1 / 16“ auf dem großen Bild, unten rechts; links unten steht „Alle Bilder ansehen (16)“ */
-.fgs-gallery-zahl { position: absolute; z-index: 2; right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2vw, 28px); margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(8, 8, 47, .72); color: #fff; font: 500 14px/1.2 var(--fgs-sans); font-variant-numeric: tabular-nums; pointer-events: none; }
+.fgs-gallery-zahl { position: absolute; z-index: 2; right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2vw, 28px); margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(var(--fgs-veil-rgb), .72); color: var(--fgs-white); font: 500 14px/1.2 var(--fgs-sans); font-variant-numeric: tabular-nums; pointer-events: none; }
 @media (max-width: 599px) { .fgs-gallery-zahl { font-size: 13px; padding: 7px 12px; } }
 
 /* §1.1 Kompakter Kopf (pg.kompakt, /angebote): H1 kleiner, Knopf am Desktop rechts, wenig Abstand bis zu den Chips */
@@ -3441,9 +3505,9 @@ html.fg-embedded-calculator .fgs-sticky { display: none !important; }
 /* §1.2 Chips (bis acht Angebote) */
 .fgs-chipzeile { display: flex; flex-wrap: wrap; gap: 10px 32px; padding-bottom: 24px; border-bottom: 1px solid var(--fgs-line); }
 .fgs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.fgs-chip { min-height: 44px; padding: 0 18px; border: 1px solid rgba(8, 8, 47, .22); border-radius: 999px; background: transparent; color: var(--fgs-ink); font: 500 15px/1 var(--fgs-sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 200ms var(--fgs-ease), border-color 200ms var(--fgs-ease), color 200ms var(--fgs-ease); }
+.fgs-chip { min-height: 44px; padding: 0 18px; border: 1px solid rgba(var(--fgs-ink-rgb), .22); border-radius: 999px; background: transparent; color: var(--fgs-ink); font: 500 15px/1 var(--fgs-sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 200ms var(--fgs-ease), border-color 200ms var(--fgs-ease), color 200ms var(--fgs-ease); }
 .fgs-chip:hover { border-color: var(--fgs-ink); }
-.fgs-chip[aria-pressed="true"] { background: var(--fgs-ink); border-color: var(--fgs-ink); color: #fff; }
+.fgs-chip[aria-pressed="true"] { background: var(--fgs-ink); border-color: var(--fgs-ink); color: var(--fgs-on-ink); }
 .fgs-chip:focus-visible { outline: 2px solid var(--fgs-gold-text); outline-offset: 2px; }
 @media (max-width: 599px) { .fgs-chip { padding: 0 14px; font-size: 14px; } .fgs-chipzeile { padding-bottom: 20px; } }
 .fgs-chipzeile + .fgs-offer-group { margin-top: 40px; }
@@ -3476,9 +3540,9 @@ html.fg-embedded-calculator .fgs-sticky { display: none !important; }
 html:not(.fgs-js) :is(.fgs-obj-dots, .fgs-obj-pfeil) { display: none; }
 .fgs-obj-slide img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; }
 .fgs-obj-dots { position: absolute; z-index: 2; left: 50%; bottom: 12px; display: flex; gap: 6px; transform: translateX(-50%); pointer-events: none; }
-.fgs-obj-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .55); box-shadow: 0 0 3px rgba(8, 8, 47, .35); transition: background-color 200ms var(--fgs-ease), transform 200ms var(--fgs-ease); }
-.fgs-obj-dots i.is-active { background: #fff; transform: scale(1.25); }
-.fgs-obj-pfeil { position: absolute; z-index: 3; top: 50%; display: grid; place-items: center; width: 38px; height: 38px; margin-top: -19px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .94); color: var(--fgs-ink); box-shadow: 0 2px 10px rgba(8, 8, 47, .18); cursor: pointer; opacity: 0; transition: opacity 200ms var(--fgs-ease); }
+.fgs-obj-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(var(--fgs-white-rgb), .55); box-shadow: 0 0 3px rgba(var(--fgs-shadow-rgb), .35); transition: background-color 200ms var(--fgs-ease), transform 200ms var(--fgs-ease); }
+.fgs-obj-dots i.is-active { background: var(--fgs-white); transform: scale(1.25); }
+.fgs-obj-pfeil { position: absolute; z-index: 3; top: 50%; display: grid; place-items: center; width: 38px; height: 38px; margin-top: -19px; padding: 0; border: 0; border-radius: 50%; background: rgba(var(--fgs-white-rgb), .94); color: var(--fgs-on-gold); box-shadow: 0 2px 10px rgba(var(--fgs-shadow-rgb), .18); cursor: pointer; opacity: 0; transition: opacity 200ms var(--fgs-ease); }
 .fgs-obj-pfeil--zurueck { left: 12px; }
 .fgs-obj-pfeil--vor { right: 12px; }
 .fgs-obj-pfeil:focus-visible { opacity: 1; outline: 2px solid var(--fgs-gold); outline-offset: 2px; }
@@ -3486,7 +3550,7 @@ html:not(.fgs-js) :is(.fgs-obj-dots, .fgs-obj-pfeil) { display: none; }
 @media (hover: none) { .fgs-obj-pfeil { display: none; } }
 /* §2.2 Badges: klein, Navy auf Weiß, Schrift der Labels; kein Gold */
 .fgs-obj-badges { position: absolute; z-index: 2; top: 12px; left: 12px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
-.fgs-obj-badge { padding: 6px 9px; border-radius: 3px; background: #fff; color: var(--fgs-ink); font: 500 11px/1 var(--fgs-sans); letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 1px 4px rgba(8, 8, 47, .12); }
+.fgs-obj-badge { padding: 6px 9px; border-radius: 3px; background: var(--fgs-white); color: var(--fgs-on-gold); font: 500 11px/1 var(--fgs-sans); letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 1px 4px rgba(var(--fgs-shadow-rgb), .12); }
 .fgs-obj-badge[hidden] { display: none; }
 /* §2.3 Eckdaten mit Symbolen */
 /* Ohne „·“ zwischen den Angaben: Beim Umbruch stand der Punkt sonst am Zeilenanfang; die Symbole trennen die Angaben. */
@@ -3501,7 +3565,7 @@ html:not(.fgs-js) :is(.fgs-obj-dots, .fgs-obj-pfeil) { display: none; }
   .fgs-listing-haupt { min-width: 0; }
   .fgs-listing-kontakt { display: block; position: sticky; top: calc(var(--fgs-header-h) + 32px); margin-top: 96px; }
 }
-.fgs-kontaktkarte { display: grid; gap: 12px; padding: 28px; border: 1px solid var(--fgs-line); border-radius: var(--fgs-r); background: #fff; }
+.fgs-kontaktkarte { display: grid; gap: 12px; padding: 28px; border: 1px solid var(--fgs-line); border-radius: var(--fgs-r); background: var(--fgs-surface); }
 .fgs-kontaktkarte-kopf { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
 .fgs .fgs-kontaktkarte-kopf img { flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
 .fgs .fgs-kontaktkarte-name { margin: 0; font: 400 22px/1.25 var(--fgs-serif); color: var(--fgs-ink); }
@@ -3518,10 +3582,10 @@ html:not(.fgs-js) :is(.fgs-obj-dots, .fgs-obj-pfeil) { display: none; }
 .fgs-unterlagen a:hover { text-decoration: underline; text-decoration-color: var(--fgs-gold); text-underline-offset: .2em; }
 .fgs-tour { aspect-ratio: 16 / 9; }
 .fgs-tour img, .fgs-tour iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
-.fgs-tour-start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: 0; background: rgba(8, 8, 47, .35); color: #fff; font: 500 16px/1.2 var(--fgs-sans); cursor: pointer; }
-.fgs-tour-start svg { width: 64px; height: 64px; padding: 18px; border-radius: 50%; background: #fff; color: var(--fgs-ink); }
+.fgs-tour-start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: 0; background: rgba(var(--fgs-veil-rgb), .35); color: var(--fgs-white); font: 500 16px/1.2 var(--fgs-sans); cursor: pointer; }
+.fgs-tour-start svg { width: 64px; height: 64px; padding: 18px; border-radius: 50%; background: var(--fgs-white); color: var(--fgs-on-gold); }
 /* §4 Finanzierungsrechner: Felder zwei Spalten, auf dem Handy untereinander; die Rate groß direkt unter den Feldern */
-.fgs .fgs-rechner-platzhalter { margin: 0 0 24px; color: #B42318; font-weight: 500; }
+.fgs .fgs-rechner-platzhalter { margin: 0 0 24px; color: var(--fgs-error-2); font-weight: 500; }
 .fgs-rechner-felder.fgd-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px var(--fgs-gap); }
 .fgs .fgs-rechner-felder input { font-size: 17px; font-variant-numeric: tabular-nums; }
 .fgs-rechner-rate { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-top: 32px; padding: 20px 0; border-top: 1px solid var(--fgs-ink); border-bottom: 1px solid var(--fgs-line); }
@@ -3532,7 +3596,7 @@ html:not(.fgs-js) :is(.fgs-obj-dots, .fgs-obj-pfeil) { display: none; }
 .fgs-rechner-posten dt { color: var(--fgs-ink-2); }
 .fgs-rechner-posten dd { margin: 0; font-variant-numeric: tabular-nums; }
 .fgs-rechner-posten .fgs-rechner-summe dt { color: var(--fgs-ink); font-weight: 500; }
-.fgs-rechner-fehlt { color: #B42318; }
+.fgs-rechner-fehlt { color: var(--fgs-error-2); }
 .fgs-rechner .fgs-note { margin-top: 24px; }
 .fgs-rechner .fgs-btns { margin-top: 24px; }
 @media (max-width: 599px) {
@@ -3602,7 +3666,7 @@ html:not(.fgs-js) :is(.fgs-obj-dots, .fgs-obj-pfeil) { display: none; }
    Kästen daneben, links und in der Mitte viel leerer Raum. Jetzt ein Titelbild wie auf den anderen Seiten: Navy über die volle
    Breite (der Grund der Studiofotos ist dasselbe Navy, die Kästen verschwinden), Kopf darüber durchsichtig, Text links, die Porträts
    rechts größer und unten bündig. Nicht eingerückt; der Seitenindex beginnt erst beim ersten Abschnitt darunter. */
-.fgs-pagehead.fgs-gruender-hero { background: var(--fgs-navy); color: #fff; padding-block: calc(var(--fgs-header-h) + clamp(40px, 6vw, 88px)) clamp(40px, 5vw, 72px); overflow: hidden; }
+.fgs-pagehead.fgs-gruender-hero { background: var(--fgs-navy); color: var(--fgs-white); padding-block: calc(var(--fgs-header-h) + clamp(40px, 6vw, 88px)) clamp(40px, 5vw, 72px); overflow: hidden; }
 @media (min-width: 1024px) { .fgs-indexed main > .fgs-pagehead.fgs-gruender-hero .fgs-wrap { padding-left: var(--fgs-pad); } }
 /* T8 (24.11.): der Navy-Zahlenstreifen auf Seiten mit Index (/verkaufen) steht wie auf der Startseite mittig über die volle Breite;
    der Index blendet sich darüber aus (fg-system.js, wie über Fotos). */
@@ -3612,13 +3676,13 @@ html:not(.fgs-js) :is(.fgs-obj-dots, .fgs-obj-pfeil) { display: none; }
 .fgs-gruender-hero .fgs-gruender-raster { align-items: end; }
 @media (min-width: 900px) { .fgs-gruender-hero .fgs-gruender-raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 80px); } }
 .fgs-gruender-hero .fgs-gruender-text { align-self: center; }
-.fgs-gruender-hero .fgs-gruender-text h1 { color: #fff; max-width: 16ch; }
-.fgs-gruender-hero .fgs-gruender-text .fgs-lead { color: rgba(255, 255, 255, .86); }
+.fgs-gruender-hero .fgs-gruender-text h1 { color: var(--fgs-white); max-width: 16ch; }
+.fgs-gruender-hero .fgs-gruender-text .fgs-lead { color: rgba(var(--fgs-white-rgb), .86); }
 .fgs-gruender-hero .fgs-label { color: var(--fgs-gold); }
 .fgs-gruender-hero .fgs-gruender-bilder { gap: clamp(12px, 2vw, 24px); }
 .fgs-gruender-hero .fgs-gruender-bild { border-radius: 0; background: var(--fgs-navy); }
-.fgs-gruender-hero .fgs-gruender-name { color: #fff; }
-.fgs-gruender-hero .fgs-gruender-rolle { color: rgba(255, 255, 255, .78); }
+.fgs-gruender-hero .fgs-gruender-name { color: var(--fgs-white); }
+.fgs-gruender-hero .fgs-gruender-rolle { color: rgba(var(--fgs-white-rgb), .78); }
 /* T5 Gebiets- und Unterseiten: Zwischen dem Akkordeon „Alle Zahlen für … mit Quellen“ und dem Satz „Fischer & Geserich begleitet …“
    lagen 224 px (zweimal Abschnittsabstand) mit einer Haarlinie in der Mitte, das sah aus wie ein leerer Kasten. Jetzt 48 + 48 px
    ohne Linie, der Satz gehört sichtbar zu den Zahlen. */
@@ -3669,7 +3733,7 @@ html:not(.fgs-js) :is(.fgs-obj-dots, .fgs-obj-pfeil) { display: none; }
   .fgs-steps--reihe.is-seite > li > .fgs-step-box { grid-row: 1; min-width: 0; display: flex; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 150ms var(--fgs-ease), visibility 0s linear 150ms; }
   .fgs-steps--reihe.is-seite > li > .fgs-step-box.is-links { justify-content: flex-end; }
   .fgs-steps--reihe.is-seite > li.is-open > .fgs-step-box { opacity: 1; visibility: visible; transition: opacity 500ms var(--fgs-ease) 200ms, visibility 0s; }
-  .fgs-steps--reihe.is-seite > li .fgs-step-box-inner { flex: none; box-sizing: border-box; width: calc(var(--fgs-step-box) - 20px); margin-right: 20px; padding: 24px 28px 28px; background: #fff; border: 1px solid var(--fgs-line); border-top: 2px solid var(--fgs-gold); border-radius: var(--fgs-r); font-size: 16px; line-height: 1.6; }
+  .fgs-steps--reihe.is-seite > li .fgs-step-box-inner { flex: none; box-sizing: border-box; width: calc(var(--fgs-step-box) - 20px); margin-right: 20px; padding: 24px 28px 28px; background: var(--fgs-surface); border: 1px solid var(--fgs-line); border-top: 2px solid var(--fgs-gold); border-radius: var(--fgs-r); font-size: 16px; line-height: 1.6; }
   .fgs-steps--reihe.is-seite > li .fgs-step-box-inner > .fgs-step-lead { margin: 0; color: var(--fgs-ink); }
   .fgs-steps--reihe.is-seite > li .fgs-step-box-inner > .fgs-step-panel { margin-top: 14px; color: var(--fgs-ink-2); }
   .fgs-steps--reihe.is-seite > li .fgs-step-box-inner > .fgs-step-panel > * + * { margin-top: 14px; }
@@ -3691,8 +3755,8 @@ html:not(.fgs-js) :is(.fgs-obj-dots, .fgs-obj-pfeil) { display: none; }
 .fgs .fgd-widget { position: relative; }
 .fgs .fgd-widget[data-loaded]:not([data-widget-state="fertig"]) .fgd-widget-frame { min-height: 420px; }
 .fgs .fgd-widget-status:not([hidden]) { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-height: 420px; padding: 32px 24px; border: 0; background: var(--fgs-navy); text-align: center; }
-.fgs .fgd-widget-status p { justify-content: center; color: rgba(255, 255, 255, .86); }
-.fgs .fgd-widget-status a { color: #fff; }
+.fgs .fgd-widget-status p { justify-content: center; color: rgba(var(--fgs-white-rgb), .86); }
+.fgs .fgd-widget-status a { color: var(--fgs-white); }
 .fgs .fgd-widget-spin { display: none; }
 .fgs .fgd-widget-logo { display: block; width: 44px; height: auto; animation: fgs-zeichen-puls 1.4s ease-in-out infinite alternate; }
 @keyframes fgs-zeichen-puls { from { opacity: .45; transform: scale(.96); } to { opacity: 1; transform: none; } }
@@ -3755,13 +3819,13 @@ html:not(.fgs-js) :is(.fgs-obj-dots, .fgs-obj-pfeil) { display: none; }
 
 /* Review 25.11.2026 R10: Farbvorschlag Bewertungskarten (nur mit FG_FREIGABE_BEWERTUNGSFARBE=1, Peer entscheidet).
    Weiße Karten mit Goldkante, jede zweite in hellem Navy, Initiale im Navy-Kreis, Sterne größer in Gold. */
-.fgs-mq-list--farbe > .fgs-mq { background: #fff; border-color: transparent; border-top: 3px solid var(--fgs-gold); border-radius: 6px; box-shadow: 0 1px 2px rgba(8, 8, 47, .06), 0 8px 24px rgba(8, 8, 47, .05); }
-.fgs-mq-list--farbe > .fgs-mq:nth-child(even) { background: #ECECF3; border-top-color: var(--fgs-navy); }
+.fgs-mq-list--farbe > .fgs-mq { background: var(--fgs-surface); border-color: transparent; border-top: 3px solid var(--fgs-gold); border-radius: 6px; box-shadow: 0 1px 2px rgba(var(--fgs-shadow-rgb), .06), 0 8px 24px rgba(var(--fgs-shadow-rgb), .05); }
+.fgs-mq-list--farbe > .fgs-mq:nth-child(even) { background: var(--fgs-surface-2); border-top-color: var(--fgs-ink); }
 .fgs-mq-kopf { display: flex; align-items: center; gap: 14px; }
 .fgs-mq-initial { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--fgs-navy); color: var(--fgs-gold); font: 400 20px/1 var(--fgs-serif); }
 .fgs-mq-list--farbe .fgs-quote-stars { font-size: 17px; letter-spacing: .18em; color: var(--fgs-gold); line-height: 1; }
 .fgs-mq-list--farbe > .fgs-mq:nth-child(even) .fgs-quote-stars { color: var(--fgs-gold-text); }
-.fgs-mq-list--farbe > .fgs-mq:hover { box-shadow: 0 1px 2px rgba(8, 8, 47, .08), 0 12px 32px rgba(8, 8, 47, .09); }
+.fgs-mq-list--farbe > .fgs-mq:hover { box-shadow: 0 1px 2px rgba(var(--fgs-shadow-rgb), .08), 0 12px 32px rgba(var(--fgs-shadow-rgb), .09); }
 @media (prefers-reduced-motion: no-preference) { .fgs-mq-list--farbe > .fgs-mq { transition: box-shadow 300ms var(--fgs-ease); } }
 
 /* Review 25.11.2026 R11 (Peer: „above the sources, two empty lines … look like bugs“): nach „In der Nähe“ stand über den Quellen
@@ -3777,7 +3841,7 @@ main > .fgs-section.fgs-rail + .fgs-section.fgs-place-sources { background-image
 .fgs-beleg .fgs-offer-link[href] { cursor: pointer; }
 .fgs-beleg-filter { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 24px 0 0; }
 .fgs-beleg-filter label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--fgs-ink-2); }
-.fgs-beleg-filter select { min-height: 44px; min-width: 200px; padding: 0 12px; font: inherit; color: var(--fgs-ink); background: #fff; border: 1px solid var(--fgs-line); border-radius: 0; }
+.fgs-beleg-filter select { min-height: 44px; min-width: 200px; padding: 0 12px; font: inherit; color: var(--fgs-ink); background: var(--fgs-surface); border: 1px solid var(--fgs-line); border-radius: 0; }
 .fgs-provision .fgs-checklist li, .fgs-wer .fgs-points li { max-width: 62ch; }
 
 /* Update 75 §3: Gebietsseite, Person zuerst. Handy: Titelbild niedriger, Karte mit kleinem Foto links, damit Karte und Knopf im ersten Bildschirm (390 px) stehen. */
@@ -3803,15 +3867,15 @@ main > .fgs-section.fgs-rail + .fgs-section.fgs-place-sources { background-image
 }
 
 /* Update 75 §6.1: Ansprechpartner im ersten Bildschirm (Titelbild von Startseite und Leistungsseiten) */
-.fgs-hero-person { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; font: 400 14px/1.4 var(--fgs-sans); color: rgba(255, 255, 255, .9); }
-.fgs-hero-person img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--fgs-navy); border: 1px solid rgba(255, 255, 255, .5); }
-.fgs-hero-person strong { font-weight: 500; color: #fff; }
+.fgs-hero-person { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; font: 400 14px/1.4 var(--fgs-sans); color: rgba(var(--fgs-white-rgb), .9); }
+.fgs-hero-person img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--fgs-navy); border: 1px solid rgba(var(--fgs-white-rgb), .5); }
+.fgs-hero-person strong { font-weight: 500; color: var(--fgs-white); }
 
 /* Update 75 §6.2: Beleg am Formular */
 .fgs-formbeleg { margin: 0 0 20px; padding: 16px 0; border-top: 1px solid var(--fgs-line); border-bottom: 1px solid var(--fgs-line); font-size: 15px; line-height: 1.5; color: var(--fgs-ink-2); }
 .fgs-formbeleg-note { margin: 0; }
 .fgs-formbeleg-note strong { color: var(--fgs-ink); font-weight: 500; }
-.fgs-formbeleg-note [aria-hidden] { color: var(--fgs-gold, #b8963e); }
+.fgs-formbeleg-note [aria-hidden] { color: var(--fgs-gold); }
 .fgs-formbeleg-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .fgs-formbeleg-zitat { margin: 10px 0 0; padding: 0; border: 0; }
 .fgs-formbeleg-zitat p { margin: 0; font-family: var(--fgs-serif); font-size: 18px; line-height: 1.45; color: var(--fgs-ink); }
@@ -3819,7 +3883,7 @@ main > .fgs-section.fgs-rail + .fgs-section.fgs-place-sources { background-image
 
 /* Update 75 §6.4: Filter der Bewertungen nach Leistung */
 .fgs-rev-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 28px; }
-.fgs-rev-filter .fgs-chip.is-active { background: var(--fgs-navy); border-color: var(--fgs-navy); color: #fff; }
+.fgs-rev-filter .fgs-chip.is-active { background: var(--fgs-ink); border-color: var(--fgs-ink); color: var(--fgs-on-ink); }
 .fgs-mq[hidden] { display: none; }
 
 /* Update 94 §1.3 a: Hinweis zu Meta unter jedem Anfrageformular, klein und ruhig */
@@ -3827,7 +3891,7 @@ main > .fgs-section.fgs-rail + .fgs-section.fgs-place-sources { background-image
 .fgs .fg-meta-hinweis a, .fg-meta-hinweis a { color: inherit !important; text-decoration: underline; text-underline-offset: 2px; }
 
 /* Update 107 §4: „Kurz gesagt“ und Quellenangabe in den Antworten */
-.fgs-kurz { max-width: 760px; border-left: 3px solid #D1B464; padding: 2px 0 2px 20px; }
+.fgs-kurz { max-width: 760px; border-left: 3px solid var(--fgs-gold); padding: 2px 0 2px 20px; }
 .fgs-kurz p { margin: 0; line-height: 1.6; }
 .fgs-kurz .fgs-kurz-titel { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
 .fgs-pagehead .fgs-kurz { margin: 24px 0; }
@@ -3838,7 +3902,7 @@ main > .fgs-section.fgs-rail + .fgs-section.fgs-place-sources { background-image
 .fgs-bauzinsen h2 { margin-top: 48px; }
 .fgs-tabelle { overflow-x: auto; margin: 24px 0 12px; }
 .fgs-tabelle table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-.fgs-tabelle th, .fgs-tabelle td { padding: 10px 12px 10px 0; border-bottom: 1px solid rgba(8, 8, 47, 0.14); text-align: left; font-size: 15px; }
+.fgs-tabelle th, .fgs-tabelle td { padding: 10px 12px 10px 0; border-bottom: 1px solid rgba(var(--fgs-ink-rgb), 0.14); text-align: left; font-size: 15px; }
 .fgs-tabelle td, .fgs-tabelle thead th + th { text-align: right; white-space: nowrap; }
 
 /* Update 110: neueste Spalte passt aufs Handy, Abstände, Verlauf */
@@ -3862,16 +3926,16 @@ main > .fgs-section.fgs-rail + .fgs-section.fgs-place-sources { background-image
 @media (min-width: 600px) { .fgs-verlauf svg.is-breit { display: block; } .fgs-verlauf svg.is-handy { display: none; } }
 .fgs-verlauf text { font: 400 12px var(--fgs-sans); fill: var(--fgs-ink-2); font-variant-numeric: tabular-nums; }
 .fgs-verlauf .wert { font-weight: 600; font-size: 13px; fill: var(--fgs-ink); }
-.fgs-verlauf .raster { stroke: rgba(8, 8, 47, .1); }
+.fgs-verlauf .raster { stroke: rgba(var(--fgs-ink-rgb), .1); }
 .fgs-verlauf .linie { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.fgs-verlauf .linie.is-lang { stroke: #2A4FA8; } .fgs-verlauf .linie.is-mittel { stroke: #A87400; }
+.fgs-verlauf .linie.is-lang { stroke: var(--fgs-chart-1); } .fgs-verlauf .linie.is-mittel { stroke: var(--fgs-chart-2); }
 .fgs-verlauf .punkt { stroke: var(--fgs-bg); stroke-width: 2; }
-.fgs-verlauf .punkt.is-lang { fill: #2A4FA8; } .fgs-verlauf .punkt.is-mittel { fill: #A87400; }
+.fgs-verlauf .punkt.is-lang { fill: var(--fgs-chart-1); } .fgs-verlauf .punkt.is-mittel { fill: var(--fgs-chart-2); }
 .fgs-verlauf .feld rect { fill: transparent; } .fgs-verlauf .feld line { stroke: var(--fgs-ink); stroke-opacity: 0; }
 .fgs-verlauf .feld:hover line { stroke-opacity: .35; }
 .fgs-verlauf-legende { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0 0 16px; padding: 0; font-size: 14px; }
 .fgs-verlauf-legende li { display: flex; align-items: center; gap: 8px; margin: 0; }
-.fgs-verlauf-legende li::before { content: ""; width: 18px; height: 2px; background: #2A4FA8; } .fgs-verlauf-legende li.is-mittel::before { background: #A87400; }
+.fgs-verlauf-legende li::before { content: ""; width: 18px; height: 2px; background: var(--fgs-chart-1); } .fgs-verlauf-legende li.is-mittel::before { background: var(--fgs-chart-2); }
 .fgs-verlauf-tabelle { margin-top: 20px; }
 .fgs-verlauf-tabelle summary { cursor: pointer; font-size: 15px; font-weight: 500; padding: 10px 0; }
 
@@ -3944,9 +4008,22 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
 /* Update 117 A3: Bestätigung nach dem Formular */
 .fgs .fgd-danke { display: grid; gap: 20px; align-items: start; }
 .fgs .fgd-danke-fotos { display: flex; }
-.fgs .fgd-danke-foto { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: var(--fgs-sand, #ece6d8); }
-.fgs .fgd-danke-foto + .fgs .fgd-danke-foto { margin-left: -20px; box-shadow: 0 0 0 4px var(--fgs-bg, #fff); }
+.fgs .fgd-danke-foto { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: var(--fgs-sand); }
+.fgs .fgd-danke-foto + .fgs .fgd-danke-foto { margin-left: -20px; box-shadow: 0 0 0 4px var(--fgs-bg); }
 .fgs .fgd-danke .fgs-btn { margin-top: 12px; }
 .fgs .fgd-danke-termin { margin-top: 24px !important; color: inherit !important; }
 .fgs .fgd-danke-tel a { white-space: nowrap; }
 @media (min-width: 768px) { .fgs .fgd-danke { grid-template-columns: auto minmax(0, 1fr); gap: 32px; } }
+
+/* ---------- Update 117, Teil B: Ausnahmen im Dunkelmodus. Steht am Ende, damit die Regeln oben nicht gewinnen ---------- */
+@media screen and (prefers-color-scheme: dark) {
+  /* Logos der Partner sind dunkel gezeichnet und nicht unsere: helle Karte dahinter, Rand als Schatten, damit nichts rückt */
+  .fgs .fgs-pblock-marke img { background: var(--fgs-white); box-shadow: 0 0 0 10px var(--fgs-white); border-radius: 1px; }
+  /* Schrift auf Fotos: kräftigerer Schatten */
+  .fgs-band-text h2 { text-shadow: 0 0 3px rgba(var(--fgs-veil-rgb), .8), 0 0 22px rgba(var(--fgs-veil-rgb), .85); }
+  .fgs-band:has(.fgs-band-text)::after { background: linear-gradient(to top, rgba(var(--fgs-veil-rgb), .7) 0%, rgba(var(--fgs-veil-rgb), 0) 50%), rgba(var(--fgs-veil-rgb), .38); }
+  .fgs-svc-tab-name { filter: drop-shadow(0 0 3px rgba(var(--fgs-shadow-rgb), 1)) drop-shadow(0 0 8px rgba(var(--fgs-shadow-rgb), 1)); }
+  .fgs :is(input, textarea)::placeholder { color: var(--fgs-placeholder-2); }
+  /* Rundes Feld auf der Karte: beide wären #16163A */
+  .fgs-mq-initial { background: var(--fgs-bg); }
+}

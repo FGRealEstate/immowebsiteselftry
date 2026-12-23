@@ -379,14 +379,14 @@
   function renderLineChart(target, rows, series){
     if(!target || !rows.length) return;
     // Markenfarben statt Hellblau #91DCFF (Update 4, 27.10.2026): Gold, Navy, dunkles Gold
-    const w=760,h=300,pad=50, colors=['#D1B464','#08082F','#876200'];
+    const w=760,h=300,pad=50, colors=['var(--fgs-gold)','var(--fgs-ink)','var(--fgs-chart-3)'];
     const vals=[]; rows.forEach(r=>series.forEach(s=>vals.push(r[s.key]||0)));
     let min=Math.min(0,...vals), max=Math.max(1,...vals); if(max===min) max=min+1;
     const x=i=>pad+(i/(rows.length-1||1))*(w-pad*2), y=v=>h-pad-((v-min)/(max-min))*(h-pad*2);
-    const grid=[0,.25,.5,.75,1].map(t=>{const yy=pad+t*(h-pad*2), val=max-t*(max-min); return `<line x1="${pad}" y1="${yy}" x2="${w-pad}" y2="${yy}" stroke="rgba(8,8,47,.10)"/><text x="8" y="${yy+4}" font-size="11" fill="#667085">${compact(val)}</text>`;}).join('');
-    const lines=series.map((s,si)=>{const d=rows.map((r,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(r[s.key]||0).toFixed(1)).join(' '); return `<path d="${d}" fill="none" stroke="${colors[si%colors.length]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;}).join('');
+    const grid=[0,.25,.5,.75,1].map(t=>{const yy=pad+t*(h-pad*2), val=max-t*(max-min); return `<line x1="${pad}" y1="${yy}" x2="${w-pad}" y2="${yy}" style="stroke:rgba(var(--fgs-ink-rgb),.10)"/><text x="8" y="${yy+4}" font-size="11" style="fill:var(--fgs-chart-text)">${compact(val)}</text>`;}).join('');
+    const lines=series.map((s,si)=>{const d=rows.map((r,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(r[s.key]||0).toFixed(1)).join(' '); return `<path d="${d}" fill="none" style="stroke:${colors[si%colors.length]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;}).join('');
     const legend=series.map((s,si)=>`<span><i style="background:${colors[si%colors.length]}"></i>${s.label}</span>`).join('');
-    target.innerHTML=`<svg class="invest-svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Diagramm"><rect x="0" y="0" width="${w}" height="${h}" rx="18" fill="#ffffff"/>${grid}<line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="rgba(8,8,47,.18)"/>${lines}</svg><div class="invest-chart-legend">${legend}</div>`;
+    target.innerHTML=`<svg class="invest-svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Diagramm"><rect x="0" y="0" width="${w}" height="${h}" rx="18" style="fill:transparent"/>${grid}<line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" style="stroke:rgba(var(--fgs-ink-rgb),.18)"/>${lines}</svg><div class="invest-chart-legend">${legend}</div>`;
   }
   function compact(v){ const abs=Math.abs(v); if(abs>=1000000) return n(v/1000000,1)+' Mio.'; if(abs>=1000) return n(v/1000,0)+' Tsd.'; return n(v,0); }
 

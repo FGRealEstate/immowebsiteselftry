@@ -12,15 +12,57 @@
   --cc-btn-secondary-hover-bg: #ebe3d0;
   --cc-separator-border-color: #e5e7eb;
   --cc-toggle-on-bg: #d1b464;
+  /* Update 117 (Dunkelmodus): Rahmen und Schatten als Rollen; dunkle Werte im Block darunter */
+  --fgc-rand: rgba(209, 180, 100, .55);
+  --fgc-schatten: rgba(8, 8, 47, .28);
+  --fgc-schatten-oben: rgba(8, 8, 47, .18);
   z-index: 2147483000;
+}
+
+@media (prefers-color-scheme: dark) {
+  #cc-main {
+    color-scheme: dark;
+    --cc-bg: #16163a;
+    --cc-primary-color: #f4f1e8;
+    --cc-secondary-color: #c3c1d0;
+    --cc-btn-primary-bg: #f4f1e8;
+    --cc-btn-primary-color: #08082f;
+    --cc-btn-primary-border-color: #f4f1e8;
+    --cc-btn-primary-hover-bg: #ffffff;
+    --cc-btn-primary-hover-color: #08082f;
+    --cc-btn-primary-hover-border-color: #ffffff;
+    --cc-btn-secondary-bg: #2b2b5e;
+    --cc-btn-secondary-color: #f4f1e8;
+    --cc-btn-secondary-border-color: #2b2b5e;
+    --cc-btn-secondary-hover-bg: #3a3a78;
+    --cc-btn-secondary-hover-color: #f4f1e8;
+    --cc-btn-secondary-hover-border-color: #3a3a78;
+    --cc-separator-border-color: rgba(244, 241, 232, .16);
+    --cc-cookie-category-block-bg: #1d1d46;
+    --cc-cookie-category-block-border: #1d1d46;
+    --cc-cookie-category-block-hover-bg: #25255a;
+    --cc-cookie-category-block-hover-border: #25255a;
+    --cc-cookie-category-expanded-block-bg: transparent;
+    --cc-cookie-category-expanded-block-hover-bg: #25255a;
+    --cc-section-category-border: rgba(244, 241, 232, .16);
+    --cc-toggle-on-knob-bg: #08082f;
+    --cc-toggle-off-bg: #6b6a8c;
+    --cc-toggle-readonly-bg: #4a4a6e;
+    --cc-toggle-readonly-knob-bg: #c3c1d0;
+    --cc-footer-bg: #0b0b1e;
+    --cc-footer-color: #c3c1d0;
+    --cc-footer-border-color: rgba(244, 241, 232, .16);
+    --fgc-schatten: rgba(0, 0, 0, .6);
+    --fgc-schatten-oben: rgba(0, 0, 0, .5);
+  }
 }
 
 #cc-main .cm {
   max-width: min(720px, calc(100vw - 24px));
   max-height: calc(100vh - 24px);
   overflow: auto;
-  border: 1px solid rgba(209, 180, 100, .55);
-  box-shadow: 0 24px 70px rgba(8, 8, 47, .28);
+  border: 1px solid var(--fgc-rand);
+  box-shadow: 0 24px 70px var(--fgc-schatten);
 }
 
 #cc-main .cm__title {
@@ -77,7 +119,7 @@
     max-height: 30vh;
     border-radius: 14px 14px 0 0;
     border-width: 1px 0 0;
-    box-shadow: 0 -10px 30px rgba(8, 8, 47, .18);
+    box-shadow: 0 -10px 30px var(--fgc-schatten-oben);
   }
   #cc-main .fg-consent-logo { display: none !important; }
   #cc-main .cm__body { padding: 0; }
