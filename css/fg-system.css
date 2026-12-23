@@ -115,7 +115,6 @@
   /* Fremde Inhalte (Finanzierungsrechner, 360°-Rundgang) lassen sich nicht umfärben: heller Grund, helles Schema */
   .fgs .fgd-widget-frame, .fgs-tour iframe { background: var(--fgs-white); color-scheme: light; }
   /* Autofill: sonst setzt der Browser sein eigenes Blau oder Gelb */
-  .fgs :is(input, select, textarea):-webkit-autofill { -webkit-text-fill-color: var(--fgs-ink); caret-color: var(--fgs-ink); transition: background-color 99999s linear 0s; }
 }
 @media print { :root { color-scheme: light; } }
 
@@ -4117,3 +4116,11 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
   .fgs .fgs-vorjahr-tabelle tbody td { padding: 0; border: 0; font-size: 16px; }
   .fgs .fgs-vorjahr-tabelle tbody td::before { content: attr(data-label); display: block; font-size: 14px; color: var(--fgs-ink-2); }
 }
+
+/* Update 118 §1.2 (Peers iPhone): Safari färbt automatisch ausgefüllte Felder gelb (background-color mit !important, nicht überschreibbar).
+   Auf den Text beschnitten (mit !important, weil „background: transparent“ der Formularregeln sonst zurücksetzt) ist das Gelb unsichtbar, auf jedem Untergrund, hell und dunkel. Die Schreibmarke nimmt die Schriftfarbe. */
+.fgs :is(input, select, textarea) { caret-color: var(--fgs-ink); }
+.fgs :is(input, select, textarea):-webkit-autofill { -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: var(--fgs-ink); transition: background-color 99999s linear 0s; }
+.fgs :is(input, select, textarea):autofill { -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: var(--fgs-ink); transition: background-color 99999s linear 0s; }
+/* Safari zeichnet den Fokus-Schatten zusammen mit dem Beschnitt auch an den Seiten: hier liegt die zweite Linie innen */
+.fgs :is(input, select, textarea):-webkit-autofill:focus { box-shadow: inset 0 -1px 0 0 var(--fgs-ink) !important; }

@@ -135,6 +135,7 @@
     border-top: 0 !important;
   }
   #cc-main .cm__btn-group { display: contents !important; }
+  #cc-main .cm .cm__btn + .cm__btn { margin: 0 !important; } /* Update 118: sonst sitzt „Nur notwendige“ 6 px tiefer */
   #cc-main .cm__btn {
     flex: 1 1 0;
     min-width: 0;
