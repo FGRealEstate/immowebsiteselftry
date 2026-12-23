@@ -4010,7 +4010,6 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
 @media (min-width: 1280px) { .fgs-header .fgs-btn { padding: 0 20px; } .fgs-header .fgs-nav-trigger { padding: 0 6px; } .fgs-header .fgs-nav-trigger::after { left: 6px; right: 6px; } }
 
 /* Update 117: Abstände nach Kacheln, Rechenfeld und Beispieltabelle */
-.fgs a.fgs-btn[href^="tel:"] { white-space: nowrap; padding-inline: 16px; }
 .fgs-wrap.fgs-formblock--nachkopf { margin-top: 40px; }
 @media (max-width: 767px) { .fgs-wrap.fgs-formblock--nachkopf { margin-top: 24px; } }
 .fgs .fgs-wertkacheln .fgs-small { margin: 20px 0 40px; }
