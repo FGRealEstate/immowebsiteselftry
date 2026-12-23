@@ -20,7 +20,7 @@ const zeile = (s) => (s.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g) || []).map((f) => 
 
 async function holen(code) {
   const url = `https://data-api.ecb.europa.eu/service/data/MIR/${schluessel(code).slice(4)}?lastNObservations=${HOLEN_MONATE}&format=csvdata`;
-  const res = await fetch(url, { signal: AbortSignal.timeout(60000) });
+  const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const [kopf, ...zeilen] = (await res.text()).trim().split(/\r?\n/);
   const k = zeile(kopf);
@@ -133,10 +133,14 @@ function fragen({ stand, heute, vorjahr, alt, guenstig, teuer }) {
 
 module.exports = async () => {
   let reihen, abgerufen, ausCache = false;
-  try {
-    const geholt = await Promise.all(REIHEN.map((r) => holen(r.code).catch(() => holen(r.code))));
+  const tagHeute = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+  // Zweiter Versuch nur bei einem Fehler der EZB; antwortet sie 15 Sekunden lang nicht, zählt der Cache (die Reihen erscheinen monatlich)
+  const zweimal = (code) => holen(code).catch((e) => { if (e.name === "TimeoutError") throw e; return holen(code); });
+  if (cache.abgerufen === tagHeute) ({ reihen, abgerufen } = cache); // heute schon geholt
+  else try {
+    const geholt = await Promise.all(REIHEN.map((r) => zweimal(r.code)));
     reihen = Object.fromEntries(REIHEN.map((r, i) => [r.code, geholt[i]]));
-    abgerufen = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+    abgerufen = tagHeute;
   } catch (e) {
     console.warn(`[bauzinsen] EZB nicht erreichbar (${e.message}), Stand ${cache.abgerufen} aus dem Cache`);
     ({ reihen, abgerufen } = cache);
