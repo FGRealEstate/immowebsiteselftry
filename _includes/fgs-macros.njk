@@ -176,7 +176,7 @@
         Text (fg-system.css), x.navy gibt es nicht mehr. -#}
     {#- Update 64 B2: Reiter statt Pfeilen (x.tab), jede Folie ist das Feld ihres Reiters; x.schatten legt einen weichen dunklen
         Verlauf hinter den Textblock (Villa: Titel und Satz standen auf der unruhigen Fassade). -#}
-    <div class="fgs-svc-slide{% if loop.first %} is-on{% endif %}{% if x.schatten %} fgs-svc-slide--schatten{% endif %}" id="{{ s.id }}-folie-{{ loop.index }}" role="tabpanel" aria-labelledby="{{ s.id }}-reiter-{{ loop.index }}"{% if not loop.first %} aria-hidden="true" inert{% endif %}>
+    <div class="fgs-svc-slide{% if loop.first %} is-on{% endif %}" id="{{ s.id }}-folie-{{ loop.index }}" role="tabpanel" aria-labelledby="{{ s.id }}-reiter-{{ loop.index }}"{% if not loop.first %} aria-hidden="true" inert{% endif %}>
       <div class="fgs-svc-media">
         <picture>
           {%- if b.hoch %}{% if b.hoch.avif %}<source type="image/avif" media="(max-aspect-ratio: 11/12)" srcset="{{ b.hoch.avif }}" sizes="(max-aspect-ratio: 9/16) 56.25vh, 100vw" width="{{ b.hoch.w }}" height="{{ b.hoch.h }}">{% endif %}<source media="(max-aspect-ratio: 11/12)" srcset="{{ b.hoch.srcset }}" sizes="(max-aspect-ratio: 9/16) 56.25vh, 100vw" width="{{ b.hoch.w }}" height="{{ b.hoch.h }}">{% endif %}
