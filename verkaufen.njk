@@ -38,6 +38,9 @@ service:
       a: "Zwischen Erstkontakt und Notartermin liegen in der aktuellen Marktphase meist zwei bis drei Monate, schnelle Verkäufe gelingen in rund sechs Wochen. Ein Einfamilienhaus braucht oft sechs Monate bis ein Jahr, weil die hohen Zinsen die Zahl der Käufer verringert haben. Am meisten hängt die Dauer davon ab, wie gut Ihre Preisvorstellung zur Marktlage passt."
     - q: "Welche Unterlagen brauche ich für den Verkauf?"
       a: "Für fast jeden Verkauf brauchen Sie einen aktuellen Grundbuchauszug, den Energieausweis, eine Wohnflächenberechnung und Grundrisse. Bei Eigentumswohnungen kommen Teilungserklärung, Protokolle der Eigentümerversammlungen, Wirtschaftsplan und Hausgeldabrechnung dazu, bei vermieteten Objekten die Mietverträge. Die vollständige Liste steht im Abschnitt „<a href=\"#unterlagen\">Unterlagen für den Verkauf</a>“. Was noch fehlt, besorgen wir gemeinsam mit Ihnen vor dem Verkaufsstart."
+    # Update 117 E: Pflichten nach §§ 80, 87 GEG
+    - q: "Brauche ich einen Energieausweis für den Verkauf?"
+      a: "Ja, in fast allen Fällen. Spätestens bei der Besichtigung müssen Sie ihn vorlegen und nach dem Kaufvertrag dem Käufer übergeben. Liegt er bei der Anzeige schon vor, gehören seine Kennwerte in die Anzeige. Ausgenommen sind unter anderem Baudenkmäler und Gebäude mit höchstens 50 Quadratmetern Nutzfläche. Bei einer Eigentumswohnung gilt der Ausweis für das ganze Haus, Sie bekommen ihn von der Hausverwaltung."
     - q: "Wie erkenne ich einen seriösen Makler?"
       a: "Ein seriöser Makler hat eine Erlaubnis nach § 34c GewO und nennt seine Provision, bevor Sie eine Immobilie besichtigen. Beim Verkauf einer Wohnung oder eines Einfamilienhauses muss der Maklervertrag in Textform geschlossen werden (§ 656a BGB). Achten Sie außerdem darauf, ob der Angebotspreis nachvollziehbar begründet wird oder ob Ihnen nur ein möglichst hoher Wert versprochen wird, ob vor der Vermarktung nach den Unterlagen gefragt wird und ob die Finanzierung der Interessenten vor dem Notartermin geprüft wird. Impressum, Büroadresse und Bewertungen, die Sie selbst nachlesen können, gehören ebenfalls dazu."
     - q: "Wie läuft ein Immobilienverkauf über Fischer & Geserich ab?"
@@ -103,6 +106,19 @@ service:
 
 {# Update 75 §1.5: die drei neuesten Verkäufe (ohne Referenzen kein Block) und §4.1 die Leistungen für die Provision #}
 {{ referenzenBlock(belegRefs, { id: "zuletzt-verkauft", titel: "Zuletzt verkauft", max: 3, alle: true, stand: true }) }}
+{# Update 117 E5 und B3 #}
+<section class="fgs-section" id="berlin" aria-labelledby="berlin-titel">
+  <div class="fgs-wrap fgs-cols fgs-cols--57">
+    <div class="fgs-cols-head"><h2 id="berlin-titel">Immobilie in Berlin verkaufen</h2></div>
+    <div class="fgs-cols-body">
+      <p class="fgs-lead">In Berlin wechselten 2025 rund 21.900 Immobilien den Eigentümer, Paketverkäufe nicht mitgezählt. Was Ihre davon wert ist, hängt stark vom Bezirk ab: Eigentumswohnungen kosteten im Mittel 4.011&nbsp;Euro je Quadratmeter in Tempelhof und 6.427&nbsp;Euro in Dahlem. Deshalb beginnen wir jeden Verkauf mit einer <a href="/immobilienbewertung/">kostenlosen Bewertung</a> aus Vergleichsverkäufen in Ihrer Lage.</p>
+      <p>Preise und Lagen im Einzelnen: <a href="/standorte/berlin/charlottenburg-wilmersdorf/">Charlottenburg-Wilmersdorf</a>, <a href="/standorte/berlin/steglitz-zehlendorf/">Steglitz-Zehlendorf</a>, <a href="/standorte/berlin/tempelhof-schoeneberg/">Tempelhof-Schöneberg</a>, <a href="/standorte/berlin/pankow/">Pankow</a> und <a href="/standorte/berlin/">Berlin im Überblick</a>.</p>
+      <p class="fgs-note">Quelle: Gutachterausschuss für Grundstückswerte in Berlin, <a href="https://www.berlin.de/gutachterausschuss/_assets/amarktinformationen/amarktanalyse/04-03-010-2500.pdf" target="_blank" rel="noopener">Immobilienmarktbericht Berlin 2025/2026</a>, Kaufverträge 2025.</p>
+    </div>
+  </div>
+  <div class="fgs-wrap">{% include "fgs-kacheln.njk" %}</div>
+</section>
+
 {# Update 111: Käuferprüfung und Rechenbeispiel stehen vorn, gleich nach dem Preis; das ist der Unterschied zu anderen Maklern. #}
 {# Käufer und Finanzierung prüfen: Überschrift links (5 Spalten), rechts das breite Bild und der Text #}
 {#- Peers Review T7 (24.11.): links stand nur die Überschrift über einer leeren Spalte. Jetzt Überschrift und Text links, das Bild

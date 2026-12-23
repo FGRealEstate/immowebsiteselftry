@@ -1,0 +1,148 @@
+---
+sticky: { label: "Haus bewerten lassen", href: "#anfrage", kontakt: lennart, ziel: bewertung }
+layout: fgs-service.njk
+title: "Mehrfamilienhaus kostenlos bewerten lassen in Berlin"
+description: "Mehrfamilienhaus oder Mietshaus in Berlin und Brandenburg kostenlos bewerten lassen: Ertragswert, Kaufpreisfaktor und Rechenbeispiel mit Zahlen des Gutachterausschusses."
+permalink: immobilienbewertung/mehrfamilienhaus/index.html
+canonicalPath: /immobilienbewertung/mehrfamilienhaus/
+# Update 111 A4 (23.12.2026): neue Seite. Titel, H1 und erster Absatz wörtlich aus dem Brief. Alle Marktzahlen: Immobilienmarktbericht
+# Berlin 2025/2026 des Gutachterausschusses (Kaufverträge 2025), dieselben Werte wie auf /standorte/berlin/.
+service:
+  id: bewertung-mehrfamilienhaus
+  parent: { label: "Kostenlose Bewertung", href: "/immobilienbewertung/" }
+  crumb: "Mehrfamilienhaus bewerten"
+  kicker: "Für Eigentümer von Mietshäusern"
+  h1: "Mehrfamilienhaus oder Mietshaus kostenlos bewerten lassen"
+  intro: "Fischer & Geserich bewertet Ihr Mehrfamilienhaus in Berlin und Brandenburg kostenlos. Wir rechnen mit der Miete, die heute gezahlt wird, mit Leerstand, Zustand und Lage und mit dem, was eine Bank für das Haus finanziert."
+  button: { label: "Haus bewerten lassen", href: "#anfrage" }
+  hero: { name: "mfh-hero", alt: "Denkmalgeschütztes Eckhaus mit zwei Erkertürmen an der Malmöer Straße in Berlin-Prenzlauer Berg, daneben Bäume", widths: [960, 1600] }
+  summaryQ: "Was ist mein Mehrfamilienhaus wert?"
+  summary:
+    - "Den Wert eines Mietshauses bestimmt vor allem die Jahresnettokaltmiete. In Berlin zahlten Käufer 2025 für reine Mietwohnhäuser im Durchschnitt das 22,6-Fache davon, 2024 war es noch das 23,5-Fache.<sup><a href=\"#quelle-mfh\">1</a></sup> Das ist ein Mittelwert. Wer heute verkauft, erzielt nach unserer Erfahrung meist einen niedrigeren Faktor."
+    - "Für Ihr Haus prüfen wir deshalb zusätzlich Mietverträge, Leerstand, Instandhaltung und Lage. Sie bekommen eine begründete Spanne und einen Vorschlag für den Angebotspreis."
+  faqTitle: "Häufige Fragen zur Bewertung von Mehrfamilienhäusern"
+  faq:
+    - q: "Was kostet die Bewertung eines Mehrfamilienhauses?"
+      a: "Bei uns nichts. Die Bewertung ist kostenlos und verpflichtet Sie nicht zu einem Verkauf. Ein Verkehrswertgutachten für Finanzamt, Gericht oder Erbengemeinschaft erstellt dagegen ein Sachverständiger gegen Honorar."
+    - q: "Welcher Kaufpreisfaktor gilt für Mehrfamilienhäuser in Berlin?"
+      a: "Der Berliner Gutachterausschuss nennt für reine Mietwohnhäuser einen Durchschnitt von 22,6 Jahresnettokaltmieten und für Wohn- und Geschäftshäuser 21,9, jeweils aus Verkäufen des Jahres 2025. Für Ihr Haus kann der Faktor deutlich davon abweichen, je nach Lage, Zustand und Miethöhe."
+    - q: "Rechnen Sie mit der Ist-Miete oder mit der möglichen Miete?"
+      a: "Mit der Miete, die heute gezahlt wird. Was sich nach dem Mietspiegel, bei einem Mieterwechsel oder nach einer Modernisierung ändern könnte, zeigen wir getrennt. Käufer und Banken rechnen genauso."
+    - q: "Kann ich ein geerbtes Mietshaus bewerten lassen, bevor alle Erben entschieden haben?"
+      a: "Ja. Die Bewertung ist oft der erste Schritt, damit eine Erbengemeinschaft über Behalten, Auszahlen oder Verkaufen sprechen kann. Braucht das Finanzamt oder ein Miterbe einen Nachweis, ist zusätzlich ein Gutachten sinnvoll."
+    - q: "Erfahren die Mieter von der Bewertung?"
+      a: "Nein, nicht durch uns. Für die erste Einschätzung reichen uns Ihre Angaben und Unterlagen. Eine Besichtigung der Wohnungen stimmen wir vorher mit Ihnen ab."
+  related:
+    services:
+      - { label: "Mehrfamilienhaus verkaufen", note: "Käufernetzwerk mit über ⟦zb.mfh⟧ Interessenten", href: "/mehrfamilienhaus", bild: "leipzig-band", alt: "Blick vom City-Hochhaus über die Leipziger Innenstadt mit dem Neuen Rathaus" }
+      - { label: "Kostenlose Bewertung", note: "Wohnung, Haus oder Grundstück", href: "/immobilienbewertung/", bild: "bewertung-hero", alt: "Villa am Teltower Damm in Berlin-Zehlendorf, ein Baudenkmal" }
+      - { label: "Maklerprovision", note: "Wer zahlt beim Mehrfamilienhaus?", href: "/maklerprovision/", bild: "verkaufen-hero", alt: "Humboldt Forum mit Kuppel und Fernsehturm in Berlin-Mitte, davor gespiegelt im Wasser" }
+    lexikon: [ertragswert, kaufpreisfaktor, verkehrswert]
+  contact: lennart
+  closing:
+    title: "Lieber erst über Ihr Haus sprechen?"
+    text: "Rufen Sie an, wenn Sie vor dem Formular eine Frage haben. Lennart Geserich sagt Ihnen, welche Unterlagen für eine erste Einschätzung reichen."
+    button: gespraech
+  schema:
+    name: "Kostenlose Bewertung von Mehrfamilienhäusern"
+    serviceType: "Immobilienbewertung"
+    description: "Kostenlose Bewertung von Mehrfamilienhäusern und Mietshäusern in Berlin und Brandenburg nach Miete, Kaufpreisfaktor, Zustand und Lage."
+    area: regional
+---
+{% from "fgs-macros.njk" import textlink with context %}
+{% from "fgs-belege.njk" import formBeleg with context %}
+
+<section class="fgs-section" id="berechnung" aria-labelledby="berechnung-titel">
+  <div class="fgs-wrap fgs-cols">
+    <div class="fgs-cols-head"><h2 id="berechnung-titel">Wie der Wert eines Mietshauses berechnet wird</h2></div>
+    <div class="fgs-cols-body fgs-prose">
+      <p class="fgs-lead">Wir rechnen auf drei Wegen und vergleichen die Ergebnisse. Liegen sie weit auseinander, suchen wir den Grund.</p>
+      <h3>Kaufpreisfaktor</h3>
+      <p>Der <a href="/lexikon/kaufpreisfaktor/">Kaufpreisfaktor</a> ist der Preis geteilt durch die Jahresnettokaltmiete. Er ist schnell gerechnet und deshalb die Zahl, nach der Käufer zuerst fragen. Über Zustand, Kosten und Mietverträge sagt er nichts.</p>
+      <h3>Ertragswert</h3>
+      <p>Beim <a href="/lexikon/ertragswert/">Ertragswertverfahren</a> ziehen wir von der Miete die Kosten ab, die beim Eigentümer bleiben: Verwaltung, Instandhaltung und das Risiko, dass Miete ausfällt. Der Wert des Bodens wird getrennt gerechnet. Dazu kommt, wie lange das Gebäude noch wirtschaftlich nutzbar ist. Nach diesem Verfahren arbeiten auch Banken und Sachverständige.</p>
+      <h3>Vergleichsverkäufe</h3>
+      <p>Zum Schluss prüfen wir, zu welchen Preisen ähnliche Häuser verkauft wurden. Grundlage sind die Auswertungen der Gutachterausschüsse, die jeden notariellen Kaufvertrag erhalten.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fgs-section" id="beispiel" aria-labelledby="beispiel-titel">
+  <div class="fgs-wrap">
+    <div class="fgs-head"><p class="fgs-label">Rechenbeispiel</p><h2 id="beispiel-titel">Ein Mietshaus mit zehn Wohnungen in Berlin</h2>
+    <p class="fgs-lead">Das Haus hat 700 Quadratmeter Wohnfläche. Neun Wohnungen sind für 8 Euro je Quadratmeter vermietet, eine mit 70 Quadratmetern steht leer.</p></div>
+    <div class="fgs-table-wrap">
+      <table class="fgs-table fgs-table--rechnung">
+        <thead><tr><th scope="col">Rechenschritt</th><th scope="col">Rechnung</th><th scope="col">Ergebnis</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Miete im Monat</th><td>630 m² × 8 €</td><td>5.040 €</td></tr>
+          <tr><th scope="row">Jahresnettokaltmiete</th><td>5.040 € × 12</td><td>60.480 €</td></tr>
+          <tr><th scope="row">Wert mit dem Berliner Durchschnitt 2025</th><td>60.480 € × 22,6</td><td>1.366.848 €</td></tr>
+          <tr><th scope="row">Wert mit einem Faktor von 20</th><td>60.480 € × 20</td><td>1.209.600 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fgs-nach-tabelle">Zwischen den beiden Faktoren liegen rund 157.000 Euro. Deshalb reicht der Durchschnitt allein nicht. Für die leere Wohnung kommt noch etwas dazu: Vermietet zum selben Preis brächte sie 6.720 Euro im Jahr. Ein Käufer zahlt dafür aber nur, wenn sie ohne größere Arbeiten vermietet werden kann.</p>
+    <p class="fgs-note" id="quelle-mfh"><sup>1</sup> Quelle für den Durchschnitt: Gutachterausschuss für Grundstückswerte in Berlin, <a href="https://www.berlin.de/gutachterausschuss/_assets/amarktinformationen/amarktanalyse/04-03-010-2500.pdf" target="_blank" rel="noopener">Immobilienmarktbericht Berlin 2025/2026</a>, Verkäufe 2025. Der Faktor 20 ist eine Annahme zum Vergleich. Das Haus ist erfunden.</p>
+  </div>
+</section>
+
+<section class="fgs-section" id="anfrage-bereich" aria-label="Haus bewerten lassen">
+  <div class="fgs-wrap">
+    {{ formBeleg("bewertung") }}
+    {% set bwObjektart = "mehrfamilienhaus" %}{% set bwTitel = "Mehrfamilienhaus bewerten lassen" %}
+    {% include "fgs-bewertungsformular.njk" %}
+    <p class="fgs-note fgs-wizard-note">Ihre Angaben nutzen wir für die Bewertung und die Kontaktaufnahme zu Ihrer Anfrage. Mehr dazu steht in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+  </div>
+</section>
+
+<section class="fgs-section fgs-rows" aria-label="Was den Wert ändert, Unterlagen und Gutachten">
+  <div class="fgs-wrap">
+    <article class="fgs-row fgs-cols fgs-cols--57" id="einfluss" aria-labelledby="einfluss-titel">
+      <div class="fgs-cols-head"><h2 id="einfluss-titel">Was den Wert senkt und was ihn erhöht</h2></div>
+      <div class="fgs-cols-body">
+        <p class="fgs-lead">Käufer ziehen vom Preis ab, was sie nach dem Kauf bezahlen müssen oder nicht einschätzen können.</p>
+        <h3>Das senkt den Wert</h3>
+        <ul class="fgs-checklist fgs-checklist--one" role="list">
+          <li>Aufgeschobene Arbeiten an Dach, Fassade, Heizung oder Leitungen</li>
+          <li>Ein schlechter Energiekennwert, weil manche Banken dann einen Modernisierungsfahrplan verlangen</li>
+          <li>Mietrückstände, laufende Streitigkeiten oder fehlende Mietverträge</li>
+          <li>Wohnungen, die leer stehen und erst saniert werden müssen</li>
+        </ul>
+        <h3>Das erhöht den Wert</h3>
+        <ul class="fgs-checklist fgs-checklist--one" role="list">
+          <li>Mieten, die sich nach dem <a href="/lexikon/mietspiegel/">Mietspiegel</a> noch anpassen lassen</li>
+          <li>Belegte Modernisierungen mit Rechnungen und Jahreszahlen</li>
+          <li>Ein Dachgeschoss oder Grundstück, das sich nachweislich ausbauen lässt</li>
+          <li>Vollständige Unterlagen, mit denen die Bank des Käufers schnell entscheiden kann</li>
+        </ul>
+        <p>In Berlin gelten außerdem eigene Regeln, etwa Erhaltungsgebiete und die Genehmigung für eine Aufteilung in Eigentumswohnungen. Welche davon Ihr Haus betreffen, klären wir vor der Bewertung.</p>
+      </div>
+    </article>
+    <article class="fgs-row fgs-cols fgs-cols--57" id="unterlagen" aria-labelledby="unterlagen-titel">
+      <div class="fgs-cols-head"><h2 id="unterlagen-titel">Welche Unterlagen helfen</h2></div>
+      <div class="fgs-cols-body">
+        <p class="fgs-lead">Für eine erste Einschätzung reichen Adresse, Wohnfläche, Baujahr und die Miete im Monat. Genauer wird es mit diesen Unterlagen:</p>
+        <ul class="fgs-checklist fgs-checklist--one" role="list">
+          <li>Mieterliste<span>Fläche, Miete und Vertragsbeginn je Wohnung</span></li>
+          <li>Mietverträge und Nachträge<span>auch Staffel- und Indexmieten</span></li>
+          <li>Betriebskostenabrechnung<span>daraus sehen wir, welche Kosten bei Ihnen bleiben</span></li>
+          <li>Energieausweis und Nachweise über Modernisierungen</li>
+          <li>Grundbuchauszug, Flurkarte und Grundrisse</li>
+        </ul>
+        <p>Fehlt etwas, fangen wir trotzdem an und sagen Ihnen, wie sich die Lücke auf das Ergebnis auswirkt.</p>
+      </div>
+    </article>
+    <article class="fgs-row fgs-cols fgs-cols--57" id="gutachten" aria-labelledby="gutachten-titel">
+      <div class="fgs-cols-head"><h2 id="gutachten-titel">Bewertung oder Gutachten?</h2></div>
+      <div class="fgs-cols-body">
+        <p class="fgs-lead">Unsere Bewertung sagt Ihnen, zu welchem Preis sich Ihr Haus heute verkaufen lässt. Sie reicht, wenn Sie über Verkauf, Finanzierung oder die Aufteilung in der Familie nachdenken.</p>
+        <p>Ein Verkehrswertgutachten brauchen Sie, wenn Sie den Wert gegenüber Finanzamt, Gericht oder Miterben belegen müssen. Das erstellt ein Sachverständiger.</p>
+        {%- set partnerProdukte = ["verkehrswert"] %}{% set partnerEingebettet = true %}
+        {% include "fgs-partner.njk" %}
+        <p>Lennart Geserich bewertet Häuser in Süd- und West-Berlin und im Süden Brandenburgs. In Nord- und Ost-Berlin und im Norden Brandenburgs übernimmt das Timon Fischer.</p>
+        {{ textlink("/mehrfamilienhaus", "So verkaufen wir Mehrfamilienhäuser") }}
+      </div>
+    </article>
+  </div>
+</section>

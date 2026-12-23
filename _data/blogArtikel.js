@@ -175,6 +175,12 @@ function lexikonVerlinken(body) {
   return body;
 }
 
-module.exports = () => posts.map(artikel);
+// Update 117 B2: Kasten mit dem nächsten Schritt vor der dritten H2 (nach dem zweiten Abschnitt), bei kurzen Artikeln vor der letzten.
+function mitTrennung(a) {
+  const stellen = [...a.body.matchAll(/<h2\b/g)].map((m) => m.index);
+  const schnitt = stellen[Math.min(2, stellen.length - 1)];
+  return schnitt === undefined ? { ...a, bodyVor: a.body, bodyNach: "" } : { ...a, bodyVor: a.body.slice(0, schnitt), bodyNach: a.body.slice(schnitt) };
+}
+module.exports = () => posts.map(artikel).map(mitTrennung);
 // Update 44 §2.1: dieselbe Zuordnung Kategorie → Leistungsseiten für „Mehr dazu im Wissen“ (_data/wissen.js)
 module.exports.KATEGORIEN = KATEGORIEN;

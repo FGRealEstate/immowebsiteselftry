@@ -1,8 +1,8 @@
 ---
-sticky: { label: "Vermietung besprechen", href: "#anfrage", kontakt: lennart, ziel: anfrage }  # Update 111: Leiste am Handy
+sticky: { label: "Vermietung anfragen", href: "#anfrage", kontakt: lennart, ziel: anfrage }  # Update 111: Leiste am Handy
 layout: fgs-service.njk
 bodyClass: fgs-service
-title: Immobilie vermieten in Berlin | Fischer & Geserich
+title: "Wohnung vermieten in Berlin: Makler für Vermieter"
 permalink: vermieten.html
 description: "Wohnung oder Haus in Berlin vermieten: Miethöhe nach Mietspiegel und Mietpreisbremse, Mieterauswahl mit Bonitätsprüfung, Unterlagen, Mietvertrag und Übergabe. Was die Vermietung den Eigentümer kostet."
 canonicalPath: /vermieten
@@ -19,9 +19,10 @@ service:
   id: vermieten
   crumb: "Immobilie vermieten"
   kicker: "Vermietung mit Mieterprüfung"
-  h1: "Immobilie vermieten in Berlin"
-  intro: "Wir legen mit Ihnen die Miete fest, die Mietspiegel und Mietpreisbremse erlauben, prüfen die Interessenten und begleiten Mietvertrag und Übergabe. Sie zahlen nur, wenn ein Mietvertrag zustande kommt."
-  button: { label: "Vermietung besprechen", href: "#anfrage" }
+  h1: "Wohnung vermieten in Berlin"
+  kurzNachFormular: true  # Update 117 C1: Aufgabentabelle, Preis und Formular direkt unter dem Titelbild
+  intro: "Sie sagen uns, was Sie vermieten möchten. Wir kümmern uns um Anzeige, Besichtigungen, Prüfung der Mieter, Mietvertrag und Übergabe. Sie zahlen erst, wenn der Mietvertrag unterschrieben ist."
+  button: { label: "Vermietung anfragen", href: "#anfrage" }
   hero: { name: "vermieten-hero", alt: "Altbau-Wohnhäuser von Riehmers Hofgarten an der Hagelberger Straße in Berlin-Kreuzberg, rechts ein Baum", position: "center 40%" }
   # Design-Pass 2 §4.2: Eckdaten aus dem Seitentext (Auswahl für Jesu gelistet, PLAN.md Schritt 3)
   keyfacts:
@@ -33,13 +34,16 @@ service:
     - "Beauftragen Sie uns als Eigentümer, zahlen Sie die Provision, und zwar nur, wenn ein Mietvertrag zustande kommt. Umfang und Vergütung vereinbaren wir vorher. Die Mietverträge schließt Lennart Geserich, Head of Sales & Vermietung. Besichtigungen und die Abstimmung mit Ihnen übernehmen je nach Lage Lennart Geserich oder Timon Fischer."
   faqTitle: "Häufige Fragen zur Vermietung"
   faq:
-    - q: "Wie wird die richtige Miethöhe bestimmt?"
-      a: "Fischer & Geserich betrachtet Mikrolage, Zustand, Ausstattung, aktuellen Mietstatus und das konkrete Vermietungsszenario. Die richtige Miethöhe ergibt sich aus dem Markt und aus dem, was Mietspiegel und Mietpreisbremse erlauben."
-    - q: "Wie werden Interessenten ausgewählt?"
-      a: "Fischer & Geserich sammelt die Anfragen, prüft die Unterlagen und bündelt die Besichtigungen. Die Auswahl erfolgt anhand objektiver und nachvollziehbarer Kriterien."
+    - q: "Wie hoch darf die Miete in Berlin sein?"
+      a: "Bei einer neuen Vermietung höchstens 10 Prozent über der ortsüblichen Vergleichsmiete aus dem Berliner Mietspiegel 2026. Die Mietpreisbremse gilt in ganz Berlin bis Ende 2029. Ausnahmen gibt es unter anderem für Neubauten, die nach dem 1. Oktober 2014 erstmals genutzt wurden, für die erste Vermietung nach einer umfassenden Modernisierung und bei einer höheren Vormiete. Wir prüfen das für Ihre Wohnung, bevor die Anzeige online geht."
+    - q: "Wie prüfen Sie Mieter?"
+      a: "Wir lassen uns von Interessenten, die die Wohnung nehmen möchten, Selbstauskunft, Einkommensnachweise und Bonitätsauskunft geben und prüfen sie. Danach legen wir Ihnen die passenden Interessenten mit ihren Unterlagen vor. Wer die Wohnung bekommt, entscheiden Sie."
+    # Update 117 C1.8: Lennart bestätigt diese Antwort vor dem Release
+    - q: "Ich wohne nicht in Berlin. Können Sie meine Wohnung trotzdem vermieten?"
+      a: "Ja. Sie müssen nicht vor Ort sein. Wir übernehmen Besichtigungen und Übergabe und stimmen alles per Telefon oder E-Mail mit Ihnen ab."
     - q: "Übernimmt Fischer & Geserich auch die Vermietung nach einem Kauf?"
       a: "Ja. Gerade bei Kapitalanlagen kann die Vermietung Teil der Betreuung nach dem Kauf sein. Umfang und Vergütung werden vorher transparent vereinbart."
-    - q: "Wer zahlt den Makler bei einer Vermietung?"
+    - q: "Wer zahlt den Makler bei der Vermietung?"
       a: "Es gilt das Bestellerprinzip: Zahlen muss, wer den Makler beauftragt hat. Beauftragen Sie uns als Eigentümer mit Ihrer Vermietung, tragen Sie die Provision, auch dann, wenn sich Mietinteressenten anschließend von selbst bei Ihnen melden. Fällig wird sie nur, wenn ein Mietvertrag zustande kommt. Die gesetzliche Obergrenze von zwei Monatsmieten zuzüglich Umsatzsteuer gilt für Provisionen, die Wohnungssuchende zahlen; mit Ihnen als Eigentümer vereinbaren wir die Vergütung vorher."
     - ref: B2
   related:
@@ -67,6 +71,98 @@ service:
 {% from "fgs-macros.njk" import fotokapitel, nachschlag, mehr, textlink with context %}
 {% from "fgs-belege.njk" import formBeleg with context %}
 {% from "fgd-icons.njk" import icon %}
+
+{# Update 117 C1 (23.12.2026): zuerst, was die Eigentümer abgeben und selbst entscheiden, dann der Preis, dann das Formular. Recht und Ablauf darunter. #}
+<section class="fgs-section" id="aufgaben" aria-labelledby="aufgaben-titel">
+  <div class="fgs-wrap">
+    <div class="fgs-head"><h2 id="aufgaben-titel">Was Sie abgeben und was Sie entscheiden</h2></div>
+    <table class="fgs-aufgaben">
+      <thead><tr><th scope="col">Das übernehmen wir</th><th scope="col">Das entscheiden Sie</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Miete nach Mietspiegel und Mietpreisbremse prüfen</th><td>die Miete</td></tr>
+        <tr><th scope="row">Fotos, Grundriss und Anzeige</th><td>ab wann vermietet wird</td></tr>
+        <tr><th scope="row">Anfragen sortieren und Besichtigungen</th><td>ob Haustiere erlaubt sind</td></tr>
+        <tr><th scope="row">Einkommen und Bonität prüfen</th><td>wer die Wohnung bekommt</td></tr>
+        <tr><th scope="row">Mietvertrag und Übergabe mit Protokoll</th><td><span aria-hidden="true">–</span><span class="fgs-sr">nichts weiter</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="fgs-section" id="kosten" aria-labelledby="kosten-titel">
+  <div class="fgs-wrap fgs-cols fgs-cols--57">
+    <div class="fgs-cols-head"><h2 id="kosten-titel">Was kostet ein Makler bei der Vermietung in Berlin?</h2></div>
+    <div class="fgs-cols-body">
+      <p class="fgs-lead">Bei der Vermietung zahlt, wer den Makler beauftragt, also in der Regel der Vermieter. Die Provision wird erst fällig, wenn der Mietvertrag unterschrieben ist.</p>
+      <p>Wie hoch sie ist, vereinbaren wir mit Ihnen, bevor wir anfangen. Mietinteressenten zahlen nur, wenn sie selbst einen Makler mit der Suche beauftragen.</p>
+      <p>Alle Regeln zur Provision bei Kauf, Verkauf und Vermietung stehen auf der Seite <a href="/maklerprovision/">Maklerprovision</a>.</p>
+    </div>
+  </div>
+</section>
+
+{# F Formular (Feldnamen und Versand unverändert) #}
+<section class="fgs-section" id="anfrage-bereich" aria-labelledby="anfrage-titel">
+  <div class="fgs-wrap fgs-formblock">
+    <div class="fgs-formblock-text">
+      <h2 id="anfrage-titel">Ihre Immobilie in wenigen Angaben</h2>
+      <p class="fgs-lead">Wir melden uns mit einer ersten Einschätzung zur Miethöhe und einem Vorschlag für das weitere Vorgehen.</p>
+      <h3>Wer sich meldet</h3>
+      <p>Lennart Geserich, Head of Sales &amp; Vermietung.</p>
+    </div>
+    <div class="fgs-formblock-form">
+    {{ formBeleg("vermietung") }}
+    <div class="fgd-form-card" id="anfrage">
+      <h2>Vermietung anfragen</h2>
+      <p>Pflichtfelder sind mit * markiert.</p>
+      <form method="post" action="/.netlify/functions/propstack-lead?concern=Immobilie%20vermieten" class="fgd-form" data-fgd-lead-form data-concern="Immobilie vermieten" novalidate>
+        <fieldset>
+          <legend>Ihre Immobilie</legend>
+          <div class="fgd-field-row">
+            <label>Objektart *
+              <select name="object_type" required>
+                <option value="">Bitte wählen</option>
+                <option>Wohnung</option>
+                <option>Haus</option>
+                <option>Mehrfamilienhaus</option>
+                <option>Gewerbe</option>
+              </select>
+            </label>
+            <label>Adresse oder Ort *<input name="location" required placeholder="z.&nbsp;B. Berlin-Steglitz"></label>
+          </div>
+          <div class="fgd-field-row fgd-field-row--3">
+            <label>Wohnfläche m²<input name="property_details[seller-area-value]" inputmode="decimal" placeholder="optional"></label>
+            <label>Bisherige Kaltmiete<input name="property_details[seller-cold-rent]" inputmode="decimal" placeholder="optional, in Euro"></label>
+            <label>Frei ab<input name="timeframe" placeholder="z.&nbsp;B. 1. Januar"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Ihre Kontaktdaten</legend>
+          <div class="fgd-field-row">
+            <label>Vorname *<input name="first_name" required autocomplete="given-name"></label>
+            <label>Nachname *<input name="last_name" required autocomplete="family-name"></label>
+          </div>
+          <div class="fgd-field-row">
+            <label>E-Mail *<input name="email" type="email" required autocomplete="email"></label>
+            <label>Telefon<input name="phone" type="tel" autocomplete="tel" placeholder="für Rückfragen"></label>
+          </div>
+          <label>Nachricht<textarea name="message" rows="3" maxlength="3000" placeholder="optional, zum Beispiel Zustand oder Ausstattung"></textarea></label>
+        </fieldset>
+        <label class="fgd-hp" aria-hidden="true">Website<input name="company_website" tabindex="-1" autocomplete="off"></label>
+        <label class="fgd-consent"><input type="checkbox" name="privacy_consent" value="true" required><span>Ich habe die <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu. *</span></label>
+        {% if freigaben.marktUpdate %}<label class="fgd-consent"><input type="checkbox" name="markt_update" value="true"><span>Ja, ich möchte einmal im Monat das Markt-Update für mein Gebiet per E-Mail erhalten. Abbestellen geht jederzeit.</span></label>{% endif %}
+        <div class="fgd-status" data-fgd-lead-status hidden></div>
+        <button type="submit" class="fgd-btn fgd-btn-navy">Anfrage senden{{ icon("arrow") | safe }}</button>
+        {% include "meta-hinweis.njk" %}
+      </form>
+      <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden>
+        <h3>Vielen Dank, Ihre Anfrage ist da</h3>
+        <p>Ihr Ansprechpartner aus der Region meldet sich bei Ihnen.{% if belege.antwortzeit %} {{ belege.antwortzeit }}{% endif %} Als Nächstes sprechen Sie mit ihm über Ihre Immobilie und die Vermietung. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+<!-- fgs-kurz -->
 
 {# §4.4 Fotokapitel: H2 und Leitsatz auf dem Foto; §4.5 die vier Schritte darunter als Reihe (je ein Satz, daher ohne Feld) #}
 {% call fotokapitel({ id: "ablauf", hoehe: 80, titel: "Die Vermietung in vier Schritten", bild: "berlin-mitte-band" | bild, alt: "Blick vom Alexanderplatz über die Dächer von Berlin bei tief stehender Sonne" }) %}
@@ -144,17 +240,6 @@ service:
     </div>
   </article>
 
-  <article class="fgs-row fgs-cols fgs-cols--57" id="kosten" aria-labelledby="kosten-titel">
-    <div class="fgs-cols-head"><h2 id="kosten-titel">Was die Vermietung Sie als Eigentümer kostet</h2></div>
-    <div class="fgs-cols-body">
-      <p class="fgs-lead">Bei der Vermietung gilt das Bestellerprinzip: Zahlen muss, wer den Makler beauftragt hat. Beauftragt ein Eigentümer den Makler mit der Vermietung, zahlt der Eigentümer, auch dann, wenn sich Interessenten anschließend ganz von selbst melden.</p>
-      {% call mehr() %}
-      <p>Mietinteressenten zahlen nur, wenn sie selbst einen Makler mit der Suche beauftragen.</p>
-      <p>Die Provision wird nur fällig, wenn durch unsere Vermittlung ein Mietvertrag zustande kommt. Umfang und Vergütung vereinbaren wir vorher mit Ihnen.</p>
-      <p>Alle Regeln zur Provision bei Kauf, Verkauf und Vermietung stehen auf der Seite <a href="/maklerprovision/">Maklerprovision</a>.</p>
-      {% endcall %}
-    </div>
-  </article>
   </div>
 </section>
 
@@ -174,68 +259,5 @@ service:
     <h3>Bei der Übergabe</h3>
     <p>Übergabeprotokoll mit Zählerständen, Zustand der Räume und Zahl der Schlüssel. Danach bestätigen Sie als Wohnungsgeber dem Mieter den Einzug, damit er sich anmelden kann, spätestens zwei Wochen nach dem Einzug.</p>
     {% endcall %}
-  </div>
-</section>
-
-{# F Formular (Feldnamen und Versand unverändert) #}
-<section class="fgs-section" id="anfrage-bereich" aria-labelledby="anfrage-titel">
-  <div class="fgs-wrap fgs-formblock">
-    <div class="fgs-formblock-text">
-      <h2 id="anfrage-titel">Ihre Immobilie in wenigen Angaben</h2>
-      <p class="fgs-lead">Wir melden uns mit einer ersten Einschätzung zur Miethöhe und einem Vorschlag für das weitere Vorgehen.</p>
-      <h3>Wer sich meldet</h3>
-      <p>Lennart Geserich, Head of Sales &amp; Vermietung.</p>
-    </div>
-    <div class="fgs-formblock-form">
-    {{ formBeleg("vermietung") }}
-    <div class="fgd-form-card" id="anfrage">
-      <h2>Vermietung besprechen</h2>
-      <p>Pflichtfelder sind mit * markiert.</p>
-      <form method="post" action="/.netlify/functions/propstack-lead?concern=Immobilie%20vermieten" class="fgd-form" data-fgd-lead-form data-concern="Immobilie vermieten" novalidate>
-        <fieldset>
-          <legend>Ihre Immobilie</legend>
-          <div class="fgd-field-row">
-            <label>Objektart *
-              <select name="object_type" required>
-                <option value="">Bitte wählen</option>
-                <option>Wohnung</option>
-                <option>Haus</option>
-                <option>Mehrfamilienhaus</option>
-                <option>Gewerbe</option>
-              </select>
-            </label>
-            <label>Adresse oder Ort<input name="location" placeholder="z.&nbsp;B. Berlin-Steglitz"></label>
-          </div>
-          <div class="fgd-field-row fgd-field-row--3">
-            <label>Wohnfläche m²<input name="property_details[seller-area-value]" inputmode="decimal" placeholder="optional"></label>
-            <label>Bisherige Kaltmiete<input name="property_details[seller-cold-rent]" inputmode="decimal" placeholder="optional, in Euro"></label>
-            <label>Frei ab<input name="timeframe" placeholder="z.&nbsp;B. 1. Januar"></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Ihre Kontaktdaten</legend>
-          <div class="fgd-field-row">
-            <label>Vorname *<input name="first_name" required autocomplete="given-name"></label>
-            <label>Nachname *<input name="last_name" required autocomplete="family-name"></label>
-          </div>
-          <div class="fgd-field-row">
-            <label>E-Mail *<input name="email" type="email" required autocomplete="email"></label>
-            <label>Telefon<input name="phone" type="tel" autocomplete="tel" placeholder="für Rückfragen"></label>
-          </div>
-          <label>Nachricht<textarea name="message" rows="3" maxlength="3000" placeholder="optional, zum Beispiel Zustand oder Ausstattung"></textarea></label>
-        </fieldset>
-        <label class="fgd-hp" aria-hidden="true">Website<input name="company_website" tabindex="-1" autocomplete="off"></label>
-        <label class="fgd-consent"><input type="checkbox" name="privacy_consent" value="true" required><span>Ich habe die <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu. *</span></label>
-        {% if freigaben.marktUpdate %}<label class="fgd-consent"><input type="checkbox" name="markt_update" value="true"><span>Ja, ich möchte einmal im Monat das Markt-Update für mein Gebiet per E-Mail erhalten. Abbestellen geht jederzeit.</span></label>{% endif %}
-        <div class="fgd-status" data-fgd-lead-status hidden></div>
-        <button type="submit" class="fgd-btn fgd-btn-navy">Anfrage senden{{ icon("arrow") | safe }}</button>
-        {% include "meta-hinweis.njk" %}
-      </form>
-      <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden>
-        <h3>Vielen Dank, Ihre Anfrage ist da</h3>
-        <p>Ihr Ansprechpartner aus der Region meldet sich bei Ihnen.{% if belege.antwortzeit %} {{ belege.antwortzeit }}{% endif %} Als Nächstes sprechen Sie mit ihm über Ihre Immobilie und die Vermietung. Wenn es eilt, erreichen Sie uns unter <a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a>.</p>
-      </div>
-    </div>
-    </div>
   </div>
 </section>

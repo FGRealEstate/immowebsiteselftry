@@ -69,7 +69,9 @@ eleventyComputed:
   {% endif %}
 
   <article class="fgd-blog-body">
-    {{ a.body | safe }}
+    {{ a.bodyVor | safe }}
+    {% set weiterThema = weiter.artikel[a.katId] %}{% include "fgs-weiter.njk" %}
+    {{ a.bodyNach | safe }}
     {#- Update 62 §3: Partnerzeile Gutachten.org am Ende des Artikels Nr. 14 (restnutzungsdauergutachten-erklaert), sobald er
         erscheint und freigaben.partner an ist. Der Artikeltext selbst (blog/<slug>/index.html) bleibt unverändert. -#}
     {%- set partnerProdukt = partner.artikel[a.slug] %}
@@ -134,7 +136,7 @@ eleventyComputed:
   </div>
 </section>
 
-{% call closing({ kontakt: a.kat.kontakt, satz: "Ihre Zahlen statt Beispielwerte?", button: a.kat.button }) %}
+{% call closing({ kontakt: weiter.themen[weiter.artikel[a.katId]].kontakt or a.kat.kontakt, satz: "Ihre Zahlen statt Beispielwerte?", knopf: weiter.themen[weiter.artikel[a.katId]] }) %}
   <p>Wie die Rechnung aus diesem Artikel für Ihr Vorhaben aussieht, gehen wir gern mit Ihnen durch. Das erste Gespräch kostet Sie nichts.</p>
 {% endcall %}
 

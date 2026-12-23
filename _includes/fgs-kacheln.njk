@@ -1,0 +1,13 @@
+{#- Update 117 B3: erste Frage der Bewertung als acht Kacheln. Ein Tipp öffnet /immobilienbewertung/ bei Schritt 2 mit gewählter Objektart
+    und, wenn `kachelOrt` gesetzt ist, mit ausgefülltem Ort (fg-design.js: ?objektart=…&ort=…). Werte wie im Formular.
+    Variablen: kachelOrt (Text oder leer), kachelId (Anker der Überschrift). -#}
+{% from "fgs-objekt-icons.njk" import objektIcon %}
+<div class="fgs-wertkacheln" role="group" aria-labelledby="{{ kachelId or 'objektart-titel' }}">
+  <h2 id="{{ kachelId or 'objektart-titel' }}" class="fgs-wertkacheln-titel">Welche Immobilie möchten Sie bewerten lassen?</h2>
+  <ul role="list">
+    {%- for k in [["Eigentumswohnung","Eigentums&shy;wohnung"],["Einfamilienhaus","Einfamilien&shy;haus"],["Zweifamilienhaus","Zweifamilien&shy;haus"],["Doppelhaushälfte","Doppelhaus&shy;hälfte"],["Reihenhaus","Reihenhaus"],["Mehrfamilienhaus","Mehrfamilien&shy;haus"],["Grundstück","Grundstück"],["Gewerbe","Gewerbe"]] %}
+    <li><a class="fgs-wertkachel" href="{{ nav.valuation | navHref }}?objektart={{ k[0] | lower | urlencode }}{% if kachelOrt %}&amp;ort={{ kachelOrt | urlencode }}{% endif %}#anfrage" rel="nofollow">{{ objektIcon(k[0]) }}<span>{{ k[1] | safe }}</span></a></li>
+    {%- endfor %}
+  </ul>
+  <p class="fgs-small">Kostenlos und unverbindlich, fünf kurze Schritte.</p>
+</div>

@@ -59,7 +59,8 @@
     </nav>
 
     <div class="fgs-header-actions">
-      {#- Peers Review 23.11. (T1): keine Nummer im Kopf, einziger Knopf ist die kostenlose Bewertung -#}
+      {#- Update 117 B1 (23.12.2026): am Computer steht die Nummer sichtbar im Kopf (vorher Peers Review 23.11., T1: keine Nummer); am Handy in der Leiste unten -#}
+      <a class="fgs-header-phone" href="{{ nav.phone.href }}" aria-label="Anrufen: {{ nav.phone.display }}">{{ nav.phone.display }}</a>
       <a class="fgs-btn fgs-btn--secondary" href="{{ nav.valuation | navHref }}">{{ nav.valuation.label }}</a>
       <button type="button" class="fgs-burger" data-fgs-burger aria-expanded="false" aria-controls="fgs-mobile" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
     </div>

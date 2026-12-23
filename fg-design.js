@@ -637,7 +637,7 @@
     const ort = (new URLSearchParams(location.search).get('ort') || '').trim();
     const ortFeld = form.elements.city;
     if (ort && ort.length <= 60 && /^[A-Za-zÄÖÜäöüß .\-]+$/.test(ort) && ortFeld && !ortFeld.value) ortFeld.value = ort;
-    const gewuenscht = (new URLSearchParams(location.search).get('objektart') || '').trim().toLowerCase();
+    const gewuenscht = (new URLSearchParams(location.search).get('objektart') || form.dataset.objektart || '').trim().toLowerCase();
     if (gewuenscht) {
       const wert = (OBJEKTART[gewuenscht] || gewuenscht).toLowerCase();
       const radio = [...form.querySelectorAll('input[name="object_type"]')].find((r) => r.value.toLowerCase() === wert);
@@ -647,6 +647,21 @@
         show(1, false);
       }
     }
+  });
+
+  /* ---------- Provisionsrechner auf /maklerprovision/ (Update 111 A3): 3 % plus 19 % Mehrwertsteuer je Seite, nur im Browser gerechnet ---------- */
+  document.querySelectorAll('[data-fgd-provision]').forEach((box) => {
+    const feld = box.querySelector('input');
+    const euro = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 0 }) + '\u00a0€';
+    const rechnen = () => {
+      const preis = Math.min(Number(feld.value.replace(/,\d*$/, '').replace(/\D/g, '')) || 0, 999999999);
+      const seite = Math.round(preis * 0.0357);
+      box.querySelectorAll('[data-prov="seite"]').forEach((el) => { el.textContent = euro(seite); });
+      box.querySelector('[data-prov="summe"]').textContent = euro(seite * 2);
+      return preis;
+    };
+    feld.addEventListener('input', () => { rechnen(); if (window.fgdRechner) window.fgdRechner('maklerprovision'); });
+    feld.addEventListener('blur', () => { const p = rechnen(); if (p) feld.value = p.toLocaleString('de-DE'); });
   });
 
   /* ---------- Anfrageformulare im neuen Design (an propstack-lead) ----------

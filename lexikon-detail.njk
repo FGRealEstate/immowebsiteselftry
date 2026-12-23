@@ -58,6 +58,8 @@ eleventyComputed:
         <h2 id="beispiel">Beispiel</h2>
         <div class="fgs-lex-example">{% for p in ab.beispiel %}<p>{{ p | nbsp | fn | safe }}</p>{% endfor %}</div>
       </section>
+      {% if entry.slug in ["ertragswert", "kaufpreisfaktor", "verkehrswert"] %}<p>Wie aus Miete und Faktor der Wert eines Mietshauses wird, steht mit Rechenbeispiel auf der Seite <a href="/immobilienbewertung/mehrfamilienhaus/">Mehrfamilienhaus kostenlos bewerten lassen</a>.</p>{% endif %}
+      {% set weiterThema = weiter.lexikon[entry.slug] %}{% include "fgs-weiter.njk" %}
       {% for a in ab.abschnitte %}
       <section class="fgs-chapter" aria-labelledby="abschnitt-{{ loop.index }}">
         <h2 id="abschnitt-{{ loop.index }}">{{ a.h2 }}</h2>
@@ -89,6 +91,7 @@ eleventyComputed:
         <p class="fgs-lex-example">{{ entry.practiceExample }}</p>
       </section>
       {% endif %}
+      {% set weiterThema = weiter.lexikon[entry.slug] %}{% include "fgs-weiter.njk" %}
       {% if entry.sources and entry.sources.length %}
       <section class="fgs-chapter" aria-labelledby="quellen">
         <h2 id="quellen">Quellen und Rechtsgrundlagen</h2>
@@ -122,7 +125,7 @@ eleventyComputed:
   </nav></div>
 </section>
 
-{% call closing({ kontakt: lk.kontakt, satz: "Was das für Ihr Vorhaben bedeutet, klären wir gemeinsam", button: "gespraech" }) %}
+{% call closing({ kontakt: weiter.themen[weiter.lexikon[entry.slug]].kontakt or lk.kontakt, satz: "Was das für Ihr Vorhaben bedeutet, klären wir gemeinsam", knopf: weiter.themen[weiter.lexikon[entry.slug]] }) %}
   <p>Wir sehen uns Unterlagen und Zahlen mit Ihnen an. Das erste Gespräch kostet Sie nichts.</p>
 {% endcall %}
 

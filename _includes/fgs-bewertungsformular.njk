@@ -1,0 +1,145 @@
+{#- Bewertung in fünf Schritten (aus immobilienbewertung.njk, Update 111 A4: auch auf /immobilienbewertung/mehrfamilienhaus/).
+    bwObjektart: vorgewählte Objektart (Schritt 1 ist dann beantwortet, „Zurück“ ändert sie), bwTitel: Überschrift. -#}
+{% from "fgd-icons.njk" import icon %}
+{% from "fgs-objekt-icons.njk" import objektIcon %}
+    <div class="fgd-form-card fgs-wizard" id="anfrage">
+      <h2 id="anfrage-titel">{{ bwTitel or "Bewertung anfragen" }}</h2>
+      <p>In fünf kurzen Schritten. Pflichtfelder sind mit * markiert.</p>
+      {# Update 4, 3.1: Bewertung in 5 Schritten. Feldnamen unverändert (propstack-lead). Ohne JavaScript
+         bleiben alle fünf Abschnitte sichtbar und die Seite zeigt ein Formular; Fortschritt und
+         Weiter/Zurück blendet erst das Skript ein ([data-fgd-wizard] in fg-design.js). #}
+      <form method="post" action="/.netlify/functions/propstack-lead?concern=Immobilie%20verkaufen%20%E2%80%93%20kostenlose%20Bewertung" class="fgd-form" data-fgd-lead-form data-fgd-wizard{% if bwObjektart %} data-objektart="{{ bwObjektart }}"{% endif %} data-concern="Immobilie verkaufen – kostenlose Bewertung" novalidate>
+        <div class="fgd-wizard-progress" data-fgd-wizard-progress hidden>
+          <p class="fgd-wizard-count" aria-live="polite">Schritt <span data-fgd-wizard-nr>1</span> von 5: <span data-fgd-wizard-name>Objektart</span></p>
+          <div class="fgd-wizard-bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span></span></div>
+          <ol class="fgd-wizard-names" aria-hidden="true">
+            <li>Objektart</li><li>Adresse</li><li>Wohnfläche</li><li>Zustand</li><li>Kontakt</li>
+          </ol>
+        </div>
+        <fieldset data-fgd-step="Objektart">
+          <legend>1. Welche Immobilie möchten Sie bewerten lassen?&nbsp;*</legend>
+          {#- Update 64 C3: Kacheln mit Gold-Icon (fgs-objekt-icons.njk), 2 Spalten am Handy, 4 ab 768 px; ein Tipp führt zu Schritt 2
+              (fg-design.js). Werte und Feldname unverändert. -#}
+          <div class="fgd-choices fgd-choices--kacheln" data-fgd-wahl-fehlt="Bitte wählen Sie eine Objektart.">
+            <label class="fgd-choice"><input type="radio" name="object_type" value="Eigentumswohnung" required>{{ objektIcon("Eigentumswohnung") }}<span>Eigentums&shy;wohnung</span></label>
+            <label class="fgd-choice"><input type="radio" name="object_type" value="Einfamilienhaus" required>{{ objektIcon("Einfamilienhaus") }}<span>Einfamilien&shy;haus</span></label>
+            <label class="fgd-choice"><input type="radio" name="object_type" value="Zweifamilienhaus" required>{{ objektIcon("Zweifamilienhaus") }}<span>Zweifamilien&shy;haus</span></label>
+            <label class="fgd-choice"><input type="radio" name="object_type" value="Doppelhaushälfte" required>{{ objektIcon("Doppelhaushälfte") }}<span>Doppel&shy;haus&shy;hälfte</span></label>
+            <label class="fgd-choice"><input type="radio" name="object_type" value="Reihenhaus" required>{{ objektIcon("Reihenhaus") }}<span>Reihenhaus</span></label>
+            <label class="fgd-choice"><input type="radio" name="object_type" value="Mehrfamilienhaus" required>{{ objektIcon("Mehrfamilienhaus") }}<span>Mehrfamilien&shy;haus</span></label>
+            <label class="fgd-choice"><input type="radio" name="object_type" value="Grundstück" required>{{ objektIcon("Grundstück") }}<span>Grundstück</span></label>
+            <label class="fgd-choice"><input type="radio" name="object_type" value="Gewerbe" required>{{ objektIcon("Gewerbe") }}<span>Gewerbe</span></label>
+          </div>
+        </fieldset>
+        <fieldset data-fgd-step="Adresse">
+          <legend>2. Adresse und Lage</legend>
+          {#- Update 23 B3: vier Pflichtfelder statt eines Adressfelds. data-fgd-fehlt / data-fgd-falsch: Hinweis unter dem Feld,
+              wenn es leer bzw. falsch ist (fg-design.js). fg-design.js und propstack-lead setzen daraus weiter „location“ zusammen. -#}
+          <div class="fgd-field-row fgd-field-row--adresse">
+            <label>Straße *<input name="street" required autocomplete="address-line1" data-fgd-fehlt="Bitte geben Sie die Straße ein."></label>
+            <label>Hausnummer *<input name="house_number" required data-fgd-fehlt="Bitte geben Sie die Hausnummer ein."></label>
+          </div>
+          <div class="fgd-field-row fgd-field-row--ort">
+            <label>Postleitzahl *<input name="zip_code" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" data-fgd-fehlt="Bitte geben Sie die Postleitzahl ein." data-fgd-falsch="Bitte geben Sie eine fünfstellige Postleitzahl ein."></label>
+            <label>Ort *<input name="city" required autocomplete="address-level2" data-fgd-fehlt="Bitte geben Sie den Ort ein."></label>
+          </div>
+          <p class="fgd-form-hint">Wir bewerten in Berlin, Brandenburg, Leipzig und Dresden. Die Adresse brauchen wir für Vergleichspreise und Bodenrichtwert in Ihrer Lage.</p>
+        </fieldset>
+        {# Update 19 §5: „Größe“ wird „Wohnfläche“, dazu Grundstücksgröße für Häuser und Grundstücke und Zimmer für Wohnungen
+           und Häuser. data-fgd-nicht / data-fgd-nur: bei diesen Objektarten blendet fg-design.js das Feld aus bzw. ein (und
+           schickt Ausgeblendetes nicht mit); ohne Skript bleiben alle Felder sichtbar. Feldnamen unverändert.
+           Update 32 §2.2 (Sprengnetter): Grundstücksgröße Pflicht bei Häusern, Wohnfläche Pflicht bei Wohnungen
+           (data-fgd-pflicht), Gewerbe fragt die Gewerbe- bzw. Nutzfläche statt Wohnfläche und Zimmer. #}
+        <fieldset data-fgd-step="Wohnfläche" data-fgd-step-grundstueck="Grundstücksgröße" data-fgd-legende-grundstueck="3. Grundstücksgröße und Baujahr" data-fgd-step-gewerbe="Fläche" data-fgd-legende-gewerbe="3. Fläche und Baujahr">
+          <legend>3. Wohnfläche, Zimmer und Baujahr</legend>
+          <div class="fgd-field-row fgd-field-row--3">
+            <label data-fgd-nicht="Grundstück|Gewerbe">Wohnfläche in m²<span data-fgd-pflicht-stern hidden> *</span><input name="property_details[seller-area-value]" inputmode="decimal" placeholder="z.&nbsp;B. 85" data-fgd-pflicht="Eigentumswohnung" data-fgd-fehlt="Bitte geben Sie die Wohnfläche ein."></label>
+            <label data-fgd-nur="Gewerbe">Gewerbe- bzw. Nutzfläche in m² *<input name="property_details[seller-commercial-area]" inputmode="decimal" placeholder="z.&nbsp;B. 240" required data-fgd-fehlt="Bitte geben Sie die Gewerbe- bzw. Nutzfläche ein."></label>
+            <label data-fgd-nicht="Grundstück|Gewerbe">Zimmer<input name="property_details[seller-rooms]" inputmode="decimal" placeholder="z.&nbsp;B. 3"></label>
+            <label>Baujahr (ungefähr reicht)<input name="property_details[seller-year]" inputmode="numeric" maxlength="4" placeholder="z.&nbsp;B. 1928"></label>
+          </div>
+          <label data-fgd-nicht="Eigentumswohnung">Grundstücksgröße in m²<span data-fgd-pflicht-stern hidden> *</span><input name="property_details[seller-plot-area]" inputmode="decimal" placeholder="bei Häusern und Grundstücken" data-fgd-pflicht="Einfamilienhaus|Zweifamilienhaus|Doppelhaushälfte|Reihenhaus|Mehrfamilienhaus" data-fgd-fehlt="Bitte geben Sie die Grundstücksgröße ein."></label>
+          <p class="fgd-form-hint">Wenn Sie etwas nicht genau wissen, lassen Sie das Feld leer oder schätzen Sie.</p>
+        </fieldset>
+        {# Update 32 §2.2: Nutzung (Pflicht außer bei Grundstück) und, wenn vermietet, die Nettokaltmiete im Monat (freiwillig).
+           Optionen in Sprengnetters Reihenfolge: Wohnung und Einfamilienhaus „Selbst genutzt, Vermietet, Leer stehend“,
+           Zweifamilien-, Mehrfamilienhaus und Gewerbe „Vollständig vermietet, Teilweise vermietet, Leer stehend, Selbst genutzt“
+           (data-fgd-ordnung, fg-design.js). #}
+        <fieldset data-fgd-step="Zustand" data-fgd-legende-grundstueck="4. Zustand und Ziel">
+          <legend>4. Nutzung, Zustand und Ziel</legend>
+          <div class="fgd-group" role="radiogroup" aria-labelledby="bw-nutzung" data-fgd-nicht="Grundstück">
+            <p class="fgd-group-label" id="bw-nutzung">Wie wird die Immobilie genutzt? *</p>
+            <div class="fgd-choices fgd-choices--2" data-fgd-wahl-fehlt="Bitte wählen Sie die Nutzung." data-fgd-ordnung-typen="Zweifamilienhaus|Mehrfamilienhaus|Gewerbe" data-fgd-ordnung="Vollständig vermietet|Teilweise vermietet|Leer stehend|Selbst genutzt">
+              <label class="fgd-choice"><input type="radio" name="property_details[seller-usage]" value="Selbst genutzt" required>Selbst genutzt</label>
+              <label class="fgd-choice" data-fgd-nur="Eigentumswohnung|Einfamilienhaus|Doppelhaushälfte|Reihenhaus"><input type="radio" name="property_details[seller-usage]" value="Vermietet" required>Vermietet</label>
+              <label class="fgd-choice" data-fgd-nur="Zweifamilienhaus|Mehrfamilienhaus|Gewerbe"><input type="radio" name="property_details[seller-usage]" value="Vollständig vermietet" required>Vollständig vermietet</label>
+              <label class="fgd-choice" data-fgd-nur="Zweifamilienhaus|Mehrfamilienhaus|Gewerbe"><input type="radio" name="property_details[seller-usage]" value="Teilweise vermietet" required>Teilweise vermietet</label>
+              <label class="fgd-choice"><input type="radio" name="property_details[seller-usage]" value="Leer stehend" required>Leer stehend</label>
+            </div>
+          </div>
+          <label data-fgd-zeige="property_details[seller-usage]=Vermietet|Vollständig vermietet|Teilweise vermietet">Monatliche Nettokaltmiete, gesamt (€)<input name="property_details[seller-rent-monthly]" inputmode="decimal" placeholder="z.&nbsp;B. 1.450" aria-describedby="bw-miete-hilfe"><span class="fgd-form-hint" id="bw-miete-hilfe">Die Miete ohne Nebenkosten, als Gesamtbetrag pro Monat. Sie müssen nichts pro Quadratmeter umrechnen.</span></label>
+          <label>Zustand
+            <select name="property_details[seller-quality]">
+              <option value="">Bitte wählen</option>
+              <option>Neuwertig oder saniert</option>
+              <option>Gepflegt</option>
+              <option>Renovierungsbedürftig</option>
+              <option>Sanierungsbedürftig</option>
+            </select>
+          </label>
+          <label>Ausstattung
+            <select name="property_details[seller-interior-quality]">
+              <option value="">Bitte wählen</option>
+              <option value="luxuriös">Luxuriös</option>
+              <option value="gehoben">Gehoben</option>
+              <option value="normal">Normal</option>
+              <option value="einfach">Einfach</option>
+            </select>
+          </label>
+          <label>Ihr Ziel
+            <select name="extra:Ziel">
+              <option value="">Bitte wählen</option>
+              <option>Verkauf in den nächsten Monaten</option>
+              <option>Verkauf später, erst den Wert kennen</option>
+              <option>Erbschaft oder Trennung</option>
+              <option>Anschlussfinanzierung oder Beleihung</option>
+              <option>Etwas anderes</option>
+            </select>
+          </label>
+        </fieldset>
+        <fieldset data-fgd-step="Kontakt">
+          <legend>5. Kontakt und Einwilligung</legend>
+          <div class="fgd-field-row">
+            <label>Vorname *<input name="first_name" required autocomplete="given-name"></label>
+            <label>Nachname *<input name="last_name" required autocomplete="family-name"></label>
+          </div>
+          {# Update 28 §3.1: E-Mail oder Anruf; Werte wie im Propstack-Feld „Kontaktwunsch“ (E-Mail, Telefon). Bei Anruf ist das Telefon Pflicht (fg-design.js, Server prüft auch). #}
+          <div class="fgd-group" role="radiogroup" aria-labelledby="bw-ergebnis">
+            <p class="fgd-group-label" id="bw-ergebnis">Wie möchten Sie das Ergebnis erhalten? *</p>
+            <div class="fgd-choices fgd-choices--2">
+              <label class="fgd-choice"><input type="radio" name="contact_preference" value="E-Mail" required>Per E-Mail</label>
+              <label class="fgd-choice"><input type="radio" name="contact_preference" value="Telefon" required>Mit einem Anruf</label>
+            </div>
+          </div>
+          <div class="fgd-field-row">
+            <label>E-Mail *<input name="email" type="email" required autocomplete="email"></label>
+            <label>Telefon<span data-fgd-anruf-stern hidden> *</span><input name="phone" type="tel" autocomplete="tel" placeholder="für Rückfragen" data-fgd-anruf-pflicht data-fgd-fehlt="Bitte geben Sie Ihre Telefonnummer an, damit wir Sie anrufen können."></label>
+          </div>
+          <label>Nachricht<textarea name="message" rows="3" maxlength="3000" placeholder="optional, zum Beispiel Besonderheiten oder einen Zeitrahmen"></textarea></label>
+          <label class="fgd-consent"><input type="checkbox" name="privacy_consent" value="true" required><span>Ich habe die <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu. *</span></label>
+          {% if freigaben.marktUpdate %}<label class="fgd-consent"><input type="checkbox" name="markt_update" value="true"><span>Ja, ich möchte einmal im Monat das Markt-Update für mein Gebiet per E-Mail erhalten. Abbestellen geht jederzeit.</span></label>{% endif %}
+        </fieldset>
+        <label class="fgd-hp" aria-hidden="true">Website<input name="company_website" tabindex="-1" autocomplete="off"></label>
+        <div class="fgd-status" data-fgd-lead-status hidden></div>
+        <div class="fgd-wizard-nav">
+          <button type="button" class="fgd-btn fgd-btn-line" data-fgd-wizard-back hidden>Zurück</button>
+          <button type="button" class="fgd-btn fgd-btn-navy" data-fgd-wizard-next hidden>Weiter{{ icon("arrow") | safe }}</button>
+          <button type="submit" class="fgd-btn fgd-btn-navy">Kostenlose Bewertung anfragen{{ icon("arrow") | safe }}</button>
+        </div>
+        {% include "meta-hinweis.njk" %}
+      </form>
+      <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden>
+        <h3>Vielen Dank, Ihre Anfrage ist da</h3>
+        <p data-fgd-danke-zusatz>Innerhalb weniger Stunden bekommen Sie einen indikativen Marktwert, per E-Mail oder per Anruf, so wie Sie es gewählt haben. Danach stellen wir Ihnen noch einige Fragen zu Ihrer Immobilie, damit wir Ihnen einen genauen Angebotspreis empfehlen können.</p>
+      </div>
+    </div>

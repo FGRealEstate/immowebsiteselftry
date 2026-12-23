@@ -1,0 +1,9 @@
+{#- Update 117 B2: Kasten mit dem nächsten Schritt. `weiterThema` = Schlüssel aus _data/weiter.js. Kein <h2>, damit Gliederung und
+    Inhaltsverzeichnis der Seite gleich bleiben. -#}
+{%- set wt = weiter.themen[weiterThema] -%}
+{%- if wt %}
+<aside class="fgs-weiter" aria-label="Nächster Schritt">
+  <div><p class="fgs-weiter-frage">{{ wt.frage }}</p>{% if wt.text %}<p>{{ wt.text }}</p>{% endif %}</div>
+  <a class="fgs-btn fgs-btn--primary" href="{{ wt.href }}" data-weiter="{{ weiterThema }}">{{ wt.label }}</a>
+</aside>
+{%- endif %}

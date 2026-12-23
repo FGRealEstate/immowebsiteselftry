@@ -153,7 +153,30 @@ module.exports = () => {
     const best = zaehler.indexOf(Math.max(0, ...zaehler));
     return best >= 0 && zaehler[best] * 2 > saetze.length ? best : 0;
   };
-  const built = pages.map((page) => ({
+  /* Update 111 A1 (23.12.2026): Jede Gebietsseite sagt, was F&G ist. H1 „Immobilienmakler in [Ort]“ (Steglitz-Zehlendorf behält seine),
+     der erste Satz unter „Immobilie in [Ort] verkaufen“ nennt Makler und Immobilienbewertung, und wo keine Maklerfrage steht, kommt sie dazu.
+     Die Texte in content/gebiete bleiben dafür unberührt. */
+  const maklerOrt = (page) => page.slug === "berlin/pankow" ? "in Berlin-Pankow" : page.inOrt || `in ${page.nameLang.replace(/ & /g, " und ")}`;
+  /* Brandenburg: Kosten des Maklers als eigene Frage, wo die Provision noch nicht vorkommt (Berliner Seiten haben sie schon) */
+  const kostenFrage = (page) => !/^(berlin|leipzig|dresden)(\/|$)/.test(page.slug) && !(page.faq || []).some((f) => /provision|kostet ein (Immobilien)?makler/i.test(f.frage))
+    ? [{ frage: `Was kostet ein Immobilienmakler ${maklerOrt(page)}?`,
+      antwort: `Kauft ein Verbraucher eine Wohnung oder ein Einfamilienhaus, teilen sich Käufer und Verkäufer die Maklerprovision. Bei Fischer & Geserich zahlt jede Seite ⟦zb.provision⟧ Prozent inklusive Mehrwertsteuer. Bei Mehrfamilienhäusern und Grundstücken regelt es der Maklervertrag.`,
+      herkunft: "Update 111 A1, wie /maklerprovision/" }] : [];
+  const maklerFaq = (page) => {
+    if ((page.faq || []).some((f) => /^Welcher (Immobilienmakler|Makler)\b/.test(f.frage))) return [...page.faq, ...kostenFrage(page)];
+    const name = { lennart: "Lennart Geserich", timon: "Timon Fischer" };
+    const personen = page.kontakte ? "Ihre Ansprechpartner sind Lennart Geserich und Timon Fischer" : `Ihr Ansprechpartner ist ${name[page.kontakt || "lennart"]}`;
+    return [{ frage: `Welcher Immobilienmakler ist ${maklerOrt(page)} tätig?`,
+      antwort: `Fischer & Geserich ist als Immobilienmakler ${maklerOrt(page)} tätig. ${personen}. Unser Büro liegt in der Schützenstraße 30 in Berlin-Steglitz. Die Wertermittlung ist kostenlos.`,
+      herkunft: "Update 111 A1, Punkt 6" }, ...(page.faq || []), ...kostenFrage(page)];
+  };
+  const maklerH1 = (page) => page.slug === "berlin/steglitz-zehlendorf" ? page.h1 : `Immobilienmakler ${maklerOrt(page)}`;
+  const maklerVerkauf = (page) => page.verkaufen ? { ...page.verkaufen, absaetze: page.verkaufen.absaetze.map((p, i) => i ? p :
+    `Als Ihr Makler beginnen wir mit der kostenlosen <a href="/immobilienbewertung/">Immobilienbewertung ${page.inOrt || `in ${page.nameLang}`}</a>. ${p}`) } : null;
+  /* Update 117 B3: Ort im Bewertungsformular vorausfüllen, nur wo die Seite genau eine Stadt meint (kein Landkreis, nicht Teltow und Kleinmachnow) */
+  const formularOrt = (page) => page.typ === "landkreis" || / (und|&) /.test(page.nameLang) && !page.slug.startsWith("dresden/") ? ""
+    : page.slug.startsWith("berlin/") ? `Berlin-${page.name}` : page.slug.startsWith("leipzig") ? "Leipzig" : page.slug.startsWith("dresden") ? "Dresden" : page.nameLang;
+  const built = pages.map((roh) => ({ ...roh, h1: maklerH1(roh), faq: maklerFaq(roh), verkaufen: maklerVerkauf(roh), maklerOrt: maklerOrt(roh), formularOrt: formularOrt(roh) })).map((page) => ({
     ...page,
     inOrt: page.inOrt || `in ${page.nameLang}`,
     fuerOrt: page.fuerOrt || page.nameLang,
@@ -174,10 +197,10 @@ module.exports = () => {
       return { ...a, foto: photo(a.bild), kopf, kopfWort, zusatz: doppelpunkt > 0 ? a.h2.slice(doppelpunkt + 2) : "", mehr: mehrZu(a.mehrZuOrt || kopf, (a.absaetze || []).slice(1)) };
     }),
     kartenKapitel: kartenKapitel(page),
-    // Design-Pass 2 §5 Zeile 1: H1 in zwei Teilen, der Ortsname groß, „Immobilie verkaufen, kaufen und finanzieren“ darunter
+    // Design-Pass 2 §5 Zeile 1: H1 in zwei Teilen, der Ortsname groß; seit Update 111 A1 „Immobilienmakler in“ klein darüber
     h1Teile: (() => { const m = String(page.h1).match(/^(.+?) (im|in) (.+)$/); return m ? { dienst: m[1], praep: m[2], ort: m[3] } : null; })(),
     kernzahlen: kernzahlen(page.zahlen),
-    ...Object.fromEntries(["verkaufen", "kaufen", "finanzieren"].filter((k) => page[k]).map((k) => [k, { ...page[k], ...ersteSaetze(page[k].absaetze, 2) }]))
+    ...Object.fromEntries(["verkaufen", "kaufen", "finanzieren"].filter((k) => page[k]).map((k) => [k, { ...page[k], ...ersteSaetze(page[k].absaetze, k === "verkaufen" ? 3 : 2) }]))
   }));
   const byUrl = new Map(built.map((page) => [page.url, page]));
   const card = (url) => {

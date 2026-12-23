@@ -2,7 +2,7 @@
 layout: fgs-service.njk
 permalink: maklerprovision/index.html
 canonicalPath: /maklerprovision/
-title: "Maklerprovision Berlin: Kosten, Teilung"
+title: "Maklerprovision Berlin und Brandenburg 2026: Wer zahlt was?"
 description: "Maklerprovision verständlich erklärt: Halbteilung beim Kauf einer Wohnung oder eines Einfamilienhauses (§§ 656a–656d BGB), Mehrfamilienhaus und Grundstück, Bestellerprinzip bei Vermietung. Mit Rechenbeispiel und dem, was die Provision umfasst."
 # Brief Design-Pass §4.2: H1 bleibt. Neu: gesetzliche Teilung allgemein, Rechenbeispiel (als Beispiel gekennzeichnet),
 # was die Provision umfasst. Jede Rechtsaussage geprüft am 26.10.2026 gegen §§ 656a–656d BGB und §§ 2, 3 WoVermittG
@@ -14,11 +14,12 @@ service:
   id: maklerprovision
   crumb: "Maklerprovision"
   kicker: "Kosten vor der ersten Besichtigung"
-  h1: "Was kostet ein Immobilienmakler?"
-  intro: "Kaufen oder verkaufen Sie eine Wohnung oder ein Einfamilienhaus, sind es bei uns ⟦zb.provision⟧ Prozent inklusive Mehrwertsteuer pro Seite. Für Mehrfamilienhäuser, Grundstücke und Vermietungen gelten andere Regeln. Ihre Provision nennen wir Ihnen vor der ersten Besichtigung."
-  button: { label: "Vorhaben besprechen", href: "#kontakt" }
+  h1: "Maklerprovision in Berlin 2026: Wer zahlt wie viel?"
+  kurzNachFormular: true  # Update 111 A3: Rechner oben, darunter „Was kostet ein Immobilienmakler?“
+  intro: "In Berlin und Brandenburg teilen sich Käufer und Verkäufer die Maklerprovision, wenn ein Verbraucher eine Wohnung oder ein Einfamilienhaus kauft. Bei Fischer & Geserich sind das ⟦zb.provision⟧ Prozent pro Seite inklusive Mehrwertsteuer. Die Höhe ist gesetzlich nicht festgelegt."
+  button: { label: "Provision berechnen", href: "#rechner" }
   hero: { name: "provision-hero", alt: "Dächer und Fassade der Kunstakademie an der Brühlschen Terrasse in Dresden von oben", widths: [960, 1600, 1840], position: "center 40%" }
-  summaryQ: "Was kostet ein Immobilienmakler beim Kauf und Verkauf?"
+  summaryQ: "Was kostet ein Immobilienmakler?"
   summary:
     - "Kauft ein Verbraucher eine Wohnung oder ein Einfamilienhaus, teilen sich Käufer und Verkäufer die Provision zu gleichen Teilen (§§ 656a bis 656d BGB). Bei Fischer & Geserich sind das ⟦zb.provision⟧ Prozent inklusive Mehrwertsteuer pro Seite. Bei Mehrfamilienhäusern, Grundstücken und Gewerbe entscheidet der Maklervertrag, bei Vermietung zahlt, wer den Makler beauftragt."
   faqTitle: "Häufige Fragen zur Maklerprovision"
@@ -61,6 +62,25 @@ service:
 {% from "fgs-macros.njk" import split, chapters, textlink with context %}
 {% from "fgs-belege.njk" import referenzenBlock, provisionBlock, werUebernimmtWas with context %}
 
+{# Update 111 A3: Rechner oben. Ohne JavaScript stehen die Werte für 400.000 Euro da (fg-design.js: data-fgd-provision). #}
+<section class="fgs-section" id="rechner" aria-labelledby="rechner-titel">
+  <div class="fgs-wrap">
+    <div class="fgs-head"><h2 id="rechner-titel">Maklerprovision berechnen</h2></div>
+    <div class="fgs-provrechner" data-fgd-provision>
+      <div>
+        <label for="prov-preis">Kaufpreis in Euro<input id="prov-preis" inputmode="numeric" autocomplete="off" value="400.000" aria-describedby="prov-hinweis"></label>
+        <p class="fgs-small" id="prov-hinweis">Gilt für Wohnungen und Einfamilienhäuser, die eine Privatperson über uns kauft: 3&nbsp;Prozent plus Mehrwertsteuer je Seite.</p>
+      </div>
+      <dl aria-live="polite">
+        <div><dt>Anteil Käufer, ⟦zb.provision⟧&nbsp;%</dt><dd data-prov="seite">14.280&nbsp;€</dd></div>
+        <div><dt>Anteil Verkäufer, ⟦zb.provision⟧&nbsp;%</dt><dd data-prov="seite">14.280&nbsp;€</dd></div>
+        <div><dt>Zusammen</dt><dd data-prov="summe">28.560&nbsp;€</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<!-- fgs-kurz -->
+
 {# Die drei Fälle: H2, darunter drei Punkte in einer Reihe #}
 <section class="fgs-section" id="faelle" aria-labelledby="faelle-titel">
   <div class="fgs-wrap">
@@ -73,6 +93,27 @@ service:
       <li><h3>Mehrfamilienhaus &amp; Grundstück</h3><p>Hier gilt die gesetzliche Teilung nicht. In der Regel zahlt hier der Käufer die Provision. Wer die Provision zahlt und wie hoch sie ist, steht im Maklervertrag.</p></li>
       <li><h3>Vermietung</h3><p>Bei Wohnraummietverträgen gilt das Bestellerprinzip. Beauftragt der Eigentümer uns mit der Vermietung, trägt er die vereinbarte Vergütung; für Wohnungssuchende gelten eigene gesetzliche Grenzen.</p></li>
     </ul>
+  </div>
+</section>
+
+<div class="fgs-wrap">{% set weiterThema = "provision" %}{% include "fgs-weiter.njk" %}</div>
+
+{# Update 111 A3: Begriffe und Brandenburg #}
+<section class="fgs-section fgs-rows" aria-label="Begriffe und Brandenburg">
+  <div class="fgs-wrap">
+    <article class="fgs-row fgs-cols fgs-cols--57" id="begriffe" aria-labelledby="begriffe-titel">
+      <div class="fgs-cols-head"><h2 id="begriffe-titel">Maklergebühren, Maklerkosten, Courtage: Was ist der Unterschied?</h2></div>
+      <div class="fgs-cols-body"><p class="fgs-lead">Gemeint ist immer dasselbe: das Honorar, das ein Makler nach einem erfolgreichen Vertrag bekommt. Im Vertrag steht meist Provision, im Alltag sagen viele Maklergebühren oder Courtage.</p></div>
+    </article>
+    <article class="fgs-row fgs-cols fgs-cols--57" id="brandenburg" aria-labelledby="brandenburg-titel">
+      <div class="fgs-cols-head"><h2 id="brandenburg-titel">Maklerprovision in Brandenburg</h2></div>
+      <div class="fgs-cols-body">
+        <p class="fgs-lead">In Brandenburg gelten dieselben Regeln wie in Berlin: Kauft eine Privatperson eine Wohnung oder ein Einfamilienhaus, teilen sich beide Seiten die Provision.</p>
+        <p>Ein Beispiel: Ein- und Zweifamilienhäuser der Baujahre 2002 bis 2020 kosteten in Potsdam 2025 im Median 5.350&nbsp;Euro je Quadratmeter Wohnfläche. Ein Einfamilienhaus mit 120 Quadratmetern käme damit auf 642.000&nbsp;Euro. Die Provision läge bei 22.919&nbsp;Euro für den Käufer und ebenso viel für den Verkäufer.</p>
+        <p>Was Häuser und Wohnungen vor Ort kosten, steht auf den Seiten <a href="/standorte/potsdam/">Immobilienmakler in Potsdam</a> und <a href="/standorte/oranienburg/">Immobilienmakler in Oranienburg</a>.</p>
+        <p class="fgs-note">Quelle: Gutachterausschuss Potsdam, <a href="https://gutachterausschuss.brandenburg.de/sixcms/media.php/9/GMB_P.pdf" target="_blank" rel="noopener">Grundstücksmarktbericht 2025</a>, Abb. 56, Kaufverträge 2025. Rechenbeispiel, kein Angebot.</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -146,10 +187,13 @@ service:
 {% endcall %}
 
 {# S3 Provision bei Vermietung (bisher Halbbild) #}
-{% call split({ id: "vermietung", titel: "Provision bei Vermietung: das Bestellerprinzip", bild: "skyline-band" | bild, alt: "Fernsehturm und Hochhäuser an der Spree in Berlin-Friedrichshain nach Sonnenuntergang", rechts: true }) %}
+{% call split({ id: "vermietung", titel: "Maklerkosten bei der Vermietung in Berlin", bild: "skyline-band" | bild, alt: "Fernsehturm und Hochhäuser an der Spree in Berlin-Friedrichshain nach Sonnenuntergang", rechts: true }) %}
   <p>Bei Wohnraum zahlt, wer den Makler beauftragt hat, auch wenn sich Interessenten danach von selbst melden. Ein Mieter zahlt nur, wenn der Makler die Wohnung ausschließlich wegen seines Suchauftrags beim Vermieter angefragt hat (§ 2 Abs. 1a WoVermittG), und dann höchstens zwei Monatsmieten zuzüglich Umsatzsteuer (§ 3 Abs. 2 WoVermittG). Der Anspruch entsteht nur, wenn ein Mietvertrag zustande kommt. Mehr dazu auf der Seite <a href="/vermieten#kosten">Immobilie vermieten</a>.</p>
   <p class="fgs-small">Der konkrete Vertrag ist entscheidend. Diese Seite erklärt typische Konstellationen und ersetzt keine Rechtsberatung. Maßgeblich sind die tatsächliche Vertragskonstellation und die im Maklervertrag vereinbarte Vergütung. Quellen: <a href="https://www.gesetze-im-internet.de/wovermrg/" target="_blank" rel="noopener">§§ 2, 3 WoVermittG</a>.</p>
 {% endcall %}
 
 {# Update 75 §4.1: Was Sie für die Provision bekommen #}
 {{ provisionBlock({ id: "provision-leistung" }) }}
+
+{# Update 117 B3: erste Frage der Bewertung #}
+<section class="fgs-section" aria-label="Kostenlose Bewertung"><div class="fgs-wrap">{% include "fgs-kacheln.njk" %}</div></section>

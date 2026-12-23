@@ -619,13 +619,14 @@
 {#- Update 111: Die Leiste führt dorthin, wohin die Seite führt: `sticky` im Kopf der Seite ({ label, href, kontakt, ziel }), Artikel nach
     Kategorie, Lexikon nach Ansprechpartner. Ohne Angabe bleibt „Kostenlose Bewertung“. „Anrufen“ wählt die Person der Seite. -#}
 {%- set st = sticky %}
-{%- if not st and a and a.kat and a.kat.button == "gespraech" and a.url == page.url %}{% set st = { label: "Gespräch vereinbaren", href: "/kontakt", kontakt: a.kat.kontakt, ziel: "gespraech" } %}{% endif %}
-{%- if not st and entry and entry.slug and lexikonLinks[entry.slug] and page.url == "/lexikon/" + entry.slug + "/" %}{% set st = { label: "Gespräch vereinbaren", href: "/kontakt", kontakt: lexikonLinks[entry.slug].kontakt, ziel: "gespraech" } %}{% endif %}
+{#- Update 117 B1/B2: Artikel und Lexikon führen zum nächsten Schritt ihres Themas (_data/weiter.js) -#}
+{%- set wtl = weiter.themen[weiter.artikel[a.katId]] if (a and a.katId and a.url == page.url) else (weiter.themen[weiter.lexikon[entry.slug]] if (entry and entry.slug and page.url == "/lexikon/" + entry.slug + "/") else null) %}
+{%- if not st and wtl %}{% set st = { label: wtl.leiste, href: wtl.href, kontakt: wtl.kontakt, ziel: wtl.ziel } %}{% endif %}
 {%- if st and not stickyObjekt and kontakte[st.kontakt] and kontakte[st.kontakt].phone %}{% set stickyTel = kontakte[st.kontakt].phone %}{% endif %}
 <div class="fgs-sticky" data-fgs-sticky>
   <a class="fgs-btn fgs-btn--secondary fgs-btn--light" href="{{ stickyTel.href }}" data-sticky-ziel="anruf" aria-label="Anrufen: {{ stickyTel.display }}"><svg class="fgs-btn-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.2l1.6 4.2-2 1.4a11 11 0 0 0 7.1 7.1l1.4-2 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5C10.8 20 4 13.2 3.5 5.1A1.5 1.5 0 0 1 5 3.5Z"/></svg>Anrufen</a>
   {%- if stickyObjekt %}
-  <a class="fgs-btn fgs-btn--primary" href="{{ stickyObjekt }}" data-sticky-ziel="anfrage">Anfragen</a>
+  <a class="fgs-btn fgs-btn--primary" href="{{ stickyObjekt }}" data-sticky-ziel="anfrage">Besichtigung anfragen</a>
   {%- elif st %}
   <a class="fgs-btn fgs-btn--primary" href="{{ st.href }}" data-sticky-ziel="{{ st.ziel }}">{{ st.label }}</a>
   {%- else %}

@@ -100,8 +100,39 @@ service:
 {% from "fgs-belege.njk" import formBeleg with context %}
 {% from "fgd-icons.njk" import icon %}
 
+{# Update 117 E4: Rechner als erster Abschnitt nach der Kurzantwort, danach der Bankvergleich #}
+{# Update 11 §2 (29.10.2026): Der Platzhalter für ein zweites Widget („Was kann ich mir leisten?“) ist gelöscht; hier steht nur der eigene Rechner. #}
+{# F Kaufpreisrahmen-Rechner (gleiche Rechnung wie bisher in script.js) #}
+<section class="fgs-section" id="rechner" aria-labelledby="rechner-titel">
+  <div class="fgs-wrap"><div class="fgs-head"><h2 id="rechner-titel">Baufinanzierungsrechner: Wie viel Immobilie kann ich mir leisten?</h2></div></div>
+  <div class="fgs-wrap fgs-formblock">
+    <div class="fgs-formblock-text">
+      <p class="fgs-lead">Ermitteln Sie einen ersten Kaufpreisrahmen aus Rate, Eigenkapital, Sollzins, Tilgung und Kaufnebenkosten.</p>
+      <p class="fgs-note">Unverbindliche Orientierung. Banken rechnen zusätzlich mit Haushaltsüberschuss, Beleihungswert, Nebenkosten, Objektqualität und individuellen Sicherheitsabschlägen.</p>
+      {{ textlink("/investment-lab", "Alle Rechner im Investment Lab") }}
+    </div>
+    <div class="fgs-formblock-form">
+    <div class="fgd-form-card fgd-calc" data-fgd-afford>
+      <form class="fgd-form" novalidate>
+        <div class="fgd-field-row">
+          <label>Verfügbare Monatsrate<span class="fgd-unit"><input name="rate" value="1800" inputmode="decimal"><b>€</b></span></label>
+          <label>Eigenkapital<span class="fgd-unit"><input name="equity" value="80000" inputmode="decimal"><b>€</b></span></label>
+        </div>
+        <div class="fgd-field-row fgd-field-row--3">
+          <label>Sollzins p.&nbsp;a.<span class="fgd-unit"><input name="interest" value="4,2" inputmode="decimal"><b>%</b></span></label>
+          <label>Tilgung p.&nbsp;a.<span class="fgd-unit"><input name="repay" value="2,0" inputmode="decimal"><b>%</b></span></label>
+          <label>Kaufnebenkosten<span class="fgd-unit"><input name="costs" value="10,0" inputmode="decimal"><b>%</b></span></label>
+        </div>
+        <button type="submit" class="fgd-btn fgd-btn-navy">Kaufpreisrahmen berechnen{{ icon("arrow") | safe }}</button>
+      </form>
+      <div class="fgd-calc-result" data-fgd-afford-result aria-live="polite"></div>
+    </div>
+    </div>
+  </div>
+</section>
+
 {# §4.4 Fotokapitel: H2 und die ersten zwei Sätze auf dem Foto, darunter der Rest mit den Vergleichspunkten #}
-{% call fotokapitel({ id: "vergleich", hoehe: 80, titel: "Wie wir Banken vergleichen", bild: "berlin-tiergarten-band" | bild, alt: "Straße des 17. Juni durch den Tiergarten, am Ende Brandenburger Tor und Fernsehturm",
+{% call fotokapitel({ id: "vergleich", hoehe: 80, titel: "Baufinanzierung vergleichen: Was wir für Sie prüfen", bild: "berlin-tiergarten-band" | bild, alt: "Straße des 17. Juni durch den Tiergarten, am Ende Brandenburger Tor und Fernsehturm",
   satz: "Die meisten Finanzierungen vergleichen wir über die Plattformen Europace und Baufinex, ⟦zb.banken⟧ Banken auf einmal. Sobald ein Fall komplexer wird, etwa weil Sie Unternehmer sind oder Ihre Einnahmen aus Vermietung und Verpachtung höher sind als Ihr Gehalt, lässt er sich bei den meisten Banken über die Plattformen kaum abbilden. Dann sprechen wir Banken direkt an." }) %}
   <p>Der niedrigste Zins ist nicht automatisch das beste Angebot. Wir vergleichen deshalb auch diese Punkte:</p>
   <ul class="fgs-checklist" role="list">
@@ -268,36 +299,6 @@ service:
   </div>
 </section>
 
-
-{# Update 11 §2 (29.10.2026): Der Platzhalter für ein zweites Widget („Was kann ich mir leisten?“) ist gelöscht; hier steht nur der eigene Rechner. #}
-{# F Kaufpreisrahmen-Rechner (gleiche Rechnung wie bisher in script.js) #}
-<section class="fgs-section" id="rechner" aria-labelledby="rechner-titel">
-  <div class="fgs-wrap fgs-formblock">
-    <div class="fgs-formblock-text">
-      <h2 id="rechner-titel">Wie viel Immobilie kann ich mir leisten?</h2>
-      <p class="fgs-lead">Ermitteln Sie einen ersten Kaufpreisrahmen aus Rate, Eigenkapital, Sollzins, Tilgung und Kaufnebenkosten.</p>
-      <p class="fgs-note">Unverbindliche Orientierung. Banken rechnen zusätzlich mit Haushaltsüberschuss, Beleihungswert, Nebenkosten, Objektqualität und individuellen Sicherheitsabschlägen.</p>
-      {{ textlink("/investment-lab", "Alle Rechner im Investment Lab") }}
-    </div>
-    <div class="fgs-formblock-form">
-    <div class="fgd-form-card fgd-calc" data-fgd-afford>
-      <form class="fgd-form" novalidate>
-        <div class="fgd-field-row">
-          <label>Verfügbare Monatsrate<span class="fgd-unit"><input name="rate" value="1800" inputmode="decimal"><b>€</b></span></label>
-          <label>Eigenkapital<span class="fgd-unit"><input name="equity" value="80000" inputmode="decimal"><b>€</b></span></label>
-        </div>
-        <div class="fgd-field-row fgd-field-row--3">
-          <label>Sollzins p.&nbsp;a.<span class="fgd-unit"><input name="interest" value="4,2" inputmode="decimal"><b>%</b></span></label>
-          <label>Tilgung p.&nbsp;a.<span class="fgd-unit"><input name="repay" value="2,0" inputmode="decimal"><b>%</b></span></label>
-          <label>Kaufnebenkosten<span class="fgd-unit"><input name="costs" value="10,0" inputmode="decimal"><b>%</b></span></label>
-        </div>
-        <button type="submit" class="fgd-btn fgd-btn-navy">Kaufpreisrahmen berechnen{{ icon("arrow") | safe }}</button>
-      </form>
-      <div class="fgd-calc-result" data-fgd-afford-result aria-live="polite"></div>
-    </div>
-    </div>
-  </div>
-</section>
 
 {# §4.7 F&G in Zahlen: Streifen wie auf der Startseite, einmal auf der Seite; zwischen Rechner und Anfrage, damit nicht zwei
     Formularblöcke aufeinander folgen. Ohne „Angabe von F&G“ (Design-Pass 2 §7). #}

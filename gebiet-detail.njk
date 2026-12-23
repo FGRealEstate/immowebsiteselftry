@@ -63,6 +63,7 @@ eleventyComputed:
   kicker: g.kicker or (g.kreis.name if g.kreis else "Brandenburg"),
   titel: g.h1,
   ort: g.h1Teile,
+  ortZeile: "Immobilie verkaufen, kaufen und finanzieren",
   buttons: ([{ href: valuationHref, label: "Kostenlose Bewertung" }] if zwei else [{ href: valuationHref, label: "Kostenlose Bewertung" }, { href: heroPhone.href, label: (vorname + " anrufen"), tel: true, aria: (kontakt.name + " anrufen: " + heroPhone.display) }]),
   position: g.heroPhoto.position,
   kenburns: true,
@@ -94,7 +95,6 @@ eleventyComputed:
         <p class="fgs-contact-vorort">{{ belege.vorOrt[g.slug] }}</p>{% endif %}
         {%- if oben and not zwei %}
         <div class="fgs-btns fgs-contact-btns">
-          <a class="fgs-btn fgs-btn--primary" href="{{ valuationHref }}">Kostenlose Bewertung</a>
           <a class="fgs-btn fgs-btn--secondary" href="{{ nav.buchung.href }}" target="_blank" rel="noopener noreferrer">{{ nav.buchung.label }}</a>
         </div>
         <p class="fgs-contact-tel"><a href="{{ kkPhone.href }}">{{ kkPhone.display }}</a></p>
@@ -111,7 +111,8 @@ eleventyComputed:
 {%- endmacro %}
 <section class="fgs-section fgs-place-contact fgs-place-contact--oben" id="ansprechpartner" aria-labelledby="ansprechpartner-titel">
   <div class="fgs-wrap">
-    <p class="fgs-lead fgs-place-lede">Fischer &amp; Geserich begleitet Verkauf, Kauf und Finanzierung von Immobilien {{ g.inOrt }}. {{ "Wir sind" if zwei else (vorname + " ist") }} Ihr fester Ansprechpartner von der kostenlosen Bewertung bis zur Übergabe.</p>
+    <p class="fgs-lead fgs-place-lede">Fischer &amp; Geserich ist Ihr Immobilienmakler {{ g.maklerOrt }}. Wir begleiten Verkauf, Kauf und Finanzierung, von der kostenlosen Immobilienbewertung bis zur Übergabe.</p>
+    {% set kachelOrt = g.formularOrt %}{% include "fgs-kacheln.njk" %}
     {%- if zwei %}
     <div class="fgs-head">
       <h2 id="ansprechpartner-titel">Ihre Ansprechpartner</h2>
@@ -126,7 +127,6 @@ eleventyComputed:
       {%- endfor %}
     </div>
     <div class="fgs-btns fgs-contact-btns">
-      <a class="fgs-btn fgs-btn--primary" href="{{ valuationHref }}">Kostenlose Bewertung</a>
       <a class="fgs-btn fgs-btn--secondary" href="{{ nav.buchung.href }}" target="_blank" rel="noopener noreferrer">{{ nav.buchung.label }}</a>
     </div>
     {%- else %}
@@ -161,7 +161,11 @@ eleventyComputed:
   </div>
   <div class="fgs-wrap fgs-trio">
     {%- set gewerbe %}{% if freigaben.gewerbe and gewerbeAchsen[g.slug] %}<p>Für Hallen, Logistik- und Gewerbeflächen {{ gewerbeAchsen[g.slug] }} gibt es eine eigene Seite: <a href="/gewerbeimmobilien/">Gewerbeimmobilien</a>.</p>{% endif %}{% endset %}
-    {{ spalte("verkaufen", g.verkaufen, textlink("/verkaufen", "So verkaufen wir Immobilien"), gewerbe) }}
+    {#- Update 111 A4: Berlin und seine Bezirke zur Bewertung für Mehrfamilienhäuser; Update 117 C1.9: Vermietung in den vier Städten #}
+    {%- set verkaufLinks = textlink("/verkaufen", "So verkaufen wir Immobilien") %}
+    {%- if "/standorte/berlin/" in g.url %}{% set verkaufLinks = verkaufLinks + textlink("/immobilienbewertung/mehrfamilienhaus/", "Mehrfamilienhaus bewerten lassen") %}{% endif %}
+    {%- if g.slug in ["berlin", "potsdam", "leipzig", "dresden"] %}{% set verkaufLinks = verkaufLinks + textlink("/vermieten", "Wohnung " + g.inOrt + " vermieten lassen") %}{% endif %}
+    {{ spalte("verkaufen", g.verkaufen, verkaufLinks, gewerbe) }}
     {{ spalte("kaufen", g.kaufen, textlink("/ankaufsberatung", "Ankaufsberatung") + textlink("/kapitalanlage", "Kapitalanlage"), "") }}
     {{ spalte("finanzieren", g.finanzieren, textlink("/finanzierungsberatung", "Finanzierungsberatung"), "") }}
   </div>
@@ -189,6 +193,20 @@ eleventyComputed:
       {%- endfor %}
     </ul>
     <div class="fgs-btns fgs-obj-more"><a class="fgs-btn fgs-btn--secondary" href="/angebote">Alle Angebote ansehen</a></div>
+  </div>
+</section>
+{%- endif %}
+
+{# Update 117 E3: Kaufen in Leipzig; Eberswalde und Dresden kurz. Ohne eigenes Angebot führt der Absatz zum Suchprofil. #}
+{%- if g.kaufenKurz %}
+<section class="fgs-section" id="kaufen-{{ g.slug }}" aria-labelledby="kaufen-ort-titel">
+  <div class="fgs-wrap fgs-cols fgs-cols--57">
+    <div class="fgs-cols-head"><h2 id="kaufen-ort-titel">{{ g.kaufenKurz.h2 }}</h2></div>
+    <div class="fgs-cols-body">
+      {% for p in g.kaufenKurz.absaetze %}<p{% if loop.first %} class="fgs-lead"{% endif %}>{{ p | nbsp | fn | safe }}</p>{% endfor %}
+      <p>{% if eigeneAngebote.length %}Unsere aktuellen Angebote {{ g.inOrt }} sehen Sie <a href="#angebote">oben auf dieser Seite</a>.{% else %}Zurzeit haben wir {{ g.inOrt }} kein eigenes Angebot online.{% endif %} Mit einem Suchprofil melden wir uns, sobald etwas Passendes dazukommt.</p>
+      <div class="fgs-links">{{ textlink("/gesuch-anlegen/", "Suchprofil anlegen") }}{{ textlink("/finanzierungsberatung", "Finanzierung mit Timon Fischer klären") }}</div>
+    </div>
   </div>
 </section>
 {%- endif %}
@@ -234,7 +252,7 @@ eleventyComputed:
 <section class="fgs-section fgs-place-facts" id="zahlen" aria-labelledby="zahlen-titel">
   <div class="fgs-wrap">
     {#- Update 23 B1: keine sichtbaren Brotkrumen mehr; die BreadcrumbList im JSON-LD unten bleibt. -#}
-    <h2 id="zahlen-titel" class="fgs-place-facts-title">Was Immobilien {{ g.inOrt }} kosten</h2>
+    <h2 id="zahlen-titel" class="fgs-place-facts-title">{{ "Bodenrichtwerte und " if g.slug == "koenigs-wusterhausen" }}Immobilienpreise {{ g.inOrt }} 2026</h2>
     <ul class="fgs-keyfacts" role="list">
       {%- for z in g.kernzahlen %}
       <li><span class="fgs-keyfact-value">{{ z.wert | factValue | safe }}</span><span class="fgs-keyfact-label">{{ z.label | nbsp }}{{ ("[[" + z.quelleNr + "]]") | fn | safe }}</span></li>

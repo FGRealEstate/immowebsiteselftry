@@ -65,7 +65,9 @@
         <p class="fgs-label">{{ h.kicker }}</p>{% endif %}
         {%- set wortlaenge = ((h.ort.ort if h.ort else h.titel) | string).split(" ") | sort(true, false, "length") | first | length %}
         {%- if h.ort %}
-        <h1 id="seitentitel" class="fgs-h1--ort" style="--fgs-h1-wort: {{ wortlaenge }}"><span class="fgs-h1-sub">{{ h.ort.dienst }}</span> <span class="fgs-h1-ort"><span class="fgs-sr">{{ h.ort.praep }} </span>{{ h.ort.ort }}</span></h1>
+        <h1 id="seitentitel" class="fgs-h1--ort" style="--fgs-h1-wort: {{ wortlaenge }}"><span class="fgs-h1-sub">{{ h.ort.dienst }} {{ h.ort.praep }}</span> <span class="fgs-h1-ort">{{ h.ort.ort }}</span></h1>
+        {%- if h.ortZeile %}
+        <p class="fgs-h1-sub fgs-h1-zeile">{{ h.ortZeile }}</p>{% endif %}
         {%- else %}
         <h1 id="seitentitel" style="--fgs-h1-wort: {{ wortlaenge }}">{{ h.titel }}{% if h.unterzeile %}<span class="fgs-sr">:</span> <span class="fgs-h1-sub">{{ h.unterzeile }}</span>{% endif %}</h1>
         {%- endif %}
