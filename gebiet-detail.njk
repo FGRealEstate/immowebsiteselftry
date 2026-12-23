@@ -174,7 +174,7 @@ eleventyComputed:
   <div class="fgs-wrap fgs-trio">
     {%- set gewerbe %}{% if freigaben.gewerbe and gewerbeAchsen[g.slug] %}<p>Für Hallen, Logistik- und Gewerbeflächen {{ gewerbeAchsen[g.slug] }} gibt es eine eigene Seite: <a href="/gewerbeimmobilien/">Gewerbeimmobilien</a>.</p>{% endif %}{% endset %}
     {#- Update 111 A4: Berlin und seine Bezirke zur Bewertung für Mehrfamilienhäuser; Update 117 C1.9: Vermietung in den vier Städten #}
-    {%- set verkaufLinks = textlink("/verkaufen", "So verkaufen wir Immobilien") %}
+    {%- set verkaufLinks = (textlink("/immobilienbewertung/", "Kostenlose Immobilienbewertung " + g.inOrt) if g.verkaufen.nutzen else "") + textlink("/verkaufen", "So verkaufen wir Immobilien") %}
     {%- if "/standorte/berlin/" in g.url %}{% set verkaufLinks = verkaufLinks + textlink("/immobilienbewertung/mehrfamilienhaus/", "Mehrfamilienhaus bewerten lassen") %}{% endif %}
     {%- if g.slug in ["berlin", "potsdam", "leipzig", "dresden"] or "/standorte/berlin/" in g.url %}{% set verkaufLinks = verkaufLinks + textlink("/vermieten", "Wohnung " + g.inOrt + " vermieten lassen") %}{% endif %}
     {{ spalte("verkaufen", g.verkaufen, verkaufLinks, gewerbe) }}

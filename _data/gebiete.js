@@ -59,6 +59,8 @@ function checkFootnotes(page, file) {
 // Filter ersterSatz). Kein Satzende sind Ordnungszahlen vor Monat, Jahrhundert und Halbjahr („am 1. Oktober“) und „St.“.
 const SATZENDE = /[.!?](?:\[\[[\d,\s]+\]\])?(?=\s+[A-ZÄÖÜ„])/g;
 const ORDNUNGSZAHL_VOR = /^(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jahrhunderts?|Halbjahr|Quartal)\b/;
+// Jesu, 23.12.2026: Der Verkaufsteil beginnt mit dem Nutzen für den Eigentümer (Feld verkaufen.nutzen), danach stehen dieselben Zahlen wie bisher
+const mitNutzen = (nutzen, teile) => nutzen ? { ...teile, sichtbar: [nutzen, ...teile.sichtbar] } : teile;
 function ersteSaetze(absaetze, n) {
   const sichtbar = [];
   const rest = [];
@@ -171,7 +173,7 @@ module.exports = () => {
       herkunft: "Update 111 A1, Punkt 6" }, ...(page.faq || []), ...kostenFrage(page)];
   };
   const maklerH1 = (page) => page.slug === "berlin/steglitz-zehlendorf" ? page.h1 : `Immobilienmakler ${maklerOrt(page)}`;
-  const maklerVerkauf = (page) => page.verkaufen ? { ...page.verkaufen, absaetze: page.verkaufen.absaetze.map((p, i) => i ? p :
+  const maklerVerkauf = (page) => page.verkaufen ? { ...page.verkaufen, absaetze: page.verkaufen.absaetze.map((p, i) => i || page.verkaufen.nutzen ? p :
     `Als Ihr Makler beginnen wir mit der kostenlosen <a href="/immobilienbewertung/">Immobilienbewertung ${page.inOrt || `in ${page.nameLang}`}</a>. ${p}`) } : null;
   /* Update 117 B3: Ort im Bewertungsformular vorausfüllen, nur wo die Seite genau eine Stadt meint (kein Landkreis, nicht Teltow und Kleinmachnow) */
   const formularOrt = (page) => page.typ === "landkreis" || / (und|&) /.test(page.nameLang) && !page.slug.startsWith("dresden/") ? ""
@@ -200,7 +202,7 @@ module.exports = () => {
     // Design-Pass 2 §5 Zeile 1: H1 in zwei Teilen, der Ortsname groß; seit Update 111 A1 „Immobilienmakler in“ klein darüber
     h1Teile: (() => { const m = String(page.h1).match(/^(.+?) (im|in) (.+)$/); return m ? { dienst: m[1], praep: m[2], ort: m[3] } : null; })(),
     kernzahlen: kernzahlen(page.zahlen),
-    ...Object.fromEntries(["verkaufen", "kaufen", "finanzieren"].filter((k) => page[k]).map((k) => [k, { ...page[k], ...ersteSaetze(page[k].absaetze, k === "verkaufen" ? 3 : 2) }]))
+    ...Object.fromEntries(["verkaufen", "kaufen", "finanzieren"].filter((k) => page[k]).map((k) => [k, { ...page[k], ...mitNutzen(page[k].nutzen, ersteSaetze(page[k].absaetze, k === "verkaufen" && !page[k].nutzen ? 3 : 2)) }]))
   }));
   const byUrl = new Map(built.map((page) => [page.url, page]));
   const card = (url) => {

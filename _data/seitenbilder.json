@@ -1,12 +1,12 @@
 {
   "_hinweis": "Bilder auf Leistungsseiten, Startseite und Kontakt. Schlüssel = Dateiname ohne Breite; ohne Schrägstrich liegt die Datei in images/seiten/, sonst in images/<schlüssel>. quelle zeigt auf fotoquellen.json, zuschnitt ist links, oben, rechts, unten als Anteil 0..1, format das Seitenverhältnis. tools/seitenbilder.py erzeugt die Dateien, der Filter fotonachweis in .eleventy.js schreibt daraus die Zeile unter dem Bild, /bildnachweise/ listet alles. Die Kacheln (home/gebiet-*) zeigt das CSS im Format 4:3; home/gebiet-dresden ist noch der ältere 4:5-Zuschnitt aus dem Pexels-Foto.",
-  "verkaufen-hero": {
-    "quelle": "humboldt-forum-fernsehturm",
+  "verkaufen-altbau-hero": {
+    "quelle": "schoenhauser-allee-173",
     "zuschnitt": [
       0,
-      0,
+      0.03,
       1,
-      0.84
+      0.875
     ],
     "format": [
       16,
@@ -14,10 +14,9 @@
     ],
     "breiten": [
       960,
-      1600,
-      2000
+      1600
     ],
-    "verwendung": "Titelbild Verkaufen"
+    "verwendung": "Titelbild Verkaufen (Jesu, 23.12.2026)"
   },
   "ankauf-hero": {
     "quelle": "kurfuerstendamm-190",
