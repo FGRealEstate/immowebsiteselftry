@@ -43,6 +43,12 @@ eleventyComputed:
       <a class="fgs-btn fgs-btn--primary" href="{{ valuationHref }}">Kostenlose Bewertung</a>
       <a class="fgs-btn fgs-btn--secondary" href="#regionen">Gebiet wählen</a>
     </div>
+    {#- Update 111: direkt zur Region, statt durch alle Kacheln zu wischen #}
+    <ul class="fgs-region-sprung" role="list" aria-label="Regionen">
+      {%- for r in u.regionen %}
+      <li><a href="#region-{{ r.key }}">{{ r.name }}</a></li>
+      {%- endfor %}
+    </ul>
   </div>
 </section>
 
@@ -66,11 +72,10 @@ eleventyComputed:
     <h3 class="fgs-tiles-group">{{ gr.titel }}</h3>{% endif %}
     <ul class="fgs-tiles fgs-tiles--places" role="list">
       {%- for s in gr.seiten %}
-      {%- set breit = loop.last and (loop.length % 2 == 1) %}
       <li>
         <a class="fgs-card" href="{{ s.url }}">
           {%- if s.foto %}
-          <span class="fgs-media fgs-reveal"{% if s.foto.position %} style="--fgs-pos: {{ s.foto.position }}"{% endif %}>{{ pic(("/images/gebiete/" + s.foto.name) | bild, s.foto.alt, "(min-width: 1328px) 1200px, 100vw" if breit else "(min-width: 768px) 46vw, 100vw") }}</span>
+          <span class="fgs-media fgs-reveal"{% if s.foto.position %} style="--fgs-pos: {{ s.foto.position }}"{% endif %}>{{ pic(("/images/gebiete/" + s.foto.name) | bild, s.foto.alt, "(min-width: 1100px) 30vw, 46vw") }}</span>
           {%- endif %}
           <{{ "h4" if r.gruppen.length > 1 else "h3" }} class="fgs-card-title">{{ s.kurz }}</{{ "h4" if r.gruppen.length > 1 else "h3" }}>
           {%- if s.zeile %}

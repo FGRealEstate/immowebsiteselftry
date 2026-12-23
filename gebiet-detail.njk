@@ -381,7 +381,9 @@ eleventyComputed:
 </section>
 
 {# 10e. Abschlussband: kostenlose Bewertung (Text aus dem bisherigen Bewertungsband) #}
-{% call closing({ kontakt: g.kontakt or "lennart", kontakte: g.kontakte, satz: "Was ist Ihre Immobilie wert?", button: "bewertung", lang: true }) %}
+{# Update 111: Foto aus der Region der Seite; Berlin behält das Humboldt Forum #}
+{%- set abFoto = "leipzig" if "/leipzig/" in g.url else ("dresden" if "/dresden/" in g.url else (false if "/berlin/" in g.url else "brandenburg")) %}
+{% call closing({ foto: abFoto, kontakt: g.kontakt or "lennart", kontakte: g.kontakte, satz: "Was ist Ihre Immobilie wert?", button: "bewertung", lang: true }) %}
   <p>Die Wertermittlung Ihres Objektes erstellen wir kostenlos, meistens innerhalb weniger Stunden und häufig noch am selben Tag.</p>
   <ul class="fgs-closing-points" role="list">
     <li><h3>Vollständige Unterlagen vor dem Verkaufsstart</h3><p>Fehlt zum Beispiel die Wohnflächenberechnung, kann die Käuferfinanzierung ins Stocken geraten.</p></li>

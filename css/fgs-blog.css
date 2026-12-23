@@ -507,3 +507,8 @@
   .fgd-blog-body .ftab.bill th { font-size: 12px; letter-spacing: 0; text-transform: none; }
   .fgd-blog-body .ftab.bill tr.total td { font-size: 14px; }
 }
+
+/* Update 111: Kleintext auf Navy war im Hauslook dunkelgrau auf dunkelblau */
+.fgd-blog-body .o6-src small { color: inherit; opacity: .85; }
+.fgd-blog-body .o6-col .dl { display: block; align-content: center; font-size: .66rem; hyphens: manual; }
+@media (max-width: 620px) { .fgd-blog-body .o6-col { width: 104px; } }

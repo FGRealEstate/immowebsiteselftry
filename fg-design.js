@@ -276,8 +276,9 @@
     const html = document.documentElement;
     const phoneScreen = window.matchMedia('(max-width: 767px)');
     const kopf = document.querySelector('.fgs-hero, .fgs-pagehead');
-    const wizard = document.querySelector('form[data-fgd-wizard]');
-    let wizardInView = false;
+    // Update 111: jedes Formular im Inhalt, nicht nur die Bewertung; Suche und Angebotsfilter zählen nicht
+    const formulare = Array.from(document.querySelectorAll('main form:not([role="search"]):not(#property-filter-form)'));
+    const imBild = new Set();
     let feldFokus = false;
     let stickyFrame = 0;
     const updateSticky = () => {
@@ -285,7 +286,7 @@
       const unten = kopf ? kopf.getBoundingClientRect().bottom <= 0 : window.scrollY > window.innerHeight * 0.6;
       const menu = document.body.classList.contains('fgs-menu-open') || document.body.classList.contains('fg-ai-gesperrt');
       const cookie = html.classList.contains('show--consent') || html.classList.contains('show--preferences');
-      const an = phoneScreen.matches && unten && !menu && !cookie && !wizardInView && !feldFokus;
+      const an = phoneScreen.matches && unten && !menu && !cookie && !imBild.size && !feldFokus;
       if (an !== html.classList.contains('fgs-sticky-an')) html.classList.toggle('fgs-sticky-an', an);
       if (an) html.style.setProperty('--fgs-sticky-h', `${sticky.offsetHeight}px`);
     };
@@ -296,8 +297,12 @@
     const klassen = new MutationObserver(planSticky);
     klassen.observe(html, { attributes: true, attributeFilter: ['class'] });
     klassen.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    if (wizard && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => { wizardInView = entry.isIntersecting; planSticky(); }).observe(wizard.closest('section') || wizard);
+    if (formulare.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) imBild.add(e.target); else imBild.delete(e.target); });
+        planSticky();
+      });
+      formulare.forEach((f) => io.observe(f.matches('[data-fgd-wizard]') ? (f.closest('section') || f) : f));
     }
     const FELD = 'input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),select,textarea';
     document.addEventListener('focusin', (event) => { if (event.target.matches && event.target.matches(FELD)) { feldFokus = true; planSticky(); } });
@@ -488,8 +493,19 @@
   };
   const fgdFeldHinweise = (bad) => {
     bad.filter((el) => el.dataset.fgdFehlt).forEach(fgdHinweis);
+    // Update 111: Auswahl ohne Angabe: ein Hinweis unter der Gruppe statt der Sprechblase des Browsers
+    bad.filter((el) => el.type === 'radio').forEach((el) => {
+      const gruppe = el.closest('[data-fgd-wahl-fehlt]');
+      if (!gruppe || (gruppe.nextElementSibling && gruppe.nextElementSibling.matches('.fgd-feld-hinweis--gruppe'))) return;
+      const box = document.createElement('p');
+      box.className = 'fgd-feld-hinweis fgd-feld-hinweis--gruppe';
+      box.setAttribute('role', 'alert');
+      box.textContent = gruppe.dataset.fgdWahlFehlt;
+      gruppe.insertAdjacentElement('afterend', box);
+      gruppe.addEventListener('change', () => box.remove(), { once: true });
+    });
     const first = bad[0];
-    if (first.dataset.fgdFehlt) first.focus();
+    if (first.dataset.fgdFehlt || first.closest('[data-fgd-wahl-fehlt]')) first.focus();
     else first.reportValidity();
   };
   document.addEventListener('input', (event) => {

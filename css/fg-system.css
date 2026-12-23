@@ -2265,12 +2265,12 @@ html.fgs-js .fgs-obj-media.fgs-reveal img { transition: opacity 800ms var(--fgs-
 .fgs-ix-track { display: none; }
 @media (min-width: 1280px) {
   .fgs-indexed main { position: relative; --fgs-ix-col: 180px; --fgs-ix-abstand: 48px; --fgs-ix-l: max(calc(var(--fgs-pad) + var(--fgs-ix-col) + var(--fgs-ix-abstand)), calc((100% - var(--fgs-max)) / 2)); }
-  .fgs-indexed main > :not(.fgs-hero, .fgs-keystrip, .fgs-closing, .fgs-closing ~ *) .fgs-wrap { padding-left: calc(var(--fgs-ix-l) - max(0px, (100% - var(--fgs-max) - 2 * var(--fgs-pad)) / 2)); }
-  .fgs-indexed main > :not(.fgs-hero, .fgs-keystrip, .fgs-closing, .fgs-closing ~ *) .fgs-wrap .fgs-wrap { padding-left: 0; }
-  .fgs-indexed main > :not(.fgs-hero, .fgs-keystrip, .fgs-closing, .fgs-closing ~ *) .fgs-rail-track { padding-left: var(--fgs-ix-l); scroll-padding-left: var(--fgs-ix-l); }
+  .fgs-indexed main > :not(.fgs-hero, .fgs-closing, .fgs-closing ~ *) .fgs-wrap { padding-left: calc(var(--fgs-ix-l) - max(0px, (100% - var(--fgs-max) - 2 * var(--fgs-pad)) / 2)); }
+  .fgs-indexed main > :not(.fgs-hero, .fgs-closing, .fgs-closing ~ *) .fgs-wrap .fgs-wrap { padding-left: 0; }
+  .fgs-indexed main > :not(.fgs-hero, .fgs-closing, .fgs-closing ~ *) .fgs-rail-track { padding-left: var(--fgs-ix-l); scroll-padding-left: var(--fgs-ix-l); }
   .fgs-indexed main > .fgs-rail--grid3:not(.fgs-closing ~ *) .fgs-rail-track,
-  .fgs-indexed main > :not(.fgs-hero, .fgs-keystrip, .fgs-closing, .fgs-closing ~ *) .fgs-rail--grid3 .fgs-rail-track { padding-left: calc(var(--fgs-ix-l) - max(0px, (100% - var(--fgs-max) - 2 * var(--fgs-pad)) / 2)); }
-  .fgs-indexed main > :not(.fgs-hero, .fgs-keystrip, .fgs-closing, .fgs-closing ~ *) .fgs-split,
+  .fgs-indexed main > :not(.fgs-hero, .fgs-closing, .fgs-closing ~ *) .fgs-rail--grid3 .fgs-rail-track { padding-left: calc(var(--fgs-ix-l) - max(0px, (100% - var(--fgs-max) - 2 * var(--fgs-pad)) / 2)); }
+  .fgs-indexed main > :not(.fgs-hero, .fgs-closing, .fgs-closing ~ *) .fgs-split,
   .fgs-indexed main > .fgs-split:not(.fgs-closing ~ *) {
     grid-template-columns: [full-start] minmax(calc(var(--fgs-ix-l) - var(--fgs-gap)), 1fr) repeat(12, minmax(0, 78px)) minmax(calc(max(var(--fgs-pad), (100% - var(--fgs-max)) / 2) - var(--fgs-gap)), 1fr) [full-end];
   }
@@ -2617,7 +2617,7 @@ html { -webkit-hyphens: none; hyphens: none; overflow-wrap: break-word; }
 /* Gebietsseiten, Leistungsseiten, Über uns ab 1 280 px: Karten in Schienen (Bewertungen, Orte, In der Nähe) liefen beim
    Blättern links unter den Seitenindex. Die Schiene schneidet jetzt an der Textkante ab (8 px Luft für den Fokusrahmen). */
 @media (min-width: 1280px) {
-  .fgs-indexed main > :not(.fgs-hero, .fgs-keystrip, .fgs-closing, .fgs-closing ~ *) .fgs-rail-track { clip-path: inset(0 0 0 calc(var(--fgs-ix-l) - 8px)); }
+  .fgs-indexed main > :not(.fgs-hero, .fgs-closing, .fgs-closing ~ *) .fgs-rail-track { clip-path: inset(0 0 0 calc(var(--fgs-ix-l) - 8px)); }
 }
 
 /* Bewertungen öffnen das Google-Profil: der Link auf „Google“ deckt die ganze Karte ab, „Weiterlesen“ liegt darüber. */
@@ -3918,3 +3918,25 @@ main > .fgs-section.fgs-rail + .fgs-section.fgs-place-sources { background-image
 }
 /* Update 110: Rufnummern auf Knöpfen brechen nicht um */
 a.fgs-btn[href^="tel:"] { white-space: nowrap; }
+
+/* Update 111: Der Preisstreifen (Verkaufen) trägt eine H2, steht also im Index und rückt wie jeder Abschnitt neben die Spalte.
+   Drei Angaben passen dann erst ab 1.600 px in Marcellus 26 nebeneinander, darunter 21 px. */
+@media (min-width: 1280px) and (max-width: 1599px) { .fgs-indexed .fgs-keystrip-list dd { font-size: 21px; } .fgs-indexed .fgs-keystrip-list > div { padding-inline: 18px; } .fgs-indexed .fgs-keystrip-list > div:first-child { padding-left: 0; } }
+/* Die Linie unter dem Streifen beginnt neben dem Index, sonst läuft sie durch dessen Text */
+@media (min-width: 1280px) { .fgs-indexed .fgs-keystrip { border-bottom: 0; } .fgs-indexed .fgs-keystrip .fgs-wrap::after { content: ""; display: block; margin-top: 32px; border-bottom: 1px solid var(--fgs-line); } }
+
+/* Update 111: Gebiete-Übersicht. Sprungzeile zu den vier Regionen; am Handy zwei kleine Kacheln nebeneinander, ab 1.100 px drei. */
+.fgs-region-sprung { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+.fgs-region-sprung a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--fgs-line); font: 500 15px/1.3 var(--fgs-sans); color: var(--fgs-ink); text-decoration: none; transition: border-color 200ms var(--fgs-ease); }
+.fgs-region-sprung a:hover, .fgs-region-sprung a:focus-visible { border-color: var(--fgs-gold); }
+.fgs-tiles--places .fgs-card-title { font-size: 24px; margin-top: 16px !important; }
+.fgs-tiles--places .fgs-card-line { font-size: 15px; margin-top: 6px !important; }
+@media (min-width: 1100px) { .fgs-tiles--places { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px var(--fgs-gap); } }
+@media (max-width: 767px) {
+  .fgs-tiles--places { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  .fgs-tiles--places .fgs-card-title { font-size: 18px; margin-top: 10px !important; overflow-wrap: break-word; }
+  .fgs-tiles--places .fgs-card-line { display: none; }
+  .fgs-tiles + .fgs-tiles-group { margin-top: 56px !important; }
+}
+/* Update 111: Hinweis unter einer Auswahl im Bewertungsformular */
+.fgs .fgd-form .fgd-feld-hinweis--gruppe { display: block; margin-top: 12px; }

@@ -94,7 +94,7 @@ eleventyComputed:
   </div>
 </section>
 
-{% call closing({ kontakt: kontaktKey, satz: "Fragen zu diesem Projekt?", button: "gespraech" }) %}
+{% call closing({ foto: "leipzig" if "leipzig" in loc else ("dresden" if "dresden" in loc else false), kontakt: kontaktKey, satz: "Fragen zu diesem Projekt?", button: "gespraech" }) %}
   <p>Wir sagen Ihnen, welche Einheit zu Ihrem Ziel passt, und prüfen auf Wunsch die Finanzierung. Das erste Gespräch kostet Sie nichts.</p>
 {% endcall %}
 

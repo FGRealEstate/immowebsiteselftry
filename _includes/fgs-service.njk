@@ -74,6 +74,7 @@ customSchema: true
 {%- endif %}
 
 {# 2. Das Wichtigste in Kürze: Brotkrumen, Hauptfrage als H2, Antwort als Einleitung (Design-Pass 2 §4.3: höchstens 760 px breit) #}
+{% if not s.kurzImAblauf %}{# Update 111: Verkaufen leitet mit der Kurzantwort die Schritte ein #}
 <section class="fgs-section fgs-summary-section" aria-labelledby="kurz-titel">
   <div class="fgs-wrap">
     {#- Update 23 B1: keine sichtbaren Brotkrumen mehr; die BreadcrumbList im JSON-LD unten bleibt. -#}
@@ -83,6 +84,7 @@ customSchema: true
     </div>
   </div>
 </section>
+{% endif %}
 
 {# 3. Inhalt der Seite #}
 {{ (kurzTeile[1] if kurzTeile.length == 2 else content) | safe }}

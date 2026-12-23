@@ -24,6 +24,7 @@ service:
   # Update 19 §3: kleiner Text direkt unter den Eckdaten
   keyfactsTitle: "Was kostet es?"  # Update 75 §4.4: die Eckdaten tragen die Frage als Überschrift
   keyfactsNote: "Bei Wohnungen und Einfamilienhäusern teilen sich Verkäufer und Käufer die Provision zu gleichen Teilen (Halbteilung, § 656c BGB), bei uns ⟦zb.provision⟧ Prozent pro Seite. Bei Mehrfamilienhäusern, Zweifamilienhäusern und Grundstücken zahlt in der Regel der Käufer die Provision. Für Sie als Verkäufer fallen dann keine Provisionskosten an. Alle Fälle: <a href=\"/maklerprovision/\">Maklerprovision</a>."
+  kurzImAblauf: true  # Update 111
   summaryQ: "Wie läuft ein Immobilienverkauf mit Fischer & Geserich ab?"
   summary:
     - "Am Anfang stehen ein Gespräch und eine kostenlose Wertermittlung, die meist noch am selben Tag vorliegt. Bevor Ihre Immobilie in die Vermarktung geht, klären wir die Unterlagen und einen Angebotspreis, der zur aktuellen Marktlage passt. Interessenten prüfen wir vor dem Notartermin auch auf ihre Finanzierung, damit der Verkauf nicht am Ende scheitert."
@@ -102,6 +103,46 @@ service:
 
 {# Update 75 §1.5: die drei neuesten Verkäufe (ohne Referenzen kein Block) und §4.1 die Leistungen für die Provision #}
 {{ referenzenBlock(belegRefs, { id: "zuletzt-verkauft", titel: "Zuletzt verkauft", max: 3, alle: true, stand: true }) }}
+{# Update 111: Käuferprüfung und Rechenbeispiel stehen vorn, gleich nach dem Preis; das ist der Unterschied zu anderen Maklern. #}
+{# Käufer und Finanzierung prüfen: Überschrift links (5 Spalten), rechts das breite Bild und der Text #}
+{#- Peers Review T7 (24.11.): links stand nur die Überschrift über einer leeren Spalte. Jetzt Überschrift und Text links, das Bild
+    rechts daneben (ab 900 px), oben bündig; darunter Text, dann Bild. -#}
+<section class="fgs-section" id="kaeufer" aria-labelledby="kaeufer-titel">
+  <div class="fgs-wrap fgs-cols fgs-cols--kaeufer">
+    <div class="fgs-cols-head">
+      <h2 id="kaeufer-titel">Warum wir die Finanzierung der Käufer prüfen</h2>
+      <p>Viele Käufer finanzieren ihren Kauf. Fehlen ihre Unterlagen oder geht ihre Rechnung nicht auf, scheitert ein Verkauf oft erst kurz vor dem Notartermin. Weil wir selbst Finanzierungen vermitteln, sehen wir solche Fälle früh.</p>
+      <p>Bevor der Kaufvertrag beim Notar beauftragt wird, klären wir, ob die Finanzierung des Käufers realistisch ist. Ein Vertragsentwurf beim Notar kostet je nach Kaufpreis und Notar etwa 600 bis 5.000 Euro. Platzt die Finanzierung erst danach, haben beide Seiten Zeit und Geld verloren und Ihre Immobilie war wochenlang vom Markt.</p>
+    </div>
+    <div class="fgs-cols-body">
+      {%- set pb = "potsdam-band" | bild %}
+      <figure class="fgs-kaeufer-bild"><div class="fgs-media fgs-reveal">{{ pic((pb | zuschnitt("4x3")) or pb, "Alter Markt in Potsdam mit Nikolaikirche, Obelisk und Altem Rathaus", "(min-width: 1328px) 600px, (min-width: 900px) 46vw, 100vw") }}</div></figure>
+    </div>
+  </div>
+</section>
+
+{# Update 75 §4.2: Rechenbeispiel, ausdrücklich ein Beispiel und kein gemessener F&G-Wert. ENTWURF, Jesu schreibt den Text neu (Auftrag: „Jesu writes the copy“).
+   Annahmen: 400.000 € Verkaufspreis, 4 Monate bis zum nächsten Notartermin, 600 € laufende Kosten im Monat, 3 % weniger im zweiten Anlauf. #}
+<section class="fgs-section" id="beispiel-geplatzt" aria-labelledby="beispiel-geplatzt-titel">
+  <div class="fgs-wrap fgs-cols">
+    <div class="fgs-cols-head">
+      <p class="fgs-label">Rechenbeispiel</p>
+      <h2 id="beispiel-geplatzt-titel">Was ein geplatzter Verkauf kostet</h2>
+    </div>
+    <div class="fgs-cols-body">
+      <p><strong>Annahmen:</strong> eine Wohnung für 400.000 Euro Verkaufspreis, vier Monate bis zum nächsten Notartermin, 600 Euro laufende Kosten im Monat, ein zweites Gebot, das 3 Prozent niedriger liegt.</p>
+      <p>Angenommen, Sie verkaufen die Wohnung. Der Käufer unterschreibt beim Notar, bekommt dann aber keine Finanzierung, weil der Bank eine Unterlage fehlt oder die Rechnung nicht aufgeht. Der Vertrag fällt zurück.</p>
+      <p><strong>Ergebnis im Beispiel:</strong></p>
+      <ul class="fgs-checklist" role="list">
+        <li>2.400 Euro<span>Vier Monate bis zum nächsten Notartermin: Hausgeld, Zinsen und Nebenkosten laufen weiter (4 × 600 Euro).</span></li>
+        <li>12.000 Euro<span>Zweiter Anlauf: Die Immobilie war schon im Angebot, das nächste Gebot liegt 3 Prozent niedriger (3 Prozent von 400.000 Euro).</span></li>
+        <li>Zusammen: 14.400 Euro.</li>
+      </ul>
+      <p>Dazu kommen Zeit und Nerven, die sich nicht in Euro rechnen lassen. Deshalb prüfen wir die Finanzierung Ihres Käufers, bevor der Vertrag beim Notar beauftragt wird: So zeigt sich das Problem, solange es noch nichts kostet.</p>
+    </div>
+  </div>
+</section>
+
 {{ provisionBlock({ id: "provision-leistung" }) }}
 
 {# §4.4 Fotokapitel: H2 und die ersten zwei Sätze auf dem Foto, der Rest darunter #}
@@ -115,7 +156,8 @@ service:
    der Reihe (fg-system.js). Schmaler und ohne JavaScript die senkrechte Liste mit dem ganzen Text. #}
 <section class="fgs-section" id="ablauf" aria-labelledby="ablauf-titel">
   <div class="fgs-wrap">
-    <div class="fgs-head"><h2 id="ablauf-titel">Der Ablauf in sechs Schritten</h2></div>
+    {#- Update 111: Die Kurzantwort stand als eigener Abschnitt vor denselben sechs Schritten; jetzt leitet sie die Schritte ein. #}
+    <div class="fgs-head"><h2 id="ablauf-titel">{{ service.summaryQ }}</h2><p>{{ service.summary[0] | safe }}</p></div>
     <ol class="fgs-steps fgs-steps--reihe" role="list" style="--n: 6" data-fgs-steps>
       <li style="--i: 1">
         <span class="fgs-step-num" aria-hidden="true">01</span>
@@ -231,50 +273,10 @@ service:
     </div>
     <p class="fgs-note">Steuerliche Fragen beantwortet Ihnen Ihre Steuerberatung verbindlich; wir weisen Sie nur darauf hin, wenn etwas geprüft werden sollte.</p>
     {% endcall %}
+    {# Update 111: aus einem eigenen Abschnitt zum dritten Aufklapper #}
+    {{ werUebernimmtWas({ id: "wer-uebernimmt-was", klappe: true }) }}
   </div>
 </section>
-
-{# Käufer und Finanzierung prüfen: Überschrift links (5 Spalten), rechts das breite Bild und der Text #}
-{#- Peers Review T7 (24.11.): links stand nur die Überschrift über einer leeren Spalte. Jetzt Überschrift und Text links, das Bild
-    rechts daneben (ab 900 px), oben bündig; darunter Text, dann Bild. -#}
-<section class="fgs-section" id="kaeufer" aria-labelledby="kaeufer-titel">
-  <div class="fgs-wrap fgs-cols fgs-cols--kaeufer">
-    <div class="fgs-cols-head">
-      <h2 id="kaeufer-titel">Warum wir die Finanzierung der Käufer prüfen</h2>
-      <p>Viele Käufer finanzieren ihren Kauf. Fehlen ihre Unterlagen oder geht ihre Rechnung nicht auf, scheitert ein Verkauf oft erst kurz vor dem Notartermin. Weil wir selbst Finanzierungen vermitteln, sehen wir solche Fälle früh.</p>
-      <p>Bevor der Kaufvertrag beim Notar beauftragt wird, klären wir, ob die Finanzierung des Käufers realistisch ist. Ein Vertragsentwurf beim Notar kostet je nach Kaufpreis und Notar etwa 600 bis 5.000 Euro. Platzt die Finanzierung erst danach, haben beide Seiten Zeit und Geld verloren und Ihre Immobilie war wochenlang vom Markt.</p>
-    </div>
-    <div class="fgs-cols-body">
-      {%- set pb = "potsdam-band" | bild %}
-      <figure class="fgs-kaeufer-bild"><div class="fgs-media fgs-reveal">{{ pic((pb | zuschnitt("4x3")) or pb, "Alter Markt in Potsdam mit Nikolaikirche, Obelisk und Altem Rathaus", "(min-width: 1328px) 600px, (min-width: 900px) 46vw, 100vw") }}</div></figure>
-    </div>
-  </div>
-</section>
-
-{# Update 75 §4.2: Rechenbeispiel, ausdrücklich ein Beispiel und kein gemessener F&G-Wert. ENTWURF, Jesu schreibt den Text neu (Auftrag: „Jesu writes the copy“).
-   Annahmen: 400.000 € Verkaufspreis, 4 Monate bis zum nächsten Notartermin, 600 € laufende Kosten im Monat, 3 % weniger im zweiten Anlauf. #}
-<section class="fgs-section" id="beispiel-geplatzt" aria-labelledby="beispiel-geplatzt-titel">
-  <div class="fgs-wrap fgs-cols">
-    <div class="fgs-cols-head">
-      <p class="fgs-label">Rechenbeispiel</p>
-      <h2 id="beispiel-geplatzt-titel">Was ein geplatzter Verkauf kostet</h2>
-    </div>
-    <div class="fgs-cols-body">
-      <p><strong>Annahmen:</strong> eine Wohnung für 400.000 Euro Verkaufspreis, vier Monate bis zum nächsten Notartermin, 600 Euro laufende Kosten im Monat, ein zweites Gebot, das 3 Prozent niedriger liegt.</p>
-      <p>Angenommen, Sie verkaufen die Wohnung. Der Käufer unterschreibt beim Notar, bekommt dann aber keine Finanzierung, weil der Bank eine Unterlage fehlt oder die Rechnung nicht aufgeht. Der Vertrag fällt zurück.</p>
-      <p><strong>Ergebnis im Beispiel:</strong></p>
-      <ul class="fgs-checklist" role="list">
-        <li>2.400 Euro<span>Vier Monate bis zum nächsten Notartermin: Hausgeld, Zinsen und Nebenkosten laufen weiter (4 × 600 Euro).</span></li>
-        <li>12.000 Euro<span>Zweiter Anlauf: Die Immobilie war schon im Angebot, das nächste Gebot liegt 3 Prozent niedriger (3 Prozent von 400.000 Euro).</span></li>
-        <li>Zusammen: 14.400 Euro.</li>
-      </ul>
-      <p>Dazu kommen Zeit und Nerven, die sich nicht in Euro rechnen lassen. Deshalb prüfen wir die Finanzierung Ihres Käufers, bevor der Vertrag beim Notar beauftragt wird: So zeigt sich das Problem, solange es noch nichts kostet.</p>
-    </div>
-  </div>
-</section>
-
-{# Update 75 §5.1: Wer übernimmt was #}
-{{ werUebernimmtWas({ id: "wer-uebernimmt-was" }) }}
 
 {# §4.8 Personenblock: Porträt im Container, 4:5, höchstens 480 px hoch, Text daneben (Bild rechts) #}
 {% call split({ id: "naechste-immobilie", titel: "Verkaufen und die nächste Immobilie finanzieren", rechts: true, bild: "/images/team/timon-fischer-hell" | bild, alt: "Porträt von Timon Fischer, verantwortlich für Finanzierungen" }) %}

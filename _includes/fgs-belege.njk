@@ -76,14 +76,7 @@
 
 {#- §5.1: wer macht was. Rollen und Gebiete stehen so schon auf /ueber-uns; die Partner sind die beiden bestehenden. Keine Fotos,
     kein „unser Team“ über die zwei Gründer und die genannten Partner hinaus. Vertretung nur mit Timons Antwort (belege.vertretung). -#}
-{% macro werUebernimmtWas(o) -%}
-<section class="fgs-section fgs-wer" id="{{ o.id or 'wer-uebernimmt-was' }}" aria-labelledby="{{ o.id or 'wer-uebernimmt-was' }}-titel">
-  <div class="fgs-wrap fgs-cols">
-    <div class="fgs-cols-head">
-      <h2 id="{{ o.id or 'wer-uebernimmt-was' }}-titel">Wer übernimmt was</h2>
-      <p>Fischer &amp; Geserich sind zwei Gründer und feste Partner. Wer bei Ihnen wofür zuständig ist, steht hier.</p>
-    </div>
-    <div class="fgs-cols-body">
+{% macro werListe() -%}
       <ul class="fgs-points" role="list">
         <li><h3>Lennart Geserich</h3><p>Verkauf und Vermietung. Ansprechpartner für Süd- und West-Berlin und Südbrandenburg.</p></li>
         <li><h3>Timon Fischer</h3><p>Finanzierung und Prozesse. Ansprechpartner für Nord- und Ost-Berlin, Nordbrandenburg, Leipzig und Dresden.</p></li>
@@ -94,9 +87,26 @@
       <p>{{ belege.vertretung }}</p>{% endif %}
       {%- if belege.antwortzeit %}
       <p>{{ belege.antwortzeit }}</p>{% endif %}
+{%- endmacro %}
+{% macro werUebernimmtWas(o) -%}
+{%- if o.klappe %}
+<details class="fgs-more fgs-more--ref" id="{{ o.id }}">
+  <summary><h2 class="fgs-more-head" id="{{ o.id }}-titel">Wer übernimmt was</h2></summary>
+  <div class="fgs-more-body fgs-chapter"><p>Fischer &amp; Geserich sind zwei Gründer und feste Partner. Wer bei Ihnen wofür zuständig ist, steht hier.</p>{{ werListe() }}</div>
+</details>
+{%- else %}
+<section class="fgs-section fgs-wer" id="{{ o.id or 'wer-uebernimmt-was' }}" aria-labelledby="{{ o.id or 'wer-uebernimmt-was' }}-titel">
+  <div class="fgs-wrap fgs-cols">
+    <div class="fgs-cols-head">
+      <h2 id="{{ o.id or 'wer-uebernimmt-was' }}-titel">Wer übernimmt was</h2>
+      <p>Fischer &amp; Geserich sind zwei Gründer und feste Partner. Wer bei Ihnen wofür zuständig ist, steht hier.</p>
+    </div>
+    <div class="fgs-cols-body">
+{{ werListe() }}
     </div>
   </div>
 </section>
+{%- endif %}
 {%- endmacro %}
 
 {#- §6.2: Beleg direkt am Formular. Note und Anzahl kommen aus _data/google.js (nie von Hand), der Satz wörtlich aus der Bewertung. -#}
