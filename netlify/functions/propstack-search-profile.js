@@ -211,7 +211,7 @@ exports.handler = async function (event) {
     });
 
     // Antwort an den Browser: nur success und message
-    return zustellung.oeffentlich(200, { success: true, message: "Gesuch wurde übermittelt." });
+    return zustellung.oeffentlich(200, { success: true, message: "Gesuch wurde übermittelt.", ansprechpartner: ansprechpartner.kontaktFuer({ sourceUrl, orte: [location] }) });
   } catch (error) {
     console.error("PROPSTACK SEARCH PROFILE ERROR:", { requestId, ...logsafe.error(error) });
     return zustellung.oeffentlich(500, { success: false, error: "Das Gesuch konnte gerade nicht gesendet werden." });

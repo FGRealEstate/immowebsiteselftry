@@ -53,7 +53,7 @@ pg:
         <span>Ihre Anfrage wird diesem Objekt zugeordnet.</span>
       </div>
       <div class="fgd-status is-error" data-object-missing hidden>Zu dieser Adresse gehört kein Objekt. Bitte öffnen Sie die Anfrage über das Exposé in den <a href="/angebote">aktuellen Angeboten</a> oder schreiben Sie uns über das <a href="/kontakt#kontaktformular">Kontaktformular</a>.</div>
-      <form method="post" action="/.netlify/functions/propstack-inquiry" class="fgd-form" id="object-request-form" novalidate>
+      <form method="post" action="/.netlify/functions/propstack-inquiry" class="fgd-form" id="object-request-form" data-fgd-eigenes-formular data-form-type="objektanfrage" novalidate>
         <input type="hidden" name="object_id">
         <input type="hidden" name="object_title">
         <input type="hidden" name="source_url">

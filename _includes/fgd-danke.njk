@@ -1,0 +1,17 @@
+{#- Update 117 A3: Bestätigung nach jedem Formular, am Ort des Formulars. fg-design.js (window.fgdDanke) setzt den Vornamen ein und lässt
+    nur stehen, was zur Person passt: „timon“, „lennart“ oder „beide“ (kein Ort angegeben).
+    Der Buchungslink öffnet den Firmenkalender „Fischer & Geserich Real Estate“ (geprüft 23.12.2026), nicht den einer Person,
+    deshalb steht der Knopf bei allen. Gehört er einmal nur einer Person: data-danke-fuer am Terminblock anpassen. -#}
+{%- macro dankePerson(p, wer) %}<img class="fgd-danke-foto" data-danke-fuer="{{ wer }} beide" src="{{ p.photo | replace('-720', '-480') }}" width="96" height="96" alt="{{ p.name }}" loading="lazy" decoding="async">{% endmacro -%}
+<template id="fgd-danke">
+  <div class="fgd-danke">
+    <div class="fgd-danke-fotos">{{ dankePerson(kontakte.lennart, "lennart") }}{{ dankePerson(kontakte.timon, "timon") }}</div>
+    <div class="fgd-danke-inhalt">
+      <h3 data-danke-titel>Danke. Ihre Anfrage ist da.</h3>
+      <p data-danke-text><span data-danke-fuer="lennart">Lennart Geserich</span><span data-danke-fuer="timon">Timon Fischer</span><span data-danke-fuer="beide">Lennart Geserich oder Timon Fischer</span> meldet sich persönlich bei Ihnen.</p>
+      <p class="fgd-danke-termin"><strong>Lieber gleich einen Termin?</strong></p>
+      <a class="fgs-btn fgs-btn--primary" href="{{ nav.buchung.href }}" target="_blank" rel="noopener">{{ nav.buchung.label }}</a>
+      <p class="fgd-danke-tel">Oder rufen Sie an: <a data-danke-fuer="lennart beide" href="{{ nav.phone.href }}">{{ nav.phone.display }}</a><a data-danke-fuer="timon" href="{{ kontakte.timon.phone.href }}">{{ kontakte.timon.phone.display }}</a></p>
+    </div>
+  </div>
+</template>

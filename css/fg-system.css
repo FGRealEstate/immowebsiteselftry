@@ -3940,3 +3940,13 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
 }
 /* Update 111: Hinweis unter einer Auswahl im Bewertungsformular */
 .fgs .fgd-form .fgd-feld-hinweis--gruppe { display: block; margin-top: 12px; }
+
+/* Update 117 A3: Bestätigung nach dem Formular */
+.fgs .fgd-danke { display: grid; gap: 20px; align-items: start; }
+.fgs .fgd-danke-fotos { display: flex; }
+.fgs .fgd-danke-foto { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: var(--fgs-sand, #ece6d8); }
+.fgs .fgd-danke-foto + .fgs .fgd-danke-foto { margin-left: -20px; box-shadow: 0 0 0 4px var(--fgs-bg, #fff); }
+.fgs .fgd-danke .fgs-btn { margin-top: 12px; }
+.fgs .fgd-danke-termin { margin-top: 24px !important; color: inherit !important; }
+.fgs .fgd-danke-tel a { white-space: nowrap; }
+@media (min-width: 768px) { .fgs .fgd-danke { grid-template-columns: auto minmax(0, 1fr); gap: 32px; } }

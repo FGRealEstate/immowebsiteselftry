@@ -684,7 +684,7 @@
       <div class="fgs-faq-ask" id="faq-question-panel" hidden>
         <h3>Welche Frage ist noch offen?</h3>
         <p>Ihre Nachricht geht direkt an {{ nav.email }}. Wir antworten persönlich.</p>
-        <form method="post" action="/.netlify/functions/website-question" class="fgd-form" data-faq-question-form novalidate>
+        <form method="post" action="/.netlify/functions/website-question" class="fgd-form" data-faq-question-form data-form-type="frage" novalidate>
           <div class="fgd-field-row">
             <label>Name *<input name="name" required autocomplete="name"></label>
             <label>E-Mail *<input name="email" type="email" required autocomplete="email"></label>
@@ -697,6 +697,7 @@
           <button type="submit" class="fgd-btn">Frage senden{% include "fgs-arrow.njk" %}</button>
           {% include "meta-hinweis.njk" %}
         </form>
+        <div class="fgd-form-done" data-faq-question-done tabindex="-1" hidden></div>
       </div>
     </div>
   </div>

@@ -1,6 +1,7 @@
 const nodemailer = require("nodemailer");
 const logsafe = require("./_shared/logsafe");
 const zustellung = require("./_shared/zustellung");
+const ansprechpartner = require("./_shared/ansprechpartner");
 const cockpit = require("./_shared/cockpit");
 
 const PROPSTACK_BASE_URL = require("./_shared/propstack-basis").basis();
@@ -170,7 +171,7 @@ exports.handler = async function (event) {
     });
 
     // Antwort an den Browser: nur success und message
-    return zustellung.oeffentlich(200, { success: true, message: "Objektanfrage erfolgreich übermittelt." });
+    return zustellung.oeffentlich(200, { success: true, message: "Objektanfrage erfolgreich übermittelt.", ansprechpartner: ansprechpartner.kontaktFuer({ sourceUrl: "", orte: [objectTitle] }) });
   } catch (error) {
     console.error("PROPSTACK INQUIRY ERROR:", { requestId, ...logsafe.error(error) });
     return zustellung.oeffentlich(500, { success: false, error: "Die Anfrage konnte gerade nicht gesendet werden." });

@@ -603,6 +603,7 @@
 </footer>
 {% endif %}
 
+{% if fgSystem or fgDesign %}{% include "fgd-danke.njk" %}{% endif %}
 <button type="button" class="fgd-assistant-launcher" data-fgd-assistant aria-controls="fg-ai-panel" aria-label="F&amp;G Assistent">{{ icon("chat") | safe }}<span>F&amp;G Assistent</span></button>
 {#- Update 64 A8: Leiste unten am Handy (unter 768 px), sobald das Titelbild durchgescrollt ist; ausgeblendet bei offenem Cookie-Banner,
     offenem Menü und solange das Bewertungsformular im Bild ist (fg-design.js). Jeder Tipp: GA4-Ereignis sticky_click mit ziel.
