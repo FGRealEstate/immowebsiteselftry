@@ -1279,8 +1279,13 @@ function getProjectStatusName(project) {
 }
 
 /* Update 76 (Timon, 11.12.2026): Nur was in Propstack auf „Vermarktung“ steht, gehört auf die Website. „Im Angebot“ zählt nicht mehr. */
+/* 24.12.2026 (Timon, 23.12.2026: „berlichingenstraße kannst du drauf lassen“): Das Projekt 563901 steht in Propstack auf „Im Angebot“,
+   seine Wohnungen stehen auf „Vermarktung“. Es bleibt deshalb auf der Website, solange es „Im Angebot“ ist. Für alle anderen gilt Update 76. */
+const PROJEKTE_AUCH_IM_ANGEBOT = new Set(["563901"]);
+
 function isPublicMarketingProject(project) {
     const status = getProjectStatusName(project);
+    if (status && PROJEKTE_AUCH_IM_ANGEBOT.has(String(project.id)) && normalizeText(status).includes("imangebot")) return true;
     if (!status) return false;
 
     const normalizedStatus = normalizeText(status);

@@ -2538,7 +2538,7 @@ html.fgs-js .fgs-hero--slides.is-laeuft .fgs-slide.is-on img, html.fgs-js .fgs-h
 .fgs-svc-media img { width: 100%; height: 100%; object-fit: cover; }
 .fgs-svc-media::after { content: ""; position: absolute; inset: 0; background: rgba(var(--fgs-veil-rgb), var(--fgs-svc-nav)); }  /* Update 22 §8.4: je Folie einstellbar */
 .fgs-svc-text { position: relative; z-index: 1; max-width: 1040px; padding: 0 var(--fgs-pad) 72px; text-align: center; }
-.fgs .fgs-svc-kicker { margin: 0; font: 500 12px/1.4 var(--fgs-sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(var(--fgs-white-rgb), .85); }
+.fgs .fgs-svc-kicker { margin: 0 auto; font: 500 12px/1.4 var(--fgs-sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(var(--fgs-white-rgb), .85); }
 /* 52 px; auf schmalen Fenstern so viel kleiner, dass das längste Wort (--fgs-wort, Zeichen) in Versalien in die Zeile passt,
    z. B. „Vermarktung“ mit 11 Zeichen (gemessen: 0,7 em je Zeichen). Update 25 §3.5: „Immobilien&shy;finanzierung“ trennt auf dem
    Handy an der einen gesetzten Stelle und bleibt groß; „manual“ trennt nur dort, wo ein &shy; steht, nie automatisch. */
@@ -2963,7 +2963,10 @@ html.fgs-js .fgs :is(a.fgs-card, a.fgs-obj, a.fgs-offer-link, a.fgs-blog-lead) .
    Lesbarkeit: Band „Was ist Ihre Immobilie wert?“ (nur Startseite, Makro band). Überschrift und Satz lagen rechts auf heller Fassade
    und am Himmel: schlechteste 10 % des Hintergrunds bei 1440 px 2,5 : 1 (Überschrift) und 3,3 : 1 (Satz). Mit dem dichteren
    Schleier 3,7 und 5,8 : 1, bei 390 px 4,2 und 7,8 : 1. ---------- */
-section.fgs-band .fgs-band-text::before { background: radial-gradient(closest-side, rgba(var(--fgs-veil-rgb), .62) 55%, rgba(var(--fgs-veil-rgb), 0)); }
+/* 24.12.2026 (Peer): der ovale Fleck hinter dem Text war als Fleck zu sehen. Jetzt ein Verlauf über das ganze Bild, links am dichtesten. */
+section.fgs-band .fgs-band-text::before { content: none; }
+section.fgs-band::after { background: linear-gradient(to right, rgba(var(--fgs-veil-rgb), .74) 0%, rgba(var(--fgs-veil-rgb), .68) 40%, rgba(var(--fgs-veil-rgb), .5) 68%, rgba(var(--fgs-veil-rgb), .34) 100%); }
+@media (max-width: 767px) { section.fgs-band::after { background: rgba(var(--fgs-veil-rgb), .66); } }
 /* Leistungsbühne: Folien ohne eigenen Wert (Verkauf, Ankauf) .48 statt .38 Navy. Satz und Kicker lagen auf hellen Fenstern und Ästen bei
    3,6 bis 4,4 : 1, jetzt mindestens 4,7 : 1. Finanzierung behält ihre .58 aus index.njk. */
 .fgs-svc-media::after { background: rgba(var(--fgs-veil-rgb), var(--fgs-svc-nav)); }
@@ -3145,12 +3148,11 @@ html.fgs-lb-offen body { position: fixed; left: 0; right: 0; overflow: hidden; }
    Navy 70 % im Band, in dem Kicker, Titel, Satz und Knopf stehen, zu den Kanten oben und unten 0 %. Das Band liegt um die Mitte des
    Textes (50 % minus die Hälfte der 72 px Innenabstand unten) und reicht --band nach oben und unten: Text plus rund 30 px, auf dem
    Handy mit Umbruch mehr. Nach außen fällt es erst schnell, dann langsam ab, damit der Himmel und der Boden ihre Farbe behalten. */
+/* 24.12.2026 (Peer): Das Band mit freien Kanten oben und unten sah wie ein Darstellungsfehler aus. Jetzt liegt der Schleier über dem
+   ganzen Foto, in der Mitte am dichtesten, ohne sichtbare Kante. */
 .fgs-svc-media::after {
-  --band: 160px; --o: calc(50% - 36px - var(--band)); --u: calc(50% - 36px + var(--band));
-  background: linear-gradient(to bottom, rgba(var(--fgs-veil-rgb), 0) 0%, rgba(var(--fgs-veil-rgb), .05) calc(var(--o) * .35), rgba(var(--fgs-veil-rgb), .2) calc(var(--o) * .6), rgba(var(--fgs-veil-rgb), .45) calc(var(--o) * .82), rgba(var(--fgs-veil-rgb), .7) var(--o),
-    rgba(var(--fgs-veil-rgb), .7) var(--u), rgba(var(--fgs-veil-rgb), .45) calc(var(--u) + (100% - var(--u)) * .18), rgba(var(--fgs-veil-rgb), .2) calc(var(--u) + (100% - var(--u)) * .4), rgba(var(--fgs-veil-rgb), .05) calc(var(--u) + (100% - var(--u)) * .65), rgba(var(--fgs-veil-rgb), 0) 100%);
+  background: linear-gradient(to bottom, rgba(var(--fgs-veil-rgb), .42) 0%, rgba(var(--fgs-veil-rgb), .5) 18%, rgba(var(--fgs-veil-rgb), .6) 36%, rgba(var(--fgs-veil-rgb), .64) 50%, rgba(var(--fgs-veil-rgb), .62) 66%, rgba(var(--fgs-veil-rgb), .57) 84%, rgba(var(--fgs-veil-rgb), .55) 100%);
 }
-@media (max-width: 767px) { .fgs-svc-media::after { --band: 210px; } }
 /* Pfeile und Fortschrittslinie stehen unten, wo der Verlauf bei 0 % ist; auf hellen Fotos fielen die Pfeile bis 1,8 : 1. Ein schmaler
    Navy-Schatten um die Linien hält sie lesbar, ohne Schicht über dem Foto. */
 .fgs-svc-btn svg, .fgs-svc-progress { filter: drop-shadow(0 0 2px rgba(var(--fgs-shadow-rgb), .95)) drop-shadow(0 0 8px rgba(var(--fgs-shadow-rgb), .7)); }
@@ -3314,8 +3316,6 @@ html.fg-embedded-calculator .fgs-sticky { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .fgs-svc-tab[aria-selected="true"] .fgs-svc-tab-bar i { transform: none; } }
 .fgs .fgs-svc-tab:focus-visible { outline: 2px solid var(--fgs-gold); outline-offset: 4px; }
 @media (max-width: 479px) { .fgs-svc-tabs { gap: 6px; } .fgs-svc-tab { font-size: 13px; letter-spacing: 0; } }
-/* B2: weicher dunkler Verlauf hinter dem Textblock (Villa), zusätzlich zum Band über die ganze Breite */
-.fgs-svc-slide--schatten .fgs-svc-text::before { content: ""; position: absolute; z-index: -1; inset: -12% -8% 0; background: radial-gradient(ellipse closest-side at 50% 46%, rgba(var(--fgs-veil-rgb), .55), rgba(var(--fgs-veil-rgb), .38) 55%, rgba(var(--fgs-veil-rgb), 0)); pointer-events: none; }
 /* B3: „Ihre Ansprechpartner“ ab 768 px auf dem Raster der H2 und der Grundsätze: zwei Karten je halbe Inhaltsbreite, die erste
    links bündig mit der H2, die zweite mit dem Satz rechts und dem dritten Grundsatz (vorher höchstens 440 px, mittig). Damit die
    Karten bei 588 px nicht höher als der Bildschirm werden, ist das Porträt dort quadratisch (Kopf oben im Bild). Die Zeile unter dem
