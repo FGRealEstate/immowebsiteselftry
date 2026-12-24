@@ -11,11 +11,11 @@ module.exports = {
   // Live aus, bis Timons Angaben und Jesus Satz da sind; die Testumgebung zeigt ihn (FG_FREIGABE_PARTNER=1). Dann hier true.
   partner: process.env.FG_FREIGABE_PARTNER === "1",
   // Update 61 §2/§3 (16.11.2026): neue Gebietsseite Eberswalde (content/gebiete/eberswalde.json, Feld freigabe: "eberswalde").
-  // Nur Testumgebung (FG_FREIGABE_EBERSWALDE=1), bis Jesu sie freigibt; live zeigt /standorte/eberswalde/ bis dahin die alte Seite.
-  // An: die Seite, Eberswalde als 27. Gebiet in Menü, Übersicht, Sitemap, llms.txt, areaServed und „In der Nähe“,
-  // und das gekürzte Eberswalde-Kapitel der Barnim-Seite. Dann hier true und `node scripts/gebiet-kontakte.js` laufen lassen
-  // (Formular-Auszug mit Eberswalde; scripts/gebiet-kontakte.test.js prüft das).
-  eberswalde: process.env.FG_FREIGABE_EBERSWALDE === "1",
+  // 24.12.2026 (Update 118): Jesu gibt frei („Release: live for the new Eberswalde page“), die Seite ist live.
+  // Umfasst: die Seite, Eberswalde als 27. Gebiet in Menü, Übersicht, Sitemap, llms.txt, areaServed und „In der Nähe“,
+  // und das gekürzte Eberswalde-Kapitel der Barnim-Seite. Formular-Auszug mit Eberswalde: scripts/gebiet-kontakte.js
+  // (scripts/gebiet-kontakte.test.js prüft das).
+  eberswalde: true,
   // Update 68 §4: Finanzierungsrechner auf den Objektseiten, bis Timons Vorgaben in _data/finanzierung.json stehen nur Testumgebung
   finanzrechner: process.env.FG_FREIGABE_FINANZRECHNER === "1",
   // Brief 18 (11.12.2026): Lennarts zwei Artikel (Plan: Feld entwurf: true) nur Testumgebung (FG_FREIGABE_ENTWUERFE=1),
