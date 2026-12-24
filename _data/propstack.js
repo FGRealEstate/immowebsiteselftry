@@ -1141,25 +1141,33 @@ function arrayFromApiPayload(payload, preferredKeys = []) {
     return [];
 }
 
-async function fetchJson(url, apiKey, label) {
-    try {
-        const response = await fetch(url, {
-            headers: {
-                "X-API-KEY": apiKey,
-                "Accept": "application/json"
-            }
-        });
+// Update 118 (24.12.2026): Ein einzelner Verbindungsabbruch ließ die Angebotsliste leer und der Build meldete trotzdem Erfolg.
+// Darum bis zu vier Versuche bei Netzfehler, 429, 5xx und unlesbarer Antwort. Bleibt es dabei, bricht der Build ab
+// (PropstackAusfall): Netlify behält dann die vorige Version mit allen Angeboten. Andere Fehler (z. B. 404) geben wie bisher null.
+class PropstackAusfall extends Error {}
+const PAUSEN = [2000, 6000, 15000];
 
-        if (!response.ok) {
+async function fetchJson(url, apiKey, label, { pausen = PAUSEN, holen = fetch } = {}) {
+    for (let versuch = 0; ; versuch++) {
+        let grund;
+        try {
+            const response = await holen(url, {
+                headers: { "X-API-KEY": apiKey, "Accept": "application/json" },
+                signal: AbortSignal.timeout(45000)
+            });
+            if (response.ok) return await response.json();
             const body = await response.text();
-            console.warn(`${label} API Fehler:`, response.status, body.slice(0, 500));
-            return null;
+            if (response.status !== 429 && response.status < 500) {
+                console.warn(`${label} API Fehler:`, response.status, body.slice(0, 500));
+                return null;
+            }
+            grund = `HTTP ${response.status}`;
+        } catch (error) {
+            grund = error.message;
         }
-
-        return await response.json();
-    } catch (error) {
-        console.warn(`${label} konnte nicht geladen werden:`, error.message);
-        return null;
+        if (versuch >= pausen.length) throw new PropstackAusfall(`${label}: nach ${versuch + 1} Versuchen nicht lesbar (${grund})`);
+        console.warn(`${label}: Versuch ${versuch + 1} gescheitert (${grund}), nächster folgt.`);
+        await new Promise((weiter) => setTimeout(weiter, pausen[versuch]));
     }
 }
 
@@ -1204,13 +1212,14 @@ function mitSeite(url, seite) {
     }
 }
 
-async function fetchAllPages(url, apiKey, label) {
+async function fetchAllPages(url, apiKey, label, pflicht = false) {
     const alle = [];
     const ids = new Set();
     for (let seite = 1; seite <= MAX_SEITEN; seite++) {
         const payload = await fetchJson(mitSeite(url, seite), apiKey, `${label} (Seite ${seite})`);
         if (payload === null) {
-            // Seite 1 wie bisher (keine Einheiten); eine spätere Seite: die gelesenen behalten, laut warnen
+            // Die Hauptliste muss lesbar sein (sonst Abbruch); eine spätere Seite: die gelesenen behalten, laut warnen
+            if (seite === 1 && pflicht) throw new PropstackAusfall(`${label}: Propstack lehnt die Liste ab`);
             if (seite > 1) console.warn(`${label}: Seite ${seite} nicht lesbar. Es fehlen alle Einheiten nach Nr. ${alle.length}.`);
             break;
         }
@@ -1230,7 +1239,7 @@ async function fetchAllPages(url, apiKey, label) {
 }
 
 async function fetchAllUnits(unitUrl, apiKey) {
-    return fetchAllPages(unitUrl, apiKey, "Propstack Einheiten");
+    return fetchAllPages(unitUrl, apiKey, "Propstack Einheiten", true);
 }
 
 async function fetchUnitsForProject(apiBase, project, apiKey) {
@@ -1895,6 +1904,7 @@ async function propstackLaden() {
             }
         };
     } catch (error) {
+        if (error instanceof PropstackAusfall) throw error; // Build abbrechen statt ohne Angebote veröffentlichen
         console.warn("Propstack Fehler:", error.message);
         return empty;
     }
@@ -1930,3 +1940,5 @@ module.exports = async function () {
 };
 // Für Tests (Update 71 §1.3)
 module.exports.getInvestmentStrategy = getInvestmentStrategy;
+module.exports.fetchJson = fetchJson;
+module.exports.PropstackAusfall = PropstackAusfall;
