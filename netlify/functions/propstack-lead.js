@@ -77,10 +77,21 @@ exports.handler = async function (event) {
     const formular = `propstack-lead (${mapLandingpageType(lead.concernType)})`;
     const prot = zustellung.protokoll(api, formular, requestId);
 
+    // Update 124: Status und Deal-Phasen hängen nicht am Kontakt und werden schon gelesen, während Propstack ihn anlegt.
+    // Beide Funktionen fangen ihre Fehler selbst ab und geben dann null zurück.
+    const mitObjekt = lead.concernType === "sell" || lead.concernType === "rent";
+    const vorab = {
+      statusId: mitObjekt && lead.hasAnyObjectSignal ? findPropertyStatusId(apiKey, "Akquise") : null,
+      phase: (mitObjekt && lead.hasAnyObjectSignal) || lead.concernType === "finance" ? findBestDealStage(apiKey, lead.concernType) : null,
+    };
+
     let contactId = null;
+    let kontaktGelesen = null; // Rücklesen läuft neben den übrigen Teilen und wird vor der Mail abgewartet
     try {
       const contactResponse = await createContactWithFallback(apiKey, contactPayload, lead, note);
-      contactId = await prot.pruefen("Kontakt", getId(contactResponse, ["client", "contact", "data"]), { endpoint: "/contacts" });
+      contactId = getId(contactResponse, ["client", "contact", "data"]);
+      kontaktGelesen = prot.pruefen("Kontakt", contactId, { endpoint: "/contacts" });
+      if (!contactId) await kontaktGelesen;
     } catch (error) {
       prot.fehlgeschlagen("Kontakt", "/contacts", error);
     }
@@ -97,13 +108,16 @@ exports.handler = async function (event) {
         // („Deals“: „das Deal-Objekt mit 3 Pflicht-Feldern: client_id, property_id und deal_stage_id“) ein Objekt, deshalb „Finanzierung: …“.
         const propertyResult = lead.concernType === "finance"
           ? await maybeCreateFinancingProperty(apiKey, lead, note)
-          : await maybeCreateOwnerProperty(apiKey, contactId, lead, note);
-        propertyId = await pruefeTeil(prot, "Objekt", "/units", propertyResult);
+          : await maybeCreateOwnerProperty(apiKey, contactId, lead, note, vorab.statusId);
+        // Der Deal braucht nur die ID aus der Antwort; das Rücklesen des Objekts läuft daneben und zählt weiter als Prüfung.
+        const objektGelesen = pruefeTeil(prot, "Objekt", "/units", propertyResult);
+        const objektId = propertyResult.ok && !propertyResult.skipped ? zustellung.idAus(propertyResult.result) : null;
         // Update 51 §7: Klappt erst ein Rückfall-Versuch, steht das im Log und im Blobs-Zähler für die wöchentliche Prüfung.
-        await rueckfall.melden(event, { formular, endpoint: "/units", ergebnis: propertyResult });
-
-        const dealResult = await maybeCreateDealForOwnerObject(apiKey, contactId, propertyId, lead, note);
-        await pruefeTeil(prot, "Deal", "/client_properties", dealResult);
+        const deal = async () => {
+          const dealResult = await maybeCreateDealForOwnerObject(apiKey, contactId, objektId, lead, note, vorab.phase);
+          await pruefeTeil(prot, "Deal", "/client_properties", dealResult);
+        };
+        [propertyId] = await Promise.all([objektGelesen, deal(), rueckfall.melden(event, { formular, endpoint: "/units", ergebnis: propertyResult })]);
       };
       const suchprofil = async () => {
         const searchProfileResult = await maybeCreateSearchProfile(apiKey, contactId, lead, note);
@@ -119,9 +133,11 @@ exports.handler = async function (event) {
         suchprofil(),
         objektUndDeal(),
         aufgabe(),
+        kontaktGelesen,
       ]);
       const unerwartet = ergebnisse.find((r) => r.status === "rejected");
       if (unerwartet) throw unerwartet.reason;
+      contactId = await kontaktGelesen; // nur ein zurückgelesener Kontakt gilt als angekommen
 
       const documentResults = lead.documents.length
         ? await uploadDocuments(apiKey, { contactId, propertyId, documents: lead.documents })
@@ -188,9 +204,7 @@ exports.handler = async function (event) {
 
     // Update 19 §5: Bewertungsanfrage → Bestätigungsmail an den Absender mit Link auf die Nachfrage.
     // Ohne Kontakt in Propstack (Rückfall-Mail) kommt die Bestätigung ohne Link.
-    if (nachfrage.istBewertung(lead.rawConcern)) {
-      await sendValuationConfirmation(lead, contactId, data, propertyId);
-    }
+    const bewertungsMail = nachfrage.istBewertung(lead.rawConcern) ? sendValuationConfirmation(lead, contactId, data, propertyId) : null;
 
     // Antwort an den Browser: nur success, message und wer sich meldet
     const gebiet = ansprechpartner.kontaktFuer({ sourceUrl: lead.sourceUrl, zip: lead.zipCode, city: lead.city, orte: [lead.location] });
@@ -198,6 +212,7 @@ exports.handler = async function (event) {
     const wer = art ? bestaetigung.personFuer(art, gebiet) : gebiet;
     // Update 118 §3: Bestätigung an den Absender (alle Formulare außer der Bewertung, nur mit BESTAETIGUNG_FORMULARE=1)
     if (art) await bestaetigung.senden(sendInternalNotification, lead.email, { art, name: lead.fullName, gebiet, nachricht: "message_text" in data ? data.message_text : lead.message });
+    await bewertungsMail;
     await nachlaufFertig;
     return zustellung.oeffentlich(200, { success: true, message: "Ihre Anfrage wurde erfolgreich übermittelt.", ansprechpartner: wer });
   } catch (error) {
@@ -679,7 +694,7 @@ async function safeUpdateContact(apiKey, contactId, clientPayload) {
 }
 
 
-async function maybeCreateOwnerProperty(apiKey, contactId, lead, note) {
+async function maybeCreateOwnerProperty(apiKey, contactId, lead, note, statusVorab) {
   const shouldCreate = lead.concernType === "sell" || lead.concernType === "rent";
 
   if (!shouldCreate) {
@@ -694,7 +709,7 @@ async function maybeCreateOwnerProperty(apiKey, contactId, lead, note) {
     };
   }
 
-  const property = await buildOwnerPropertyPayload(apiKey, contactId, lead, note);
+  const property = await buildOwnerPropertyPayload(apiKey, contactId, lead, note, statusVorab);
 
   // Propstack V1 erwartet laut Doku bei POST /units einen Wrapper { property: {...} }.
   // Manche Accounts reagieren auf einzelne Attribute empfindlich. Deshalb robuste Fallbacks:
@@ -767,9 +782,9 @@ async function maybeCreateOwnerProperty(apiKey, contactId, lead, note) {
   };
 }
 
-async function buildOwnerPropertyPayload(apiKey, contactId, lead, note) {
+async function buildOwnerPropertyPayload(apiKey, contactId, lead, note, statusVorab) {
   const details = lead.propertyDetails || {};
-  const statusId = await findPropertyStatusId(apiKey, "Akquise");
+  const statusId = await (statusVorab || findPropertyStatusId(apiKey, "Akquise"));
   const objectMapping = mapOwnerObjectMapping(lead.objectType, details);
   const title = buildOwnerPropertyTitle(lead);
   const address = lead.location || undefined;
@@ -908,7 +923,7 @@ async function findPropertyStatusId(apiKey, wantedName) {
   }
 }
 
-async function maybeCreateDealForOwnerObject(apiKey, contactId, propertyId, lead, note) {
+async function maybeCreateDealForOwnerObject(apiKey, contactId, propertyId, lead, note, phaseVorab) {
   if (!(lead.concernType === "sell" || lead.concernType === "rent" || lead.concernType === "finance")) {
     return { ok: true, skipped: true, reason: "Für diesen Lead-Typ kein Eigentümer-Deal erforderlich." };
   }
@@ -917,7 +932,7 @@ async function maybeCreateDealForOwnerObject(apiKey, contactId, propertyId, lead
     return { ok: true, skipped: true, reason: "Kein Objekt angelegt, daher kein Objekt-Deal erstellt. Aufgabe/Kontakt sind vorhanden." };
   }
 
-  const stage = await findBestDealStage(apiKey, lead.concernType);
+  const stage = await (phaseVorab || findBestDealStage(apiKey, lead.concernType));
   if (!stage || !stage.id) {
     // Update 32 §1.1: Ohne Phase fehlt der vorgesehene Deal; das zählt als fehlender Teil (Rückfall-Mail).
     return { ok: false, skipped: true, reason: "Keine passende Deal-Phase gefunden.", error: new Error("Keine Deal-Phase gefunden") };

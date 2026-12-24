@@ -139,15 +139,19 @@ exports.handler = async function (event) {
     const prot = zustellung.protokoll(api, formular, requestId);
 
     let contactId = null;
+    let kontaktGelesen = null; // Rücklesen läuft neben den übrigen Teilen und wird vor der Mail abgewartet
     try {
       const contactResponse = await propstackPost(apiKey, "/contacts", contactPayload);
-      contactId = await prot.pruefen("Kontakt", getId(contactResponse, ["client", "contact", "data"]), { endpoint: "/contacts" });
+      contactId = getId(contactResponse, ["client", "contact", "data"]);
+      kontaktGelesen = prot.pruefen("Kontakt", contactId, { endpoint: "/contacts" });
+      if (!contactId) await kontaktGelesen;
     } catch (error) {
       prot.fehlgeschlagen("Kontakt", "/contacts", error);
     }
 
+    // Update 124: Die Teile hängen nur am Kontakt und laufen gleichzeitig, wie bei propstack-lead.
     if (contactId) {
-      await safePut(apiKey, `/contacts/${contactId}`, {
+      const kontaktErgaenzen = () => safePut(apiKey, `/contacts/${contactId}`, {
         client: removeEmpty({
           description: note,
           note,
@@ -158,10 +162,8 @@ exports.handler = async function (event) {
           partial_custom_fields: contactPayload.client.partial_custom_fields
         })
       });
-    }
-
-    const searchProfile = contactId
-      ? await safeCreateSearchProfile(apiKey, {
+      const suchprofil = async () => {
+        const searchProfile = await safeCreateSearchProfile(apiKey, {
           contactId,
           marketingType,
           location,
@@ -174,18 +176,22 @@ exports.handler = async function (event) {
           plotArea,
           features,
           note
-        })
-      : null;
-
-    if (searchProfile) {
-      if (searchProfile.ok === false) prot.fehlgeschlagen("Suchprofil", "/saved_queries", searchProfile.error);
-      else await prot.pruefen("Suchprofil", zustellung.idAus(searchProfile), { kontaktId: contactId, endpoint: "/saved_queries" });
-    }
-
-    const task = contactId ? await safeCreateTask(apiKey, contactId, note, fullName, marketingType) : null;
-    if (task) {
-      if (task.ok === false) prot.fehlgeschlagen("Aufgabe", "/tasks", task.error);
-      else await prot.pruefen("Aufgabe", zustellung.idAus(task), { endpoint: "/tasks" });
+        });
+        if (!searchProfile) return;
+        if (searchProfile.ok === false) prot.fehlgeschlagen("Suchprofil", "/saved_queries", searchProfile.error);
+        else await prot.pruefen("Suchprofil", zustellung.idAus(searchProfile), { kontaktId: contactId, endpoint: "/saved_queries" });
+      };
+      const aufgabe = async () => {
+        const task = await safeCreateTask(apiKey, contactId, note, fullName, marketingType);
+        if (!task) return;
+        if (task.ok === false) prot.fehlgeschlagen("Aufgabe", "/tasks", task.error);
+        else await prot.pruefen("Aufgabe", zustellung.idAus(task), { endpoint: "/tasks" });
+      };
+      // allSettled: Jeder Teil läuft zu Ende, auch wenn ein anderer scheitert.
+      const ergebnisse = await Promise.allSettled([kontaktErgaenzen(), suchprofil(), aufgabe(), kontaktGelesen]);
+      const unerwartet = ergebnisse.find((r) => r.status === "rejected");
+      if (unerwartet) throw unerwartet.reason;
+      contactId = await kontaktGelesen; // nur ein zurückgelesener Kontakt gilt als angekommen
     }
 
     // Update 32 §1.2: alles angekommen → gewohnte Mail „Neues Kaufgesuch/Mietgesuch: …“; sonst die Rückfall-Mail
@@ -202,7 +208,7 @@ exports.handler = async function (event) {
     }
 
     // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach Propstack und Postfach, blockiert nichts, ohne Variablen übersprungen)
-    await cockpit.melden("propstack-search-profile", data, {
+    const cockpitFertig = cockpit.melden("propstack-search-profile", data, {
       requestId,
       propstackKontaktId: contactId,
       weiterleitung: {
@@ -214,6 +220,7 @@ exports.handler = async function (event) {
     // Update 118 §3: Bestätigung an den Absender (nur mit BESTAETIGUNG_FORMULARE=1)
     const gebiet = ansprechpartner.kontaktFuer({ sourceUrl, orte: [location] });
     await bestaetigung.senden(sendInternalNotification, email, { art: "gesuch", name: `${firstName} ${lastName}`, gebiet, nachricht: message });
+    await cockpitFertig;
 
     // Antwort an den Browser: nur success und message
     return zustellung.oeffentlich(200, { success: true, message: "Gesuch wurde übermittelt.", ansprechpartner: gebiet });
