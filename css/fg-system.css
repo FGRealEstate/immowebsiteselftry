@@ -3051,6 +3051,9 @@ section.fgs-band::after { background: rgba(var(--fgs-veil-rgb), .66); }
 .fgs-closing-face img { top: -9px; width: 118px; }
 .fgs-closing-who { margin: 0 !important; font-size: 15px; align-self: end; }
 .fgs-closing-phone { justify-self: start; align-self: start; font: 400 24px/1.3 var(--fgs-serif); }
+/* Update 123 §3: Satz aus der eigenen Arbeit unter Name und Telefon */
+.fgs-closing-arbeit { grid-column: 1 / -1; margin: 14px 0 0 !important; max-width: 46ch; font-size: 15px; line-height: 1.55; color: rgba(var(--fgs-white-rgb), .92); }
+.fgs-closing-arbeit a { color: var(--fgs-white) !important; text-decoration: underline; text-underline-offset: 3px; }
 .fgs-closing-person--duo { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .fgs-closing-duo { justify-content: flex-start; gap: 16px 40px; }
 .fgs-closing-one { flex-direction: row; align-items: center; gap: 16px; max-width: 360px; }

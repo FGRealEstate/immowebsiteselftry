@@ -788,6 +788,9 @@
         <span class="fgs-closing-face">{{ pic(("/images/team/" + datei + "-navy") | bild, "Porträt von " + k.name, "112px") }}</span>
         <p class="fgs-closing-who">{{ k.name }} · {{ k.role }}{% if c.gebiet %} · {{ c.gebiet }}{% endif %}{% set kProfile = k.profile | navHref %}{% if kProfile != page.url and kProfile != "#" %} · <a href="{{ kProfile }}">Profil</a>{% endif %}</p>
         <a class="fgs-closing-phone" href="{{ kPhone.href }}">{{ kPhone.display }}</a>
+        {%- if c.arbeit %}
+        {#- Update 123 §3: ein Satz aus der eigenen Arbeit der Person, mit Link auf ihre Seite #}
+        <p class="fgs-closing-arbeit">{{ c.arbeit.text }} <a href="{{ c.arbeit.href }}">{{ c.arbeit.link }}</a></p>{% endif %}
         {%- if c.buchung %}
         {#- Update 35 A4: nur auf Gebietsseiten ohne Kontaktkarte (Eberswalde) #}
         <a class="fgs-closing-booking" href="{{ nav.buchung.href }}" target="_blank" rel="noopener noreferrer">{{ nav.buchung.label }}</a>{% endif %}
