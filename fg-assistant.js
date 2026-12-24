@@ -955,6 +955,9 @@
   function scoreEntry(entry, query){
     const nq=normalize(query), qt=expandedTokens(query), title=normalize(entry.q), keyText=normalize((entry.keys||[]).join(' '));
     const gate=ENTRY_GATES[entry.id]; if(gate&&!gate.test(nq))return -40;
+    // Mindestens ein Wort mit Inhalt muss passen, sonst trifft „Wie funktioniert …?“ immer denselben Eintrag.
+    const worte=(title+' '+keyText).split(' ');
+    if(title!==nq&&!qt.some(t=>!FUELLWOERTER.has(t)&&worte.some(w=>w===t||(t.length>=5&&w.includes(t))||(w.length>=5&&t.includes(w))||(t.length>=6&&levenshtein(w,t)<=1))))return 0;
     let score=0;
     if(title===nq)score+=140;
     if(nq.length>6&&(title.includes(nq)||nq.includes(title)))score+=48;
@@ -966,11 +969,17 @@
   function searchKB(query, limit=5){
     return KB.map(e=>({entry:e,score:scoreEntry(e,query)})).filter(x=>x.score>5).sort((a,b)=>b.score-a.score).slice(0,limit);
   }
-  const SHARED_KB=Array.isArray(window.FG_SHARED_KNOWLEDGE)?window.FG_SHARED_KNOWLEDGE:[];
+  // Titel und Antwort kommen als reiner Text an: &nbsp; und &amp; aus den Seitentexten hier auflösen, sonst stehen sie wörtlich im Chat.
+  const alsText=(t)=>String(t??'').replace(/&nbsp;/g,'\u00a0').replace(/&amp;/g,'&');
+  const SHARED_KB=(Array.isArray(window.FG_SHARED_KNOWLEDGE)?window.FG_SHARED_KNOWLEDGE:[]).map(e=>({...e,title:alsText(e.title),answer:alsText(e.answer)}));
+  // Fragewörter allein sind kein Treffer: „Was bedeutet …?“ passte sonst zu Artikeln, in deren Titel „was“ und „bedeutet“ stehen.
+  const FUELLWOERTER=new Set('was wie wer wann warum wieso wofur welche welcher welches bedeutet bedeuten heisst ist sind war der die das den dem des ein eine einen einer eines und oder fur mit bei von zum zur auf aus nach uber kann man ich mir mich mein meine sie ihr wir gibt hat habe haben wird werden soll sollte muss viel hoch nicht auch beim vom funktioniert funktionieren geht lauft genau eigentlich'.split(' '));
   // Beschriftung passend zum Ziel: Lexikon, Blog oder Leistungsseite (seit /wissen/ offline ist).
   function sharedLinkLabel(url){url=String(url||'');if(url.startsWith('/lexikon/'))return 'Im Lexikon nachlesen';if(url.startsWith('/blog/'))return 'Im Ratgeber weiterlesen';return 'Mehr dazu';}
   function scoreShared(entry,query){
     const nq=normalize(query), title=normalize(entry.title||''), summary=normalize(entry.summary||''), keys=normalize((entry.keywords||[]).join(' '));
+    const worte=new Set((title+' '+keys).split(' '));
+    if(!expandedTokens(query).some(t=>!FUELLWOERTER.has(t)&&worte.has(t)))return 0;
     let score=0; if(title===nq)score+=130; if(nq.length>5&&(title.includes(nq)||nq.includes(title)))score+=52;
     expandedTokens(query).forEach(t=>{if(title.split(' ').includes(t))score+=10;if(keys.split(' ').includes(t))score+=7;if(summary.split(' ').includes(t))score+=3;});
     return score;
