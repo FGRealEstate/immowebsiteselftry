@@ -749,6 +749,17 @@
     });
   });
 
+  /* Update 103 §6: Der Assistent öffnet das Kontaktformular mit Thema und Ort (/kontakt?thema=Verkauf&ort=Oranienburg).
+     Übernommen wird nur ein Thema aus der Auswahl; der Ort steht als Anfang der Nachricht und bleibt änderbar. */
+  document.querySelectorAll('#kontaktformular form').forEach((form) => {
+    const params = new URLSearchParams(location.search);
+    const thema = [...(form.elements.concern?.options || [])].find((o) => o.value && o.value === params.get('thema'));
+    if (!thema) return;
+    form.elements.concern.value = thema.value;
+    const ort = (params.get('ort') || '').replace(/[^\p{L}\s().-]/gu, '').trim().slice(0, 60);
+    if (ort && !form.elements.message.value) form.elements.message.value = `Ort: ${ort}\n`;
+  });
+
   /* ---------- Bewertung, Schritt 2: Angaben aus der Bestätigungsmail (Update 19 §5, neu in Update 32 §2) ----------
      /immobilienbewertung/nachfrage/?k=…&typ=…&wf=…&gf=…&bj=…&mi=…&fl=…&n=…&a=1 (Link aus _shared/nachfrage.js).
      Jede Frage [data-nf-frage] trägt data-nf-typen (Objektarten, leer = alle), data-nf-ohne (nicht fragen, wenn Schritt 1

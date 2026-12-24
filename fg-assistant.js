@@ -339,7 +339,7 @@
     {
       id:'verkaufsdauer',cat:'verkaufen',q:'Wie lange dauert ein Immobilienverkauf?',
       keys:['wie lange immobilienverkauf','verkaufsdauer','haus verkaufen dauer','wohnung verkaufen dauer'],
-      answer:`Die Dauer hängt stark von Lage, Preis, Objektart, Unterlagenlage und Käuferfinanzierung ab. Zwischen Vermarktungsstart und Notartermin können bei gut positionierten Standardobjekten wenige Wochen liegen; komplexe oder hochpreisige Objekte benötigen häufig deutlich länger. Zusätzlich vergeht nach dem Notartermin Zeit bis zur Kaufpreisfälligkeit und Eigentumsumschreibung.`
+      answer:`Zwischen Erstkontakt und Notartermin liegen in der aktuellen Marktphase meist zwei bis drei Monate, schnelle Verkäufe gelingen in rund sechs Wochen. Ein Einfamilienhaus braucht oft sechs Monate bis ein Jahr, weil die hohen Zinsen die Zahl der Käufer verringert haben. Am meisten hängt die Dauer davon ab, wie gut Ihre Preisvorstellung zur Marktlage passt.`
     },
     {
       id:'verkaufsunterlagen',cat:'unterlagen',q:'Welche Unterlagen brauche ich als Verkäufer?',
@@ -1019,8 +1019,7 @@
 
   function initialHtml(){
     return `<span class="fg-ai-kicker">F&G Immobiliennavigator</span>
-      <p><strong>Guten Tag.</strong> Ich helfe mit über 180 strukturierten Wissenseinträgen und geführten Prozessen bei Fragen zu Immobilienkauf, Verkauf, Finanzierung, Kapitalanlage, Vermietung, Kosten und Unterlagen.</p>
-      <p>Sie können frei schreiben oder direkt einen Bereich wählen.</p>
+      <p>Guten Tag. Was möchten Sie wissen? Schreiben Sie Ihre Frage oder wählen Sie ein Thema.</p>
       ${categoryGridHtml()}
       ${suggestionsHtml(['Wie wird ein Makler vergütet?','Welche Kaufnebenkosten fallen an?','Wie viel Eigenkapital brauche ich?','Wie prüfe ich eine Kapitalanlage?'])}`;
   }
@@ -1043,17 +1042,79 @@
     return /\b(verwaltung|verwalten|verwalter)\b/.test(n) && /\b(wer|ihr|sie|euch|f g|fg|fischer|geserich|bietet|bieten|anbieten|ubernehmen|ubernimmt|macht|machen|auch|suche|brauche)\b/.test(n);
   }
 
+  /* Update 103 §6 (24.12.2026): Fragen, bei denen die Stichwortsuche danebenlag (20 Testfragen). Sie werden vor allen Abläufen
+     beantwortet. Keine Preisschätzung, keine Rechts- oder Steuerberatung, keine Namen anderer Makler. */
+  function rueckrufHtml(art, ort=''){
+    const wer=art==='Finanzierung'?'Timon Fischer':'Lennart Geserich oder Timon Fischer';
+    const ziel=`/kontakt?thema=${encodeURIComponent(art)}${ort?`&ort=${encodeURIComponent(ort)}`:''}#kontaktformular`;
+    return `<p>Möchten Sie, dass sich ${wer} bei Ihnen meldet?</p><div class="fg-ai-actions"><a class="fg-ai-action is-light" href="${escapeHtml(ziel)}"><i class="fas fa-phone"></i>Ja, bitte melden</a></div>`;
+  }
+  /* Update 124 §4 (24.12.2026): Wer nach Timon, Lennart oder einem Telefonat fragt, bekommt die richtige Person mit Nummer und E-Mail
+     (dieselben Angaben wie _data/kontakte.js). Englische Fragen bekommen einen Hinweis auf Englisch. */
+  const PERSONEN={
+    lennart:{name:'Lennart Geserich',thema:'Verkauf und Vermietung',tel:'+4915203083048',anzeige:'+49 1520 3083048',profil:'/team/lennart-geserich/'},
+    timon:{name:'Timon Fischer',thema:'Finanzierung',tel:'+4915239526826',anzeige:'+49 1523 9526826',profil:'/team/timon-fischer/'}
+  };
+  function personenAntwort(text){
+    const n=normalize(text);
+    if(!/\b(timon|lennart|geserich|herr\w* fischer|telefon\w*|anrufen|anruf|ruckruf|zuruckrufen)\b/.test(n))return false;
+    if(/fischer (und |& ?|u )?geserich|\bf ?g\b/.test(n) && !/\b(timon|lennart|herr\w*|telefon\w*|anruf\w*|ruckruf|zuruckrufen)\b/.test(n))return false;
+    const nurFirma=n.replace(/fischer (und |u )?geserich/g,'');
+    let wer=[/\b(lennart|geserich)\b/.test(nurFirma)?'lennart':'',/\b(timon|herr\w* fischer)\b/.test(nurFirma)?'timon':''].filter(Boolean);
+    if(!wer.length)wer=/finanzier|kredit|darlehen|zins|baufinanz/.test(n)?['timon']:/verkauf|vermiet|bewert|besichtig/.test(n)?['lennart']:['lennart','timon'];
+    const karten=wer.map(k=>{const p=PERSONEN[k];return `<p><strong>${p.name}</strong>, ${p.thema}</p><div class="fg-ai-actions"><a class="fg-ai-action is-call" href="tel:${p.tel}"><i class="fas fa-phone"></i>${p.anzeige}</a><a class="fg-ai-action is-gold" href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Nachricht an '+p.name)}"><i class="fas fa-envelope"></i>${CONTACT_EMAIL}</a><a class="fg-ai-action is-light" href="${p.profil}">Zum Profil</a></div>`;}).join('');
+    addMessage('assistant',`<span class="fg-ai-kicker">Persönlich</span>${karten}`);
+    return true;
+  }
+  function istEnglisch(text){
+    const w=normalize(text).split(/[\s-]+/).filter(Boolean);
+    const en=new Set('the is are my your you i we what how much many can could do does did want need to buy sell selling buying rent renting house apartment flat property where when which who would like looking for have please english speak hello thanks and with of there any mortgage loan price'.split(' '));
+    const de=new Set('ich sie der das ist sind wie und oder ein eine einen mein meine wir ihr kann konnen mochte haus wohnung verkaufen kaufen mieten vermieten zu im den dem fur mit was wer wo viel kostet bei'.split(' '));
+    const e=w.filter(x=>en.has(x)).length,d=w.filter(x=>de.has(x)).length;
+    return (w.length===1&&w[0]==='hello')||(e>=2&&e>d*2);
+  }
+  function kontaktKnoepfe(){
+    return `<div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="mailto:${CONTACT_EMAIL}"><i class="fas fa-envelope"></i>${CONTACT_EMAIL}</a><a class="fg-ai-action is-call" href="tel:${CONTACT_PHONE}"><i class="fas fa-phone"></i>${CONTACT_PHONE_DISPLAY}</a></div>`;
+  }
+  function gezielteAntwort(text){
+    const n=normalize(text), ort=extractLocation(text);
+    const sagen=(kicker,html)=>{addMessage('assistant',`<span class="fg-ai-kicker">${kicker}</span>${html}`);return true;};
+    if(/\b(daten|chat|datenschutz|eingaben)\b/.test(n) && /speicher|datenschutz|weitergeb|chat/.test(n))
+      return sagen('Datenschutz',`<p>Nein. Ihre Fragen werden nur in Ihrem Browser ausgewertet und nicht an uns gesendet. Der Verlauf bleibt dort gespeichert, bis Sie den Tab schließen oder das Gespräch neu starten. Erst wenn Sie selbst ein Formular oder eine E-Mail absenden, erhalten wir Ihre Angaben.</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="/datenschutz">Datenschutzerklärung</a></div>`);
+    if(/\b(wetter|fussball|kochrezept|rezept|witz|politik|horoskop)\b/.test(n))
+      return sagen('F&G Immobiliennavigator',`<p>Dabei kann ich nicht helfen. Ich beantworte Fragen zu Verkauf, Kauf, Vermietung und Finanzierung von Immobilien.</p>${suggestionsHtml(['Wie wird ein Makler vergütet?','Welche Kaufnebenkosten fallen an?','Wie erreiche ich euch?'])}`);
+    if(/\b(besser|schlechter|vergleich|unterschied|statt)\b/.test(n) && /makler|anbieter|konkurrenz|portal/.test(n) && /\b(ihr|euch|sie|fischer|geserich)\b/.test(n))
+      return sagen('F&G & Standorte',`<p>Andere Anbieter bewerten wir nicht. Was wir selbst machen und wie unsere Kunden das erlebt haben, können Sie auf unserer Website nachlesen.</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="/bewertungen">Bewertungen lesen</a><a class="fg-ai-action is-light" href="/ueber-uns">Über uns</a></div>`);
+    if(/bauzins|hypothekenzins|zinsen (gerade|aktuell|momentan|heute|derzeit)|(aktuell|hoch|gerade).*\bzins/.test(n))
+      return sagen('Finanzierung',`<p>Die aktuellen Durchschnittszinsen für neue Wohnungsbaukredite stehen auf unserer Seite zu den Bauzinsen, nach Zinsbindung und mit Quelle. Welchen Zins eine Bank Ihnen anbietet, hängt von Eigenkapital, Einkommen und Objekt ab.</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="/blog/bauzinsen-aktuell/">Aktuelle Bauzinsen ansehen</a></div>${rueckrufHtml('Finanzierung')}`);
+    if(/zinsbindung|anschlussfinanz|forward/.test(n) && /ende|auslauf|lauft|ablauf|anschluss|forward/.test(n))
+      return sagen('Finanzierung',`<p>Endet Ihre Zinsbindung, brauchen Sie für die Restschuld eine Anschlussfinanzierung. Sie können bei Ihrer Bank bleiben, zu einer anderen wechseln oder sich den Zins mit einem Forward-Darlehen im Voraus sichern. Holen Sie die Angebote rechtzeitig ein, dann bleibt Zeit zum Vergleichen.</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="/blog/anschlussfinanzierung-planen/">Anschlussfinanzierung planen</a></div>${rueckrufHtml('Finanzierung')}`);
+    if(/\b(was ist|wie viel ist|wieviel ist|welchen wert|wert)\b.*\b(haus|wohnung|immobilie|grundstuck)\b.*\b(wert)?/.test(n) && /\bwert\b/.test(n) && /\b(mein|meine|meiner|meines|unser|unsere|unserer)\b/.test(n))
+      return sagen('Verkaufen',`<p>Einen Wert schätze ich hier nicht, dafür muss jemand Lage, Zustand und Unterlagen ansehen. Die Bewertung durch uns ist kostenlos und unverbindlich. Amtliche Preise aus unseren Gebieten finden Sie unter Standorte.</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="/immobilienbewertung/">Bewertung anfragen</a><a class="fg-ai-action is-light" href="/standorte">Standorte ansehen</a></div>`);
+    if(/\b(kostet|kosten|provision|courtage)\b/.test(n) && /verkauf/.test(n) && !/notar|grundbuch|steuer/.test(n))
+      return sagen('Kosten & Makler',`<p>Bei Wohnungen und Einfamilienhäusern teilen sich Verkäufer und Käufer die Provision, bei uns 3,57 % inklusive Mehrwertsteuer pro Seite. Bei Mehrfamilienhäusern, Zweifamilienhäusern und Grundstücken zahlt sie in der Regel der Käufer. Die Bewertung vorab kostet nichts.</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="/verkaufen">Ablauf und Kosten</a></div>${rueckrufHtml('Verkauf',ort)}`);
+    if(/\b(habt ihr|haben sie|gibt es|zeig|aktuelle?n?)\b.*\b(wohnung|wohnungen|haus|hauser|objekte|angebote|immobilien)\b|\b(wohnungen|hauser|objekte|angebote)\b.*\b(habt ihr|haben sie|gerade|aktuell)\b/.test(n))
+      return sagen('Kaufen',`<p>Alle Immobilien, die wir gerade anbieten, stehen auf unserer Angebotsseite. Ist nichts Passendes dabei, legen Sie ein Suchprofil an.</p>${actionHtml(['angebote','kaufen'])}`);
+    if(/(gebiet|region|standort|stadte|orte)/.test(n) && /\b(welche|welchen|wo|in welcher)\b/.test(n) && /\b(ihr|sie|euch|tatig|arbeitet|arbeiten|fischer)\b/.test(n))
+      return sagen('F&G & Standorte',`<p>${SERVICE_AREA_TEXT}</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="/standorte">Alle Standorte</a></div>`);
+    return false;
+  }
+
   function answerQuery(query){
     const q=String(query||'').trim(); if(!q)return;
     addUser(q); input.value=''; autoResize();
     const typing=showTyping();
     window.setTimeout(()=>{
       typing.remove(); const nq=normalize(q);
+      if(istEnglisch(q)){addMessage('assistant',`<p lang="en">I can only answer in German here. Please write to us or call, we are happy to help in English.</p>${kontaktKnoepfe()}`);return;}
       if(/^(hallo|hi|hey|guten tag|moin|servus)\b/.test(nq)){dialogState={flow:null,stage:null,data:{}};addMessage('assistant',`<p>Guten Tag! Wobei darf ich helfen?</p>${categoryGridHtml()}${suggestionsHtml(['Ich möchte verkaufen','Ich möchte kaufen','Ich brauche eine Finanzierung','Ich suche eine Kapitalanlage'])}`);return;}
       if(/^(abbrechen|neu starten|zurucksetzen|reset|von vorne)$/i.test(nq)){dialogState={flow:null,stage:null,data:{}};addMessage('assistant',`<p>Alles klar. Wir starten neu. Worum geht es?</p>${suggestionsHtml(['Ich möchte verkaufen','Ich möchte kaufen','Ich möchte mieten','Ich möchte vermieten','Ich brauche eine Finanzierung','Ich suche eine Kapitalanlage'])}`);return;}
 
       // Update 47 §1: Fragen nach Hausverwaltung vor allen Abläufen beantworten, damit keine Vermietungs- oder Kontaktstrecke startet.
       if(asksPropertyManagement(q)){const e=KB.find(x=>x.id==='hausverwaltung');if(e){addMessage('assistant',`<span class="fg-ai-kicker">${CAT_META[e.cat]?.[1]||'Immobilienwissen'}</span><p><strong>${escapeHtml(e.q)}</strong></p><p>${e.answer}</p>${actionHtml(e.actions||[])}`);return;}}
+
+      if(personenAntwort(q))return;
+      if(looksLikeQuestion(q)&&gezielteAntwort(q))return;
 
       // Ein neues klares Vorhaben darf einen bestehenden Prozess jederzeit überschreiben.
       if(handleDirectIntent(q))return;
@@ -1067,7 +1128,7 @@
       if(!best){
         const sharedHit=confidentShared(searchShared(q,4));
         if(sharedHit){const item=sharedHit.entry;addMessage('assistant',`<span class="fg-ai-kicker">${escapeHtml(item.category||'Immobilienwissen')}</span><p><strong>${escapeHtml(item.title)}</strong></p><p>${escapeHtml(item.answer)}</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="${escapeHtml(item.url)}"><i class="fas fa-book-open"></i>${sharedLinkLabel(item.url)}</a><a class="fg-ai-action is-light" href="mailto:info@fg-realestate.de?subject=${encodeURIComponent('Frage zu '+item.title)}"><i class="fas fa-envelope"></i>E-Mail schreiben</a></div>`);return;}
-        addMessage('assistant',contactHandoffHtml(q));return;
+        addMessage('assistant',`<p>Dazu habe ich hier keine passende Antwort. Schreiben Sie uns oder rufen Sie an, dann klären wir es persönlich.</p>${kontaktKnoepfe()}`);return;
       }
       const entry=best.entry;
       let html=`<span class="fg-ai-kicker">${CAT_META[entry.cat]?.[1]||'Immobilienwissen'}</span><p><strong>${escapeHtml(entry.q)}</strong></p><p>${entry.answer}</p>`;
@@ -1075,6 +1136,9 @@
       if(entry.tool)html+=`<div class="fg-ai-actions"><button type="button" class="fg-ai-action is-gold" data-fg-ai-tool="${entry.tool}"><i class="fas fa-calculator"></i>${toolLabel(entry.tool)}</button></div>`;
       html+=actionHtml(entry.actions||[]);
       const related=(RELATED_BY_CAT[entry.cat]||[]).filter(t=>normalize(t)!==normalize(entry.q)).slice(0,4);if(related.length)html+=suggestionsHtml(related);
+      // Update 103 §6: Antworten zu Verkauf, Kauf und Finanzierung enden mit dem Angebot, dass sich jemand meldet.
+      const art={verkaufen:'Verkauf',kaufen:'Kauf',finanzierung:'Finanzierung'}[entry.cat];
+      if(art)html+=rueckrufHtml(art,extractLocation(q));
       addMessage('assistant',html);
     },180);
   }

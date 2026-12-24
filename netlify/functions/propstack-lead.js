@@ -88,27 +88,40 @@ exports.handler = async function (event) {
     let propertyId = null;
     if (contactId) {
       console.log("CONTACT SAVED:", { requestId, contactId });
-      await safeUpdateContact(apiKey, contactId, contactPayload.client);
+      // 24.12.2026: Die Teile hängen nur am Kontakt und laufen gleichzeitig, sonst wartet der Besucher auf jeden Propstack-Aufruf
+      // nacheinander (Finanzierung live: 14,5 s). Allein der Deal braucht vorher das Objekt.
+      const objektUndDeal = async () => {
+        // Verkauf/Vermietung: wenn der Eigentümer Objektdaten angibt, legen wir ein echtes Propstack-Objekt an
+        // und verknüpfen den Kontakt direkt über relationships_attributes als owner.
+        // Update 48 §3: Finanzierungsanfragen bekommen einen eigenen Deal in „400 Finanzierung“. Ein Deal braucht laut Propstack-Doku
+        // („Deals“: „das Deal-Objekt mit 3 Pflicht-Feldern: client_id, property_id und deal_stage_id“) ein Objekt, deshalb „Finanzierung: …“.
+        const propertyResult = lead.concernType === "finance"
+          ? await maybeCreateFinancingProperty(apiKey, lead, note)
+          : await maybeCreateOwnerProperty(apiKey, contactId, lead, note);
+        propertyId = await pruefeTeil(prot, "Objekt", "/units", propertyResult);
+        // Update 51 §7: Klappt erst ein Rückfall-Versuch, steht das im Log und im Blobs-Zähler für die wöchentliche Prüfung.
+        await rueckfall.melden(event, { formular, endpoint: "/units", ergebnis: propertyResult });
 
-      const searchProfileResult = await maybeCreateSearchProfile(apiKey, contactId, lead, note);
-      await pruefeTeil(prot, "Suchprofil", "/saved_queries", searchProfileResult, { kontaktId: contactId });
-
-      // Verkauf/Vermietung: wenn der Eigentümer Objektdaten angibt, legen wir ein echtes Propstack-Objekt an
-      // und verknüpfen den Kontakt direkt über relationships_attributes als owner.
-      // Update 48 §3: Finanzierungsanfragen bekommen einen eigenen Deal in „400 Finanzierung“. Ein Deal braucht laut Propstack-Doku
-      // („Deals“: „das Deal-Objekt mit 3 Pflicht-Feldern: client_id, property_id und deal_stage_id“) ein Objekt, deshalb „Finanzierung: …“.
-      const propertyResult = lead.concernType === "finance"
-        ? await maybeCreateFinancingProperty(apiKey, lead, note)
-        : await maybeCreateOwnerProperty(apiKey, contactId, lead, note);
-      propertyId = await pruefeTeil(prot, "Objekt", "/units", propertyResult);
-      // Update 51 §7: Klappt erst ein Rückfall-Versuch, steht das im Log und im Blobs-Zähler für die wöchentliche Prüfung.
-      await rueckfall.melden(event, { formular, endpoint: "/units", ergebnis: propertyResult });
-
-      const dealResult = await maybeCreateDealForOwnerObject(apiKey, contactId, propertyId, lead, note);
-      await pruefeTeil(prot, "Deal", "/client_properties", dealResult);
-
-      const taskResult = await safeCreateFollowUpTask(apiKey, contactId, lead, note);
-      await pruefeTeil(prot, "Aufgabe", "/tasks", taskResult.ok === false ? taskResult : { ok: true, result: taskResult });
+        const dealResult = await maybeCreateDealForOwnerObject(apiKey, contactId, propertyId, lead, note);
+        await pruefeTeil(prot, "Deal", "/client_properties", dealResult);
+      };
+      const suchprofil = async () => {
+        const searchProfileResult = await maybeCreateSearchProfile(apiKey, contactId, lead, note);
+        await pruefeTeil(prot, "Suchprofil", "/saved_queries", searchProfileResult, { kontaktId: contactId });
+      };
+      const aufgabe = async () => {
+        const taskResult = await safeCreateFollowUpTask(apiKey, contactId, lead, note);
+        await pruefeTeil(prot, "Aufgabe", "/tasks", taskResult.ok === false ? taskResult : { ok: true, result: taskResult });
+      };
+      // allSettled: Jeder Teil läuft zu Ende, auch wenn ein anderer scheitert. Einen unerwarteten Fehler danach weitergeben wie bisher.
+      const ergebnisse = await Promise.allSettled([
+        safeUpdateContact(apiKey, contactId, contactPayload.client),
+        suchprofil(),
+        objektUndDeal(),
+        aufgabe(),
+      ]);
+      const unerwartet = ergebnisse.find((r) => r.status === "rejected");
+      if (unerwartet) throw unerwartet.reason;
 
       const documentResults = lead.documents.length
         ? await uploadDocuments(apiKey, { contactId, propertyId, documents: lead.documents })
@@ -140,32 +153,38 @@ exports.handler = async function (event) {
       return zustellung.oeffentlich(502, { success: false, error: "Die Anfrage konnte gerade nicht gesendet werden." });
     }
 
-    // Update 72 §3.3: Finanzierungsanfragen zusätzlich per Mail an Timon (FG_FINANZIERUNG_MAIL; ohne Variable übersprungen)
-    let finanzMail = null;
-    if (lead.concernType === "finance" && process.env.FG_FINANZIERUNG_MAIL) {
-      const r = await sendInternalNotification({
-        to: process.env.FG_FINANZIERUNG_MAIL,
-        subject: `Neue Finanzierungsanfrage – ${lead.fullName}`,
-        replyTo: lead.email,
-        text: note,
+    // Nachlauf gleichzeitig: Mail an Timon mit Cockpit-Meldung und Meta hängen nicht voneinander ab.
+    const nachlauf = async () => {
+      // Update 72 §3.3: Finanzierungsanfragen zusätzlich per Mail an Timon (FG_FINANZIERUNG_MAIL; ohne Variable übersprungen)
+      let finanzMail = null;
+      if (lead.concernType === "finance" && process.env.FG_FINANZIERUNG_MAIL) {
+        const r = await sendInternalNotification({
+          to: process.env.FG_FINANZIERUNG_MAIL,
+          subject: `Neue Finanzierungsanfrage – ${lead.fullName}`,
+          replyTo: lead.email,
+          text: note,
+        });
+        finanzMail = r.sent ? "gesendet" : "fehlgeschlagen";
+      }
+
+      // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach Propstack und Postfach, blockiert nichts, ohne Variablen übersprungen)
+      await cockpit.melden("propstack-lead", data, {
+        requestId,
+        propstackKontaktId: contactId,
+        weiterleitung: {
+          propstack: contactId ? (fehlend.length ? "teilweise" : "angelegt") : "fehlt",
+          postfach: internalNotification.sent ? (fehlend.length ? "Rückfall-Mail" : "Mail") : "fehlt",
+          ...(finanzMail ? { finanzierung_timon: finanzMail } : {}),
+        },
       });
-      finanzMail = r.sent ? "gesendet" : "fehlgeschlagen";
-    }
-
-    // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach Propstack und Postfach, blockiert nichts, ohne Variablen übersprungen)
-    await cockpit.melden("propstack-lead", data, {
-      requestId,
-      propstackKontaktId: contactId,
-      weiterleitung: {
-        propstack: contactId ? (fehlend.length ? "teilweise" : "angelegt") : "fehlt",
-        postfach: internalNotification.sent ? (fehlend.length ? "Rückfall-Mail" : "Mail") : "fehlt",
-        ...(finanzMail ? { finanzierung_timon: finanzMail } : {}),
-      },
-    });
-
-    // Meta Conversions API (nur mit Marketing-Einwilligung und gesetztem Token, siehe _shared/meta-capi.js)
-    const capi = await metaCapi.lead({ data, lead, event });
-    console.log("META CAPI:", { requestId, ...capi });
+    };
+    const meta = async () => {
+      // Meta Conversions API (nur mit Marketing-Einwilligung und gesetztem Token, siehe _shared/meta-capi.js)
+      const capi = await metaCapi.lead({ data, lead, event });
+      console.log("META CAPI:", { requestId, ...capi });
+    };
+    const nachlaufFertig = Promise.all([nachlauf(), meta()]);
+    nachlaufFertig.catch(() => {}); // wird unten abgewartet; ein Fehler dort darf vorher nicht als unbehandelt gelten
 
     // Update 19 §5: Bewertungsanfrage → Bestätigungsmail an den Absender mit Link auf die Nachfrage.
     // Ohne Kontakt in Propstack (Rückfall-Mail) kommt die Bestätigung ohne Link.
@@ -179,6 +198,7 @@ exports.handler = async function (event) {
     const wer = art ? bestaetigung.personFuer(art, gebiet) : gebiet;
     // Update 118 §3: Bestätigung an den Absender (alle Formulare außer der Bewertung, nur mit BESTAETIGUNG_FORMULARE=1)
     if (art) await bestaetigung.senden(sendInternalNotification, lead.email, { art, name: lead.fullName, gebiet, nachricht: "message_text" in data ? data.message_text : lead.message });
+    await nachlaufFertig;
     return zustellung.oeffentlich(200, { success: true, message: "Ihre Anfrage wurde erfolgreich übermittelt.", ansprechpartner: wer });
   } catch (error) {
     console.error("PROPSTACK LEAD ERROR:", { requestId, ...logsafe.error(error) });
