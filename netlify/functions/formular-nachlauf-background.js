@@ -20,9 +20,12 @@ exports.handler = async function (event) {
     return { statusCode: 200, body: "" };
   }
   const { requestId, formular, kontaktId } = auftrag;
+  // Netlify Blobs braucht neben event.blobs auch die Site-ID aus den Kopfzeilen dieses Aufrufs (sonst MissingBlobsEnvironmentError)
+  const kopf = { ...(auftrag.kopf || {}) };
+  for (const [k, v] of Object.entries(event.headers || {})) if (/^x-nf-(site|deploy)-id$/i.test(k)) kopf[k.toLowerCase()] = v;
   await alarm.offen(event, { requestId, formular, kontaktId });
   try {
-    const { alarmiert } = await lauf({ ...auftrag, event: { headers: auftrag.kopf || {}, blobs: event.blobs }, imHintergrund: true });
+    const { alarmiert } = await lauf({ ...auftrag, event: { headers: kopf, blobs: event.blobs }, imHintergrund: true });
     if (!alarmiert) await alarm.erledigt(event, requestId);
     console.log("NACHLAUF FERTIG:", { requestId, formular, alarm: Boolean(alarmiert) });
   } catch (error) {

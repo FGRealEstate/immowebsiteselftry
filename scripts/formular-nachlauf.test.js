@@ -8,6 +8,8 @@ const path = require("path");
 const FN = path.join(__dirname, "..", "netlify", "functions");
 const datei = (n) => require.resolve(path.join(FN, n));
 
+const NETLIFY = { "x-nf-site-id": "s", "x-nf-deploy-id": "d" };
+
 /** Baut die Umgebung auf. hintergrund: Status der Hintergrundfunktion; mail(m): Ergebnis je Mail; fehler(methode, pfad): Status. */
 async function umgebung({ hintergrund = 202, mail = () => ({ sent: true }), fehler = () => 0 } = {}, tun) {
   const w = { mails: [], aufrufe: [], auftraege: [], logs: [], blobs: new Map() };
@@ -27,7 +29,10 @@ async function umgebung({ hintergrund = 202, mail = () => ({ sent: true }), fehl
   };
   const blobs = require("@netlify/blobs");
   const alt = { fetch: global.fetch, env: { ...process.env }, log: console.log, warn: console.warn, error: console.error, blobs: require.cache[require.resolve("@netlify/blobs")].exports };
-  require.cache[require.resolve("@netlify/blobs")].exports = { ...blobs, connectLambda() {}, getStore: () => w.store };
+  require.cache[require.resolve("@netlify/blobs")].exports = { ...blobs, 
+    // Wie live: ohne Site-ID aus den Kopfzeilen kein Zugang. Jeder Aufruf setzt die Umgebung neu.
+    connectLambda(e) { w.verbunden = Boolean(e.blobs && e.headers["x-nf-site-id"]); },
+    getStore: () => { if (!w.verbunden) throw Object.assign(new Error("Blobs"), { name: "MissingBlobsEnvironmentError" }); return w.store; } };
   Object.assign(process.env, { PROPSTACK_API_KEY: "test", NACHFRAGE_SECRET: "test", URL: "https://website.test" });
   for (const k of ["COCKPIT_EINGANG_URL", "META_CAPI_TOKEN", "FG_FINANZIERUNG_MAIL", "BESTAETIGUNG_FORMULARE", "UPTIME_EMPFAENGER"]) delete process.env[k];
   const merken = (...a) => void w.logs.push(JSON.stringify(a));
@@ -51,8 +56,8 @@ async function umgebung({ hintergrund = 202, mail = () => ({ sent: true }), fehl
     if (methode === "PUT") return antwort(200, { ok: true });
     return speicher.has(pfad) ? antwort(200, speicher.get(pfad)) : antwort(404, {});
   };
-  w.senden = (name, daten) => require(datei(`${name}.js`)).handler({ httpMethod: "POST", headers: { "user-agent": "Test" }, body: JSON.stringify(daten) }, {});
-  w.hintergrund = (auftrag = w.auftraege[0]) => require(datei("formular-nachlauf-background.js")).handler(auftrag);
+  w.senden = (name, daten) => require(datei(`${name}.js`)).handler({ httpMethod: "POST", headers: { "user-agent": "Test", ...NETLIFY }, blobs: "x", body: JSON.stringify(daten) }, {});
+  w.hintergrund = (auftrag = w.auftraege[0]) => require(datei("formular-nachlauf-background.js")).handler({ ...auftrag, headers: { ...auftrag.headers, ...NETLIFY }, blobs: "x" });
   w.uptime = (jetzt) => alarm.verschicken({ store: w.store, senden: async (m) => { w.mails.push(m); return mail(m, w.mails.length); }, log: merken, jetzt });
   try {
     return await tun(w);
@@ -165,7 +170,7 @@ test("Kurze Frage: Bestätigung erst nach der Mail ins Postfach, ohne Mail keine
 });
 
 test("Bricht der Nachlauf ab, meldet die Uptime-Prüfung ihn nach 20 Minuten, vorher nicht", () => umgebung({}, async (w) => {
-  await require(datei("_shared/alarm.js")).offen({}, { requestId: "r1", formular: "propstack-lead", kontaktId: 5 });
+  await require(datei("_shared/alarm.js")).offen({ headers: NETLIFY, blobs: "x" }, { requestId: "r1", formular: "propstack-lead", kontaktId: 5 });
   assert.strictEqual(await w.uptime(Date.now() + 10 * 60000), 0);
   assert.strictEqual(await w.uptime(Date.now() + 21 * 60000), 1);
   assert.match(w.mails[0].text, /Propstack-Kontakt 5/);
