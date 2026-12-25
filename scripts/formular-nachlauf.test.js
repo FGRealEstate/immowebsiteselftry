@@ -27,7 +27,9 @@ async function umgebung({ hintergrund = 202, mail = () => ({ sent: true }), fehl
   };
   const blobs = require("@netlify/blobs");
   const alt = { fetch: global.fetch, env: { ...process.env }, log: console.log, warn: console.warn, error: console.error, blobs: require.cache[require.resolve("@netlify/blobs")].exports };
-  require.cache[require.resolve("@netlify/blobs")].exports = { ...blobs, connectLambda() {}, getStore: () => w.store };
+  require.cache[require.resolve("@netlify/blobs")].exports = { ...blobs, connectLambda() { w.verbunden = true; },
+    // Wie live: ohne connectLambda (Hintergrundfunktion) kein Zugang
+    getStore: () => { if (!w.verbunden) throw Object.assign(new Error("Blobs"), { name: "MissingBlobsEnvironmentError" }); return w.store; } };
   Object.assign(process.env, { PROPSTACK_API_KEY: "test", NACHFRAGE_SECRET: "test", URL: "https://website.test" });
   for (const k of ["COCKPIT_EINGANG_URL", "META_CAPI_TOKEN", "FG_FINANZIERUNG_MAIL", "BESTAETIGUNG_FORMULARE", "UPTIME_EMPFAENGER"]) delete process.env[k];
   const merken = (...a) => void w.logs.push(JSON.stringify(a));
@@ -35,6 +37,12 @@ async function umgebung({ hintergrund = 202, mail = () => ({ sent: true }), fehl
   global.fetch = async (url, opt = {}) => {
     const u = new URL(url), methode = opt.method || "GET";
     const antwort = (status, d) => ({ ok: status < 400, status, headers: new Map(), text: async () => JSON.stringify(d), json: async () => d });
+    if (u.pathname.endsWith("/formular-speicher")) {
+      if (w.speicherAus) return antwort(500, {});
+      const r = await require(datei("formular-speicher.js")).handler({ httpMethod: "POST", headers: opt.headers, body: opt.body, blobs: "x" });
+      w.verbunden = false;
+      return antwort(r.statusCode, {});
+    }
     if (u.host === "website.test") {
       w.auftraege.push({ httpMethod: "POST", headers: Object.fromEntries(Object.entries(opt.headers).map(([k, v]) => [k.toLowerCase(), v])), body: opt.body });
       if (hintergrund === "netz") throw new TypeError("fetch failed");
@@ -51,8 +59,8 @@ async function umgebung({ hintergrund = 202, mail = () => ({ sent: true }), fehl
     if (methode === "PUT") return antwort(200, { ok: true });
     return speicher.has(pfad) ? antwort(200, speicher.get(pfad)) : antwort(404, {});
   };
-  w.senden = (name, daten) => require(datei(`${name}.js`)).handler({ httpMethod: "POST", headers: { "user-agent": "Test" }, body: JSON.stringify(daten) }, {});
-  w.hintergrund = (auftrag = w.auftraege[0]) => require(datei("formular-nachlauf-background.js")).handler(auftrag);
+  w.senden = (name, daten) => require(datei(`${name}.js`)).handler({ httpMethod: "POST", headers: { "user-agent": "Test" }, blobs: "x", body: JSON.stringify(daten) }, {});
+  w.hintergrund = (auftrag = w.auftraege[0]) => (w.verbunden = false, require(datei("formular-nachlauf-background.js")).handler(auftrag));
   w.uptime = (jetzt) => alarm.verschicken({ store: w.store, senden: async (m) => { w.mails.push(m); return mail(m, w.mails.length); }, log: merken, jetzt });
   try {
     return await tun(w);
@@ -178,6 +186,22 @@ test("Unerwarteter Fehler im Nachlauf → Alarm, die Funktion wirft nicht (sonst
     assert.strictEqual(w.blobs.size, 1);
     assert.strictEqual([...w.blobs.values()][0].offen, false);
   }));
+
+test("formular-speicher: nur mit eigener Signatur, die des Nachlaufs gilt dort nicht", () => umgebung({}, async (w) => {
+  await w.senden("propstack-lead", FAELLE["propstack-lead"]);
+  const h = require(datei("formular-speicher.js")).handler;
+  assert.strictEqual((await h({ ...w.auftraege[0], blobs: "x" })).statusCode, 403);
+  assert.strictEqual((await h({ httpMethod: "POST", headers: {}, body: "{}", blobs: "x" })).statusCode, 403);
+  assert.strictEqual(w.blobs.size, 0);
+}));
+
+test("Speicher nicht erreichbar: der Nachlauf läuft trotzdem zu Ende, Aufgabe und Mail gehen raus", () => umgebung({}, async (w) => {
+  await w.senden("propstack-lead", FAELLE["propstack-lead"]);
+  w.speicherAus = true;
+  assert.strictEqual((await w.hintergrund()).statusCode, 200);
+  assert.strictEqual(posts(w, "/tasks"), 1);
+  assert.strictEqual(w.mails.length, 1);
+}));
 
 test("Hintergrundfunktion: ohne gültige Signatur passiert nichts", () => umgebung({}, async (w) => {
   await w.senden("propstack-lead", FAELLE["propstack-lead"]);

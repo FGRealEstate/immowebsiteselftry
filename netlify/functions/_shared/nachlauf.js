@@ -10,12 +10,14 @@ const crypto = require("crypto");
 const logsafe = require("./logsafe");
 
 const PFAD = "/.netlify/functions/formular-nachlauf-background";
+const SPEICHER_PFAD = "/.netlify/functions/formular-speicher";
 const KOPF = "x-fg-nachlauf";
 const MAX_ZEICHEN = 150000; // Netlify nimmt im Hintergrund höchstens 256 KB an
 const ZEITLIMIT_MS = 8000;
 const GUELTIG_MS = 60 * 60 * 1000;
 
-const signatur = (zeit, text, env) => crypto.createHmac("sha256", `fg-nachlauf:${env.PROPSTACK_API_KEY}`).update(`${zeit}.${text}`).digest("hex");
+// zweck trennt die Aufrufe: Eine Signatur für den Speicher (formular-speicher.js) gilt nicht für den Nachlauf und umgekehrt.
+const signatur = (zeit, text, env, zweck = "nachlauf") => crypto.createHmac("sha256", `fg-${zweck}:${env.PROPSTACK_API_KEY}`).update(`${zeit}.${text}`).digest("hex");
 
 async function uebergeben(auftrag, env = process.env) {
   if (!env.URL || !env.PROPSTACK_API_KEY) return false;
@@ -38,14 +40,41 @@ async function uebergeben(auftrag, env = process.env) {
   }
 }
 
+/**
+ * Netlify gibt Hintergrundfunktionen keinen Zugang zu Netlify Blobs (live am 26.12.2026 gesehen: MissingBlobsEnvironmentError).
+ * Darum legt der Nachlauf seine Einträge über die gewöhnliche Funktion formular-speicher.js ab. Wirft, wenn das nicht klappt.
+ */
+async function speichern(befehl, env = process.env) {
+  if (!env.URL || !env.PROPSTACK_API_KEY) throw new Error("Kein Zugang zu formular-speicher");
+  const text = JSON.stringify(befehl);
+  for (let versuch = 1; ; versuch++) {
+    const zeit = String(Date.now());
+    let status = 0;
+    try {
+      const r = await fetch(`${env.URL.replace(/\/$/, "")}${SPEICHER_PFAD}`, {
+        method: "POST",
+        redirect: "manual",
+        headers: { "Content-Type": "application/json", [KOPF]: `${zeit}.${signatur(zeit, text, env, "speicher")}` },
+        body: text,
+        signal: AbortSignal.timeout(ZEITLIMIT_MS),
+      });
+      status = r.status;
+    } catch (error) {
+      if (versuch >= 2) throw error;
+    }
+    if (status === 204) return;
+    if (versuch >= 2) throw new Error(`formular-speicher antwortet mit ${status}`);
+  }
+}
+
 /** Geprüfter Auftrag oder null. */
-function annehmen(event, env = process.env) {
+function annehmen(event, env = process.env, zweck = "nachlauf") {
   if (!event || event.httpMethod !== "POST" || !env.PROPSTACK_API_KEY) return null;
   const kopf = Object.entries(event.headers || {}).find(([k]) => k.toLowerCase() === KOPF);
   const [zeit, sig] = String(kopf ? kopf[1] : "").split(".");
   if (!/^\d+$/.test(zeit || "") || !/^[0-9a-f]{64}$/.test(sig || "") || Math.abs(Date.now() - Number(zeit)) > GUELTIG_MS) return null;
   const text = event.isBase64Encoded ? Buffer.from(event.body || "", "base64").toString("utf8") : event.body || "";
-  if (!crypto.timingSafeEqual(Buffer.from(sig, "hex"), Buffer.from(signatur(zeit, text, env), "hex"))) return null;
+  if (!crypto.timingSafeEqual(Buffer.from(sig, "hex"), Buffer.from(signatur(zeit, text, env, zweck), "hex"))) return null;
   try {
     return JSON.parse(text);
   } catch {
@@ -72,4 +101,4 @@ async function mitWiederholung(senden, imHintergrund, pausen = module.exports.PA
   return r;
 }
 
-module.exports = { uebergeben, annehmen, kopfzeilen, mitWiederholung, PAUSEN: [15000, 60000], KOPF, PFAD };
+module.exports = { uebergeben, annehmen, speichern, kopfzeilen, mitWiederholung, PAUSEN: [15000, 60000], KOPF, PFAD, SPEICHER_PFAD };
