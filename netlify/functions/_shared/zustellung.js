@@ -124,6 +124,10 @@ function protokoll(api, formular, requestId) {
     },
     /** Schreiben war ohne Fehler: zurücklesen. */
     pruefen,
+    /** Update 125: Teile, die schon die Formularfunktion geprüft hat (Nachlauf im Hintergrund). */
+    uebernehmen(liste) {
+      teile.push(...(liste || []));
+    },
     fehlend() {
       return teile.filter((t) => !t.ok);
     },

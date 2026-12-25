@@ -2,6 +2,7 @@ const { sendInternalNotification } = require("./_shared/mailer");
 const nachfrage = require("./_shared/nachfrage");
 const logsafe = require("./_shared/logsafe");
 const zustellung = require("./_shared/zustellung");
+const alarm = require("./_shared/alarm");
 const PROPSTACK_BASE_URL = require("./_shared/propstack-basis").basis();
 
 /**
@@ -124,6 +125,8 @@ exports.handler = async function (event) {
     if (!notizId && !mail.sent) {
       return zustellung.oeffentlich(502, { success: false, error: "Die Angaben konnten gerade nicht gesendet werden. Bitte versuchen Sie es später noch einmal." });
     }
+    // Update 125: Notiz steht in Propstack, aber die Mail ging nicht raus → Meldung über _shared/alarm.js
+    if (!mail.sent) await alarm.melden(event, { requestId, formular, kontaktId: contactId, api, was: ["Die E-Mail an das Postfach ging nicht raus."] });
     // Brief §2.7, wörtlich
     return zustellung.oeffentlich(200, { success: true, message: "Danke, Ihre Angaben sind bei uns angekommen. Wir melden uns wie besprochen bei Ihnen." });
   } catch (error) {

@@ -3,6 +3,8 @@ const logsafe = require("./_shared/logsafe");
 const cockpit = require("./_shared/cockpit");
 const ansprechpartner = require("./_shared/ansprechpartner");
 const bestaetigung = require("./_shared/bestaetigung");
+const nachlauf = require("./_shared/nachlauf");
+const alarm = require("./_shared/alarm");
 
 exports.handler = async function (event) {
   if (event.httpMethod !== "POST") {
@@ -69,11 +71,9 @@ exports.handler = async function (event) {
       return json(500, { success: false, error: "Die Frage konnte derzeit nicht per E-Mail versendet werden." });
     }
 
-      // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach Propstack und Postfach, blockiert nichts, ohne Variablen übersprungen)
-    await cockpit.melden("website-question", data, { requestId: logsafe.requestId(event), weiterleitung: { postfach: "Mail" } });
-
-    // Update 118 §3: Bestätigung an den Absender (nur mit BESTAETIGUNG_FORMULARE=1); „Thema: …“ setzt das Kontaktformular davor
-    await bestaetigung.senden(sendInternalNotification, email, { art: "kontakt", name, gebiet: ansprechpartner.kontaktFuer({ sourceUrl }), nachricht: question.replace(/^Thema: [^\n]*\n?/, "") });
+    // Update 125: Die Frage liegt jetzt im Postfach. Cockpit und Bestätigungsmail laufen im Hintergrund weiter, sonst vor der Antwort.
+    const auftrag = { formular: "website-question", requestId: logsafe.requestId(event), daten: data };
+    if (!(await nachlauf.uebergeben(auftrag))) await verarbeiten({ ...auftrag, event });
 
     return json(200, { success: true, message: "Vielen Dank. Ihre Frage wurde direkt an uns gesendet." });
   } catch (error) {
@@ -81,6 +81,23 @@ exports.handler = async function (event) {
     return json(500, { success: false, error: "Die Frage konnte nicht versendet werden." });
   }
 };
+
+/** Alles nach der Mail an das Postfach. */
+async function verarbeiten({ requestId, daten: data, event }) {
+  // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach dem Postfach, blockiert nichts, ohne Variablen übersprungen)
+  await cockpit.melden("website-question", data, { requestId, weiterleitung: { postfach: "Mail" } });
+
+  // Update 118 §3: Bestätigung an den Absender (nur mit BESTAETIGUNG_FORMULARE=1); „Thema: …“ setzt das Kontaktformular davor
+  const mail = await bestaetigung.senden(sendInternalNotification, clean(data.email), {
+    art: "kontakt",
+    name: clean(data.name),
+    gebiet: ansprechpartner.kontaktFuer({ sourceUrl: clean(data.source_url) }),
+    nachricht: clean(data.question).replace(/^Thema: [^\n]*\n?/, ""),
+  });
+  const alarmiert = !mail.sent && !mail.skipped;
+  if (alarmiert) await alarm.melden(event, { requestId, formular: "website-question (Frage)", was: ["Die Bestätigung an den Absender ging nicht raus. Die Frage liegt im Postfach."] });
+  return { angekommen: true, alarmiert };
+}
 
 function json(statusCode, body) {
   return {
@@ -92,3 +109,4 @@ function json(statusCode, body) {
 
 // Formulare ohne JavaScript (Update 6, §1): POST als Formular → gleiche Nutzlast, dann Weiterleitung. Siehe _shared/formpost.js.
 exports.handler = require("./_shared/formpost").wrap("website-question", exports.handler);
+exports._nachlauf = verarbeiten;

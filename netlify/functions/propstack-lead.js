@@ -7,6 +7,8 @@ const ansprechpartner = require("./_shared/ansprechpartner");
 const rueckfall = require("./_shared/rueckfall");
 const cockpit = require("./_shared/cockpit");
 const metaCapi = require("./_shared/meta-capi");
+const nachlauf = require("./_shared/nachlauf");
+const alarm = require("./_shared/alarm");
 const PROPSTACK_BASE_URL = require("./_shared/propstack-basis").basis();
 
 /**
@@ -67,17 +69,76 @@ exports.handler = async function (event) {
       });
     }
 
-    // Update 48 §3: erste Zeile „Ansprechpartner laut Gebiet: …“ nach der Kontaktkarte des Gebiets (_shared/ansprechpartner.js); kein Propstack-Benutzer
-    const note = ansprechpartner.vorNotiz(buildNote(lead), { sourceUrl: lead.sourceUrl, zip: lead.zipCode, city: lead.city, orte: [lead.location] });
-    const contactPayload = buildContactPayload(lead, note);
+    // Update 125: Erst der Kontakt mit der ganzen Anfrage (Notiz), zurückgelesen. Damit ist sie sicher gespeichert, der Besucher
+    // bekommt die Bestätigung und der Rest läuft im Hintergrund weiter. Mit Unterlagen oder ohne Hintergrund alles vor der Antwort.
+    const { note, contactPayload, api, formular, prot } = vorbereiten(data, lead, apiKey, requestId);
+    let contactId = null;
+    let kontaktDa = false;
+    try {
+      const contactResponse = await createContactWithFallback(apiKey, contactPayload, lead, note);
+      contactId = getId(contactResponse, ["client", "contact", "data"]);
+      kontaktDa = Boolean(await prot.pruefen("Kontakt", contactId, { endpoint: "/contacts" }));
+    } catch (error) {
+      prot.fehlgeschlagen("Kontakt", "/contacts", error);
+    }
+    if (contactId) console.log("CONTACT SAVED:", { requestId, contactId, gelesen: kontaktDa });
 
-    // Update 32 §1: Jeder Teil wird nach dem Schreiben zurückgelesen (_shared/zustellung.js). Fehlt ein Teil, geht die
-    // ganze Anfrage per Rückfall-Mail an das Postfach. Die Teile hängen am Kontakt; fehlt er, wird nichts weiter geschrieben.
-    const api = zustellung.propstack(apiKey, PROPSTACK_BASE_URL);
-    const formular = `propstack-lead (${mapLandingpageType(lead.concernType)})`;
-    const prot = zustellung.protokoll(api, formular, requestId);
+    const auftrag = { formular: "propstack-lead", requestId, daten: data, kontaktId: contactId, teile: prot.teile };
+    const uebergeben = kontaktDa && !lead.documents.length && (await nachlauf.uebergeben({ ...auftrag, kopf: nachlauf.kopfzeilen(event) }));
+    if (!uebergeben) {
+      let ergebnis;
+      try {
+        ergebnis = await verarbeiten({ ...auftrag, event });
+      } catch (error) {
+        if (!kontaktDa) throw error;
+        // Die Anfrage steht in Propstack. Der Besucher soll sie nicht noch einmal schicken, F&G bekommt die Meldung.
+        console.error("PROPSTACK LEAD ERROR:", { requestId, ...logsafe.error(error) });
+        await alarm.melden(event, { requestId, formular, kontaktId: contactId, api, was: ["Die Verarbeitung ist unerwartet abgebrochen. Bitte Aufgabe, Objekt oder Suchprofil und die E-Mail prüfen."] });
+        ergebnis = { angekommen: true };
+      }
+      // Kein Kontakt in Propstack und keine Mail im Postfach: Die Anfrage ist nirgends angekommen. Das muss der Besucher erfahren.
+      if (!ergebnis.angekommen) return zustellung.oeffentlich(502, { success: false, error: "Die Anfrage konnte gerade nicht gesendet werden." });
+    }
 
-    // Update 124: Status und Deal-Phasen hängen nicht am Kontakt und werden schon gelesen, während Propstack ihn anlegt.
+    // Antwort an den Browser: nur success, message und wer sich meldet
+    return zustellung.oeffentlich(200, { success: true, message: "Ihre Anfrage wurde erfolgreich übermittelt.", ansprechpartner: werMeldetSich(lead).wer });
+  } catch (error) {
+    console.error("PROPSTACK LEAD ERROR:", { requestId, ...logsafe.error(error) });
+    // Fehlermeldung an den Browser: eigener Text
+    return zustellung.oeffentlich(500, { success: false, error: "Die Anfrage konnte gerade nicht gesendet werden." });
+  }
+};
+
+function vorbereiten(data, lead, apiKey, requestId) {
+  // Update 48 §3: erste Zeile „Ansprechpartner laut Gebiet: …“ nach der Kontaktkarte des Gebiets (_shared/ansprechpartner.js); kein Propstack-Benutzer
+  const note = ansprechpartner.vorNotiz(buildNote(lead), { sourceUrl: lead.sourceUrl, zip: lead.zipCode, city: lead.city, orte: [lead.location] });
+  const contactPayload = buildContactPayload(lead, note);
+
+  // Update 32 §1: Jeder Teil wird nach dem Schreiben zurückgelesen (_shared/zustellung.js). Fehlt ein Teil, geht die
+  // ganze Anfrage per Rückfall-Mail an das Postfach. Die Teile hängen am Kontakt; fehlt er, wird nichts weiter geschrieben.
+  const api = zustellung.propstack(apiKey, PROPSTACK_BASE_URL);
+  const formular = `propstack-lead (${mapLandingpageType(lead.concernType)})`;
+  const prot = zustellung.protokoll(api, formular, requestId);
+  return { note, contactPayload, api, formular, prot };
+}
+
+function werMeldetSich(lead) {
+  const gebiet = ansprechpartner.kontaktFuer({ sourceUrl: lead.sourceUrl, zip: lead.zipCode, city: lead.city, orte: [lead.location] });
+  const art = bestaetigung.artFuer({ anliegen: lead.rawConcern, formType: lead.propertyDetails && lead.propertyDetails.form_type });
+  return { gebiet, art, wer: art ? bestaetigung.personFuer(art, gebiet) : gebiet };
+}
+
+/**
+ * Alles nach dem Kontakt: übrige Teile in Propstack, Mails, Cockpit, Meta. Läuft im Hintergrund (formular-nachlauf-background.js)
+ * oder, wenn das nicht geht, vor der Antwort an den Besucher.
+ */
+async function verarbeiten({ requestId, daten: data, kontaktId, teile, event, imHintergrund = false }) {
+    const apiKey = process.env.PROPSTACK_API_KEY;
+    const lead = normalizeLeadPayload(data);
+    const { note, contactPayload, api, formular, prot } = vorbereiten(data, lead, apiKey, requestId);
+    prot.uebernehmen(teile);
+    let contactId = kontaktId;
+    // Update 124: Status und Deal-Phasen hängen nicht am Kontakt und werden gleich gelesen.
     // Beide Funktionen fangen ihre Fehler selbst ab und geben dann null zurück.
     const mitObjekt = lead.concernType === "sell" || lead.concernType === "rent";
     const vorab = {
@@ -85,20 +146,8 @@ exports.handler = async function (event) {
       phase: (mitObjekt && lead.hasAnyObjectSignal) || lead.concernType === "finance" ? findBestDealStage(apiKey, lead.concernType) : null,
     };
 
-    let contactId = null;
-    let kontaktGelesen = null; // Rücklesen läuft neben den übrigen Teilen und wird vor der Mail abgewartet
-    try {
-      const contactResponse = await createContactWithFallback(apiKey, contactPayload, lead, note);
-      contactId = getId(contactResponse, ["client", "contact", "data"]);
-      kontaktGelesen = prot.pruefen("Kontakt", contactId, { endpoint: "/contacts" });
-      if (!contactId) await kontaktGelesen;
-    } catch (error) {
-      prot.fehlgeschlagen("Kontakt", "/contacts", error);
-    }
-
     let propertyId = null;
     if (contactId) {
-      console.log("CONTACT SAVED:", { requestId, contactId });
       // 24.12.2026: Die Teile hängen nur am Kontakt und laufen gleichzeitig, sonst wartet der Besucher auf jeden Propstack-Aufruf
       // nacheinander (Finanzierung live: 14,5 s). Allein der Deal braucht vorher das Objekt.
       const objektUndDeal = async () => {
@@ -133,11 +182,9 @@ exports.handler = async function (event) {
         suchprofil(),
         objektUndDeal(),
         aufgabe(),
-        kontaktGelesen,
       ]);
       const unerwartet = ergebnisse.find((r) => r.status === "rejected");
       if (unerwartet) throw unerwartet.reason;
-      contactId = await kontaktGelesen; // nur ein zurückgelesener Kontakt gilt als angekommen
 
       const documentResults = lead.documents.length
         ? await uploadDocuments(apiKey, { contactId, propertyId, documents: lead.documents })
@@ -149,8 +196,9 @@ exports.handler = async function (event) {
     // „Neue Website-Anfrage: …“. Fehlt etwas, stattdessen die Rückfall-Mail „Website-Anfrage NICHT in Propstack angekommen“
     // mit der vollständigen Anfrage. Ein Mailfehler blockiert die CRM-Übermittlung nicht.
     const fehlend = prot.fehlend();
-    const internalNotification = fehlend.length
-      ? await zustellung.rueckfallMail({
+    if (fehlend.some((t) => t.teil === "Kontakt")) contactId = null; // nur ein zurückgelesener Kontakt gilt als angekommen
+    const internalNotification = await nachlauf.mitWiederholung(() => fehlend.length
+      ? zustellung.rueckfallMail({
           formular,
           requestId,
           text: note,
@@ -158,28 +206,30 @@ exports.handler = async function (event) {
           protokoll: prot,
           hinweis: fehlend.some((t) => t.teil === "Dokument") ? "Hochgeladene PDF-Unterlagen sind nicht in Propstack. Bitte beim Absender anfordern." : "",
         })
-      : await sendInternalNotification({
+      : sendInternalNotification({
           subject: `Neue Website-Anfrage: ${mapLandingpageType(lead.concernType)} – ${lead.fullName}`,
           replyTo: lead.email,
           text: note,
-        });
+        }), imHintergrund);
 
-    // Kein Kontakt in Propstack und keine Mail im Postfach: Die Anfrage ist nirgends angekommen. Das muss der Besucher erfahren.
-    if (!contactId && !internalNotification.sent) {
-      return zustellung.oeffentlich(502, { success: false, error: "Die Anfrage konnte gerade nicht gesendet werden." });
-    }
+    if (!contactId && !internalNotification.sent) return { angekommen: false };
+
+    // Update 125: Was nach der Bestätigung scheitert, meldet _shared/alarm.js
+    const was = [];
+    if (!internalNotification.sent) was.push(`Die E-Mail an das Postfach ging nicht raus.${fehlend.length ? ` In Propstack fehlt: ${[...new Set(fehlend.map((t) => t.teil))].join(", ")}.` : ""}`);
 
     // Nachlauf gleichzeitig: Mail an Timon mit Cockpit-Meldung und Meta hängen nicht voneinander ab.
-    const nachlauf = async () => {
+    const mailUndCockpit = async () => {
       // Update 72 §3.3: Finanzierungsanfragen zusätzlich per Mail an Timon (FG_FINANZIERUNG_MAIL; ohne Variable übersprungen)
       let finanzMail = null;
       if (lead.concernType === "finance" && process.env.FG_FINANZIERUNG_MAIL) {
-        const r = await sendInternalNotification({
+        const r = await nachlauf.mitWiederholung(() => sendInternalNotification({
           to: process.env.FG_FINANZIERUNG_MAIL,
           subject: `Neue Finanzierungsanfrage – ${lead.fullName}`,
           replyTo: lead.email,
           text: note,
-        });
+        }), imHintergrund);
+        if (!r.sent) was.push("Die E-Mail an Timon zur Finanzierungsanfrage ging nicht raus.");
         finanzMail = r.sent ? "gesendet" : "fehlgeschlagen";
       }
 
@@ -199,28 +249,24 @@ exports.handler = async function (event) {
       const capi = await metaCapi.lead({ data, lead, event });
       console.log("META CAPI:", { requestId, ...capi });
     };
-    const nachlaufFertig = Promise.all([nachlauf(), meta()]);
+    const nachlaufFertig = Promise.all([mailUndCockpit(), meta()]);
     nachlaufFertig.catch(() => {}); // wird unten abgewartet; ein Fehler dort darf vorher nicht als unbehandelt gelten
 
     // Update 19 §5: Bewertungsanfrage → Bestätigungsmail an den Absender mit Link auf die Nachfrage.
     // Ohne Kontakt in Propstack (Rückfall-Mail) kommt die Bestätigung ohne Link.
-    const bewertungsMail = nachfrage.istBewertung(lead.rawConcern) ? sendValuationConfirmation(lead, contactId, data, propertyId) : null;
+    const bewertungsMail = nachfrage.istBewertung(lead.rawConcern)
+      ? nachlauf.mitWiederholung(() => sendValuationConfirmation(lead, contactId, data, propertyId), imHintergrund)
+      : null;
 
-    // Antwort an den Browser: nur success, message und wer sich meldet
-    const gebiet = ansprechpartner.kontaktFuer({ sourceUrl: lead.sourceUrl, zip: lead.zipCode, city: lead.city, orte: [lead.location] });
-    const art = bestaetigung.artFuer({ anliegen: lead.rawConcern, formType: lead.propertyDetails && lead.propertyDetails.form_type });
-    const wer = art ? bestaetigung.personFuer(art, gebiet) : gebiet;
     // Update 118 §3: Bestätigung an den Absender (alle Formulare außer der Bewertung, nur mit BESTAETIGUNG_FORMULARE=1)
-    if (art) await bestaetigung.senden(sendInternalNotification, lead.email, { art, name: lead.fullName, gebiet, nachricht: "message_text" in data ? data.message_text : lead.message });
-    await bewertungsMail;
+    const { gebiet, art } = werMeldetSich(lead);
+    const antwortMail = art ? await bestaetigung.senden(sendInternalNotification, lead.email, { art, name: lead.fullName, gebiet, nachricht: "message_text" in data ? data.message_text : lead.message }) : null;
+    const wertMail = await bewertungsMail;
+    if ([antwortMail, wertMail].some((m) => m && !m.sent && !m.skipped)) was.push("Die Bestätigung an den Absender ging nicht raus.");
     await nachlaufFertig;
-    return zustellung.oeffentlich(200, { success: true, message: "Ihre Anfrage wurde erfolgreich übermittelt.", ansprechpartner: wer });
-  } catch (error) {
-    console.error("PROPSTACK LEAD ERROR:", { requestId, ...logsafe.error(error) });
-    // Fehlermeldung an den Browser: eigener Text
-    return zustellung.oeffentlich(500, { success: false, error: "Die Anfrage konnte gerade nicht gesendet werden." });
-  }
-};
+    if (was.length) await alarm.melden(event, { requestId, formular, kontaktId: contactId, was, api });
+    return { angekommen: true, alarmiert: was.length > 0 };
+}
 
 /**
  * Update 32 §1.1: Ergebnis eines Schritts ({ ok, skipped, result, error }) ins Protokoll.
@@ -1686,3 +1732,4 @@ function json(statusCode, body) {
 
 // Formulare ohne JavaScript (Update 6, §1): POST als Formular → gleiche Nutzlast, dann Weiterleitung. Siehe _shared/formpost.js.
 exports.handler = require("./_shared/formpost").wrap("propstack-lead", exports.handler, { "website-question": require("./website-question").handler });
+exports._nachlauf = verarbeiten;

@@ -18,6 +18,7 @@
  * Geplante Funktionen sind von außen nicht aufrufbar.
  */
 const { sendInternalNotification } = require("./_shared/mailer");
+const alarm = require("./_shared/alarm");
 
 const BASIS = (process.env.UPTIME_BASIS || "https://fg-realestate.de").replace(/\/$/, "");
 const IMMER = "info@fg-realestate.de";
@@ -116,6 +117,12 @@ function speicherOeffnen(event) {
 
 exports.handler = async function uptimePruefung(event) {
   await lauf({ speicher: speicherOeffnen(event) });
+  // Update 125: Meldungen zu Formularen, bei denen nach der Bestätigung etwas gescheitert ist (_shared/alarm.js)
+  try {
+    await alarm.verschicken({ store: alarm.speicher(event) });
+  } catch (e) {
+    console.error("FORMULAR-ALARM NICHT GELESEN:", { art: e && e.name });
+  }
   return { statusCode: 200, body: "" };
 };
 

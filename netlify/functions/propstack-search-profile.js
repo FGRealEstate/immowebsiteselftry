@@ -4,6 +4,8 @@ const zustellung = require("./_shared/zustellung");
 const cockpit = require("./_shared/cockpit");
 const bestaetigung = require("./_shared/bestaetigung");
 const ansprechpartner = require("./_shared/ansprechpartner");
+const nachlauf = require("./_shared/nachlauf");
+const alarm = require("./_shared/alarm");
 const PROPSTACK_BASE_URL = require("./_shared/propstack-basis").basis();
 
 exports.handler = async function (event) {
@@ -24,130 +26,174 @@ exports.handler = async function (event) {
     const data = JSON.parse(event.body || "{}");
     console.log("SEARCH PROFILE EINGANG:", { requestId, form: "suchprofil", marketing: data.marketing_type || data.marketingType || "-", felder: Object.keys(data).length });
 
-    const firstName = clean(data.first_name || data.firstName);
-    const lastName = clean(data.last_name || data.lastName);
-    const email = clean(data.email);
-    const phone = clean(data.phone);
-    const marketingType = normalizeMarketingType(data.marketing_type || data.marketingType);
-    const propertyType = normalizeObjectType(data.property_type || data.object_type || data.objectType);
-    const location = clean(data.location || data.city || data.suchgebiet);
-    const budget = clean(data.budget || data.price_to || data.price);
-    const budgetNumber = numberOrNull(budget);
-    const rooms = numberOrNull(data.rooms);
-    const livingSpace = numberOrNull(data.living_space || data.livingSpace);
-    const bedrooms = numberOrNull(data.bedrooms);
-    const bathrooms = numberOrNull(data.bathrooms);
-    const plotArea = numberOrNull(data.plot_area || data.plotArea);
-    // Mehrfamilienhaus und Kapitalanlage (31.10.2026): Einheiten ab und Bruttorendite ab in Prozent
-    const units = numberOrNull(data.units);
-    const grossYield = decimalOrNull(data.gross_yield || data.grossYield);
-    const features = Array.isArray(data.features) ? data.features.map(clean).filter(Boolean) : [];
-    const message = clean(data.message || data.nachricht);
-    const sourceUrl = clean(data.source_url || data.sourceUrl);
-    const utmSource = clean(data.utm_source);
-    const utmMedium = clean(data.utm_medium);
-    const utmCampaign = clean(data.utm_campaign);
-    const utmContent = clean(data.utm_content);
-    const utmTerm = clean(data.utm_term);
-
+    const g = gesuchAus(data);
     const consent =
       data.privacy_consent === true ||
       data.privacy_consent === "true" ||
       data.newsletter_consent === true ||
       data.newsletter_consent === "true";
 
-    if (!email || !location || !consent) {
+    if (!g.email || !g.location || !consent) {
       return json(400, {
         success: false,
         error: "E-Mail, Suchgebiet und Einwilligung sind erforderlich."
       });
     }
 
-    const fullName = `${firstName} ${lastName}`.trim() || email;
-    // Update 48 §3: erste Zeile „Ansprechpartner laut Gebiet: …“ nach dem Suchgebiet (_shared/ansprechpartner.js); kein Propstack-Benutzer
-    const note = ansprechpartner.vorNotiz(buildNote({
-      fullName,
-      email,
-      phone,
-      marketingType,
-      propertyType,
-      location,
-      budget,
-      budgetNumber,
-      rooms,
-      livingSpace,
-      bedrooms,
-      bathrooms,
-      plotArea,
-      units,
-      grossYield,
-      features,
-      message,
-      sourceUrl,
-      utmSource,
-      utmMedium,
-      utmCampaign,
-      utmContent,
-      utmTerm
-    }), { sourceUrl, orte: [location] });
-
-    const contactPayload = {
-      client: removeEmpty({
-        first_name: firstName,
-        last_name: lastName,
-        name: fullName,
-        email,
-        phone,
-        source: "Website Gesuch",
-        description: note,
-        note,
-        warning_notice: "Gesuch prüfen",
-        buyer: true,
-        // Update 32 §7.6: Die Suchformulare haben kein Newsletter-Kästchen, also nie newsletter setzen. Die Einwilligung
-        // („über passende Immobilienangebote informiert werden“) deckt das Immobilienmailing.
-        property_mailing_wanted: true,
-        accept_contact: true,
-        gdpr_status: 2,
-        partial_custom_fields: removeEmpty({
-          website_lead: true,
-          landingpage_typ: "Gesuch",
-          anliegen: "Gesuch",
-          lead_typ: marketingType === "RENT" ? "Miete" : "Kauf",
-          immobilienart: propertyType,
-          objektart: propertyType,
-          suchgebiet: location,
-          standort: location,
-          budget,
-          budget_zahl: budgetNumber,
-          nachricht: message,
-          quelle_url: sourceUrl,
-          datenschutz_zugestimmt: true,
-          immobilienmailing_gewuenscht: true,
-          website_rohdaten: compactJson({ marketingType, propertyType, location, budget, rooms, livingSpace, bedrooms, bathrooms, plotArea, units, grossYield, features, message, sourceUrl, utmSource, utmMedium, utmCampaign, utmContent, utmTerm }),
-          utm_source: utmSource,
-          utm_medium: utmMedium,
-          utm_campaign: utmCampaign,
-          utm_content: utmContent,
-          utm_term: utmTerm
-        })
-      })
-    };
-
-    // Update 32 §1: Rücklesen nach jedem Schreiben, Rückfall-Mail wenn etwas fehlt (_shared/zustellung.js)
-    const api = zustellung.propstack(apiKey, PROPSTACK_BASE_URL);
-    const formular = `propstack-search-profile (${marketingType === "RENT" ? "Mietgesuch" : "Kaufgesuch"})`;
-    const prot = zustellung.protokoll(api, formular, requestId);
-
+    // Update 125: Erst der Kontakt mit dem ganzen Gesuch (Notiz), zurückgelesen. Damit ist es sicher gespeichert, der Besucher
+    // bekommt die Bestätigung und der Rest läuft im Hintergrund weiter. Ohne Hintergrund alles vor der Antwort.
+    const { contactPayload, api, formular, prot } = vorbereiten(g, apiKey, requestId);
     let contactId = null;
-    let kontaktGelesen = null; // Rücklesen läuft neben den übrigen Teilen und wird vor der Mail abgewartet
+    let kontaktDa = false;
     try {
       const contactResponse = await propstackPost(apiKey, "/contacts", contactPayload);
       contactId = getId(contactResponse, ["client", "contact", "data"]);
-      kontaktGelesen = prot.pruefen("Kontakt", contactId, { endpoint: "/contacts" });
-      if (!contactId) await kontaktGelesen;
+      kontaktDa = Boolean(await prot.pruefen("Kontakt", contactId, { endpoint: "/contacts" }));
     } catch (error) {
       prot.fehlgeschlagen("Kontakt", "/contacts", error);
     }
+
+    const auftrag = { formular: "propstack-search-profile", requestId, daten: data, kontaktId: contactId, teile: prot.teile };
+    if (!(kontaktDa && (await nachlauf.uebergeben(auftrag)))) {
+      let ergebnis;
+      try {
+        ergebnis = await verarbeiten({ ...auftrag, event });
+      } catch (error) {
+        if (!kontaktDa) throw error;
+        // Das Gesuch steht in Propstack. Der Besucher soll es nicht noch einmal schicken, F&G bekommt die Meldung.
+        console.error("PROPSTACK SEARCH PROFILE ERROR:", { requestId, ...logsafe.error(error) });
+        await alarm.melden(event, { requestId, formular, kontaktId: contactId, api, was: ["Die Verarbeitung ist unerwartet abgebrochen. Bitte Suchprofil, Aufgabe und die E-Mail prüfen."] });
+        ergebnis = { angekommen: true };
+      }
+      if (!ergebnis.angekommen) return zustellung.oeffentlich(502, { success: false, error: "Das Gesuch konnte gerade nicht gesendet werden." });
+    }
+
+    // Antwort an den Browser: nur success und message
+    const gebiet = ansprechpartner.kontaktFuer({ sourceUrl: g.sourceUrl, orte: [g.location] });
+    return zustellung.oeffentlich(200, { success: true, message: "Gesuch wurde übermittelt.", ansprechpartner: gebiet });
+  } catch (error) {
+    console.error("PROPSTACK SEARCH PROFILE ERROR:", { requestId, ...logsafe.error(error) });
+    return zustellung.oeffentlich(500, { success: false, error: "Das Gesuch konnte gerade nicht gesendet werden." });
+  }
+};
+
+/** Angaben des Formulars, bereinigt. */
+function gesuchAus(data) {
+  const firstName = clean(data.first_name || data.firstName);
+  const lastName = clean(data.last_name || data.lastName);
+  const email = clean(data.email);
+  const phone = clean(data.phone);
+  const marketingType = normalizeMarketingType(data.marketing_type || data.marketingType);
+  const propertyType = normalizeObjectType(data.property_type || data.object_type || data.objectType);
+  const location = clean(data.location || data.city || data.suchgebiet);
+  const budget = clean(data.budget || data.price_to || data.price);
+  const budgetNumber = numberOrNull(budget);
+  const rooms = numberOrNull(data.rooms);
+  const livingSpace = numberOrNull(data.living_space || data.livingSpace);
+  const bedrooms = numberOrNull(data.bedrooms);
+  const bathrooms = numberOrNull(data.bathrooms);
+  const plotArea = numberOrNull(data.plot_area || data.plotArea);
+  // Mehrfamilienhaus und Kapitalanlage (31.10.2026): Einheiten ab und Bruttorendite ab in Prozent
+  const units = numberOrNull(data.units);
+  const grossYield = decimalOrNull(data.gross_yield || data.grossYield);
+  const features = Array.isArray(data.features) ? data.features.map(clean).filter(Boolean) : [];
+  const message = clean(data.message || data.nachricht);
+  const sourceUrl = clean(data.source_url || data.sourceUrl);
+  const utmSource = clean(data.utm_source);
+  const utmMedium = clean(data.utm_medium);
+  const utmCampaign = clean(data.utm_campaign);
+  const utmContent = clean(data.utm_content);
+  const utmTerm = clean(data.utm_term);
+  const fullName = `${firstName} ${lastName}`.trim() || email;
+  return { firstName, lastName, email, phone, marketingType, propertyType, location, budget, budgetNumber, rooms, livingSpace, bedrooms, bathrooms, plotArea, units, grossYield, features, message, sourceUrl, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, fullName };
+}
+
+function vorbereiten(g, apiKey, requestId) {
+  const { firstName, lastName, email, phone, marketingType, propertyType, location, budget, budgetNumber, rooms, livingSpace, bedrooms, bathrooms, plotArea, units, grossYield, features, message, sourceUrl, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, fullName } = g;
+  // Update 48 §3: erste Zeile „Ansprechpartner laut Gebiet: …“ nach dem Suchgebiet (_shared/ansprechpartner.js); kein Propstack-Benutzer
+  const note = ansprechpartner.vorNotiz(buildNote({
+    fullName,
+    email,
+    phone,
+    marketingType,
+    propertyType,
+    location,
+    budget,
+    budgetNumber,
+    rooms,
+    livingSpace,
+    bedrooms,
+    bathrooms,
+    plotArea,
+    units,
+    grossYield,
+    features,
+    message,
+    sourceUrl,
+    utmSource,
+    utmMedium,
+    utmCampaign,
+    utmContent,
+    utmTerm
+  }), { sourceUrl, orte: [location] });
+
+  const contactPayload = {
+    client: removeEmpty({
+      first_name: firstName,
+      last_name: lastName,
+      name: fullName,
+      email,
+      phone,
+      source: "Website Gesuch",
+      description: note,
+      note,
+      warning_notice: "Gesuch prüfen",
+      buyer: true,
+      // Update 32 §7.6: Die Suchformulare haben kein Newsletter-Kästchen, also nie newsletter setzen. Die Einwilligung
+      // („über passende Immobilienangebote informiert werden“) deckt das Immobilienmailing.
+      property_mailing_wanted: true,
+      accept_contact: true,
+      gdpr_status: 2,
+      partial_custom_fields: removeEmpty({
+        website_lead: true,
+        landingpage_typ: "Gesuch",
+        anliegen: "Gesuch",
+        lead_typ: marketingType === "RENT" ? "Miete" : "Kauf",
+        immobilienart: propertyType,
+        objektart: propertyType,
+        suchgebiet: location,
+        standort: location,
+        budget,
+        budget_zahl: budgetNumber,
+        nachricht: message,
+        quelle_url: sourceUrl,
+        datenschutz_zugestimmt: true,
+        immobilienmailing_gewuenscht: true,
+        website_rohdaten: compactJson({ marketingType, propertyType, location, budget, rooms, livingSpace, bedrooms, bathrooms, plotArea, units, grossYield, features, message, sourceUrl, utmSource, utmMedium, utmCampaign, utmContent, utmTerm }),
+        utm_source: utmSource,
+        utm_medium: utmMedium,
+        utm_campaign: utmCampaign,
+        utm_content: utmContent,
+        utm_term: utmTerm
+      })
+    })
+  };
+
+  // Update 32 §1: Rücklesen nach jedem Schreiben, Rückfall-Mail wenn etwas fehlt (_shared/zustellung.js)
+  const api = zustellung.propstack(apiKey, PROPSTACK_BASE_URL);
+  const formular = `propstack-search-profile (${marketingType === "RENT" ? "Mietgesuch" : "Kaufgesuch"})`;
+  const prot = zustellung.protokoll(api, formular, requestId);
+  return { note, contactPayload, api, formular, prot };
+}
+
+/** Alles nach dem Kontakt: Suchprofil, Aufgabe, Mail, Cockpit. Im Hintergrund oder, wenn das nicht geht, vor der Antwort. */
+async function verarbeiten({ requestId, daten: data, kontaktId, teile, event, imHintergrund = false }) {
+    const apiKey = process.env.PROPSTACK_API_KEY;
+    const g = gesuchAus(data);
+    const { firstName, lastName, fullName, email, marketingType, propertyType, location, budgetNumber, rooms, livingSpace, bedrooms, bathrooms, plotArea, features, message, sourceUrl } = g;
+    const { note, contactPayload, api, formular, prot } = vorbereiten(g, apiKey, requestId);
+    prot.uebernehmen(teile);
+    let contactId = kontaktId;
 
     // Update 124: Die Teile hängen nur am Kontakt und laufen gleichzeitig, wie bei propstack-lead.
     if (contactId) {
@@ -188,24 +234,27 @@ exports.handler = async function (event) {
         else await prot.pruefen("Aufgabe", zustellung.idAus(task), { endpoint: "/tasks" });
       };
       // allSettled: Jeder Teil läuft zu Ende, auch wenn ein anderer scheitert.
-      const ergebnisse = await Promise.allSettled([kontaktErgaenzen(), suchprofil(), aufgabe(), kontaktGelesen]);
+      const ergebnisse = await Promise.allSettled([kontaktErgaenzen(), suchprofil(), aufgabe()]);
       const unerwartet = ergebnisse.find((r) => r.status === "rejected");
       if (unerwartet) throw unerwartet.reason;
-      contactId = await kontaktGelesen; // nur ein zurückgelesener Kontakt gilt als angekommen
     }
 
     // Update 32 §1.2: alles angekommen → gewohnte Mail „Neues Kaufgesuch/Mietgesuch: …“; sonst die Rückfall-Mail
-    const internalNotification = prot.fehlend().length
-      ? await zustellung.rueckfallMail({ formular, requestId, text: note, replyTo: email, protokoll: prot })
-      : await sendInternalNotification({
+    const fehlend = prot.fehlend();
+    if (fehlend.some((t) => t.teil === "Kontakt")) contactId = null; // nur ein zurückgelesener Kontakt gilt als angekommen
+    const internalNotification = await nachlauf.mitWiederholung(() => fehlend.length
+      ? zustellung.rueckfallMail({ formular, requestId, text: note, replyTo: email, protokoll: prot })
+      : sendInternalNotification({
           subject: `Neues ${marketingType === "RENT" ? "Mietgesuch" : "Kaufgesuch"}: ${fullName}`,
           replyTo: email,
           text: note,
-        });
+        }), imHintergrund);
 
-    if (!contactId && !internalNotification.sent) {
-      return zustellung.oeffentlich(502, { success: false, error: "Das Gesuch konnte gerade nicht gesendet werden." });
-    }
+    if (!contactId && !internalNotification.sent) return { angekommen: false };
+
+    // Update 125: Was nach der Bestätigung scheitert, meldet _shared/alarm.js
+    const was = [];
+    if (!internalNotification.sent) was.push(`Die E-Mail an das Postfach ging nicht raus.${fehlend.length ? ` In Propstack fehlt: ${[...new Set(fehlend.map((t) => t.teil))].join(", ")}.` : ""}`);
 
     // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach Propstack und Postfach, blockiert nichts, ohne Variablen übersprungen)
     const cockpitFertig = cockpit.melden("propstack-search-profile", data, {
@@ -219,16 +268,13 @@ exports.handler = async function (event) {
 
     // Update 118 §3: Bestätigung an den Absender (nur mit BESTAETIGUNG_FORMULARE=1)
     const gebiet = ansprechpartner.kontaktFuer({ sourceUrl, orte: [location] });
-    await bestaetigung.senden(sendInternalNotification, email, { art: "gesuch", name: `${firstName} ${lastName}`, gebiet, nachricht: message });
+    const antwortMail = await bestaetigung.senden(sendInternalNotification, email, { art: "gesuch", name: `${firstName} ${lastName}`, gebiet, nachricht: message });
+    if (!antwortMail.sent && !antwortMail.skipped) was.push("Die Bestätigung an den Absender ging nicht raus.");
     await cockpitFertig;
 
-    // Antwort an den Browser: nur success und message
-    return zustellung.oeffentlich(200, { success: true, message: "Gesuch wurde übermittelt.", ansprechpartner: gebiet });
-  } catch (error) {
-    console.error("PROPSTACK SEARCH PROFILE ERROR:", { requestId, ...logsafe.error(error) });
-    return zustellung.oeffentlich(500, { success: false, error: "Das Gesuch konnte gerade nicht gesendet werden." });
-  }
-};
+    if (was.length) await alarm.melden(event, { requestId, formular, kontaktId: contactId, was, api });
+    return { angekommen: true, alarmiert: was.length > 0 };
+}
 
 function buildNote(input) {
   return [
@@ -520,3 +566,4 @@ function json(statusCode, body) {
 
 // Formulare ohne JavaScript (Update 6, §1): POST als Formular → gleiche Nutzlast, dann Weiterleitung. Siehe _shared/formpost.js.
 exports.handler = require("./_shared/formpost").wrap("propstack-search-profile", exports.handler);
+exports._nachlauf = verarbeiten;

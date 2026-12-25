@@ -3,6 +3,7 @@ const logsafe = require("./_shared/logsafe");
 const zustellung = require("./_shared/zustellung");
 const ansprechpartner = require("./_shared/ansprechpartner");
 const cockpit = require("./_shared/cockpit");
+const alarm = require("./_shared/alarm");
 const bestaetigung = require("./_shared/bestaetigung");
 const { sendInternalNotification } = require("./_shared/mailer");
 
@@ -160,6 +161,11 @@ exports.handler = async function (event) {
 
     if (!contactId && !portalMailResult.sent && !fallback.sent) {
       return zustellung.oeffentlich(502, { success: false, error: "Die Anfrage konnte gerade nicht gesendet werden." });
+    }
+
+    // Update 125: Kontakt steht in Propstack, aber keine Mail ging raus → Meldung über _shared/alarm.js
+    if (!portalMailResult.sent && !fallback.sent) {
+      await alarm.melden(event, { requestId, formular, kontaktId: contactId, api, was: ["Die E-Mail an das Postfach ging nicht raus."] });
     }
 
     // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach Propstack und Postfach, blockiert nichts, ohne Variablen übersprungen)
