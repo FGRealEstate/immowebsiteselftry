@@ -13,7 +13,6 @@
  * Ein Fehler hier bricht nie eine Anfrage ab.
  */
 const logsafe = require("./logsafe");
-const nachlauf = require("./nachlauf");
 const { sendInternalNotification } = require("./mailer");
 
 const STORE = "formular-alarm";
@@ -31,16 +30,9 @@ function empfaenger() {
   return [IMMER, ...zusatz.filter((a) => a.toLowerCase() !== IMMER)].join(", ");
 }
 
-/** Mit Blobs-Zugang direkt, aus der Hintergrundfunktion über formular-speicher.js (siehe nachlauf.speichern). */
-async function ablegen(event, schluessel, wert) {
-  if (!(event && event.blobs)) return nachlauf.speichern({ art: "alarm", schluessel, wert });
-  if (wert) await speicher(event).setJSON(schluessel, wert);
-  else await speicher(event).delete(schluessel);
-}
-
 async function eintragen(event, { requestId, formular, kontaktId, was, offen }) {
   try {
-    await ablegen(event, requestId, { formular, kontaktId: kontaktId || null, was: was || [], offen: Boolean(offen), zeit: new Date().toISOString() });
+    await speicher(event).setJSON(requestId, { formular, kontaktId: kontaktId || null, was: was || [], offen: Boolean(offen), zeit: new Date().toISOString() });
     return true;
   } catch (error) {
     console.error("ALARM NICHT GESPEICHERT:", { requestId, formular, ...logsafe.error(error) });
@@ -52,7 +44,7 @@ const offen = (event, angaben) => eintragen(event, { ...angaben, offen: true });
 
 async function erledigt(event, requestId) {
   try {
-    await ablegen(event, requestId, null);
+    await speicher(event).delete(requestId);
   } catch (error) {
     console.warn("ALARM NICHT AUSGETRAGEN:", { requestId, ...logsafe.error(error) });
   }
@@ -107,4 +99,4 @@ async function verschicken({ store, senden = sendInternalNotification, jetzt = D
   return faellig.length;
 }
 
-module.exports = { STORE, speicher, ablegen, empfaenger, offen, erledigt, melden, verschicken };
+module.exports = { STORE, speicher, empfaenger, offen, erledigt, melden, verschicken };

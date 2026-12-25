@@ -11,7 +11,6 @@
  * Ein Fehler beim Zählen bricht nie die Anfrage ab.
  */
 const logsafe = require("./logsafe");
-const nachlauf = require("./nachlauf");
 
 const STORE = "propstack-rueckfall";
 const MAX_EINTRAEGE_JE_TAG = 200;
@@ -20,16 +19,6 @@ function speicher(event) {
   const { connectLambda, getStore } = require("@netlify/blobs");
   if (event && event.blobs) connectLambda(event);
   return getStore({ name: STORE, consistency: "eventual" });
-}
-
-async function zaehlen(event, schluessel, fehler) {
-  const store = speicher(event);
-  const tag = new Date().toISOString().slice(0, 10);
-  const stand = (await store.get(tag, { type: "json" })) || {};
-  if (!(schluessel in stand) && Object.keys(stand).length >= MAX_EINTRAEGE_JE_TAG) return;
-  const alt = stand[schluessel] || { anzahl: 0 };
-  stand[schluessel] = { anzahl: alt.anzahl + 1, fehler: String(fehler).slice(0, 500), zuletzt: new Date().toISOString() };
-  await store.setJSON(tag, stand);
 }
 
 /**
@@ -47,14 +36,18 @@ async function melden(event, { formular, endpoint, ergebnis }) {
     ersterFehler: fehler,
   });
   try {
+    const store = speicher(event);
+    const tag = new Date().toISOString().slice(0, 10);
+    const stand = (await store.get(tag, { type: "json" })) || {};
     const schluessel = `${formular} | ${logsafe.endpoint(endpoint)} | ${ergebnis.attempt}`;
-    // Hintergrundfunktionen haben keinen Blobs-Zugang, siehe nachlauf.speichern
-    if (event && event.blobs) await zaehlen(event, schluessel, fehler);
-    else await nachlauf.speichern({ art: "rueckfall", schluessel, fehler: String(fehler).slice(0, 500) });
+    if (!(schluessel in stand) && Object.keys(stand).length >= MAX_EINTRAEGE_JE_TAG) return true;
+    const alt = stand[schluessel] || { anzahl: 0 };
+    stand[schluessel] = { anzahl: alt.anzahl + 1, fehler: String(fehler).slice(0, 500), zuletzt: new Date().toISOString() };
+    await store.setJSON(tag, stand);
   } catch (error) {
     console.warn("PROPSTACK RÜCKFALL NICHT GEZÄHLT:", logsafe.msg(error));
   }
   return true;
 }
 
-module.exports = { melden, zaehlen, STORE };
+module.exports = { melden, STORE };
