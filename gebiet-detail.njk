@@ -29,6 +29,7 @@ eleventyComputed:
     ohne typ = Stadt im Umland (Lagen). Fußnoten [[n]] werden mit dem Filter fn zu Links auf #quelle-n.
     Alle 28 Seiten haben ein Ortsfoto (heroPhoto); ohne Foto stünde der Kopf durchsichtig über dem Grundton.
     Das JSON-LD am Ende ist unverändert aus der vorigen Vorlage. -#}
+{% from "fgs-bodenrichtwert.njk" import zonen as brwZonen with context %}
 {% from "fgs-macros.njk" import hero, pic, rail, card, quote, chapters, wide, split, textlink, faq, closing, angebot with context %}
 {% from "fgs-belege.njk" import referenzenBlock with context %}
 {# Bildnachweise (Update 9): keine Zeile auf oder unter den Fotos und der Karte; sie stehen im Aufklapper über der Fußzeile (base.njk) #}
@@ -139,6 +140,20 @@ eleventyComputed:
     {%- endif %}
   </div>
 </section>
+{%- if g.slug == "koenigs-wusterhausen" %}
+{#- Update 128 §3: keine eigene Seite für Königs Wusterhausen, die Zonen stehen oben auf der Gebietsseite #}
+{%- set kw = bodenrichtwerte.kw %}
+<section class="fgs-section" id="bodenrichtwerte" aria-labelledby="bodenrichtwerte-titel">
+  <div class="fgs-wrap">
+    <h2 id="bodenrichtwerte-titel">Bodenrichtwerte {{ g.inOrt }} {{ bodenrichtwerte.jahr }}</h2>
+    <div class="fgs-brw fgs-brw--gebiet">
+      <p>Die amtlichen Bodenrichtwerte für Wohnbauland liegen zum 1. Januar {{ bodenrichtwerte.jahr }} zwischen {{ kw.t.min }} und {{ kw.t.max }} je m². Der mittlere Wert der {{ kw.n }} Zonen beträgt {{ kw.t.median }}, vor einem Jahr waren es {{ kw.t.vor }}.</p>
+      {{ brwZonen(kw.lagen) }}
+      <p class="fgs-small">{{ kw.quelle.text }}. Lizenz: <a href="{{ kw.quelle.url }}" rel="noopener">{{ kw.quelle.lizenz }}</a>. Ein * heißt, dass die Zone neu zugeschnitten wurde. <a href="/bodenrichtwert/">Alle Orte im Vergleich</a></p>
+    </div>
+  </div>
+</section>
+{%- endif %}
 
 {# 7. Verkaufen, Kaufen, Finanzieren in drei Spalten (§5.7): H2, die ersten zwei Sätze, der bisherige Link; der Rest im Aufklapper
      „Mehr erfahren“ (§2 Regel 2.1). Satzgrenzen: ersteSaetze in _data/gebiete.js. #}
@@ -264,7 +279,7 @@ eleventyComputed:
 <section class="fgs-section fgs-place-facts" id="zahlen" aria-labelledby="zahlen-titel">
   <div class="fgs-wrap">
     {#- Update 23 B1: keine sichtbaren Brotkrumen mehr; die BreadcrumbList im JSON-LD unten bleibt. -#}
-    <h2 id="zahlen-titel" class="fgs-place-facts-title">{{ "Bodenrichtwerte und " if g.slug == "koenigs-wusterhausen" }}Immobilienpreise {{ g.inOrt }} 2026</h2>
+    <h2 id="zahlen-titel" class="fgs-place-facts-title">Immobilienpreise {{ g.inOrt }} 2026</h2>
     <ul class="fgs-keyfacts" role="list">
       {%- for z in g.kernzahlen %}
       <li><span class="fgs-keyfact-value">{{ z.wert | factValue | safe }}</span><span class="fgs-keyfact-label">{{ z.label | nbsp }}{{ ("[[" + z.quelleNr + "]]") | fn | safe }}</span></li>
@@ -293,6 +308,9 @@ eleventyComputed:
       </table>
       <p class="fgs-small">{{ g.vorjahr.text | nbsp | escape | fn | safe }} Die Veränderung in Prozent haben wir berechnet.</p>
     </div>{% endif %}
+    {%- set brwLink = bodenrichtwerte.zuGebiet[g.slug] %}
+    {%- if brwLink %}
+    <p class="fgs-small fgs-facts-stand"><a href="{{ brwLink.url }}">Alle Bodenrichtwerte in {{ brwLink.name }}</a></p>{% endif %}
     <details class="fgs-more fgs-more--facts" id="alle-zahlen">
       <summary><span class="fgs-more-title">Alle Zahlen für {{ g.fuerOrt }} mit Quellen</span><span class="fgs-more-line">Kaufpreise sind tatsächlich gezahlte Preise, keine Angebotspreise aus Portalen.</span></summary>
       {%- if g.standHinweis %}

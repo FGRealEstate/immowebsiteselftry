@@ -551,7 +551,8 @@ module.exports = function(eleventyConfig) {
     { key: "referenzen", title: "Referenzen", prefix: "/referenzen/" },
     { key: "lexikon", title: "Immobilienlexikon", prefix: "/lexikon/" },
     { key: "blog", title: "Blog", prefix: "/blog/" },
-    { key: "standorte", title: "Standortanalysen", prefix: "/standorte/" }
+    { key: "standorte", title: "Standortanalysen", prefix: "/standorte/" },
+    { key: "bodenrichtwert", title: "Bodenrichtwerte", prefix: "/bodenrichtwert/" }
   ];
 
   const sitemapLastmod = (item) => {
@@ -604,6 +605,7 @@ module.exports = function(eleventyConfig) {
         loc: "/blog/",
         lastmod: blog.reduce((latest, post) => post.dateModified > latest ? post.dateModified : latest, "0000-00-00")
       }].concat(blog.map((post) => ({ loc: post.url, lastmod: post.dateModified }))),
+      bodenrichtwert: ["/bodenrichtwert/", ...require("./_data/bodenrichtwerte.js").seiten.map((s) => s.url)].map((loc) => ({ loc, lastmod: require("./_data/bodenrichtwerte.js").import_ })),
       // Neue Gebietsseiten zuerst, damit ihr Datum vor dem der alten Standortseite mit gleicher URL gilt.
       standorte: gebiete.map((gebiet) => ({
         loc: gebiet.url,
@@ -688,7 +690,7 @@ module.exports = function(eleventyConfig) {
     "style.css", "fg-polish.css", "script.js", "fg-assistant.js", "fg-knowledge.js", "fg-assistant.css",
     "investment-lab.js", "investitionsrechner.js", "consent-manager.js", "consent-manager.css", "analytics.js",
     "vendor", "images", "favicon.ico", "admin", "robots.txt", // _redirects: eigener Schritt unten (Update 42); llms.txt: Vorlage llms.txt.njk (Update 40 §1.8)
-    "css", "fonts", "fg-design.js", "fg-rechner.js", "fg-herkunft.js", "fg-system.js", "fgs-motion.js"
+    "css", "fonts", "fg-design.js", "fg-rechner.js", "fg-bodenrichtwert.js", "bodenrichtwert-daten", "fg-herkunft.js", "fg-system.js", "fgs-motion.js"
   ].forEach((asset) => eleventyConfig.addPassthroughCopy(asset));
 
   eleventyConfig.addPassthroughCopy({ "BingSiteAuth.xml": "BingSiteAuth.xml" });

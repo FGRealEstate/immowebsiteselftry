@@ -58,6 +58,7 @@ const menu = [
     href: "/finanzierungsberatung",
     items: [
       { label: "Finanzierungsberatung", note: "Unabhängig, Banken vergleichen", href: "/finanzierungsberatung" },
+      { label: "Bodenrichtwerte", note: "Werte je Adresse", href: "/bodenrichtwert/" },
       { label: "Investment Lab", note: "Rechner und Werkzeuge", href: "/investment-lab" },
       { label: "Investitionsrechner", note: "Rendite und Cashflow", href: "/investitionsrechner" }
     ]

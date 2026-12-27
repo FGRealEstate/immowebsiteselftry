@@ -1,0 +1,474 @@
+{
+ "slug": "berlin",
+ "name": "Berlin",
+ "land": "berlin",
+ "stufe": "pilot",
+ "stichtag": "2026-01-01",
+ "import_": "2026-12-26",
+ "verlauf": {
+  "haus": [
+   {
+    "jahr": 2002,
+    "stichtag": "2002-01-01",
+    "n": 364,
+    "median": 190,
+    "min": 80,
+    "max": 1000
+   },
+   {
+    "jahr": 2003,
+    "stichtag": "2003-01-01",
+    "n": 363,
+    "median": 170,
+    "min": 70,
+    "max": 930
+   },
+   {
+    "jahr": 2004,
+    "stichtag": "2004-01-01",
+    "n": 362,
+    "median": 170,
+    "min": 70,
+    "max": 880
+   },
+   {
+    "jahr": 2005,
+    "stichtag": "2005-01-01",
+    "n": 371,
+    "median": 160,
+    "min": 70,
+    "max": 820
+   },
+   {
+    "jahr": 2006,
+    "stichtag": "2006-01-01",
+    "n": 376,
+    "median": 150,
+    "min": 70,
+    "max": 780
+   },
+   {
+    "jahr": 2007,
+    "stichtag": "2007-01-01T00:00:00+01:00",
+    "n": 379,
+    "median": 150,
+    "min": 70,
+    "max": 740
+   },
+   {
+    "jahr": 2008,
+    "stichtag": "2008-01-01",
+    "n": 385,
+    "median": 150,
+    "min": 70,
+    "max": 740
+   },
+   {
+    "jahr": 2009,
+    "stichtag": "2009-01-01",
+    "n": 390,
+    "median": 150,
+    "min": 70,
+    "max": 740
+   },
+   {
+    "jahr": 2010,
+    "stichtag": "2010-01-01",
+    "n": 389,
+    "median": 160,
+    "min": 70,
+    "max": 740
+   },
+   {
+    "jahr": 2011,
+    "stichtag": "2011-01-01",
+    "n": 390,
+    "median": 160,
+    "min": 70,
+    "max": 800
+   },
+   {
+    "jahr": 2012,
+    "stichtag": "2012-01-01",
+    "n": 386,
+    "median": 160,
+    "min": 70,
+    "max": 900
+   },
+   {
+    "jahr": 2013,
+    "stichtag": "2013-01-01",
+    "n": 392,
+    "median": 165,
+    "min": 70,
+    "max": 1000
+   },
+   {
+    "jahr": 2014,
+    "stichtag": "2014-01-01",
+    "n": 392,
+    "median": 180,
+    "min": 70,
+    "max": 1100
+   },
+   {
+    "jahr": 2015,
+    "stichtag": "2015-01-01",
+    "n": 394,
+    "median": 190,
+    "min": 70,
+    "max": 1300
+   },
+   {
+    "jahr": 2016,
+    "stichtag": "2016-01-01",
+    "n": 397,
+    "median": 230,
+    "min": 80,
+    "max": 1800
+   },
+   {
+    "jahr": 2017,
+    "stichtag": "2017-01-01",
+    "n": 397,
+    "median": 280,
+    "min": 100,
+    "max": 2100
+   },
+   {
+    "jahr": 2018,
+    "stichtag": "2018-01-01",
+    "n": 398,
+    "median": 320,
+    "min": 120,
+    "max": 2200
+   },
+   {
+    "jahr": 2019,
+    "stichtag": "2019-01-01",
+    "n": 396,
+    "median": 395,
+    "min": 140,
+    "max": 2600
+   },
+   {
+    "jahr": 2020,
+    "stichtag": "2020-01-01",
+    "n": 398,
+    "median": 420,
+    "min": 160,
+    "max": 2900
+   },
+   {
+    "jahr": 2021,
+    "stichtag": "2021-01-01T00:00:00+01:00",
+    "n": 399,
+    "median": 480,
+    "min": 180,
+    "max": 2900
+   },
+   {
+    "jahr": 2022,
+    "stichtag": "2022-01-01",
+    "n": 429,
+    "median": 580,
+    "min": 220,
+    "max": 3000
+   },
+   {
+    "jahr": 2023,
+    "stichtag": "2023-01-01",
+    "n": 430,
+    "median": 580,
+    "min": 220,
+    "max": 3000
+   },
+   {
+    "jahr": 2024,
+    "stichtag": "2024-01-01",
+    "n": 432,
+    "median": 550,
+    "min": 200,
+    "max": 2900
+   },
+   {
+    "jahr": 2025,
+    "stichtag": "2025-01-01",
+    "n": 429,
+    "median": 520,
+    "min": 190,
+    "max": 2800
+   },
+   {
+    "jahr": 2026,
+    "stichtag": "2026-01-01",
+    "n": 427,
+    "median": 490,
+    "min": 180,
+    "max": 2700
+   }
+  ],
+  "mfh": [
+   {
+    "jahr": 2002,
+    "stichtag": "2002-01-01",
+    "n": 313,
+    "median": 320,
+    "min": 180,
+    "max": 1200
+   },
+   {
+    "jahr": 2003,
+    "stichtag": "2003-01-01",
+    "n": 282,
+    "median": 280,
+    "min": 160,
+    "max": 1100
+   },
+   {
+    "jahr": 2004,
+    "stichtag": "2004-01-01",
+    "n": 284,
+    "median": 250,
+    "min": 140,
+    "max": 1000
+   },
+   {
+    "jahr": 2005,
+    "stichtag": "2005-01-01",
+    "n": 290,
+    "median": 230,
+    "min": 110,
+    "max": 1000
+   },
+   {
+    "jahr": 2006,
+    "stichtag": "2006-01-01",
+    "n": 283,
+    "median": 230,
+    "min": 110,
+    "max": 1000
+   },
+   {
+    "jahr": 2007,
+    "stichtag": "2007-01-01T00:00:00+01:00",
+    "n": 285,
+    "median": 230,
+    "min": 110,
+    "max": 1000
+   },
+   {
+    "jahr": 2008,
+    "stichtag": "2008-01-01",
+    "n": 289,
+    "median": 230,
+    "min": 110,
+    "max": 1000
+   },
+   {
+    "jahr": 2009,
+    "stichtag": "2009-01-01",
+    "n": 303,
+    "median": 230,
+    "min": 110,
+    "max": 1000
+   },
+   {
+    "jahr": 2010,
+    "stichtag": "2010-01-01",
+    "n": 299,
+    "median": 230,
+    "min": 110,
+    "max": 1300
+   },
+   {
+    "jahr": 2011,
+    "stichtag": "2011-01-01",
+    "n": 297,
+    "median": 230,
+    "min": 110,
+    "max": 1300
+   },
+   {
+    "jahr": 2012,
+    "stichtag": "2012-01-01",
+    "n": 298,
+    "median": 230,
+    "min": 110,
+    "max": 1300
+   },
+   {
+    "jahr": 2013,
+    "stichtag": "2013-01-01",
+    "n": 296,
+    "median": 230,
+    "min": 110,
+    "max": 1300
+   },
+   {
+    "jahr": 2014,
+    "stichtag": "2014-01-01",
+    "n": 297,
+    "median": 240,
+    "min": 120,
+    "max": 1600
+   },
+   {
+    "jahr": 2015,
+    "stichtag": "2015-01-01",
+    "n": 298,
+    "median": 310,
+    "min": 160,
+    "max": 2100
+   },
+   {
+    "jahr": 2016,
+    "stichtag": "2016-01-01",
+    "n": 302,
+    "median": 400,
+    "min": 200,
+    "max": 3100
+   },
+   {
+    "jahr": 2017,
+    "stichtag": "2017-01-01",
+    "n": 308,
+    "median": 550,
+    "min": 260,
+    "max": 8000
+   },
+   {
+    "jahr": 2018,
+    "stichtag": "2018-01-01",
+    "n": 311,
+    "median": 800,
+    "min": 350,
+    "max": 11000
+   },
+   {
+    "jahr": 2019,
+    "stichtag": "2019-01-01",
+    "n": 314,
+    "median": 950,
+    "min": 400,
+    "max": 11000
+   },
+   {
+    "jahr": 2020,
+    "stichtag": "2020-01-01",
+    "n": 315,
+    "median": 1200,
+    "min": 500,
+    "max": 12000
+   },
+   {
+    "jahr": 2021,
+    "stichtag": "2021-01-01T00:00:00+01:00",
+    "n": 323,
+    "median": 1200,
+    "min": 500,
+    "max": 12000
+   },
+   {
+    "jahr": 2022,
+    "stichtag": "2022-01-01",
+    "n": 345,
+    "median": 1400,
+    "min": 600,
+    "max": 14000
+   },
+   {
+    "jahr": 2023,
+    "stichtag": "2023-01-01",
+    "n": 349,
+    "median": 1200,
+    "min": 500,
+    "max": 14000
+   },
+   {
+    "jahr": 2024,
+    "stichtag": "2024-01-01",
+    "n": 352,
+    "median": 900,
+    "min": 400,
+    "max": 12000
+   },
+   {
+    "jahr": 2025,
+    "stichtag": "2025-01-01",
+    "n": 354,
+    "median": 900,
+    "min": 400,
+    "max": 12000
+   },
+   {
+    "jahr": 2026,
+    "stichtag": "2026-01-01",
+    "n": 357,
+    "median": 900,
+    "min": 400,
+    "max": 12000
+   }
+  ]
+ },
+ "haus": {
+  "n": 427,
+  "min": 180,
+  "max": 2700,
+  "nVor": 427,
+  "gestiegen": 0,
+  "gefallen": 427,
+  "gleich": 0,
+  "minVor": 190,
+  "maxVor": 2800,
+  "median": 490,
+  "medianVor": 520,
+  "medianGemeinsam": 490,
+  "proz": -5.8
+ },
+ "mfh": {
+  "n": 357,
+  "min": 400,
+  "max": 12000,
+  "nVor": 354,
+  "gestiegen": 0,
+  "gefallen": 0,
+  "gleich": 354,
+  "minVor": 400,
+  "maxVor": 12000,
+  "median": 900,
+  "medianVor": 900,
+  "medianGemeinsam": 900,
+  "proz": 0.0
+ },
+ "gemischt": {
+  "n": 74,
+  "min": 450,
+  "max": 60000,
+  "nVor": 72,
+  "gestiegen": 0,
+  "gefallen": 29,
+  "gleich": 43,
+  "minVor": 450,
+  "maxVor": 60000,
+  "median": 6000,
+  "medianVor": 6000,
+  "medianGemeinsam": 6000,
+  "proz": 0.0
+ },
+ "gewerbe": {
+  "n": 214,
+  "min": 150,
+  "max": 4500,
+  "nVor": 212,
+  "gestiegen": 0,
+  "gefallen": 43,
+  "gleich": 169,
+  "minVor": 150,
+  "maxVor": 5000,
+  "median": 400,
+  "medianVor": 400,
+  "medianGemeinsam": 400,
+  "proz": 0.0
+ }
+}

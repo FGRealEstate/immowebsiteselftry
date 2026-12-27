@@ -4210,3 +4210,67 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
 .fgs-rechnerliste h1 { margin-top: 16px; }
 .fgs-rechnerliste .fgs-lead { margin-top: 28px; max-width: 760px; }
 .fgs-rechnerliste #kurz { margin-top: 56px; }
+/* Update 128: Bodenrichtwerte */
+.fgs-brw .fgs-wrap > :is(.fgs-brw-lagen, .fgs-brw-tabelle, .fgs-brw-karte, .fgs-brw-chart, .fgs-brw-suche) { max-width: 960px; }
+.fgs-brw-suche { margin: 36px 0 12px; padding: 28px; border: 1px solid var(--fgs-line); border-radius: 4px; background: var(--fgs-surface); color: var(--fgs-ink); }
+.fgs-bauzinsen .fgs-brw-suche h2 { margin: 0 0 16px; font-size: var(--fgs-h3); }
+.fgs-brw-suche label { display: block; margin-bottom: 8px; font-size: 15px; }
+.fgs-brw-zeile { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.fgs-brw-feld { position: relative; }
+.fgs-brw-suche input[type="text"] { width: 100%; height: 56px; padding: 0 16px; border: 1px solid var(--fgs-ink-2); border-radius: 2px; background: var(--fgs-bg); color: var(--fgs-ink); font: 400 17px/1.2 var(--fgs-sans); }
+.fgs-brw-suche .fgs-btn { min-height: 56px; }
+.fgs-brw-feld ul { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; right: 0; max-height: 344px; overflow-y: auto; margin: 0; padding: 4px 0; list-style: none; border: 1px solid var(--fgs-line); background: var(--fgs-bg); box-shadow: 0 12px 32px rgba(0, 0, 0, .16); }
+.fgs-brw-feld li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin: 0; padding: 11px 16px; cursor: pointer; font-size: 16px; line-height: 1.35; }
+.fgs-brw-feld li b { font-weight: 500; }
+.fgs-brw-feld li span { color: var(--fgs-ink-2); font-size: 14px; }
+.fgs-brw-feld li:is(:hover, [aria-selected="true"]) { background: var(--fgs-surface-2); }
+.fgs-brw-suche #brw-hinweis { margin-top: 12px; }
+.fgs-brw-ergebnis:not(:empty) { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--fgs-line); }
+.fgs-brw-ergebnis h3 { margin: 0 0 12px; font-size: 20px; }
+.fgs-brw-wert { font-size: 17px; } .fgs-brw-wert strong { font: 400 40px/1.15 var(--fgs-serif); }
+.fgs-brw-ergebnis dl { margin: 16px 0 0; }
+.fgs-brw-ergebnis dl > div { display: flex; justify-content: space-between; gap: 24px; padding: 10px 0; border-bottom: 1px solid var(--fgs-line); font-size: 16px; }
+.fgs-brw-ergebnis dt { color: var(--fgs-ink-2); } .fgs-brw-ergebnis dd { margin: 0; text-align: right; }
+.fgs-brw-groesse { margin-top: 24px; max-width: 280px; }
+.fgs-brw-summe { margin-top: 16px; } .fgs-brw-summe strong { display: block; font-weight: 500; font-size: 18px; }
+.fgs-brw-ergebnis > p:last-child { margin-top: 20px; }
+.fgs-brw-wahl { margin: 0 0 20px; padding: 0; border: 0; } .fgs-brw-wahl legend { margin-bottom: 8px; padding: 0; }
+.fgs-brw-suche .fgs-brw-wahl label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; }
+.fgs-brw-auswahl { list-style: none; margin: 8px 0 0; padding: 0; }
+.fgs-brw-auswahl button { width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--fgs-line); background: none; color: var(--fgs-ink); font: inherit; text-align: left; cursor: pointer; }
+.fgs-brw-auswahl button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.fgs-brw-tabelle { margin: 20px 0; font-variant-numeric: tabular-nums; }
+.fgs-brw-tabelle tbody th { color: var(--fgs-ink); font-weight: 500; width: 34%; }
+.fgs-brw-tabelle thead button { padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; }
+.fgs-brw-tabelle [aria-sort] button::after { content: " ↓"; } .fgs-brw-tabelle [aria-sort="ascending"] button::after { content: " ↑"; }
+.fgs-brw-lagen { margin-top: 28px; } .fgs-brw-lagen .fgs-more--facts { margin-top: 0; } .fgs-brw-lagen .fgs-more--facts + .fgs-more--facts { border-top: 0; }
+@media (min-width: 600px) { .fgs-brw-tabelle :is(td, th) { padding: 11px 16px 11px 0; } .fgs-brw-tabelle td { white-space: nowrap; } .fgs-brw-tabelle td:nth-of-type(1) { white-space: normal; } }
+@media (max-width: 599px) {
+  .fgs-brw-suche { padding: 22px 18px; } .fgs-brw-zeile { grid-template-columns: 1fr; }
+}
+/* bis 767 px Karten: Name oben, darunter die Werte nebeneinander */
+@media (max-width: 767px) {
+  .fgs-brw-tabelle tbody tr { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 6px 10px; padding: 14px 0; }
+  .fgs-brw-tabelle tbody tr:has(td:nth-of-type(5)) td:nth-of-type(1) { grid-column: 1 / -1; }
+  .fgs-brw-tabelle tbody tr:has(td:nth-of-type(5)) td:nth-of-type(1)::before { content: none; }
+  .fgs-brw-tabelle tbody th { grid-column: 1 / -1; width: auto; }
+  .fgs-brw-tabelle tbody tr > :is(td, td + td) { margin: 0; padding: 0; font-size: 15px; font-weight: 400; color: var(--fgs-ink); }
+  .fgs-brw-tabelle tbody td::before { content: attr(data-l); display: block; font: 400 12.5px/1.4 var(--fgs-sans); color: var(--fgs-ink-2); }
+}
+.fgs-brw-punkte { margin: 20px 0 0; padding-left: 20px; } .fgs-brw-punkte li { margin-top: 12px; line-height: 1.6; }
+.fgs-brw-preise { list-style: none; margin: 20px 0 0; padding: 0; } .fgs-brw-preise li { display: grid; gap: 6px; padding: 18px 0; border-top: 1px solid var(--fgs-line); } .fgs-brw-preise strong { font: 400 28px/1.2 var(--fgs-serif); }
+.fgs-brw-karte { margin: 20px 0; } .fgs-brw-bild { position: relative; } .fgs-brw-bild img { display: block; width: 100%; height: auto; }
+.fgs-brw-bild svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fgs-brw-bild .z { fill: #2A4FA8; stroke: #1b2f63; stroke-width: 2; cursor: pointer; } .fgs-brw-bild .z-g { fill: #6b6b6b; stroke: #444; } .fgs-brw-bild .z-b { fill-opacity: .14; stroke-width: 3; }
+.fgs-brw-bild .z.an { fill: #A87400; fill-opacity: .6 !important; stroke: #6d4b00; stroke-width: 5; } .fgs-brw-bild .z:focus { outline: none; stroke-width: 6; }
+.fgs-brw-karte-wahl { min-height: 28px; margin-top: 12px; font-weight: 500; }
+.fgs-brw-linien { display: block; width: 100%; height: auto; overflow: visible; }
+.fgs-brw-linien .g { stroke: var(--fgs-line); } .fgs-brw-linien text { fill: var(--fgs-ink-2); font: 400 13px var(--fgs-sans); } .fgs-brw-linien .e { fill: var(--fgs-ink); font-size: 17px; font-weight: 500; }
+.fgs-brw-linien .l { fill: none; stroke-width: 2; stroke-linejoin: round; } .fgs-brw-linien .l1 { stroke: var(--fgs-chart-1); } .fgs-brw-linien .l2 { stroke: var(--fgs-chart-2); } .fgs-brw-linien .p1 { fill: var(--fgs-chart-1); } .fgs-brw-linien .p2 { fill: var(--fgs-chart-2); }
+.fgs-brw-sort { display: none; }
+@media (max-width: 767px) { .fgs-brw-sort { display: flex; align-items: center; gap: 12px; margin-top: 16px; } .fgs-brw-sort select { flex: 1; min-height: 48px; padding: 0 12px; border: 1px solid var(--fgs-ink-2); border-radius: 2px; background: var(--fgs-bg); color: var(--fgs-ink); font: 400 16px var(--fgs-sans); } }
+.fgs-brw-linien--schmal { display: none; }
+@media (max-width: 599px) { .fgs-brw-linien { display: none; } .fgs-brw-linien--schmal { display: block; } }
+.fgs-brw h3 { margin-top: 28px; } .fgs-brw h3 + p { margin-top: 8px; } .fgs-brw .fgs-brw-ergebnis h3 { margin-top: 0; }
+.fgs-brw .fgs-links { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 32px; } .fgs-brw .fgs-links .fgs-link { margin-top: 0; }
+.fgs-brw--gebiet { margin: 20px 0 48px; }

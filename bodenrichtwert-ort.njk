@@ -1,0 +1,91 @@
+---
+pagination: { data: bodenrichtwerte.seiten, size: 1, alias: o }
+layout: base.njk
+fgDesign: true
+fgSystem: true
+fgsHero: false
+fgsMotion: false
+customSchema: true
+fgsBrw: true
+permalink: "bodenrichtwert/{{ o.slug }}/index.html"
+eleventyComputed:
+  title: "{{ o.title }}"
+  description: "{{ o.description }}"
+  canonicalPath: "{{ o.url }}"
+---
+{#- Update 128: eine Seite je Ort. Zahlen aus _data/brw, Sätze aus _data/bodenrichtwertTexte.js, Aufbau in der Reihenfolge von §4. -#}
+{% from "fgs-macros.njk" import textlink with context %}
+{% from "fgs-bodenrichtwert.njk" import suche, zonen, orteTabelle, quelle with context %}
+{%- set k = o.kontakt %}
+<article class="fgs-section fgs-bauzinsen fgs-brw" aria-labelledby="seitentitel">
+  <div class="fgs-wrap">
+    <p class="fgs-label"><a href="/bodenrichtwert/">Bodenrichtwerte</a></p>
+    <h1 id="seitentitel">{{ o.h1 }}</h1>
+    <p class="fgs-lead">{{ o.antwort | nbsp }}</p>
+    {%- if o.berlin %}
+    <p>In Berlin gibt es zwei Gruppen. Wo nur locker gebaut werden darf (Geschossflächenzahl bis 0,6), stehen meist Häuser, bei höherer Geschossflächenzahl Mehrfamilienhäuser. Wir weisen beide getrennt aus, weil ein gemeinsamer Mittelwert nichts aussagt.</p>
+    {%- endif %}
+    {{ suche(o.suche, o.name) }}
+
+    <h2 id="auffaellt">Das Wichtigste in Kürze</h2>
+    <ul class="fgs-brw-punkte">{% for s in o.auffaellt %}<li>{{ s | nbsp }}</li>{% endfor %}</ul>
+
+    {%- if o.lagen %}
+    <h2 id="zonen">Alle {{ o.anzahl }} Zonen in {{ o.name }}</h2>
+    <p>Werte je m² für baureifes Land, geordnet nach {{ "Ortsteil" if o.berlin else "Lage" }}.{% if o.berlin %} Die Zonen haben in Berlin nur Nummern. Wir nennen deshalb die zwei Straßen mit den meisten Adressen in der Zone.{% endif %}{% if o.hatAussen or o.hatSan %} In den Kennzahlen oben {% if o.hatAussen and not o.hatSan %}fehlt{% else %}fehlen{% endif %} {% if o.hatAussen %}der Außenbereich{% endif %}{% if o.hatAussen and o.hatSan %} und {% endif %}{% if o.hatSan %}die Sanierungsgebiete{% endif %}, weil dort besondere Regeln gelten.{% endif %}{% if o.hatNeu %} Ein * heißt, dass die Zone neu zugeschnitten wurde. Der Vergleich mit dem Vorjahr passt dann nur ungefähr.{% endif %}</p>
+    {{ zonen(o.lagen) }}
+    {%- else %}
+    <h2 id="zonen">Alle Bezirke im Vergleich</h2>
+    <p>Die Tabelle lässt sich nach jeder Spalte sortieren.</p>
+    {{ orteTabelle(bodenrichtwerte.tabelleBerlin, "Bezirk", true) }}
+    <p class="fgs-small">Mittlerer Wert der Zonen, nicht nach Fläche gewichtet. <a href="{{ bodenrichtwerte.csv }}" download>Tabelle als CSV herunterladen</a> ({{ o.quelle.lizenz }}, bitte die Quelle nennen).</p>
+    {%- endif %}
+
+    <h2 id="karte">Karte</h2>
+    <p>{% if o.lagen %}Je kräftiger die Farbe, desto höher ist der Wert. Tippen Sie auf eine Zone, um ihn zu sehen.{% else %}Tippen Sie auf einen Bezirk, um seine Werte zu sehen.{% endif %} Alle Werte stehen auch in der Tabelle darüber.</p>
+    <div class="fgs-brw-karte" data-brw-karte="{{ o.karte }}" data-name="{{ o.name }}">
+      <button type="button" class="fgs-btn fgs-btn--secondary" data-brw-karte-auf>Karte öffnen</button>
+      <div data-brw-karte-ort></div>
+      <p class="fgs-brw-karte-wahl" data-brw-karte-wahl aria-live="polite"></p>
+      <p class="fgs-small" data-brw-karte-quelle hidden>Hintergrundkarte: © GeoBasis-DE / <a href="https://www.bkg.bund.de" rel="noopener">BKG</a> (2026) <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">CC BY 4.0</a></p>
+    </div>
+
+    <h2 id="entwicklung">Wie hat sich der Bodenrichtwert in {{ o.name }} seit {{ o.seit }} entwickelt?</h2>
+    <p>{{ o.verlaufSatz | nbsp }}</p>
+    <div class="fgs-brw-chart">{{ o.chart | safe }}</div>
+    <p class="fgs-small">Mittlerer Wert der Zonen je m², nicht nach Fläche gewichtet. Zahl und Zuschnitt der Zonen haben sich über die Jahre geändert.</p>
+    <details class="fgs-more fgs-more--facts fgs-brw-verlauf">
+      <summary><span class="fgs-more-title">Alle Jahre als Tabelle</span></summary>
+      <div class="fgs-tabelle"><table>
+        <thead><tr><th scope="col">Stichtag im Jahr</th>{% if o.berlin %}<th scope="col">Häuser</th><th scope="col">Mehrfamilienhäuser</th>{% else %}<th scope="col">Mittlerer Wert</th><th scope="col">Zonen</th>{% endif %}</tr></thead>
+        <tbody>{% for v in o.verlauf %}<tr><th scope="row">{{ v.jahr }}</th>{% if o.berlin %}<td>{{ v.a }}</td><td>{{ v.b }}</td>{% else %}<td>{{ v.a }}</td><td>{{ v.na }}</td>{% endif %}</tr>{% endfor %}</tbody>
+      </table></div>
+    </details>
+
+    <h2 id="haus">Was sagt der Bodenrichtwert über Ihr Haus?</h2>
+    <p>Der Bodenrichtwert gilt für ein unbebautes Grundstück mit den üblichen Eigenschaften der Zone. Größe, Zuschnitt, Lärm, Lage am Wasser oder ein altes Haus verändern den Wert. Für ein bebautes Grundstück kommt der Wert des Gebäudes dazu.</p>
+    {%- if o.preise.length %}
+    <h2 id="preise">Gezahlte Preise in {{ o.name }}</h2>
+    <p>Diese Werte stammen aus beurkundeten Kaufverträgen. Preise in Anzeigen können davon abweichen.</p>
+    <ul class="fgs-brw-preise">{% for z in o.preise %}
+      <li><strong>{{ z.wert }}</strong><span>{{ z.label | nbsp }}</span><span>{{ z.detail | nbsp }}</span><span class="fgs-small"><a href="{{ z.url }}" rel="noopener">{{ z.quelle }}</a>, {{ z.stichtag }}</span></li>{% endfor %}
+    </ul>
+    {%- endif %}
+
+    <aside class="fgs-re-schritt" aria-label="Ihr Ansprechpartner">
+      <img src="{{ k.photo }}" alt="Porträt von {{ k.name }}" width="72" height="90" loading="lazy" decoding="async">
+      <p>{{ k.name }} kennt die Werte in {{ o.name }} und sieht sich Ihre Immobilie persönlich an. Die Bewertung kostet Sie nichts.</p>
+      <a class="fgs-btn fgs-btn--primary" href="{{ o.formular }}" data-weiter="bodenrichtwert-{{ o.slug }}">Immobilie bewerten lassen</a>
+    </aside>
+
+    <h2 id="fragen">Häufige Fragen</h2>
+    {%- for f in o.faq %}
+    <h3>{{ f.q }}</h3>
+    <p>{{ f.a | nbsp }}</p>
+    {%- endfor %}
+
+    {{ quelle([o.quelle], o.import_, not o.berlin and o.preise.length) }}
+    <div class="fgs-links">{{ textlink(o.gebietUrl, "Immobilienmakler in " + o.gebietName) }}{% for z in o.nahe %}{% for n in gebiete %}{% if n.slug == z %}{{ textlink(n.url, "Immobilienpreise " + n.inOrt) }}{% endif %}{% endfor %}{% endfor %}{% for s in bodenrichtwerte.seiten %}{% if s.slug != o.slug %}{{ textlink(s.url, "Bodenrichtwert " + s.name) }}{% endif %}{% endfor %}{{ textlink("/bodenrichtwert/", "Alle Orte") }}</div>
+  </div>
+</article>
+<script type="application/ld+json">{{ o.schema | safe }}</script>

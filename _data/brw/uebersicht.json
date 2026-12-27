@@ -1,0 +1,1346 @@
+{
+ "jahr": 2026,
+ "import_": "2026-12-26",
+ "orte": [
+  {
+   "slug": "falkensee",
+   "name": "Falkensee",
+   "kreis": "Havelland",
+   "stufe": "pilot",
+   "wohnen": {
+    "n": 42,
+    "min": 320,
+    "max": 800,
+    "nVor": 41,
+    "gestiegen": 0,
+    "gefallen": 39,
+    "gleich": 2,
+    "minVor": 340,
+    "maxVor": 850,
+    "median": 400,
+    "medianVor": 440,
+    "medianGemeinsam": 400,
+    "proz": -9.1
+   }
+  },
+  {
+   "slug": "teltow",
+   "name": "Teltow",
+   "kreis": "Potsdam-Mittelmark",
+   "stufe": "pilot",
+   "wohnen": {
+    "n": 6,
+    "min": 360,
+    "max": 700,
+    "nVor": 6,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 6,
+    "minVor": 360,
+    "maxVor": 700,
+    "median": 525,
+    "medianVor": 525,
+    "medianGemeinsam": 525,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "bernau-bei-berlin",
+   "name": "Bernau bei Berlin",
+   "kreis": "Barnim",
+   "stufe": "pilot",
+   "wohnen": {
+    "n": 32,
+    "min": 150,
+    "max": 440,
+    "nVor": 32,
+    "gestiegen": 2,
+    "gefallen": 9,
+    "gleich": 21,
+    "minVor": 145,
+    "maxVor": 440,
+    "median": 340,
+    "medianVor": 345,
+    "medianGemeinsam": 340,
+    "proz": -1.4
+   }
+  },
+  {
+   "slug": "oranienburg",
+   "name": "Oranienburg",
+   "kreis": "Oberhavel",
+   "stufe": "pilot",
+   "wohnen": {
+    "n": 35,
+    "min": 70,
+    "max": 460,
+    "nVor": 35,
+    "gestiegen": 7,
+    "gefallen": 7,
+    "gleich": 21,
+    "minVor": 80,
+    "maxVor": 460,
+    "median": 220,
+    "medianVor": 210,
+    "medianGemeinsam": 220,
+    "proz": 4.8
+   }
+  },
+  {
+   "slug": "koenigs-wusterhausen",
+   "name": "Königs Wusterhausen",
+   "kreis": "Dahme-Spreewald",
+   "stufe": "tabelle",
+   "wohnen": {
+    "n": 42,
+    "min": 200,
+    "max": 700,
+    "nVor": 42,
+    "gestiegen": 3,
+    "gefallen": 8,
+    "gleich": 31,
+    "minVor": 170,
+    "maxVor": 700,
+    "median": 325,
+    "medianVor": 330,
+    "medianGemeinsam": 325,
+    "proz": -1.5
+   }
+  },
+  {
+   "slug": "kleinmachnow",
+   "name": "Kleinmachnow",
+   "kreis": "Potsdam-Mittelmark",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 6,
+    "min": 450,
+    "max": 1150,
+    "nVor": 6,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 6,
+    "minVor": 450,
+    "maxVor": 1150,
+    "median": 800,
+    "medianVor": 800,
+    "medianGemeinsam": 800,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "stahnsdorf",
+   "name": "Stahnsdorf",
+   "kreis": "Potsdam-Mittelmark",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 9,
+    "min": 350,
+    "max": 700,
+    "nVor": 9,
+    "gestiegen": 1,
+    "gefallen": 0,
+    "gleich": 8,
+    "minVor": 350,
+    "maxVor": 700,
+    "median": 550,
+    "medianVor": 500,
+    "medianGemeinsam": 550,
+    "proz": 10.0
+   }
+  },
+  {
+   "slug": "potsdam",
+   "name": "Potsdam",
+   "kreis": "Potsdam",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 73,
+    "min": 100,
+    "max": 1800,
+    "nVor": 73,
+    "gestiegen": 0,
+    "gefallen": 3,
+    "gleich": 70,
+    "minVor": 100,
+    "maxVor": 1800,
+    "median": 600,
+    "medianVor": 600,
+    "medianGemeinsam": 600,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "hohen-neuendorf",
+   "name": "Hohen Neuendorf",
+   "kreis": "Oberhavel",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 10,
+    "min": 260,
+    "max": 430,
+    "nVor": 10,
+    "gestiegen": 5,
+    "gefallen": 1,
+    "gleich": 4,
+    "minVor": 260,
+    "maxVor": 420,
+    "median": 350,
+    "medianVor": 345,
+    "medianGemeinsam": 350,
+    "proz": 1.4
+   }
+  },
+  {
+   "slug": "birkenwerder",
+   "name": "Birkenwerder",
+   "kreis": "Oberhavel",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 2,
+    "min": 340,
+    "max": 340,
+    "nVor": 2,
+    "gestiegen": 1,
+    "gefallen": 1,
+    "gleich": 0,
+    "minVor": 330,
+    "maxVor": 400
+   }
+  },
+  {
+   "slug": "hennigsdorf",
+   "name": "Hennigsdorf",
+   "kreis": "Oberhavel",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 4,
+    "min": 370,
+    "max": 430,
+    "nVor": 4,
+    "gestiegen": 4,
+    "gefallen": 0,
+    "gleich": 0,
+    "minVor": 340,
+    "maxVor": 400,
+    "median": 410,
+    "medianVor": 380,
+    "medianGemeinsam": 410,
+    "proz": 7.9
+   }
+  },
+  {
+   "slug": "velten",
+   "name": "Velten",
+   "kreis": "Oberhavel",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 2,
+    "min": 180,
+    "max": 220,
+    "nVor": 2,
+    "gestiegen": 2,
+    "gefallen": 0,
+    "gleich": 0,
+    "minVor": 150,
+    "maxVor": 180
+   }
+  },
+  {
+   "slug": "panketal",
+   "name": "Panketal",
+   "kreis": "Barnim",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 6,
+    "min": 125,
+    "max": 400,
+    "nVor": 6,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 6,
+    "minVor": 125,
+    "maxVor": 400,
+    "median": 365,
+    "medianVor": 365,
+    "medianGemeinsam": 365,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "ahrensfelde",
+   "name": "Ahrensfelde",
+   "kreis": "Barnim",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 12,
+    "min": 190,
+    "max": 460,
+    "nVor": 12,
+    "gestiegen": 0,
+    "gefallen": 3,
+    "gleich": 9,
+    "minVor": 190,
+    "maxVor": 500,
+    "median": 375,
+    "medianVor": 380,
+    "medianGemeinsam": 375,
+    "proz": -1.3
+   }
+  },
+  {
+   "slug": "eberswalde",
+   "name": "Eberswalde",
+   "kreis": "Barnim",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 33,
+    "min": 40,
+    "max": 220,
+    "nVor": 33,
+    "gestiegen": 2,
+    "gefallen": 0,
+    "gleich": 31,
+    "minVor": 40,
+    "maxVor": 220,
+    "median": 135,
+    "medianVor": 130,
+    "medianGemeinsam": 135,
+    "proz": 3.8
+   }
+  },
+  {
+   "slug": "strausberg",
+   "name": "Strausberg",
+   "kreis": "Märkisch-Oderland",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 19,
+    "min": 160,
+    "max": 400,
+    "nVor": 19,
+    "gestiegen": 2,
+    "gefallen": 0,
+    "gleich": 17,
+    "minVor": 160,
+    "maxVor": 380,
+    "median": 280,
+    "medianVor": 280,
+    "medianGemeinsam": 280,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "neuenhagen-bei-berlin",
+   "name": "Neuenhagen bei Berlin",
+   "kreis": "Märkisch-Oderland",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 5,
+    "min": 290,
+    "max": 390,
+    "nVor": 5,
+    "gestiegen": 0,
+    "gefallen": 3,
+    "gleich": 2,
+    "minVor": 300,
+    "maxVor": 390,
+    "median": 340,
+    "medianVor": 390,
+    "medianGemeinsam": 340,
+    "proz": -12.8
+   }
+  },
+  {
+   "slug": "hoppegarten",
+   "name": "Hoppegarten",
+   "kreis": "Märkisch-Oderland",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 10,
+    "min": 250,
+    "max": 450,
+    "nVor": 10,
+    "gestiegen": 1,
+    "gefallen": 1,
+    "gleich": 8,
+    "minVor": 250,
+    "maxVor": 450,
+    "median": 310,
+    "medianVor": 310,
+    "medianGemeinsam": 310,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "erkner",
+   "name": "Erkner",
+   "kreis": "Oder-Spree",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 10,
+    "min": 250,
+    "max": 750,
+    "nVor": 10,
+    "gestiegen": 5,
+    "gefallen": 0,
+    "gleich": 5,
+    "minVor": 210,
+    "maxVor": 500,
+    "median": 360,
+    "medianVor": 335,
+    "medianGemeinsam": 360,
+    "proz": 7.5
+   }
+  },
+  {
+   "slug": "woltersdorf",
+   "name": "Woltersdorf",
+   "kreis": "Oder-Spree",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 7,
+    "min": 280,
+    "max": 600,
+    "nVor": 7,
+    "gestiegen": 2,
+    "gefallen": 2,
+    "gleich": 3,
+    "minVor": 260,
+    "maxVor": 600,
+    "median": 340,
+    "medianVor": 340,
+    "medianGemeinsam": 340,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "fuerstenwalde",
+   "name": "Fürstenwalde",
+   "kreis": "Oder-Spree",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 9,
+    "min": 85,
+    "max": 300,
+    "nVor": 9,
+    "gestiegen": 0,
+    "gefallen": 2,
+    "gleich": 7,
+    "minVor": 85,
+    "maxVor": 330,
+    "median": 210,
+    "medianVor": 210,
+    "medianGemeinsam": 210,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "schoenefeld",
+   "name": "Schönefeld",
+   "kreis": "Dahme-Spreewald",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 13,
+    "min": 130,
+    "max": 620,
+    "nVor": 13,
+    "gestiegen": 1,
+    "gefallen": 0,
+    "gleich": 12,
+    "minVor": 130,
+    "maxVor": 620,
+    "median": 500,
+    "medianVor": 500,
+    "medianGemeinsam": 500,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "zeuthen",
+   "name": "Zeuthen",
+   "kreis": "Dahme-Spreewald",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 11,
+    "min": 310,
+    "max": 1000,
+    "nVor": 11,
+    "gestiegen": 1,
+    "gefallen": 2,
+    "gleich": 8,
+    "minVor": 310,
+    "maxVor": 1000,
+    "median": 500,
+    "medianVor": 500,
+    "medianGemeinsam": 500,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "wildau",
+   "name": "Wildau",
+   "kreis": "Dahme-Spreewald",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 8,
+    "min": 240,
+    "max": 500,
+    "nVor": 8,
+    "gestiegen": 1,
+    "gefallen": 1,
+    "gleich": 6,
+    "minVor": 240,
+    "maxVor": 500,
+    "median": 315,
+    "medianVor": 300,
+    "medianGemeinsam": 315,
+    "proz": 5.0
+   }
+  },
+  {
+   "slug": "ludwigsfelde",
+   "name": "Ludwigsfelde",
+   "kreis": "Teltow-Fläming",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 13,
+    "min": 230,
+    "max": 520,
+    "nVor": 11,
+    "gestiegen": 4,
+    "gefallen": 2,
+    "gleich": 5,
+    "minVor": 200,
+    "maxVor": 460,
+    "median": 360,
+    "medianVor": 320,
+    "medianGemeinsam": 360,
+    "proz": 12.5
+   }
+  },
+  {
+   "slug": "blankenfelde-mahlow",
+   "name": "Blankenfelde-Mahlow",
+   "kreis": "Teltow-Fläming",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 20,
+    "min": 240,
+    "max": 500,
+    "nVor": 19,
+    "gestiegen": 3,
+    "gefallen": 8,
+    "gleich": 8,
+    "minVor": 230,
+    "maxVor": 500,
+    "median": 305,
+    "medianVor": 310,
+    "medianGemeinsam": 300,
+    "proz": -3.2
+   }
+  },
+  {
+   "slug": "werder-havel",
+   "name": "Werder (Havel)",
+   "kreis": "Potsdam-Mittelmark",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 7,
+    "min": 140,
+    "max": 410,
+    "nVor": 7,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 7,
+    "minVor": 140,
+    "maxVor": 410,
+    "median": 240,
+    "medianVor": 240,
+    "medianGemeinsam": 240,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "michendorf",
+   "name": "Michendorf",
+   "kreis": "Potsdam-Mittelmark",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 13,
+    "min": 240,
+    "max": 370,
+    "nVor": 12,
+    "gestiegen": 4,
+    "gefallen": 0,
+    "gleich": 8,
+    "minVor": 260,
+    "maxVor": 370,
+    "median": 300,
+    "medianVor": 300,
+    "medianGemeinsam": 300,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "dallgow-doeberitz",
+   "name": "Dallgow-Döberitz",
+   "kreis": "Havelland",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 11,
+    "min": 300,
+    "max": 440,
+    "nVor": 11,
+    "gestiegen": 0,
+    "gefallen": 10,
+    "gleich": 1,
+    "minVor": 320,
+    "maxVor": 440,
+    "median": 340,
+    "medianVor": 360,
+    "medianGemeinsam": 340,
+    "proz": -5.6
+   }
+  },
+  {
+   "slug": "nauen",
+   "name": "Nauen",
+   "kreis": "Havelland",
+   "stufe": "welle1",
+   "wohnen": {
+    "n": 34,
+    "min": 30,
+    "max": 400,
+    "nVor": 34,
+    "gestiegen": 15,
+    "gefallen": 0,
+    "gleich": 19,
+    "minVor": 30,
+    "maxVor": 380,
+    "median": 160,
+    "medianVor": 155,
+    "medianGemeinsam": 160,
+    "proz": 3.2
+   }
+  }
+ ],
+ "bezirke": [
+  {
+   "slug": "charlottenburg-wilmersdorf",
+   "name": "Charlottenburg-Wilmersdorf",
+   "haus": {
+    "n": 29,
+    "min": 670,
+    "max": 2700,
+    "nVor": 29,
+    "gestiegen": 0,
+    "gefallen": 29,
+    "gleich": 0,
+    "minVor": 710,
+    "maxVor": 2800,
+    "median": 1400,
+    "medianVor": 1500,
+    "medianGemeinsam": 1400,
+    "proz": -6.7
+   },
+   "mfh": {
+    "n": 26,
+    "min": 650,
+    "max": 6500,
+    "nVor": 26,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 26,
+    "minVor": 650,
+    "maxVor": 6500,
+    "median": 3050,
+    "medianVor": 3050,
+    "medianGemeinsam": 3050,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "friedrichshain-kreuzberg",
+   "name": "Friedrichshain-Kreuzberg",
+   "haus": null,
+   "mfh": {
+    "n": 20,
+    "min": 1500,
+    "max": 4500,
+    "nVor": 20,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 20,
+    "minVor": 1500,
+    "maxVor": 4500,
+    "median": 2850,
+    "medianVor": 2850,
+    "medianGemeinsam": 2850,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "lichtenberg",
+   "name": "Lichtenberg",
+   "haus": {
+    "n": 29,
+    "min": 340,
+    "max": 850,
+    "nVor": 29,
+    "gestiegen": 0,
+    "gefallen": 29,
+    "gleich": 0,
+    "minVor": 360,
+    "maxVor": 900,
+    "median": 460,
+    "medianVor": 480,
+    "medianGemeinsam": 460,
+    "proz": -4.2
+   },
+   "mfh": {
+    "n": 33,
+    "min": 400,
+    "max": 2400,
+    "nVor": 33,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 33,
+    "minVor": 400,
+    "maxVor": 2400,
+    "median": 750,
+    "medianVor": 750,
+    "medianGemeinsam": 750,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "marzahn-hellersdorf",
+   "name": "Marzahn-Hellersdorf",
+   "haus": {
+    "n": 25,
+    "min": 290,
+    "max": 530,
+    "nVor": 25,
+    "gestiegen": 0,
+    "gefallen": 25,
+    "gleich": 0,
+    "minVor": 300,
+    "maxVor": 560,
+    "median": 430,
+    "medianVor": 450,
+    "medianGemeinsam": 430,
+    "proz": -4.4
+   },
+   "mfh": {
+    "n": 10,
+    "min": 500,
+    "max": 600,
+    "nVor": 10,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 10,
+    "minVor": 500,
+    "maxVor": 600,
+    "median": 500,
+    "medianVor": 500,
+    "medianGemeinsam": 500,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "mitte",
+   "name": "Mitte",
+   "haus": {
+    "n": 5,
+    "min": 430,
+    "max": 2700,
+    "nVor": 5,
+    "gestiegen": 0,
+    "gefallen": 5,
+    "gleich": 0,
+    "minVor": 450,
+    "maxVor": 2800,
+    "median": 580,
+    "medianVor": 610,
+    "medianGemeinsam": 580,
+    "proz": -4.9
+   },
+   "mfh": {
+    "n": 36,
+    "min": 550,
+    "max": 12000,
+    "nVor": 35,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 35,
+    "minVor": 550,
+    "maxVor": 12000,
+    "median": 2450,
+    "medianVor": 2400,
+    "medianGemeinsam": 2400,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "neukoelln",
+   "name": "Neukölln",
+   "haus": {
+    "n": 31,
+    "min": 350,
+    "max": 1000,
+    "nVor": 31,
+    "gestiegen": 0,
+    "gefallen": 31,
+    "gleich": 0,
+    "minVor": 370,
+    "maxVor": 1100,
+    "median": 570,
+    "medianVor": 600,
+    "medianGemeinsam": 570,
+    "proz": -5.0
+   },
+   "mfh": {
+    "n": 19,
+    "min": 500,
+    "max": 2800,
+    "nVor": 19,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 19,
+    "minVor": 500,
+    "maxVor": 2800,
+    "median": 600,
+    "medianVor": 600,
+    "medianGemeinsam": 600,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "pankow",
+   "name": "Pankow",
+   "haus": {
+    "n": 47,
+    "min": 260,
+    "max": 950,
+    "nVor": 47,
+    "gestiegen": 0,
+    "gefallen": 47,
+    "gleich": 0,
+    "minVor": 270,
+    "maxVor": 1000,
+    "median": 480,
+    "medianVor": 500,
+    "medianGemeinsam": 480,
+    "proz": -4.0
+   },
+   "mfh": {
+    "n": 47,
+    "min": 500,
+    "max": 5500,
+    "nVor": 46,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 46,
+    "minVor": 500,
+    "maxVor": 5500,
+    "median": 850,
+    "medianVor": 875,
+    "medianGemeinsam": 875,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "reinickendorf",
+   "name": "Reinickendorf",
+   "haus": {
+    "n": 51,
+    "min": 270,
+    "max": 710,
+    "nVor": 51,
+    "gestiegen": 0,
+    "gefallen": 51,
+    "gleich": 0,
+    "minVor": 280,
+    "maxVor": 750,
+    "median": 440,
+    "medianVor": 460,
+    "medianGemeinsam": 440,
+    "proz": -4.3
+   },
+   "mfh": {
+    "n": 17,
+    "min": 500,
+    "max": 1400,
+    "nVor": 17,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 17,
+    "minVor": 500,
+    "maxVor": 1400,
+    "median": 600,
+    "medianVor": 600,
+    "medianGemeinsam": 600,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "spandau",
+   "name": "Spandau",
+   "haus": {
+    "n": 63,
+    "min": 270,
+    "max": 800,
+    "nVor": 63,
+    "gestiegen": 0,
+    "gefallen": 63,
+    "gleich": 0,
+    "minVor": 280,
+    "maxVor": 850,
+    "median": 420,
+    "medianVor": 440,
+    "medianGemeinsam": 420,
+    "proz": -4.5
+   },
+   "mfh": {
+    "n": 47,
+    "min": 400,
+    "max": 2200,
+    "nVor": 47,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 47,
+    "minVor": 400,
+    "maxVor": 2200,
+    "median": 650,
+    "medianVor": 650,
+    "medianGemeinsam": 650,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "steglitz-zehlendorf",
+   "name": "Steglitz-Zehlendorf",
+   "haus": {
+    "n": 69,
+    "min": 300,
+    "max": 2700,
+    "nVor": 69,
+    "gestiegen": 0,
+    "gefallen": 69,
+    "gleich": 0,
+    "minVor": 320,
+    "maxVor": 2800,
+    "median": 950,
+    "medianVor": 1000,
+    "medianGemeinsam": 950,
+    "proz": -5.0
+   },
+   "mfh": {
+    "n": 25,
+    "min": 500,
+    "max": 2700,
+    "nVor": 25,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 25,
+    "minVor": 500,
+    "maxVor": 2700,
+    "median": 1000,
+    "medianVor": 1000,
+    "medianGemeinsam": 1000,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "tempelhof-schoeneberg",
+   "name": "Tempelhof-Schöneberg",
+   "haus": {
+    "n": 25,
+    "min": 340,
+    "max": 1600,
+    "nVor": 25,
+    "gestiegen": 0,
+    "gefallen": 25,
+    "gleich": 0,
+    "minVor": 360,
+    "maxVor": 1700,
+    "median": 620,
+    "medianVor": 650,
+    "medianGemeinsam": 620,
+    "proz": -4.6
+   },
+   "mfh": {
+    "n": 25,
+    "min": 550,
+    "max": 4000,
+    "nVor": 25,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 25,
+    "minVor": 550,
+    "maxVor": 4000,
+    "median": 1000,
+    "medianVor": 1000,
+    "medianGemeinsam": 1000,
+    "proz": 0.0
+   }
+  },
+  {
+   "slug": "treptow-koepenick",
+   "name": "Treptow-Köpenick",
+   "haus": {
+    "n": 53,
+    "min": 180,
+    "max": 710,
+    "nVor": 53,
+    "gestiegen": 0,
+    "gefallen": 53,
+    "gleich": 0,
+    "minVor": 190,
+    "maxVor": 750,
+    "median": 460,
+    "medianVor": 480,
+    "medianGemeinsam": 460,
+    "proz": -4.2
+   },
+   "mfh": {
+    "n": 52,
+    "min": 400,
+    "max": 2200,
+    "nVor": 51,
+    "gestiegen": 0,
+    "gefallen": 0,
+    "gleich": 51,
+    "minVor": 400,
+    "maxVor": 2200,
+    "median": 600,
+    "medianVor": 600,
+    "medianGemeinsam": 600,
+    "proz": 0.0
+   }
+  }
+ ],
+ "bewegung": {
+  "brandenburg": {
+   "n": 499,
+   "hoch": [
+    {
+     "ort": "Ludwigsfelde",
+     "slug": "ludwigsfelde",
+     "name": "Ludwigsfelde, Brandenburgische Straße",
+     "zusatz": "Mehrfamilienhäuser",
+     "wert": 380,
+     "vor": 200,
+     "proz": 90.0
+    },
+    {
+     "ort": "Ludwigsfelde",
+     "slug": "ludwigsfelde",
+     "name": "Ludwigsfelde, Dichterviertel",
+     "zusatz": "Mehrfamilienhäuser",
+     "wert": 370,
+     "vor": 200,
+     "proz": 85.0
+    },
+    {
+     "ort": "Erkner",
+     "slug": "erkner",
+     "name": "Erkner, Stadtgebiet",
+     "zusatz": "",
+     "wert": 370,
+     "vor": 240,
+     "proz": 54.2
+    },
+    {
+     "ort": "Erkner",
+     "slug": "erkner",
+     "name": "Erkner, Stadtgebiet",
+     "zusatz": "am Wasser",
+     "wert": 750,
+     "vor": 500,
+     "proz": 50.0
+    },
+    {
+     "ort": "Velten",
+     "slug": "velten",
+     "name": "Velten, Stadt",
+     "zusatz": "",
+     "wert": 220,
+     "vor": 180,
+     "proz": 22.2
+    }
+   ],
+   "runter": [
+    {
+     "ort": "Oranienburg",
+     "slug": "oranienburg",
+     "name": "Germendorf Dorf",
+     "zusatz": "",
+     "wert": 70,
+     "vor": 140,
+     "proz": -50.0
+    },
+    {
+     "ort": "Königs Wusterhausen",
+     "slug": "koenigs-wusterhausen",
+     "name": "Zeesen, Steinbergsiedlung",
+     "zusatz": "",
+     "wert": 280,
+     "vor": 370,
+     "proz": -24.3
+    },
+    {
+     "ort": "Fürstenwalde",
+     "slug": "fuerstenwalde",
+     "name": "Füwa., Südwest",
+     "zusatz": "",
+     "wert": 170,
+     "vor": 210,
+     "proz": -19.0
+    },
+    {
+     "ort": "Fürstenwalde",
+     "slug": "fuerstenwalde",
+     "name": "Füwa., Südwest",
+     "zusatz": "am Wasser",
+     "wert": 270,
+     "vor": 330,
+     "proz": -18.2
+    },
+    {
+     "ort": "Oranienburg",
+     "slug": "oranienburg",
+     "name": "Friedrichsthal",
+     "zusatz": "",
+     "wert": 140,
+     "vor": 170,
+     "proz": -17.6
+    }
+   ],
+   "gestiegen": 66,
+   "gefallen": 102,
+   "gleich": 331
+  },
+  "berlinHaus": {
+   "n": 427,
+   "hoch": [
+    {
+     "ort": "Spandau",
+     "slug": "spandau",
+     "name": "Hafeldweg und Fliegerhorstsiedlung",
+     "zusatz": "Gatow",
+     "wert": 300,
+     "vor": 310,
+     "bau": "haus",
+     "proz": -3.2
+    },
+    {
+     "ort": "Marzahn-Hellersdorf",
+     "slug": "marzahn-hellersdorf",
+     "name": "Stephan-Born-Straße",
+     "zusatz": "Hellersdorf",
+     "wert": 290,
+     "vor": 300,
+     "bau": "haus",
+     "proz": -3.3
+    },
+    {
+     "ort": "Spandau",
+     "slug": "spandau",
+     "name": "Weinbergshöhe",
+     "zusatz": "Staaken",
+     "wert": 290,
+     "vor": 300,
+     "bau": "haus",
+     "proz": -3.3
+    },
+    {
+     "ort": "Spandau",
+     "slug": "spandau",
+     "name": "Schulstraße und Nennhauser Damm",
+     "zusatz": "Staaken",
+     "wert": 290,
+     "vor": 300,
+     "bau": "haus",
+     "proz": -3.3
+    },
+    {
+     "ort": "Pankow",
+     "slug": "pankow",
+     "name": "Hauptstraße und Buchholzer Straße",
+     "zusatz": "Blankenfelde",
+     "wert": 280,
+     "vor": 290,
+     "bau": "haus",
+     "proz": -3.4
+    }
+   ],
+   "runter": [
+    {
+     "ort": "Neukölln",
+     "slug": "neukoelln",
+     "name": "Parchimer Allee und Onkel-Bräsig-Straße",
+     "zusatz": "Britz",
+     "wert": 1000,
+     "vor": 1100,
+     "bau": "haus",
+     "proz": -9.1
+    },
+    {
+     "ort": "Steglitz-Zehlendorf",
+     "slug": "steglitz-zehlendorf",
+     "name": "Tristanstraße und Waltharistraße",
+     "zusatz": "Nikolassee",
+     "wert": 1000,
+     "vor": 1100,
+     "bau": "haus",
+     "proz": -9.1
+    },
+    {
+     "ort": "Steglitz-Zehlendorf",
+     "slug": "steglitz-zehlendorf",
+     "name": "An den Hubertshäusern und Am Heidehof",
+     "zusatz": "Schlachtensee",
+     "wert": 1000,
+     "vor": 1100,
+     "bau": "haus",
+     "proz": -9.1
+    },
+    {
+     "ort": "Steglitz-Zehlendorf",
+     "slug": "steglitz-zehlendorf",
+     "name": "Brentanostraße und Paulsenstraße",
+     "zusatz": "Steglitz",
+     "wert": 1000,
+     "vor": 1100,
+     "bau": "haus",
+     "proz": -9.1
+    },
+    {
+     "ort": "Steglitz-Zehlendorf",
+     "slug": "steglitz-zehlendorf",
+     "name": "Beymestraße und Leydenallee",
+     "zusatz": "Steglitz",
+     "wert": 1000,
+     "vor": 1100,
+     "bau": "haus",
+     "proz": -9.1
+    }
+   ],
+   "gestiegen": 0,
+   "gefallen": 427,
+   "gleich": 0
+  },
+  "berlinMfh": {
+   "n": 354,
+   "hoch": [
+    {
+     "ort": "Charlottenburg-Wilmersdorf",
+     "slug": "charlottenburg-wilmersdorf",
+     "name": "Heilmannring und Heckerdamm",
+     "zusatz": "Charlottenburg-Nord",
+     "wert": 650,
+     "vor": 650,
+     "bau": "mfh",
+     "proz": 0.0
+    },
+    {
+     "ort": "Charlottenburg-Wilmersdorf",
+     "slug": "charlottenburg-wilmersdorf",
+     "name": "Westendallee und Oldenburgallee",
+     "zusatz": "Westend",
+     "wert": 1500,
+     "vor": 1500,
+     "bau": "mfh",
+     "proz": 0.0
+    },
+    {
+     "ort": "Charlottenburg-Wilmersdorf",
+     "slug": "charlottenburg-wilmersdorf",
+     "name": "Schlangenbader Straße und Hohenzollerndamm",
+     "zusatz": "Schmargendorf und Wilmersdorf",
+     "wert": 1500,
+     "vor": 1500,
+     "bau": "mfh",
+     "proz": 0.0
+    },
+    {
+     "ort": "Charlottenburg-Wilmersdorf",
+     "slug": "charlottenburg-wilmersdorf",
+     "name": "Spandauer Damm und Reichsstraße",
+     "zusatz": "Westend",
+     "wert": 1400,
+     "vor": 1400,
+     "bau": "mfh",
+     "proz": 0.0
+    },
+    {
+     "ort": "Charlottenburg-Wilmersdorf",
+     "slug": "charlottenburg-wilmersdorf",
+     "name": "Heerstraße und Bayernallee",
+     "zusatz": "Westend",
+     "wert": 2100,
+     "vor": 2100,
+     "bau": "mfh",
+     "proz": 0.0
+    }
+   ],
+   "runter": [
+    {
+     "ort": "Charlottenburg-Wilmersdorf",
+     "slug": "charlottenburg-wilmersdorf",
+     "name": "Heilmannring und Heckerdamm",
+     "zusatz": "Charlottenburg-Nord",
+     "wert": 650,
+     "vor": 650,
+     "bau": "mfh",
+     "proz": 0.0
+    },
+    {
+     "ort": "Charlottenburg-Wilmersdorf",
+     "slug": "charlottenburg-wilmersdorf",
+     "name": "Westendallee und Oldenburgallee",
+     "zusatz": "Westend",
+     "wert": 1500,
+     "vor": 1500,
+     "bau": "mfh",
+     "proz": 0.0
+    },
+    {
+     "ort": "Charlottenburg-Wilmersdorf",
+     "slug": "charlottenburg-wilmersdorf",
+     "name": "Schlangenbader Straße und Hohenzollerndamm",
+     "zusatz": "Schmargendorf und Wilmersdorf",
+     "wert": 1500,
+     "vor": 1500,
+     "bau": "mfh",
+     "proz": 0.0
+    },
+    {
+     "ort": "Charlottenburg-Wilmersdorf",
+     "slug": "charlottenburg-wilmersdorf",
+     "name": "Spandauer Damm und Reichsstraße",
+     "zusatz": "Westend",
+     "wert": 1400,
+     "vor": 1400,
+     "bau": "mfh",
+     "proz": 0.0
+    },
+    {
+     "ort": "Charlottenburg-Wilmersdorf",
+     "slug": "charlottenburg-wilmersdorf",
+     "name": "Heerstraße und Bayernallee",
+     "zusatz": "Westend",
+     "wert": 2100,
+     "vor": 2100,
+     "bau": "mfh",
+     "proz": 0.0
+    }
+   ],
+   "gestiegen": 0,
+   "gefallen": 0,
+   "gleich": 354
+  }
+ }
+}

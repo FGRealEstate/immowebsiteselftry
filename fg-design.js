@@ -648,6 +648,12 @@
     const ort = (new URLSearchParams(location.search).get('ort') || '').trim();
     const ortFeld = form.elements.city;
     if (ort && ort.length <= 60 && /^[A-Za-zÄÖÜäöüß .\-]+$/.test(ort) && ortFeld && !ortFeld.value) ortFeld.value = ort;
+    // Update 128 §5: Adresse und Grundstücksgröße aus der Bodenrichtwertsuche. Sie liegen nur in diesem Tab und werden beim Lesen gelöscht, nie in der Adresse der Seite.
+    try {
+      const brw = JSON.parse(sessionStorage.getItem('fg-brw') || 'null');
+      sessionStorage.removeItem('fg-brw');
+      if (brw) for (const [name, wert] of Object.entries({ street: brw.s, house_number: brw.n, zip_code: brw.p, city: brw.o, 'property_details[seller-plot-area]': brw.m })) { const f = form.elements[name]; if (f && wert && (!f.value || name === 'city')) f.value = String(wert).slice(0, 60); }
+    } catch (e) { /* ohne Vorbelegung weiter */ }
     const gewuenscht = (new URLSearchParams(location.search).get('objektart') || form.dataset.objektart || '').trim().toLowerCase();
     if (gewuenscht) {
       const wert = (OBJEKTART[gewuenscht] || gewuenscht).toLowerCase();

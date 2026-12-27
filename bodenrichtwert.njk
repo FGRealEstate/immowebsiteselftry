@@ -1,0 +1,45 @@
+---
+layout: base.njk
+fgDesign: true
+fgSystem: true
+fgsHero: false
+fgsMotion: false
+customSchema: true
+fgsBrw: true
+permalink: "bodenrichtwert/index.html"
+eleventyComputed:
+  title: "Bodenrichtwert Berlin und Brandenburg {{ bodenrichtwerte.jahr }}: Suche"
+  description: "Bodenrichtwerte zum 1. Januar {{ bodenrichtwerte.jahr }} für Berlin und 30 Orte in Brandenburg. Adresse eingeben, Wert der Zone sehen und den Bodenwert ausrechnen."
+canonicalPath: "/bodenrichtwert/"
+---
+{% from "fgs-macros.njk" import textlink with context %}
+{% from "fgs-bodenrichtwert.njk" import suche, orteTabelle, quelle with context %}
+{%- set b = bodenrichtwerte %}
+<article class="fgs-section fgs-bauzinsen fgs-brw" aria-labelledby="seitentitel">
+  <div class="fgs-wrap">
+    <p class="fgs-label">Stichtag 1. Januar {{ bodenrichtwerte.jahr }}</p>
+    <h1 id="seitentitel">Bodenrichtwerte in Berlin und Brandenburg {{ bodenrichtwerte.jahr }}</h1>
+    <p class="fgs-lead">Geben Sie eine Adresse ein und Sie sehen den amtlichen Bodenrichtwert der Zone. Mit der Grundstücksgröße rechnen wir den Bodenwert gleich aus.</p>
+    {{ suche("alle", "Berlin, Falkensee, Teltow, Bernau, Oranienburg und Königs Wusterhausen") }}
+
+    <h2 id="kurz">Das Wichtigste in Kürze</h2>
+    <ul class="fgs-brw-punkte">{% for s in b.start.bewegungen %}<li>{{ s | nbsp }}</li>{% endfor %}</ul>
+
+    <h2 id="berlin">Berlin nach Bezirken</h2>
+    <p>Häuser stehen in Zonen mit einer Geschossflächenzahl bis 0,6, Mehrfamilienhäuser in Zonen darüber. Die Tabelle lässt sich nach jeder Spalte sortieren.</p>
+    {{ orteTabelle(b.tabelleBerlin, "Bezirk", true) }}
+
+    <h2 id="brandenburg">30 Orte in Brandenburg</h2>
+    <p>Wohnbauland ohne Außenbereich und ohne Sanierungsgebiete. Bei weniger als drei Zonen nennen wir keinen mittleren Wert.</p>
+    {{ orteTabelle(b.tabelleBrandenburg, "Ort", false) }}
+    <p class="fgs-small">Mittlerer Wert der Zonen, nicht nach Fläche gewichtet. Die Veränderung vergleicht nur Zonen, die es in beiden Jahren gab. <a href="{{ b.csv }}" download>Beide Tabellen als CSV herunterladen</a> (Berlin: {{ b.lizenz.berlin.lizenz }}, Brandenburg: {{ b.lizenz.brandenburg.lizenz }}, bitte die Quelle nennen).</p>
+
+    <h2 id="haus">Was sagt der Bodenrichtwert über Ihr Haus?</h2>
+    <p>Der Bodenrichtwert gilt für ein unbebautes Grundstück mit den üblichen Eigenschaften der Zone. Größe, Zuschnitt, Lärm, Lage am Wasser oder ein altes Haus verändern den Wert. Für ein bebautes Grundstück kommt der Wert des Gebäudes dazu.</p>
+    <p><a class="fgs-btn fgs-btn--primary" href="/immobilienbewertung/#formular" data-weiter="bodenrichtwert-start">Immobilie bewerten lassen</a></p>
+
+    {{ quelle([b.lizenz.berlin, b.lizenz.brandenburg], b.import_) }}
+    <div class="fgs-links">{% for s in b.seiten %}{{ textlink(s.url, "Bodenrichtwert " + s.name) }}{% endfor %}</div>
+  </div>
+</article>
+<script type="application/ld+json">{{ b.schemaStart | safe }}</script>

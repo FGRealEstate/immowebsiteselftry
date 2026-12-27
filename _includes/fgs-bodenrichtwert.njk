@@ -1,0 +1,57 @@
+{# Update 128: Bausteine der Bodenrichtwertseiten #}
+{% macro suche(daten, orte) %}
+<section class="fgs-brw-suche" data-brw-suche="{{ daten }}" data-jahr="{{ bodenrichtwerte.jahr }}" aria-labelledby="suche-titel">
+  <h2 id="suche-titel">Bodenrichtwert für Ihre Adresse</h2>
+  <noscript><p>Die Suche braucht JavaScript. Alle Werte stehen auch in der Tabelle weiter unten.</p></noscript>
+  <form novalidate autocomplete="off" hidden>
+    <label for="brw-adresse">Straße und Hausnummer</label>
+    <div class="fgs-brw-zeile">
+      <div class="fgs-brw-feld">
+        <input id="brw-adresse" type="text" role="combobox" aria-expanded="false" aria-controls="brw-liste" aria-autocomplete="list" aria-describedby="brw-hinweis" spellcheck="false" autocapitalize="words" enterkeyhint="search">
+        <ul id="brw-liste" role="listbox" aria-label="Vorschläge" hidden></ul>
+      </div>
+      <button class="fgs-btn fgs-btn--primary" type="submit">Wert anzeigen</button>
+    </div>
+    <p class="fgs-small" id="brw-hinweis">Für Adressen in {{ orte }}. Ihre Eingabe bleibt in Ihrem Browser und wird nicht gespeichert.</p>
+  </form>
+  <div class="fgs-brw-ergebnis" data-brw-ergebnis aria-live="polite"></div>
+</section>
+{% endmacro %}
+
+{% macro zonenTabelle(zonen, titel) %}
+<table class="fgs-table fgs-table--stapel fgs-brw-tabelle" aria-label="Bodenrichtwerte {{ titel }}">
+  <thead><tr><th scope="col">Zone</th><th scope="col">Nutzung</th><th scope="col">{{ bodenrichtwerte.jahr }}</th><th scope="col">{{ bodenrichtwerte.vorjahr }}</th><th scope="col">Veränderung</th></tr></thead>
+  <tbody>{% for z in zonen %}
+    <tr data-nr="{{ z.nr }}" data-v="{{ z.zahl }}"><th scope="row">{{ z.name }}{% if z.neu %} *{% endif %}</th><td data-l="Nutzung">{{ z.nutzung }}</td><td data-l="{{ bodenrichtwerte.jahr }}">{{ z.wert }}</td><td data-l="{{ bodenrichtwerte.vorjahr }}">{{ z.vor }}</td><td data-l="Veränderung">{{ z.proz }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro zonen(lagen) %}
+<div class="fgs-brw-lagen">{% for l in lagen %}
+  <details class="fgs-more fgs-more--facts"{% if loop.first %} open{% endif %}>
+    <summary><span class="fgs-more-title">{{ l.name }}</span><span class="fgs-more-line">{{ l.zonen.length }} {{ "Zone" if l.zonen.length == 1 else "Zonen" }}, {{ l.spanne }} je m²</span></summary>
+    {{ zonenTabelle(l.zonen, l.name) }}
+  </details>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro orteTabelle(zeilen, wort, gruppen) %}
+<table class="fgs-table fgs-table--stapel fgs-brw-tabelle" data-brw-sortieren>
+  <thead><tr><th scope="col">{{ wort }}</th>{% if gruppen %}<th scope="col">Gruppe</th>{% endif %}<th scope="col">Niedrigster</th><th scope="col">Mittlerer</th><th scope="col">Höchster</th><th scope="col">Zum Vorjahr</th></tr></thead>
+  <tbody>{% for z in zeilen %}
+    <tr data-nr="{{ z.slug }}"><th scope="row" data-v="{{ z.name }}">{% if z.url and z.url != page.url %}<a href="{{ z.url }}">{{ z.name }}</a>{% else %}{{ z.name }}{% endif %}</th>{% if gruppen %}<td data-l="Gruppe" data-v="{{ z.gruppe }}">{{ z.gruppe }}</td>{% endif %}<td data-l="Niedrigster" data-v="{{ z.min }}">{{ z.t.min }}</td><td data-l="Mittlerer" data-v="{{ z.median if z.median != null else "" }}">{{ z.t.median }}</td><td data-l="Höchster" data-v="{{ z.max }}">{{ z.t.max }}</td><td data-l="Zum Vorjahr" data-v="{{ z.proz if z.proz != null else "" }}">{{ z.t.proz }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro quelle(liste, stand, preise) %}
+<h2 id="quelle">Methode und Quelle</h2>
+<p>Wir haben die amtlichen Daten am {{ stand | deDatumLang }} übernommen und selbst ausgewertet. Jede Zone zählt einmal. Der mittlere Wert ist der Median, also der Wert in der Mitte aller Zonen. Er ist nicht nach Fläche gewichtet. Berücksichtigt ist nur baureifes Land.</p>
+<ul class="fgs-re-quellen">{% for q in liste %}
+  <li>{{ q.text }}. Lizenz: <a href="{{ q.url }}" rel="noopener">{{ q.lizenz }}</a>. Verbindlich ist die Auskunft im <a href="{{ q.amt }}" rel="noopener">amtlichen Portal</a>.</li>{% endfor %}
+{% if preise %}
+  <li>Gezahlte Preise: © Gutachterausschüsse für Grundstückswerte Brandenburg 2026, <a href="https://www.govdata.de/dl-de/by-2-0" rel="noopener">dl-de/by-2-0</a>, <a href="https://gutachterausschuss.brandenburg.de" rel="noopener">gutachterausschuss.brandenburg.de</a>.</li>{% endif %}
+  <li>Adressen: Geoportal Berlin (dl-de/zero-2-0) und © GeoBasis-DE/LGB, dl-de/by-2-0.</li>
+</ul>
+{% endmacro %}

@@ -113,6 +113,7 @@ const daten = {
   liste: liste.map((r) => { const e = start(r); return { ...r, url: `/rechner/${r.slug}/`, felder: r.felder.map((f) => ({ ...f, text: typeof f.wert === "number" ? f.wert.toLocaleString("de-DE", { maximumFractionDigits: 2 }) : f.wert })), hauptHtml: R.haupt(e), ergebnisHtml: R.html(e), tabelleHtml: R.tabelle(e.tabelle), hatTabelle: !!e.tabelle }; }),
   // Weitere Rechner, die an ihrer Adresse bleiben
   andere: [
+    { name: "Bodenwert", kurz: "Bodenrichtwert zur Adresse und Wert Ihres Grundstücks.", href: "/bodenrichtwert/", gruppe: "Verkaufen" },
     { name: "Maklerprovision", kurz: "Anteil von Käufer und Verkäufer nach Kaufpreis.", href: "/maklerprovision/#rechner", gruppe: "Verkaufen" },
     { name: "Investitionsrechner", kurz: "Cashflow, Rendite und Steuerwirkung einer vermieteten Wohnung.", href: "/investitionsrechner", gruppe: "Vermieten" },
     { name: "Investment Lab", kurz: "Mietrendite, AfA, Exit und weitere Werkzeuge für Kapitalanleger.", href: "/investment-lab", gruppe: "Vermieten" }
