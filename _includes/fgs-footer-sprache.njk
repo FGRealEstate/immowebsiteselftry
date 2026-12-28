@@ -1,0 +1,36 @@
+{#- Update 136: Fuß der Seiten in anderen Sprachen, gleiche Klassen wie fgs-footer.njk -#}
+{%- set t = sprachen.texte[sprache] -%}
+<footer class="fgs-footer">
+  <div class="fgs-wrap">
+    <div class="fgs-footer-top">
+      <a class="fgs-brand" href="{{ heim or '/' }}" aria-label="{{ t.zurStartseite }}">
+        <img src="/images/logo/fg-zeichen-gold.svg" alt="Fischer &amp; Geserich" width="34" height="40" loading="lazy">
+        <span class="fgs-brand-name">Fischer &amp; Geserich<small>Real Estate</small></span>
+      </a>
+      <p class="fgs-small" style="color: inherit;">{{ google.rating | replace(",", ".") }} ★ · <a href="{{ google.mapsUrl }}" rel="noopener">{{ google.count }} {{ t.bewertungen }}</a> · {{ t.erlaubnis }}</p>
+    </div>
+    <div class="fgs-footer-grid fgs-footer-grid--sprache">
+      <div>
+        <h2>{{ t.seitenTitel }}</h2>
+        <ul>{% for x in sprachen.seiten %}{% if x.sprache == sprache %}<li><a href="{{ x.url }}">{{ x.name }}</a></li>{% endif %}{% endfor %}<li><a href="/" hreflang="de" lang="de">{{ t.deutschLabel }}</a></li></ul>
+      </div>
+      <div class="fgs-footer-contact">
+        <h2>{{ t.kontakt }}</h2>
+        <address>Fischer &amp; Geserich Real Estate GmbH<br>Schützenstraße 30<br>12165 Berlin</address>
+        <p><a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a><br><a href="mailto:{{ nav.email }}">{{ nav.email }}</a></p>
+        <p>{{ t.termine }}</p>
+        <p><a href="https://www.linkedin.com/company/fischer-geserich-real-estate-gmbh/" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/fg.immobilien/" rel="noopener">Instagram</a></p>
+      </div>
+    </div>
+    <div class="fgs-footer-legal">
+      <p>&copy; 2026 Fischer &amp; Geserich Real Estate GmbH</p>
+      <ul>
+        <li><a href="/impressum" hreflang="de">{{ t.impressum }}</a></li>
+        <li><a href="/datenschutz" hreflang="de">{{ t.datenschutz }}</a></li>
+        <li><a href="/agb" hreflang="de">{{ t.agb }}</a></li>
+        <li><a href="/bildnachweise/" hreflang="de">{{ t.bilder }}</a></li>
+        <li><a href="#" data-open-consent>{{ t.cookies }}</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

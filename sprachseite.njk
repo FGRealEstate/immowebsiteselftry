@@ -1,0 +1,79 @@
+---
+pagination: { data: sprachen.seiten, size: 1, alias: sp, addAllPagesToCollections: true }
+layout: base.njk
+fgDesign: true
+fgSystem: true
+fgsHero: false
+fgsMotion: false
+customSchema: true
+fgsRechner: true
+permalink: "{{ sp.sprache }}/{{ sp.slug }}/index.html"
+eleventyComputed:
+  title: "{{ sp.title }}"
+  description: "{{ sp.description }}"
+  canonicalPath: "{{ sp.url }}"
+  sprache: "{{ sp.sprache }}"
+---
+{#- Update 136: eine Vorlage für alle Seiten in anderen Sprachen, Angaben aus _data/sprachen.js, Text aus _includes/sprachen/ -#}
+{%- set t = sprachen.texte[sp.sprache] %}
+{%- set k = kontakte[sp.person] %}
+<article class="fgs-section fgs-bauzinsen fgs-rechnerseite fgs-sprachseite" aria-labelledby="seitentitel">
+  <div class="fgs-wrap">
+    {%- include "sprachen/" + sp.inhalt %}
+
+    <h2 id="questions">{{ t.fragen }}</h2>
+    {%- for f in sp.faq %}
+    <h3>{{ f.q }}</h3>
+    <p>{{ f.a }}</p>
+    {%- endfor %}
+
+    <h2 id="sources">{{ t.quellen }}</h2>
+    <ul class="fgs-re-quellen">
+      {%- for q in sp.quellen %}
+      <li><a href="{{ q.url }}"{% if q.url[0] != "/" %} rel="noopener"{% endif %} hreflang="de">{{ q.text }}</a>, {{ t.geprueft }} {{ q.stand | tagIn(sp.sprache) }}</li>
+      {%- endfor %}
+    </ul>
+    <h2 id="more">{{ t.weitere }}</h2>
+    <ul class="fgs-brw-punkte">{% for x in sprachen.seiten %}{% if x.sprache == sp.sprache and x.url != sp.url %}<li><a href="{{ x.url }}">{{ x.name }}</a></li>{% endif %}{% endfor %}</ul>
+    <p class="fgs-small">{{ t.stand }}: {{ sp.stand | tagIn(sp.sprache) }}</p>
+  </div>
+</article>
+{% include "sprachen/formular.njk" %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      {%- if sp.art == "WebApplication" %}
+      "@type": "WebApplication",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Browser",
+      "isAccessibleForFree": true,
+      "name": {{ sp.h1 | dump | safe }},
+      {%- else %}
+      "@type": "Article",
+      "headline": {{ sp.h1 | dump | safe }},
+      "datePublished": "{{ sp.stand }}",
+      "dateModified": "{{ sp.stand }}",
+      "author": { "@id": "https://fg-realestate.de/#organization" },
+      {%- endif %}
+      "@id": "https://fg-realestate.de{{ sp.url }}#page",
+      "description": {{ sp.description | dump | safe }},
+      "url": "https://fg-realestate.de{{ sp.url }}",
+      "inLanguage": "{{ sp.sprache }}",
+      "publisher": { "@id": "https://fg-realestate.de/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fg-realestate.de{{ sp.url }}#faq",
+      "inLanguage": "{{ sp.sprache }}",
+      "mainEntity": [
+        {%- for f in sp.faq %}
+        { "@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | dump | safe }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    }
+  ]
+}
+</script>

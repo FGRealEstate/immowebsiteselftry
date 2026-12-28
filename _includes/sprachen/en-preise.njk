@@ -1,0 +1,25 @@
+<h1 id="seitentitel">{{ sp.h1 }}</h1>
+    {%- set p = sprachen.preise %}
+    <p class="fgs-lead">In 2025, buyers in Berlin paid {{ p[0].preis | zahlIn("en") }} euros per square metre on average. An apartment of 70 square metres at the average price came to about {{ (p[1].preis * 70 / 1000) | round | zahlIn("en") }},000 euros in Steglitz and {{ (p[5].preis * 70 / 1000) | round | zahlIn("en") }},000 euros in Prenzlauer Berg. These are prices from signed contracts, and buying costs come on top.</p>
+    <h2 id="areas">Prices by area</h2>
+    <div class="fgs-tabelle"><table><caption>Apartments in Berlin, new and existing, average price per square metre</caption><thead><tr><th scope="col">Area</th><th scope="col">2025</th><th scope="col">2024</th><th scope="col">Sales in 2025</th><th scope="col">70 m², about</th></tr></thead><tbody>
+      {%- for z in p %}
+      <tr><th scope="row">{{ z.name }}</th><td>€{{ z.preis | zahlIn("en") }}</td><td>€{{ z.vorjahr | zahlIn("en") }}</td><td>{{ z.verkaeufe | zahlIn("en") }}</td><td>€{{ (z.preis * 70 / 1000) | round | zahlIn("en") }},000</td></tr>
+      {%- endfor %}
+    </tbody></table></div>
+    <p>The average covers small and large, old and new apartments. In the same street, the price can be far above or below it, depending on condition, floor and whether a tenant lives there.</p>
+    {% set satz = "Do you know which area you like? Tell us your budget and we tell you what is realistic there." %}{% set knopf = "Send an enquiry" %}{% include "sprachen/schritt.njk" %}
+    <h2 id="leipzig-dresden">Leipzig and Dresden</h2>
+    <div class="fgs-tabelle fgs-tabelle--umbruch"><table><caption>Average price per square metre in 2025</caption><thead><tr><th scope="col">City</th><th scope="col">What was counted</th><th scope="col">Resold</th><th scope="col">New</th></tr></thead><tbody>
+      {%- for z in [sprachen.leipzig, sprachen.dresden] %}
+      <tr><th scope="row">{{ z.name }}</th><td>{{ z.art }}</td><td>€{{ z.preis | zahlIn("en") }}</td><td>€{{ z.neu | zahlIn("en") }}</td></tr>
+      {%- endfor %}
+    </tbody></table></div>
+    <p>These two cities count in a different way. Berlin puts new and existing apartments into one average, Leipzig and Dresden list them separately. You can compare the direction, but not every euro.</p>
+    <h2 id="where-from">Where the numbers come from</h2>
+    <p>In Germany a notary has to record every sale of an apartment. A public committee of valuation experts receives the contracts and publishes the averages. That is why these figures show what buyers paid and not what sellers asked for.</p>
+    <h2 id="buying-costs">What you pay on top</h2>
+    <p>In Berlin you pay 6 percent transfer tax and about 2 percent for the notary and the land register. If an agent is involved, 3.57 percent is common for each side. For the 70 square metres in Steglitz that adds about {{ (p[1].preis * 70 * 0.1157 / 1000) | round | zahlIn("en") }},000 euros.</p>
+    {%- if sprachen.seiten[0].url == "/en/mortgage-calculator/" %}
+    <p>The <a href="/en/mortgage-calculator/">mortgage calculator</a> shows what a loan costs you each month.</p>
+    {%- endif %}

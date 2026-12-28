@@ -1,0 +1,43 @@
+{#- Update 136: Anfrage in der Sprache der Seite. Feldnamen und Werte wie im Kontaktformular (Propstack, Cockpit und Mail lesen deutsche Werte),
+    dazu die Sprache als Zusatzzeile in der Nachricht. -#}
+{%- set f = t.form %}
+<section class="fgs-section fgs-section--form-sprache" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="fgs-wrap fgs-formblock">
+    <div class="fgs-formblock-text">
+      <h2 id="enquiry-title">{{ f.titel }}</h2>
+      <p>{{ f.text }}</p>
+      <p><a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a><br><a href="mailto:{{ nav.email }}">{{ nav.email }}</a></p>
+    </div>
+    <div class="fgs-formblock-form">
+      <div class="fgd-form-card">
+        <p>{{ f.pflicht }}</p>
+        <form method="post" action="/.netlify/functions/propstack-lead" class="fgd-form" data-fgd-lead-form data-form-type="anfrage-{{ sprache }}"{% if sp.thema == "Finanzierung" %} data-danke-person="timon"{% endif %} aria-labelledby="enquiry-title" novalidate>
+          <label>{{ f.thema }}
+            <select name="concern" required>
+              <option value="">{{ f.waehlen }}</option>
+              {%- for o in f.themen %}
+              <option value="{{ o[0] }}"{% if o[0] == sp.thema %} selected{% endif %}>{{ o[1] }}</option>
+              {%- endfor %}
+            </select>
+          </label>
+          <div class="fgd-field-row">
+            <label>{{ f.vorname }}<input name="first_name" required autocomplete="given-name"></label>
+            <label>{{ f.nachname }}<input name="last_name" required autocomplete="family-name"></label>
+          </div>
+          <div class="fgd-field-row">
+            <label>{{ f.email }}<input name="email" type="email" required autocomplete="email"></label>
+            <label>{{ f.telefon }}<input name="phone" type="tel" autocomplete="tel" placeholder="{{ f.telefonHinweis }}"></label>
+          </div>
+          <label>{{ f.nachricht }}<textarea name="message" rows="5" maxlength="3000" required placeholder="{{ f.nachrichtHinweis }}"></textarea></label>
+          <input type="hidden" name="extra:Sprache der Anfrage" value="{{ { en: 'Englisch', ru: 'Russisch', es: 'Spanisch', uk: 'Ukrainisch', fr: 'Französisch' }[sprache] }}">
+          <label class="fgd-hp" aria-hidden="true">Website<input name="company_website" tabindex="-1" autocomplete="off"></label>
+          <label class="fgd-consent"><input type="checkbox" name="privacy_consent" value="true" required><span>{{ f.datenschutz | safe }}</span></label>
+          <div class="fgd-status" data-fgd-lead-status hidden></div>
+          <button type="submit" class="fgs-btn fgs-btn--primary">{{ f.senden }}</button>
+          <p class="fg-meta-hinweis">{{ f.meta | safe }}</p>
+        </form>
+        <div class="fgd-form-done" data-fgd-lead-done tabindex="-1" hidden><h3>{{ f.danke }}</h3></div>
+      </div>
+    </div>
+  </div>
+</section>

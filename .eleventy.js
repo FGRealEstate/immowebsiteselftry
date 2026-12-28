@@ -132,6 +132,16 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("navHref", (item) => (item && (item.fallback || item.href)) || "#");
   // Propstack liefert Preise mit Cent („225.000,00 €“); auf den Angebotsseiten ohne „,00“ (Daten bleiben unverändert).
   // Update 68 §4: Zahl im deutschen Format ohne Währung (Finanzierungsrechner); leer bleibt leer
+  // Update 136: Zahlen, Tage und Monate im Format der Sprache (nur Seiten aus _data/sprachen.js)
+  const ORT = { en: "en-GB", ru: "ru-RU", es: "es-ES", uk: "uk-UA", fr: "fr-FR" };
+  eleventyConfig.addFilter("zahlIn", (n, sprache, stellen = 0) => new Intl.NumberFormat(ORT[sprache], { minimumFractionDigits: stellen, maximumFractionDigits: stellen }).format(Number(n)));
+  eleventyConfig.addFilter("tagIn", (iso, sprache) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(ORT[sprache], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }));
+  eleventyConfig.addFilter("monatIn", (iso, sprache) => new Date(`${iso}-15T12:00:00Z`).toLocaleDateString(ORT[sprache], { month: "long", year: "numeric", timeZone: "UTC" }));
+  // Startwerte des Monatsrechners: 300.000 €, 2 % Tilgung, zehn Jahre, Zins aus bauzinsen.basis
+  eleventyConfig.addFilter("rechnerIn", (zins, sprache) => {
+    const R = require("./fg-rechner.js"), e = R.rechnen.monatsrate({ darlehen: 300000, zins: Number(zins), tilgung: 2, jahre: 10 }, {}, sprache);
+    return { ...e, hauptHtml: R.haupt(e), ergebnisHtml: R.html(e), tabelleHtml: R.tabelle(e.tabelle) };
+  });
   eleventyConfig.addFilter("deZahl", (value, stellen = 0) => (value === null || value === undefined || value === "" ? "" : new Intl.NumberFormat("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen }).format(Number(value))));
   // Update 68 §3.4: Anbieter des 3D-Rundgangs für den Hinweis unter dem Vorschaubild
   eleventyConfig.addFilter("tourAnbieter", (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; } });
@@ -598,7 +608,8 @@ module.exports = function(eleventyConfig) {
     { key: "lexikon", title: "Immobilienlexikon", prefix: "/lexikon/" },
     { key: "blog", title: "Blog", prefix: "/blog/" },
     { key: "standorte", title: "Standortanalysen", prefix: "/standorte/" },
-    { key: "bodenrichtwert", title: "Bodenrichtwerte", prefix: "/bodenrichtwert/" }
+    { key: "bodenrichtwert", title: "Bodenrichtwerte", prefix: "/bodenrichtwert/" },
+    { key: "en", title: "English pages", prefix: "/en/" }
   ];
 
   const sitemapLastmod = (item) => {

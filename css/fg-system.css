@@ -4292,3 +4292,17 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
 .fgs-presse + .fgs-small { margin-top: 32px; }
 @media (min-width: 1000px) { .fgs-presse { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 519px) { .fgs-presse-person { grid-template-columns: 1fr; gap: 20px; } .fgs-presse-bild { max-width: 240px; } }
+
+/* Update 136: Seiten in anderen Sprachen (Kopf und Fuß mit wenigen Punkten, Formular unter dem Text) */
+.fgs-footer-grid--sprache { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 767px) { .fgs-footer-grid--sprache { grid-template-columns: 1fr; } }
+.fgs-mobile ul.fgs-mobile-sprache a { display: block; padding: 14px 0; font-size: 20px; }
+.fgs-section--form-sprache { scroll-margin-top: 80px; }
+.fgs-sprachseite > .fgs-wrap > .fgs-small:last-child { margin-top: 24px; }
+.fgs-header a.fgs-nav-trigger { text-decoration: none; }
+@media (max-width: 599px) {
+  .fgs-sprachseite .fgs-tabelle th, .fgs-sprachseite .fgs-tabelle td { padding-left: 6px; font-size: 13px; }
+  .fgs-sprachseite .fgs-tabelle th:first-child { padding-left: 0; }
+  .fgs-sprachseite .fgs-tabelle--umbruch td:nth-child(2) { white-space: normal; }
+}
+@media (max-width: 379px) { .fgs-sprachseite .fgs-tabelle th, .fgs-sprachseite .fgs-tabelle td { padding-left: 4px; font-size: 12px; } }

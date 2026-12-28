@@ -61,7 +61,7 @@
     if (!burger || !mobile) return;
     mobile.hidden = !open;
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    burger.setAttribute('aria-label', document.documentElement.lang === 'en' ? (open ? 'Close menu' : 'Open menu') : (open ? 'Menü schließen' : 'Menü öffnen')); // Update 136
     document.body.classList.toggle('fgs-menu-open', open);
     root.classList.toggle('fgs-menu-open', open);
     if (open) { requestAnimationFrame(() => requestAnimationFrame(() => mobile.classList.add('is-in'))); closeBtn?.focus(); }

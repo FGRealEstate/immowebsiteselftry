@@ -1,0 +1,50 @@
+{#- Update 136: Kopf der Seiten in anderen Sprachen. Gleiche Klassen und data-Attribute wie fgs-header.njk (Verhalten in fg-system.js), Menü aus _data/sprachen.js.
+    Gibt es die Startseite der Sprache noch nicht, führt das Zeichen auf die deutsche Startseite. -#}
+{%- set t = sprachen.texte[sprache] -%}
+{%- set heim = "/" -%}
+{%- for x in sprachen.seiten %}{% if x.url == t.start %}{% set heim = t.start %}{% endif %}{% endfor -%}
+<a class="fgs-skip" href="#inhalt">{{ t.springen }}</a>
+<header class="fgs-header" data-fgs-header data-fg-site-header>
+  <div class="fgs-wrap fgs-header-bar">
+    <a class="fgs-brand" href="{{ heim }}" aria-label="{{ t.zurStartseite }}">
+      <img src="/images/logo/fg-zeichen-gold.svg" alt="Fischer &amp; Geserich" width="34" height="40">
+      <span class="fgs-brand-name">Fischer &amp; Geserich<small>Real Estate</small></span>
+    </a>
+    <nav class="fgs-nav" aria-label="{{ t.nav }}">
+      <ul class="fgs-nav-list">
+        {%- for x in sprachen.seiten %}{% if x.sprache == sprache and x.url != t.start %}
+        <li class="fgs-nav-item{% if x.url == page.url %} is-current{% endif %}"><a class="fgs-nav-trigger" href="{{ x.url }}"{% if x.url == page.url %} aria-current="page"{% endif %}>{{ x.name }}</a></li>
+        {%- endif %}{% endfor %}
+        <li class="fgs-nav-item"><a class="fgs-nav-trigger" href="/" hreflang="de" lang="de" aria-label="{{ t.deutschLabel }}">{{ t.deutsch }}</a></li>
+      </ul>
+    </nav>
+    <div class="fgs-header-actions">
+      <a class="fgs-header-phone" href="{{ nav.phone.href }}" aria-label="{{ t.anrufen }}: {{ nav.phone.display }}">{{ nav.phone.display }}</a>
+      <a class="fgs-btn fgs-btn--secondary" href="#enquiry">{{ t.anfrage }}</a>
+      <button type="button" class="fgs-burger" data-fgs-burger aria-expanded="false" aria-controls="fgs-mobile" aria-label="{{ t.menuAuf }}"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="fgs-nav-dim" data-fgs-nav-dim aria-hidden="true"></div>
+<div class="fgs-mobile" id="fgs-mobile" role="dialog" aria-modal="true" aria-label="{{ t.menu }}" hidden>
+  <div class="fgs-mobile-top">
+    <a class="fgs-brand" href="{{ heim }}" aria-label="{{ t.zurStartseite }}">
+      <img src="/images/logo/fg-zeichen-gold.svg" alt="Fischer &amp; Geserich" width="34" height="40">
+      <span class="fgs-brand-name">Fischer &amp; Geserich<small>Real Estate</small></span>
+    </a>
+    <button type="button" class="fgs-mobile-close" data-fgs-mobile-close aria-label="{{ t.menuZu }}"><span></span><span></span></button>
+  </div>
+  <nav aria-label="{{ t.nav }}">
+    <ul class="fgs-mobile-sprache">
+      {%- for x in sprachen.seiten %}{% if x.sprache == sprache %}
+      <li><a href="{{ x.url }}"{% if x.url == page.url %} aria-current="page"{% endif %}>{{ x.name }}</a></li>
+      {%- endif %}{% endfor %}
+      <li><a href="/" hreflang="de" lang="de">{{ t.deutschLabel }}</a></li>
+    </ul>
+  </nav>
+  <div class="fgs-mobile-contact">
+    <a class="fgs-btn fgs-btn--primary" href="#enquiry">{{ t.anfrage }}</a>
+    <a class="fgs-btn fgs-btn--secondary fgs-btn--light" href="{{ nav.phone.href }}">{{ t.anrufen }}</a>
+    <p class="fgs-mobile-address">Fischer &amp; Geserich Real Estate GmbH · Schützenstraße 30 · 12165 Berlin</p>
+  </div>
+</div>

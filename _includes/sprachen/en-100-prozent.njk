@@ -1,0 +1,22 @@
+<h1 id="seitentitel">{{ sp.h1 }}</h1>
+    <p class="fgs-lead">Sometimes, but it costs more and few buyers qualify. A 100 percent loan covers the price only. You still pay the buying costs yourself, in Berlin about 11.6 percent when an agent is involved. For an apartment at 400,000 euros that is around 46,000 euros.</p>
+    <h2 id="buying-costs">What you still pay yourself</h2>
+    <div class="fgs-tabelle"><table><caption>Buying costs in Berlin at a price of €400,000</caption><thead><tr><th scope="col">Cost</th><th scope="col">Share</th><th scope="col">Amount</th></tr></thead><tbody>
+      <tr><th scope="row">Transfer tax</th><td>6%</td><td>€24,000</td></tr>
+      <tr><th scope="row">Notary and land register</th><td>about 2%</td><td>€8,000</td></tr>
+      <tr><th scope="row">Agent’s commission</th><td>3.57%</td><td>€14,280</td></tr>
+      <tr><th scope="row">Together</th><td>11.57%</td><td>€46,280</td></tr>
+    </tbody></table></div>
+    <p>Without an agent it is about 8 percent, or 32,000 euros. Keep some money back as well, for the move, repairs and the months in between.</p>
+    <h2 id="why-more">Why a 100 percent loan costs more</h2>
+    <p>The bank works with its own value for the apartment. That value is often lower than the price, because it has to hold for many years. A loan for the full price is then larger than the value the bank sees. If you stop paying and the bank has to sell, it may lose money, so it asks for a higher rate or says no.</p>
+    <p>The larger loan also raises the payment itself. At {{ bauzinsen.basis | zahlIn("en", 2) }} percent interest and 2 percent repayment, 400,000 euros cost about {{ (400000 * (bauzinsen.basis + 2) / 1200) | zahlIn("en") }} euros a month. With 320,000 euros it would be about {{ (320000 * (bauzinsen.basis + 2) / 1200) | zahlIn("en") }} euros. This uses the same average rate for both, a 100 percent loan would cost you more.</p>
+    {% set satz = "Would a bank lend you the full price? Timon Fischer looks at your income and the apartment with you." %}{% set knopf = "Ask Timon" %}{% include "sprachen/schritt.njk" %}
+    <h2 id="without-savings">If you cannot pay the buying costs</h2>
+    <p>There are two ways, and both are expensive. Some banks add the buying costs to the mortgage. The loan is then clearly above the price, the rate goes up and many banks refuse. Or you take a separate consumer loan for the costs. It has a shorter term and rates of about 6 to 9 percent, so you pay two loans at once.</p>
+    <p>The second loan can also block your next purchase. The bank looks at how much of your income is left after all payments.</p>
+    <h2 id="when">When it can work</h2>
+    <p>It usually makes sense from a net income of about 4,000 euros a month, with a secure job and no other large loans. We arrange loans without savings only in single cases, when income and apartment fit. For most first-time buyers it is better to save the buying costs first.</p>
+    {%- if sprachen.seiten[0].url == "/en/mortgage-calculator/" %}
+    <p>You can try your own numbers in the <a href="/en/mortgage-calculator/">mortgage calculator</a>.</p>
+    {%- endif %}

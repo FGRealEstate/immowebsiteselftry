@@ -1,0 +1,35 @@
+{%- set e = bauzinsen.basis | rechnerIn("en") %}
+    <h1 id="seitentitel">{{ sp.h1 }}</h1>
+    <p class="fgs-lead">A loan of 300,000 euros costs about {{ e.wert | zahlIn("en") }} euros a month at {{ bauzinsen.basis | zahlIn("en", 2) }} percent interest and 2 percent repayment. Change the numbers to match your plan.</p>
+    <div class="fgs-re" data-rechner="monatsrate" data-sprache="en">
+      <form class="fgs-re-felder" novalidate autocomplete="off" aria-label="Mortgage calculator">
+        <div class="fgs-re-feld"><label for="re-darlehen">Loan</label><span class="fgs-re-ein"><input id="re-darlehen" name="darlehen" type="text" inputmode="decimal" value="300,000"><b aria-hidden="true">€</b></span></div>
+        <div class="fgs-re-feld"><label for="re-zins">Interest rate per year</label><span class="fgs-re-ein"><input id="re-zins" name="zins" type="text" inputmode="decimal" data-prozent value="{{ bauzinsen.basis | zahlIn('en', 2) }}"><b aria-hidden="true">%</b></span></div>
+        <div class="fgs-re-feld"><label for="re-tilgung">Repayment in the first year (Tilgung)</label><span class="fgs-re-ein"><input id="re-tilgung" name="tilgung" type="text" inputmode="decimal" data-prozent value="2"><b aria-hidden="true">%</b></span></div>
+        <div class="fgs-re-feld"><label for="re-jahre">Fixed-rate period</label><span class="fgs-re-ein"><input id="re-jahre" name="jahre" type="text" inputmode="decimal" data-prozent value="10"><b aria-hidden="true">years</b></span></div>
+      </form>
+      <div class="fgs-re-aus">
+        <p class="fgs-re-haupt" data-re-haupt aria-live="polite">{{ e.hauptHtml | safe }}</p>
+        <div class="fgs-re-ergebnis" data-re-ergebnis>{{ e.ergebnisHtml | safe }}</div>
+      </div>
+    </div>
+    <p class="fgs-small fgs-re-hinweis">The rate at the start is the average for new home loans in Germany with a fixed rate of five to ten years in {{ bauzinsen.monatIso | monatIn("en") }}. Your bank may offer a different one. The result is a guide and not an offer.</p>
+    {% set satz = "Which rate can you get? Timon Fischer goes through the numbers with you and compares banks." %}{% set knopf = "Ask Timon" %}{% include "sprachen/schritt.njk" %}
+    <div data-re-tabelle-ort class="fgs-re-tabelle">{{ e.tabelleHtml | safe }}</div>
+
+    <h2 id="fixed-rate">Why the rate is fixed for a period and not for the whole loan</h2>
+    <p>In Germany you agree on a rate for a set number of years, often 10 or 15. Your payment stays the same during that time, even if rates rise. Most loans are not paid back by then. In the example above, about {{ e.rest | zahlIn("en") }} euros are left after ten years. For that part you need a new agreement, at the rates of that day.</p>
+    <p>After ten years you can end the loan with six months’ notice, even if you fixed the rate for longer.</p>
+    <h2 id="tilgung">What Tilgung means</h2>
+    <p>Tilgung is the part of your payment that makes the loan smaller. The rest is interest. Your payment stays the same, so the interest part shrinks each month and the Tilgung grows. A higher Tilgung costs more each month, but you owe less when the fixed rate ends.</p>
+    <h2 id="formula">How the payment is worked out</h2>
+    <p>Add interest and repayment, multiply by the loan and divide by twelve. For the example: 300,000 euros times {{ (bauzinsen.basis + 2) | zahlIn("en", 2) }} percent is {{ (300000 * (bauzinsen.basis + 2) / 100) | zahlIn("en") }} euros a year, or {{ e.wert | zahlIn("en", 2) }} euros a month.</p>
+    <h2 id="buying-costs">Which costs come on top</h2>
+    <p>The loan usually covers only part of the price. You also pay the buying costs, and most banks want you to pay them from your savings. For an apartment at 400,000 euros in Berlin they look like this:</p>
+    <div class="fgs-tabelle"><table><caption>Buying costs in Berlin at a price of €400,000</caption><thead><tr><th scope="col">Cost</th><th scope="col">Share</th><th scope="col">Amount</th></tr></thead><tbody>
+      <tr><th scope="row">Transfer tax</th><td>6%</td><td>€24,000</td></tr>
+      <tr><th scope="row">Notary and land register</th><td>about 2%</td><td>€8,000</td></tr>
+      <tr><th scope="row">Agent’s commission</th><td>3.57%</td><td>€14,280</td></tr>
+      <tr><th scope="row">Together</th><td>11.57%</td><td>€46,280</td></tr>
+    </tbody></table></div>
+    <p>The transfer tax is 6.5 percent in Brandenburg and 5.5 percent in Saxony, where Leipzig and Dresden are. If you own an apartment, you also pay a monthly service charge to the owners’ association.</p>

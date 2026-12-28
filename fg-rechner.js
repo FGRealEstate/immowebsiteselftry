@@ -11,12 +11,33 @@
     const n = parseFloat(s);
     return Number.isFinite(n) ? Math.min(Math.max(n, 0), prozent ? 100 : 1e10) : 0;
   }
+  // Englische Eingabe: „300,000“, „4.03“; auch die deutsche Schreibweise „300.000“ und „4,03“ wird verstanden
+  function zahlPunkt(text, prozent) {
+    let s = String(text == null ? '' : text).replace(/[\s\u00a0€%']/g, '');
+    if (/^\d+,\d{1,2}$/.test(s) || /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s) && !prozent) s = s.replace(/\./g, '').replace(',', '.');
+    else s = s.replace(/,/g, '');
+    const n = parseFloat(s);
+    return Number.isFinite(n) ? Math.min(Math.max(n, 0), prozent ? 100 : 1e10) : 0;
+  }
   const euro = (n) => (Math.round(n) || 0).toLocaleString('de-DE') + NB + '€';
   const euroCent = (n) => (Number.isInteger(Math.round(n * 100) / 100) ? euro(n) : n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + NB + '€');
   const prozent = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 2 }) + NB + '%';
   const minus = (n) => (Math.round(n) > 0 ? '−' + NB : '') + euro(n);
 
   const vz = (n) => (Math.round(n) < 0 ? '−' + NB : '') + euro(Math.abs(n));
+
+  // Update 136: je Sprache Zahlenformat und Wörter. `punkt`: Tausender mit Komma, Dezimalzeichen Punkt (Englisch).
+  const SPRACHEN = {
+    de: { euro, euroCent, prozent, locale: 'de-DE',
+      monatsrate: { haupt: 'Monatsrate', rest: (j) => `Restschuld nach ${j} ${j === 1 ? 'Jahr' : 'Jahren'}`, getilgt: 'Bis dahin getilgt', titel: 'Verlauf je Jahr', kopf: ['Jahr', 'Zinsen', 'Tilgung', 'Restschuld'],
+        ohneTilgung: 'Ohne Tilgung zahlen Sie nur Zinsen und das Darlehen wird nicht kleiner.', fertig: 'Das Darlehen ist vor dem Ende der Zinsbindung zurückgezahlt.' } },
+    en: { punkt: true, locale: 'en-GB',
+      euro: (n) => '€' + (Math.round(n) || 0).toLocaleString('en-GB'),
+      euroCent: (n) => '€' + (Number.isInteger(Math.round(n * 100) / 100) ? Math.round(n).toLocaleString('en-GB') : n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })),
+      prozent: (n) => n.toLocaleString('en-GB', { maximumFractionDigits: 2 }) + '%',
+      monatsrate: { haupt: 'Monthly payment', rest: (j) => `Loan left after ${j} ${j === 1 ? 'year' : 'years'}`, getilgt: 'Paid back by then', titel: 'Year by year', kopf: ['Year', 'Interest', 'Repayment', 'Loan left'],
+        ohneTilgung: 'Without repayment you pay only interest and the loan does not get smaller.', fertig: 'The loan is paid back before the fixed-rate period ends.' } }
+  };
 
   // Restschuld nach n Monaten, q = 1 + Zins / 12
   function rest(darlehen, zins, rate, n) {
@@ -41,7 +62,9 @@
       return { haupt: ['Kaufnebenkosten', euro(summe)], wert: summe,
         zeilen: [[`Grunderwerbsteuer ${s[w.land].land}, ${prozent(s[w.land].satz)}`, euro(steuer)], [`Notar und Grundbuch, etwa ${prozent(s.notar)}`, euro(notar)], [w.provision === 'ja' ? `Maklerprovision, ${prozent(s.provision)}` : 'Maklerprovision', euro(provision)], ['Kaufpreis mit Nebenkosten', euro(w.preis + summe)]], hinweise: [] };
     },
-    monatsrate(w) {
+    // Update 136 §3.1: dritter Wert = Sprache der Seite (Wörter und Zahlenformat aus SPRACHEN)
+    monatsrate(w, s0, sprache) {
+      const L = SPRACHEN[sprache] || SPRACHEN.de, T = L.monatsrate;
       const rate = w.darlehen * (w.zins + w.tilgung) / 1200, jahre = Math.min(Math.max(Math.round(w.jahre), 0), 40);
       const zeilen = []; let vor = w.darlehen;
       for (let j = 1; j <= jahre && vor > 0.5; j += 1) {
@@ -49,15 +72,15 @@
         // Im letzten Jahr einer vollständigen Rückzahlung wird weniger als zwölfmal gezahlt: Zinsen monatsweise
         let zinsen = 0, s = vor;
         for (let m = 0; m < 12 && s > 0; m += 1) { const z = s * w.zins / 1200; zinsen += z; s = Math.max(0, s + z - rate); }
-        zeilen.push([String(j), euro(zinsen), euro(tilgung), euro(nach)]); vor = nach;
+        zeilen.push([String(j), L.euro(zinsen), L.euro(tilgung), L.euro(nach)]); vor = nach;
       }
       const schuld = rest(w.darlehen, w.zins, rate, jahre * 12);
       const hinweise = [];
-      if (!w.tilgung && w.darlehen) hinweise.push('Ohne Tilgung zahlen Sie nur Zinsen und das Darlehen wird nicht kleiner.');
-      if (w.darlehen && w.tilgung && jahre && schuld < 0.5) hinweise.push('Das Darlehen ist vor dem Ende der Zinsbindung zurückgezahlt.');
-      return { haupt: ['Monatsrate', euroCent(rate)], wert: rate, rest: schuld,
-        zeilen: [[`Restschuld nach ${jahre} ${jahre === 1 ? 'Jahr' : 'Jahren'}`, euro(schuld)], ['Bis dahin getilgt', euro(w.darlehen - schuld)]],
-        tabelle: { titel: 'Verlauf je Jahr', kopf: ['Jahr', 'Zinsen', 'Tilgung', 'Restschuld'], zeilen }, hinweise };
+      if (!w.tilgung && w.darlehen) hinweise.push(T.ohneTilgung);
+      if (w.darlehen && w.tilgung && jahre && schuld < 0.5) hinweise.push(T.fertig);
+      return { haupt: [T.haupt, L.euroCent(rate)], wert: rate, rest: schuld,
+        zeilen: [[T.rest(jahre), L.euro(schuld)], [T.getilgt, L.euro(w.darlehen - schuld)]],
+        tabelle: { titel: T.titel, kopf: T.kopf, zeilen }, hinweise };
     },
     budget(w, s) {
       const satz = w.zins + w.tilgung, nk = nebenkosten(w, s);
@@ -114,10 +137,11 @@
   function tabelle(t) {
     return t && t.zeilen.length ? `<div class="fgs-tabelle"><table><caption>${esc(t.titel)}</caption><thead><tr>${t.kopf.map((k) => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${t.zeilen.map((z) => `<tr>${z.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>` : '';
   }
-  const api = { zahl, euro, prozent, rest, rechnen, haupt, html, tabelle };
+  const api = { zahl, zahlPunkt, SPRACHEN, euro, prozent, rest, rechnen, haupt, html, tabelle };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
 
   root.document.querySelectorAll('[data-rechner]').forEach((box) => {
+    const sprache = box.dataset.sprache || 'de', L = SPRACHEN[sprache] || SPRACHEN.de, lies = L.punkt ? zahlPunkt : zahl;
     const name = box.dataset.rechner, saetze = JSON.parse(box.dataset.saetze || '{}');
     const felder = [...box.querySelectorAll('input, select')], oben = box.querySelector('[data-re-haupt]'), aus = box.querySelector('[data-re-ergebnis]'), tab = root.document.querySelector('[data-re-tabelle-ort]');
     let gezaehlt = false;
@@ -128,18 +152,18 @@
       const v = vor.get(f.name);
       if (f.type === 'radio') f.checked = f.value === v;
       else if (f.tagName === 'SELECT') { if ([...f.options].some((o) => o.value === v)) f.value = v; }
-      else f.value = zahl(v, 'prozent' in f.dataset).toLocaleString('de-DE');
+      else f.value = lies(v, 'prozent' in f.dataset).toLocaleString(L.locale);
     });
     const los = () => {
       const w = {};
-      felder.forEach((f) => { if (f.type === 'radio') { if (f.checked) w[f.name] = f.value; } else w[f.name] = f.tagName === 'SELECT' || 'text' in f.dataset ? f.value : zahl(f.value, 'prozent' in f.dataset); });
-      const e = rechnen[name](w, saetze);
+      felder.forEach((f) => { if (f.type === 'radio') { if (f.checked) w[f.name] = f.value; } else w[f.name] = f.tagName === 'SELECT' || 'text' in f.dataset ? f.value : lies(f.value, 'prozent' in f.dataset); });
+      const e = rechnen[name](w, saetze, sprache);
       oben.innerHTML = haupt(e); aus.innerHTML = html(e); if (tab) tab.innerHTML = tabelle(e.tabelle);
     };
     box.addEventListener('input', () => { los(); if (!gezaehlt && root.fgdRechner) { gezaehlt = true; root.fgdRechner(name); } });
     felder.filter((f) => f.inputMode === 'decimal').forEach((f) => {
       f.addEventListener('focus', () => f.select());
-      f.addEventListener('blur', () => { if (f.value.trim()) f.value = zahl(f.value, 'prozent' in f.dataset).toLocaleString('de-DE', { maximumFractionDigits: 2 }); });
+      f.addEventListener('blur', () => { if (f.value.trim()) f.value = lies(f.value, 'prozent' in f.dataset).toLocaleString(L.locale, { maximumFractionDigits: 2 }); });
     });
     box.querySelector('form').addEventListener('submit', (ev) => ev.preventDefault());
     los();

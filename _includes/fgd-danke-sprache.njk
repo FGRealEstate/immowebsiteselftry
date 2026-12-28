@@ -1,0 +1,15 @@
+{#- Update 136 §6: Bestätigung nach dem Formular in der Sprache der Seite, Aufbau wie fgd-danke.njk (window.fgdDanke) -#}
+{%- set f = sprachen.texte[sprache].form -%}
+{%- macro foto(p, wer) %}<img class="fgd-danke-foto" data-danke-fuer="{{ wer }} beide" src="{{ p.photo | replace('-720', '-480') }}" width="96" height="96" alt="{{ p.name }}" loading="lazy" decoding="async">{% endmacro -%}
+<template id="fgd-danke">
+  <div class="fgd-danke">
+    <div class="fgd-danke-fotos">{{ foto(kontakte.lennart, "lennart") }}{{ foto(kontakte.timon, "timon") }}</div>
+    <div class="fgd-danke-inhalt">
+      <h3 data-danke-titel>{{ f.danke }}</h3>
+      <p data-danke-text><span data-danke-fuer="lennart">Lennart Geserich</span><span data-danke-fuer="timon">Timon Fischer</span><span data-danke-fuer="beide">Lennart Geserich {{ f.trenner }} Timon Fischer</span> {{ f.meldetSich }}</p>
+      <p class="fgd-danke-termin"><strong>{{ f.termin }}</strong></p>
+      <a class="fgs-btn fgs-btn--primary" href="{{ nav.buchung.href }}" target="_blank" rel="noopener">{{ f.buchen }}</a>
+      <p class="fgd-danke-tel">{{ f.tel }} <a data-danke-fuer="lennart beide" href="{{ nav.phone.href }}">{{ nav.phone.display }}</a><a data-danke-fuer="timon" href="{{ kontakte.timon.phone.href }}">{{ kontakte.timon.phone.display }}</a></p>
+    </div>
+  </div>
+</template>

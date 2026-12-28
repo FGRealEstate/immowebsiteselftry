@@ -98,7 +98,7 @@
       onConsent: applyConsent,
       onChange: applyConsent,
       language: {
-        default: 'de',
+        default: document.documentElement.lang === 'en' ? 'en' : 'de', // Update 136: Hinweis in der Sprache der Seite
         translations: {
           de: {
             consentModal: {
@@ -121,6 +121,30 @@
                 { title: 'Marketing', description: 'Dienste zur Messung und Optimierung von Werbekampagnen werden erst nach Ihrer Einwilligung geladen.', linkedCategory: 'marketing' },
                 { title: 'Externe Medien', description: 'Der Finanzierungsrechner des Baufi-Partnerportals (Vorgangshub GmbH) auf unserer Seite zur Finanzierungsberatung wird erst nach Ihrer Einwilligung geladen. Dabei gehen Ihre IP-Adresse und Ihre Eingaben im Rechner an baufi-partnerportal.de.', linkedCategory: 'external' },
                 { title: 'Weitere Informationen', description: 'Details finden Sie in unserer <a href="/datenschutz">Datenschutzerklärung</a>.' }
+              ]
+            }
+          },
+          en: {
+            consentModal: {
+              title: 'Your privacy at F&G',
+              description: 'You can use this website right away. Necessary functions are always active. We load statistics, marketing and external media only if you agree.',
+              acceptAllBtn: 'Accept all',
+              acceptNecessaryBtn: 'Only necessary',
+              showPreferencesBtn: 'Settings'
+            },
+            preferencesModal: {
+              title: 'Privacy settings',
+              acceptAllBtn: 'Accept all',
+              acceptNecessaryBtn: 'Only necessary',
+              savePreferencesBtn: 'Save selection',
+              closeIconLabel: 'Close',
+              sections: [
+                { title: 'Manage your consent', description: 'You can change or withdraw your choice at any time under “Cookie settings” at the bottom of the page.' },
+                { title: 'Necessary', description: 'Needed for the display, menu, forms and calculators. You cannot switch this category off.', linkedCategory: 'necessary' },
+                { title: 'Statistics', description: 'Google Tag Manager and statistics services such as Google Analytics load only after you agree.', linkedCategory: 'analytics' },
+                { title: 'Marketing', description: 'Services that measure and improve our ads load only after you agree.', linkedCategory: 'marketing' },
+                { title: 'External media', description: 'The mortgage calculator of the Baufi partner portal (Vorgangshub GmbH) on our German mortgage page loads only after you agree. Your IP address and your entries in that calculator then go to baufi-partnerportal.de.', linkedCategory: 'external' },
+                { title: 'More information', description: 'You can read the details in our <a href="/datenschutz" hreflang="de">privacy policy (in German)</a>.' }
               ]
             }
           }

@@ -59,6 +59,15 @@
   window.fgdRechner = (rechner) => fgdTrack('calculator_use', { rechner: String(rechner || 'rechner').slice(0, 60), seite: seite() });
   window.fgdLead = (form) => fgdTrack('generate_lead', { form_type: formularArtVon(form), seite: seite() });
 
+  /* Update 136 §6: Texte der Formulare in der Sprache der Seite (<html lang>); ohne Eintrag Deutsch */
+  const WORTE = {
+    de: { danke: (n) => (n ? `Danke, ${n}. Ihre Anfrage ist da.` : 'Danke. Ihre Anfrage ist da.'), sendet: 'Wird gesendet …',
+      fehler: 'Die Anfrage konnte gerade nicht gesendet werden. Bitte rufen Sie uns an oder schreiben Sie an info@fg-realestate.de.' },
+    en: { danke: (n) => (n ? `Thank you, ${n}. Your enquiry has arrived.` : 'Thank you. Your enquiry has arrived.'), sendet: 'Sending …',
+      fehler: 'Your enquiry could not be sent. Please call us or write to info@fg-realestate.de.' }
+  };
+  const worte = WORTE[document.documentElement.lang] || WORTE.de;
+
   /* Update 117 A3: Bestätigung am Ort des Formulars. Inhalt aus <template id="fgd-danke"> (_includes/fgd-danke.njk).
      person: „timon“, „lennart“ oder leer (dann beide). Der Terminknopf erscheint nur bei der Person, deren Kalender er öffnet.
      Was in [data-fgd-danke-zusatz] der Seite steht (z. B. zum indikativen Marktwert), bleibt darunter stehen. */
@@ -68,7 +77,7 @@
     const zusatz = box.querySelector('[data-fgd-danke-zusatz]');
     const neu = vorlage.content.cloneNode(true);
     const name = String(vorname || '').trim();
-    neu.querySelector('[data-danke-titel]').textContent = name ? `Danke, ${name}. Ihre Anfrage ist da.` : 'Danke. Ihre Anfrage ist da.';
+    neu.querySelector('[data-danke-titel]').textContent = worte.danke(name);
     const wer = person === 'timon' || person === 'lennart' ? person : 'beide';
     neu.querySelectorAll('[data-danke-fuer]').forEach((el) => { if (!el.dataset.dankeFuer.split(' ').includes(wer)) el.remove(); });
     box.replaceChildren(neu);
@@ -732,7 +741,7 @@
       const adressText = adresse.some(Boolean) ? `${[adresse[0], adresse[1]].filter(Boolean).join(' ')}, ${[adresse[2], adresse[3]].filter(Boolean).join(' ')}`.replace(/^, |, $/g, '') : '';
       if (fd.get('company_website')) { showDone(); return; }
       submit.disabled = true;
-      submit.textContent = 'Wird gesendet …';
+      submit.textContent = worte.sendet;
       if (status) status.hidden = true;
       const details = {};
       const extra = [];
@@ -785,7 +794,7 @@
       } catch (error) {
         if (status) {
           status.className = 'fgd-status is-error';
-          status.textContent = 'Die Anfrage konnte gerade nicht gesendet werden. Bitte rufen Sie uns an oder schreiben Sie an info@fg-realestate.de.';
+          status.textContent = worte.fehler;
           status.hidden = false;
         }
       } finally {

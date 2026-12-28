@@ -161,6 +161,8 @@ module.exports = async () => {
     verlauf: verlauf(reihen, neu),
     labels: REIHEN.map((r) => r.label),
     monat: monat(neu),
+    // Update 136 §3.1: Rohwerte für die Seiten in anderen Sprachen
+    basis, monatIso: neu,
     vorlaeufig: REIHEN.some((r) => reihen[r.code][neu][1] === "P"),
     heute,
     vorjahr,
