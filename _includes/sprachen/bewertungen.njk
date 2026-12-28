@@ -1,0 +1,5 @@
+
+    <h2 id="reviews">What clients say</h2>
+    <p>We have {{ google.rating | replace(",", ".") }} stars from {{ google.count }} reviews on Google. Most of them are in German. <a href="{{ google.bewertungenUrl or google.mapsUrl }}" rel="noopener">Read the reviews on Google</a>.</p>
+    <h2 id="listings">Current listings</h2>
+    <p><a href="/angebote" hreflang="de">See our current listings</a>. Listings are in German. If you like one, write to us in English.</p>

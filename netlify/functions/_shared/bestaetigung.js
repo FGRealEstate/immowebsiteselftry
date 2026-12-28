@@ -49,6 +49,9 @@ function absatz(art, wer) {
       return `vielen Dank für Ihre Anfrage. ${meldet ? `${meldet} und spricht mit Ihnen über Ihre Ausgangslage und Ihre Ziele.` : unbekannt}`;
     case "gesuch":
       return "vielen Dank, Ihr Suchprofil ist bei uns angekommen. Sobald wir eine passende Immobilie haben, melden wir uns bei Ihnen.";
+    // Update 138 §4 (Jesu, 28.12.2026), wörtlich
+    case "mietgesuch":
+      return "Ihr Gesuch ist gespeichert. Wir melden uns, wenn eine passende Wohnung frei wird. Wenn Sie nicht mehr suchen, genügt eine kurze Nachricht und wir löschen es.";
     default:
       return `vielen Dank für Ihre Nachricht. ${meldet ? `${meldet}.` : unbekannt}`;
   }
@@ -61,29 +64,41 @@ function personFuer(art, gebiet) {
   return PERSON[gebiet] ? gebiet : null;
 }
 
+/** Update 120 C6: Bestätigung in der Sprache der Seite. Bisher Englisch, die anderen Sprachen folgen mit ihren Seiten. */
+const FREMD = {
+  Englisch: {
+    betreff: "Your enquiry at Fischer & Geserich", anrede: "Dear", ohneName: "Hello,",
+    text: (name) => `thank you for your message. ${name ? `${name} will get back to you personally.` : "We will get back to you personally."}`,
+    eilt: (nummer) => `If it is urgent, you can reach us at ${nummer}.`, eigene: "Your message to us:", gruss: "Kind regards", und: " and ",
+  },
+};
+
 /** { subject, text, html } oder null (Bewertung). gebiet = „timon“, „lennart“ oder null aus ansprechpartner.kontaktFuer. */
-function mail({ art, name, gebiet, nachricht }) {
+function mail({ art, name, gebiet, nachricht, sprache }) {
   if (!art) return null;
   const wer = personFuer(art, gebiet);
   const person = wer ? PERSON[wer] : BUERO;
+  const f = Object.hasOwn(FREMD, clean(sprache)) ? FREMD[clean(sprache)] : null;
   const n = clean(name).replace(/\s+/g, " ");
-  const anrede = n && n.length <= 80 && !LINK.test(n) ? `Guten Tag ${n},` : "Guten Tag,";
+  const anrede = n && n.length <= 80 && !LINK.test(n) ? `${f ? f.anrede : "Guten Tag"} ${n},` : f ? f.ohneName : "Guten Tag,";
+  const haupt = f ? f.text(wer ? person.name : "") : absatz(art, wer);
+  const ihre = f ? f.eigene : "Ihre Nachricht an uns:";
   const text0 = clean(nachricht).slice(0, NACHRICHT_MAX);
   const eigene = text0 && !LINK.test(text0) ? text0 : "";
   // Jesu, 23.12.2026: Kauf- und Mietgesuch ohne „Wenn es eilt …“
-  const eilt = art === "gesuch" ? "" : `Wenn es eilt, erreichen Sie uns unter ${person.nummer}.`;
-  const gruss = ["Freundliche Grüße", person.name, "Fischer & Geserich Real Estate GmbH"];
-  const text = [anrede, absatz(art, wer), ...(eilt ? [eilt] : []), ...(eigene ? [`Ihre Nachricht an uns:\n${eigene}`] : []), gruss.join("\n"), `--\n${SIGNATUR.join("\n")}`].join("\n\n");
+  const eilt = art === "gesuch" || art === "mietgesuch" ? "" : f ? f.eilt(person.nummer) : `Wenn es eilt, erreichen Sie uns unter ${person.nummer}.`;
+  const gruss = [f ? f.gruss : "Freundliche Grüße", f ? person.name.replace(" und ", f.und) : person.name, "Fischer & Geserich Real Estate GmbH"];
+  const text = [anrede, haupt, ...(eilt ? [eilt] : []), ...(eigene ? [`${ihre}\n${eigene}`] : []), gruss.join("\n"), `--\n${SIGNATUR.join("\n")}`].join("\n\n");
   const p = 'style="margin:0 0 16px"';
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#08082F">
 <p ${p}>${esc(anrede)}</p>
-<p ${p}>${esc(absatz(art, wer))}</p>${eilt ? `
+<p ${p}>${esc(haupt)}</p>${eilt ? `
 <p ${p}>${esc(eilt)}</p>` : ""}${eigene ? `
-<p ${p}>Ihre Nachricht an uns:<br>${esc(eigene).replace(/\r?\n/g, "<br>")}</p>` : ""}
+<p ${p}>${esc(ihre)}<br>${esc(eigene).replace(/\r?\n/g, "<br>")}</p>` : ""}
 <p ${p}>${gruss.map(esc).join("<br>")}</p>
 <p style="margin:24px 0 0;font-size:13px;color:#555">${SIGNATUR.map(esc).join("<br>")}</p>
 </div>`;
-  return { subject: "Ihre Anfrage bei Fischer & Geserich", text, html };
+  return { subject: f ? f.betreff : "Ihre Anfrage bei Fischer & Geserich", text, html };
 }
 
 /** Verschickt die Mail, wenn sie eingeschaltet ist. Wirft nie. `versand` ist mailer.sendInternalNotification. */

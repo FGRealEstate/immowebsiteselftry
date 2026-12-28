@@ -1,0 +1,28 @@
+<h1 id="seitentitel">{{ sp.h1 }}</h1>
+    <p class="fgs-lead">{{ sp.antwort }}</p>
+    {% include "sprachen/kurz.njk" %}
+    <h2 id="blue-card">Can I get a mortgage with a Blue Card?</h2>
+    <p>Often, yes. Many banks lend to Blue Card holders who have a permanent contract and have finished their probation period. They look closely at how long your permit is valid, how much you have saved and what you earn. Which bank says yes differs from case to case, so it pays to ask several at once.</p>
+    <p>A Blue Card is valid for up to four years, while a mortgage runs much longer. That is why the permanent settlement permit (Niederlassungserlaubnis) helps. With a Blue Card you can get it after 27 months of work with basic German, or after 21 months if your German is at level B1. There are other conditions, for example pension contributions for the same months.</p>
+    <h2 id="what-banks-check">What the bank looks at</h2>
+    <div class="fgs-tabelle fgs-tabelle--umbruch"><table><caption>The four questions behind most decisions</caption><thead><tr><th scope="col">Question</th><th scope="col">What helps you</th></tr></thead><tbody>
+      <tr><th scope="row">Your permit</th><td>EU citizenship, a permanent permit or a long time left on your current one</td></tr>
+      <tr><th scope="row">Your job</th><td>A permanent contract and a finished probation period, or two to three years of accounts if you are self-employed</td></tr>
+      <tr><th scope="row">Your income</th><td>Income in euros, paid in Germany, with enough left after all other payments</td></tr>
+      <tr><th scope="row">Your savings</th><td>Enough for the buying costs and a part of the price</td></tr>
+    </tbody></table></div>
+    <h2 id="example">An example for Berlin</h2>
+    <p>You buy an apartment for 400,000 euros. The buying costs (Kaufnebenkosten) are 46,280 euros. If you also pay 80,000 euros of the price yourself, you need 126,280 euros of your own and borrow 320,000 euros. At {{ bauzinsen.basis | zahlIn("en", 2) }} percent interest and 2 percent repayment you would pay about {{ (320000 * (bauzinsen.basis + 2) / 1200) | zahlIn("en") }} euros a month.</p>
+    <p>This is an example and not a rule of the banks. The interest rate is the German average. Yours may be higher or lower. You can change all numbers in our <a href="/en/mortgage-calculator/">mortgage calculator</a>.</p>
+    {% set satz = "Not sure which banks accept your permit? Timon Fischer looks at your case and asks the banks that fit." %}{% set knopf = "Ask Timon" %}{% include "sprachen/schritt.njk" %}
+    <h2 id="different">What is different from home</h2>
+    <ul class="fgs-brw-punkte">
+      <li>The interest rate is usually fixed for 10 or 15 years, so your payment stays the same during that time.</li>
+      <li>Your credit history from another country often does not count. Banks ask the German credit agency Schufa, and after a recent move there is little to see. That is normal, your payslips and savings then matter more.</li>
+      <li>The bank uses its own value for the property. If it is lower than the price, you need more savings.</li>
+      <li>The loan contract is in German. Ask for an explanation of every point you don’t understand before you sign.</li>
+    </ul>
+    <h2 id="abroad">If you live abroad</h2>
+    <p>Most banks say no at first when you have no address in Germany. Some do look at such cases, usually with more savings and good proof of income. Income in another currency makes it harder, because the exchange rate can change. One of our clients lives in Cyprus, and it took about nine months to find his bank.</p>
+    <h2 id="prepare">What you can prepare now</h2>
+    <p>Collect your passport, your residence permit (Aufenthaltstitel), your last three payslips, your work contract, your tax return and bank statements that show your savings. Then you can get a clear answer about your budget before you view an apartment.</p>

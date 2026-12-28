@@ -6,7 +6,10 @@
     <div class="fgs-formblock-text">
       <h2 id="enquiry-title">{{ f.titel }}</h2>
       <p>{{ f.text }}</p>
-      <p><a href="{{ nav.phone.href }}">{{ nav.phone.display }}</a><br><a href="mailto:{{ nav.email }}">{{ nav.email }}</a></p>
+      <div class="fgs-sprach-person">
+        <img src="{{ k.photo }}" alt="{{ t.portraet }} {{ k.name }}" width="72" height="90" loading="lazy" decoding="async">
+        <p><strong>{{ k.name }}</strong><br><a href="{{ k.phone.href }}">{{ k.phone.display }}</a><br><a href="mailto:{{ nav.email }}">{{ nav.email }}</a></p>
+      </div>
     </div>
     <div class="fgs-formblock-form">
       <div class="fgd-form-card">
@@ -29,7 +32,14 @@
             <label>{{ f.telefon }}<input name="phone" type="tel" autocomplete="tel" placeholder="{{ f.telefonHinweis }}"></label>
           </div>
           <label>{{ f.nachricht }}<textarea name="message" rows="5" maxlength="3000" required placeholder="{{ f.nachrichtHinweis }}"></textarea></label>
-          <input type="hidden" name="extra:Sprache der Anfrage" value="{{ { en: 'Englisch', ru: 'Russisch', es: 'Spanisch', uk: 'Ukrainisch', fr: 'Französisch' }[sprache] }}">
+          <label>{{ f.antwortIn }}
+            <select name="property_details[Bevorzugte Sprache]">
+              {%- for o in f.antwortSprachen %}
+              <option value="{{ o[0] }}">{{ o[1] }}</option>
+              {%- endfor %}
+            </select>
+          </label>
+          <input type="hidden" name="property_details[Sprache der Anfrage]" value="{{ { en: 'Englisch', ru: 'Russisch', es: 'Spanisch', uk: 'Ukrainisch', fr: 'Französisch' }[sprache] }}">
           <label class="fgd-hp" aria-hidden="true">Website<input name="company_website" tabindex="-1" autocomplete="off"></label>
           <label class="fgd-consent"><input type="checkbox" name="privacy_consent" value="true" required><span>{{ f.datenschutz | safe }}</span></label>
           <div class="fgd-status" data-fgd-lead-status hidden></div>

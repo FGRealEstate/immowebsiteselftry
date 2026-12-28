@@ -7,7 +7,7 @@ fgsHero: false
 fgsMotion: false
 customSchema: true
 fgsRechner: true
-permalink: "{{ sp.sprache }}/{{ sp.slug }}/index.html"
+permalink: "{{ sp.url }}index.html"
 eleventyComputed:
   title: "{{ sp.title }}"
   description: "{{ sp.description }}"
@@ -21,16 +21,19 @@ eleventyComputed:
   <div class="fgs-wrap">
     {%- include "sprachen/" + sp.inhalt %}
 
+    {%- if sp.faq.length %}
     <h2 id="questions">{{ t.fragen }}</h2>
     {%- for f in sp.faq %}
     <h3>{{ f.q }}</h3>
     <p>{{ f.a }}</p>
     {%- endfor %}
+    {%- endif %}
+    {%- if sp.bewertungen %}{% include "sprachen/bewertungen.njk" %}{% endif %}
 
     <h2 id="sources">{{ t.quellen }}</h2>
     <ul class="fgs-re-quellen">
       {%- for q in sp.quellen %}
-      <li><a href="{{ q.url }}"{% if q.url[0] != "/" %} rel="noopener"{% endif %} hreflang="de">{{ q.text }}</a>, {{ t.geprueft }} {{ q.stand | tagIn(sp.sprache) }}</li>
+      <li><a href="{{ q.url }}"{% if q.url[0] != "/" %} rel="noopener"{% endif %} hreflang="{{ q.hl or 'de' }}">{{ q.text }}</a>, {{ t.geprueft }} {{ q.stand | tagIn(sp.sprache) }}</li>
       {%- endfor %}
     </ul>
     <h2 id="more">{{ t.weitere }}</h2>
@@ -52,28 +55,37 @@ eleventyComputed:
       "isAccessibleForFree": true,
       "name": {{ sp.h1 | dump | safe }},
       {%- else %}
+      {%- if sp.art == "WebPage" %}
+      "@type": "WebPage",
+      "name": {{ sp.h1 | dump | safe }},
+      "dateModified": "{{ sp.stand }}",
+      {%- else %}
       "@type": "Article",
       "headline": {{ sp.h1 | dump | safe }},
       "datePublished": "{{ sp.stand }}",
       "dateModified": "{{ sp.stand }}",
       "author": { "@id": "https://fg-realestate.de/#organization" },
       {%- endif %}
+      {%- endif %}
       "@id": "https://fg-realestate.de{{ sp.url }}#page",
       "description": {{ sp.description | dump | safe }},
       "url": "https://fg-realestate.de{{ sp.url }}",
       "inLanguage": "{{ sp.sprache }}",
       "publisher": { "@id": "https://fg-realestate.de/#organization" }
-    },
+    }{% if sp.faq.length %},
     {
       "@type": "FAQPage",
       "@id": "https://fg-realestate.de{{ sp.url }}#faq",
       "inLanguage": "{{ sp.sprache }}",
       "mainEntity": [
+        {%- if sp.antwort %}
+        { "@type": "Question", "name": {{ sp.h1 | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ sp.antwort | dump | safe }} } },
+        {%- endif %}
         {%- for f in sp.faq %}
         { "@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | dump | safe }} } }{% if not loop.last %},{% endif %}
         {%- endfor %}
       ]
-    }
+    }{% endif %}
   ]
 }
 </script>

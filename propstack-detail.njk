@@ -138,6 +138,7 @@ eleventyComputed:
       <div class="fgs-cols-body">
         {% for d in property.descriptions %}{% if d.value %}<div class="fgs-listing-text"><h3>{{ d.label }}</h3><div>{{ d.value | exposeText | safe }}</div></div>{% endif %}{% endfor %}
         <p class="fgs-note">Zwischenverkauf und Änderungen vorbehalten.</p>
+        {% if sprachen.wahl.length > 1 %}<p class="fgs-note" lang="en">Questions in English? <a href="/en/" hreflang="en">Ask us</a></p>{% endif %}
       </div>
     </section>
     {% endif %}

@@ -67,6 +67,7 @@ eleventyComputed:
         <div class="fgs-listing-text"><p>{{ project.available_unit_count }} Einheiten{% if project.location %} in {{ project.location }}{% endif %} sind derzeit frei. Preise, Flächen und Zimmerzahl jeder Einheit finden Sie unten.</p></div>
         {% endif %}
         <p class="fgs-note">Zwischenverkauf und Änderungen vorbehalten.</p>
+        {% if sprachen.wahl.length > 1 %}<p class="fgs-note" lang="en">Questions in English? <a href="/en/" hreflang="en">Ask us</a></p>{% endif %}
       </div>
     </section>
 

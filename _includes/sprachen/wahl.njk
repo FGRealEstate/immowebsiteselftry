@@ -1,0 +1,2 @@
+{#- Update 120 C6: Sprachwahl im Kopf und im Menü, nur Sprachen mit freigegebener Startseite, keine Flaggen -#}
+{%- if sprachen.wahl.length > 1 %}<ul class="fgs-sprachwahl" aria-label="{{ sprachen.texte[sprache].sprachwahl if sprache else 'Sprache' }}">{% for w in sprachen.wahl %}<li><a href="{{ w.url }}" hreflang="{{ w.sprache }}" lang="{{ w.sprache }}" aria-label="{{ w.name }}"{% if w.sprache == (sprache or 'de') %} aria-current="true"{% endif %}>{{ w.kuerzel }}</a></li>{% endfor %}</ul>{% endif %}

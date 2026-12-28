@@ -72,6 +72,23 @@ test("Die Propstack-Aufrufe laufen gleichzeitig, soweit sie nicht voneinander ab
   assert.ok(dauer < aufrufe.length * WARTEN, `${dauer} ms bei ${aufrufe.length} Aufrufen`);
 });
 
+test("Englische Seite: Sprachzeile zuerst, das Original in der Mail, kein leeres Objekt in Propstack", async () => {
+  const { r, mails, aufrufe } = await lauf({ ...person, concern: "Verkauf", message: "I want to sell my flat.", message_text: "I want to sell my flat.",
+    property_details: { form_type: "anfrage-en", "Sprache der Anfrage": "Englisch", "Bevorzugte Sprache": "Englisch" } });
+  assert.strictEqual(r.statusCode, 200, r.body);
+  assert.strictEqual(aufrufe.filter((a) => a.methode === "POST" && a.pfad === "/units").length, 0);
+  const m = mails.find((x) => /^Neue Website-Anfrage/.test(x.subject));
+  assert.ok(m, mails.map((x) => x.subject).join(" | "));
+  assert.match(m.text, /^Sprache des Kunden: Englisch\n/);
+  assert.match(m.text, /I want to sell my flat\./);
+  assert.doesNotMatch(m.text, /Automatische Übersetzung/);
+});
+
+test("Deutsches Formular: keine Sprachzeile, kein Übersetzungshinweis", async () => {
+  const { mails } = await lauf(finanzierung);
+  assert.ok(mails.every((m) => !/Sprache des Kunden|Automatische Übersetzung/.test(m.text)));
+});
+
 test("Grundstück (Verpachtung): Grundstück zur Miete, Fläche als Grundstücksgröße, Verpachtung steht in der Mail", async () => {
   const { r, mails, aufrufe } = await lauf({ ...person, concern: "Immobilie vermieten", object_type: "Grundstück (Verpachtung)", location: "Teltow",
     property_details: { "seller-area-value": "1200" } });

@@ -4306,3 +4306,23 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
   .fgs-sprachseite .fgs-tabelle--umbruch td:nth-child(2) { white-space: normal; }
 }
 @media (max-width: 379px) { .fgs-sprachseite .fgs-tabelle th, .fgs-sprachseite .fgs-tabelle td { padding-left: 4px; font-size: 12px; } }
+/* Update 120 C6 / 136 Teil 2: Sprachwahl, Ansprechpartner am Formular, Schritte */
+.fgs-sprachwahl { display: flex; align-items: center; gap: 0; margin: 0; padding: 0; list-style: none; }
+.fgs-sprachwahl li { margin: 0; padding: 0; }
+.fgs-sprachwahl li + li::before { content: "·"; opacity: .6; }
+.fgs-sprachwahl a { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; font: 500 14px/1 var(--fgs-sans); color: inherit; text-decoration: none; }
+.fgs-sprachwahl a[aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+.fgs-sprachwahl a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.fgs-mobile .fgs-sprachwahl { padding: 16px 0 8px; } .fgs-mobile .fgs-sprachwahl a { min-width: 44px; font-size: 16px; }
+.fgs-mobile .fgs-sprachwahl li:first-child a { justify-content: flex-start; min-width: 32px; }
+@media (max-width: 1023px) { .fgs-header .fgs-sprachwahl { display: none; } }
+.fgs-sprach-person { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.fgs-sprach-person img { width: 72px; height: 90px; object-fit: cover; flex: none; }
+.fgs-sprach-person p { margin: 0; }
+.fgs-sprach-schritte { padding-left: 1.4em; } .fgs-sprach-schritte li { margin: 0 0 10px; padding-left: 4px; }
+/* Unter 1600 px ist im deutschen Kopf neben Menü, Sprachwahl und Knopf kein Platz für die Nummer; darüber wird der Kopf etwas breiter */
+@media (min-width: 1280px) and (max-width: 1599px) { :root:lang(de) .fgs-header .fgs-header-actions:has(.fgs-sprachwahl) .fgs-header-phone { display: none !important; } }
+.fgs-sprachseite h2 + .fgs-sprach-schritte { margin-top: 20px; }
+@media (min-width: 1600px) { :root:lang(de) .fgs-header-bar:has(.fgs-sprachwahl) { max-width: calc(var(--fgs-kopf-breit, 1200px) + 160px); } }
+/* 768 bis 859 px: Mit der Nummer im Kopf ragte der Menüknopf aus dem Bild */
+@media (min-width: 768px) and (max-width: 859px) { .fgs-header .fgs-header-phone { display: none !important; } }

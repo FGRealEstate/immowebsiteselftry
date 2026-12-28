@@ -1,6 +1,7 @@
 const { sendInternalNotification } = require("./_shared/mailer");
 const nachfrage = require("./_shared/nachfrage");
 const bestaetigung = require("./_shared/bestaetigung");
+const sprache = require("./_shared/sprache");
 const logsafe = require("./_shared/logsafe");
 const zustellung = require("./_shared/zustellung");
 const ansprechpartner = require("./_shared/ansprechpartner");
@@ -111,7 +112,9 @@ exports.handler = async function (event) {
 
 function vorbereiten(data, lead, apiKey, requestId) {
   // Update 48 §3: erste Zeile „Ansprechpartner laut Gebiet: …“ nach der Kontaktkarte des Gebiets (_shared/ansprechpartner.js); kein Propstack-Benutzer
-  const note = ansprechpartner.vorNotiz(buildNote(lead), { sourceUrl: lead.sourceUrl, zip: lead.zipCode, city: lead.city, orte: [lead.location] });
+  // Update 120 C6: Anfragen von den Sprachseiten beginnen mit „Sprache des Kunden: …“ (_shared/sprache.js)
+  const sprachzeile = sprache.zeile(lead.propertyDetails);
+  const note = (sprachzeile ? `${sprachzeile}\n` : "") + ansprechpartner.vorNotiz(buildNote(lead), { sourceUrl: lead.sourceUrl, zip: lead.zipCode, city: lead.city, orte: [lead.location] });
   const contactPayload = buildContactPayload(lead, note);
 
   // Update 32 §1: Jeder Teil wird nach dem Schreiben zurückgelesen (_shared/zustellung.js). Fehlt ein Teil, geht die
@@ -137,6 +140,8 @@ async function verarbeiten({ requestId, daten: data, kontaktId, teile, event, im
     const lead = normalizeLeadPayload(data);
     const { note, contactPayload, api, formular, prot } = vorbereiten(data, lead, apiKey, requestId);
     prot.uebernehmen(teile);
+    // Update 121 §7: Die Übersetzung steht nur in den Mails an F&G und läuft neben Propstack her.
+    const uebersetzung = sprache.uebersetzen("message_text" in data ? data.message_text : lead.message, lead.propertyDetails);
     let contactId = kontaktId;
     // Update 124: Status und Deal-Phasen hängen nicht am Kontakt und werden gleich gelesen.
     // Beide Funktionen fangen ihre Fehler selbst ab und geben dann null zurück.
@@ -192,6 +197,10 @@ async function verarbeiten({ requestId, daten: data, kontaktId, teile, event, im
       documentResults.filter((d) => !d.ok).forEach((d) => prot.fehlgeschlagen("Dokument", "/documents", d.errorObject));
     }
 
+    const uebersetzt = await uebersetzung;
+    if (!["nichts", "aus", undefined].includes(uebersetzt.grund)) console.warn("UEBERSETZUNG:", { requestId, grund: uebersetzt.grund });
+    const mailtext = sprache.einsetzen(note, uebersetzt);
+
     // Interne Benachrichtigung. Update 32 §1.2: Ist alles in Propstack angekommen, die gewohnte Mail
     // „Neue Website-Anfrage: …“. Fehlt etwas, stattdessen die Rückfall-Mail „Website-Anfrage NICHT in Propstack angekommen“
     // mit der vollständigen Anfrage. Ein Mailfehler blockiert die CRM-Übermittlung nicht.
@@ -201,7 +210,7 @@ async function verarbeiten({ requestId, daten: data, kontaktId, teile, event, im
       ? zustellung.rueckfallMail({
           formular,
           requestId,
-          text: note,
+          text: mailtext,
           replyTo: lead.email,
           protokoll: prot,
           hinweis: fehlend.some((t) => t.teil === "Dokument") ? "Hochgeladene PDF-Unterlagen sind nicht in Propstack. Bitte beim Absender anfordern." : "",
@@ -209,7 +218,7 @@ async function verarbeiten({ requestId, daten: data, kontaktId, teile, event, im
       : sendInternalNotification({
           subject: `Neue Website-Anfrage: ${mapLandingpageType(lead.concernType)} – ${lead.fullName}`,
           replyTo: lead.email,
-          text: note,
+          text: mailtext,
         }), imHintergrund);
 
     if (!contactId && !internalNotification.sent) return { angekommen: false };
@@ -227,7 +236,7 @@ async function verarbeiten({ requestId, daten: data, kontaktId, teile, event, im
           to: process.env.FG_FINANZIERUNG_MAIL,
           subject: `Neue Finanzierungsanfrage – ${lead.fullName}`,
           replyTo: lead.email,
-          text: note,
+          text: mailtext,
         }), imHintergrund);
         if (!r.sent) was.push("Die E-Mail an Timon zur Finanzierungsanfrage ging nicht raus.");
         finanzMail = r.sent ? "gesendet" : "fehlgeschlagen";
@@ -260,7 +269,7 @@ async function verarbeiten({ requestId, daten: data, kontaktId, teile, event, im
 
     // Update 118 §3: Bestätigung an den Absender (alle Formulare außer der Bewertung, nur mit BESTAETIGUNG_FORMULARE=1)
     const { gebiet, art } = werMeldetSich(lead);
-    const antwortMail = art ? await bestaetigung.senden(sendInternalNotification, lead.email, { art, name: lead.fullName, gebiet, nachricht: "message_text" in data ? data.message_text : lead.message }) : null;
+    const antwortMail = art ? await bestaetigung.senden(sendInternalNotification, lead.email, { art, name: lead.fullName, gebiet, nachricht: "message_text" in data ? data.message_text : lead.message, sprache: sprache.seite(lead.propertyDetails) }) : null;
     const wertMail = await bewertungsMail;
     if ([antwortMail, wertMail].some((m) => m && !m.sent && !m.skipped)) was.push("Die Bestätigung an den Absender ging nicht raus.");
     await nachlaufFertig;
@@ -382,7 +391,8 @@ function normalizeLeadPayload(data) {
     isAffirmative(data.financingInterest);
 
   const fullName = `${firstName} ${lastName}`.trim();
-  const hasPropertyDetails = Object.values(propertyDetails).some((value) => clean(value));
+  // Sprachseiten: Sprache und Formularkennung sagen nichts über eine Immobilie, sonst entstünde in Propstack ein leeres Objekt
+  const hasPropertyDetails = Object.entries(propertyDetails).some(([key, value]) => clean(value) && !sprache.istKennung(key, value));
   const hasAnyObjectSignal = hasPropertyDetails || Boolean(location) || Boolean(objectType) || Boolean(budget);
 
   return {

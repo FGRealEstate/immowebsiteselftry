@@ -1,0 +1,31 @@
+<h1 id="seitentitel">{{ sp.h1 }}</h1>
+    <p class="fgs-lead">{{ sp.antwort }}</p>
+    {% include "sprachen/kurz.njk" %}
+    <h2 id="buying-costs">What are the house buying costs in Germany?</h2>
+    <p>Germans call them Kaufnebenkosten. This is what they look like in Berlin when you buy through an agent.</p>
+    <div class="fgs-tabelle"><table><caption>Buying costs in Berlin at a price of €400,000</caption><thead><tr><th scope="col">Cost</th><th scope="col">Share</th><th scope="col">Amount</th></tr></thead><tbody>
+      <tr><th scope="row">Transfer tax (Grunderwerbsteuer)</th><td>6%</td><td>€24,000</td></tr>
+      <tr><th scope="row">Notary and land registry fees</th><td>about 2%</td><td>€8,000</td></tr>
+      <tr><th scope="row">Agent’s commission</th><td>3.57%</td><td>€14,280</td></tr>
+      <tr><th scope="row">Total</th><td>11.57%</td><td>€46,280</td></tr>
+    </tbody></table></div>
+    <p>Without an agent it is about 8 percent, or 32,000 euros. In Brandenburg, just outside the city, the transfer tax is 6.5 percent. The same example costs 2,000 euros more there.</p>
+    <h2 id="down-payment">How much down payment do I need?</h2>
+    <p>The buying costs come first. After that, every part of the price you pay yourself makes the loan smaller. The table shows what you would need if you also paid 10 percent of the price. This is only an example. Each bank decides case by case.</p>
+    <div class="fgs-tabelle"><table><caption>Your own money for an apartment in Berlin, bought through an agent</caption><thead><tr><th scope="col">Price</th><th scope="col">Buying costs</th><th scope="col">10% of the price</th><th scope="col">Total</th></tr></thead><tbody>
+      {%- for x in [250000, 400000, 600000] %}
+      <tr><th scope="row">€{{ x | zahlIn("en") }}</th><td>€{{ (x * 0.1157) | zahlIn("en") }}</td><td>€{{ (x * 0.1) | zahlIn("en") }}</td><td>€{{ (x * 0.2157) | zahlIn("en") }}</td></tr>
+      {%- endfor %}
+    </tbody></table></div>
+    <p>Keep some money back as well. The move, a new kitchen and repairs come soon after the handover. Many apartments in Germany are sold without a kitchen, so check what is included.</p>
+    {% set satz = "Tell us your savings and your income. Timon Fischer works out which price fits before you view anything." %}{% set knopf = "Ask Timon" %}{% include "sprachen/schritt.njk" %}
+    <h2 id="when">When do I pay what?</h2>
+    <p>You pay the price only after the notary (Notar) has confirmed that everything needed for the transfer is in place. That is often some weeks after you sign. The bills for the notary, the agent and the transfer tax arrive separately, so the money for them has to be in your account early. You become the owner in the land register only after the transfer tax is paid.</p>
+    <h2 id="different">What is different from home</h2>
+    <ul class="fgs-brw-punkte">
+      <li>The buying costs are high, and you don’t get them back when you sell. Buying makes more sense if you plan to stay for some years.</li>
+      <li>You normally don’t pay a deposit before the notary appointment. If someone asks you for a reservation fee, talk to us before you pay.</li>
+      <li>The bank, the agent and the notary have to check who you are and may ask where the money comes from. Keep your bank statements, also for transfers from abroad.</li>
+    </ul>
+    <h2 id="without-savings">What if I have less?</h2>
+    <p>A loan for the full price exists, but it costs more and only a few buyers get it. The page <a href="/en/guide/100-percent-mortgage/">100 percent mortgage</a> explains when it can work.</p>

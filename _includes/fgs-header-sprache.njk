@@ -12,13 +12,14 @@
     </a>
     <nav class="fgs-nav" aria-label="{{ t.nav }}">
       <ul class="fgs-nav-list">
-        {%- for x in sprachen.seiten %}{% if x.sprache == sprache and x.url != t.start %}
-        <li class="fgs-nav-item{% if x.url == page.url %} is-current{% endif %}"><a class="fgs-nav-trigger" href="{{ x.url }}"{% if x.url == page.url %} aria-current="page"{% endif %}>{{ x.name }}</a></li>
-        {%- endif %}{% endfor %}
-        <li class="fgs-nav-item"><a class="fgs-nav-trigger" href="/" hreflang="de" lang="de" aria-label="{{ t.deutschLabel }}">{{ t.deutsch }}</a></li>
+        {%- for x in sprachen.seiten %}{% if x.sprache == sprache and x.imMenue %}
+        <li class="fgs-nav-item{% if x.url == page.url %} is-current{% endif %}"><a class="fgs-nav-trigger" href="{{ x.url }}"{% if x.url == page.url %} aria-current="page"{% endif %}>{{ x.imMenue }}</a></li>
+        {%- endif %}{% endfor %}{% if sprachen.wahl.length < 3 and heim == "/" %}
+        <li class="fgs-nav-item"><a class="fgs-nav-trigger" href="/" hreflang="de" lang="de" aria-label="{{ t.deutschLabel }}">{{ t.deutsch }}</a></li>{% endif %}
       </ul>
     </nav>
     <div class="fgs-header-actions">
+      {% include "sprachen/wahl.njk" %}
       <a class="fgs-header-phone" href="{{ nav.phone.href }}" aria-label="{{ t.anrufen }}: {{ nav.phone.display }}">{{ nav.phone.display }}</a>
       <a class="fgs-btn fgs-btn--secondary" href="#enquiry">{{ t.anfrage }}</a>
       <button type="button" class="fgs-burger" data-fgs-burger aria-expanded="false" aria-controls="fgs-mobile" aria-label="{{ t.menuAuf }}"><span></span><span></span><span></span></button>
@@ -41,6 +42,7 @@
       {%- endif %}{% endfor %}
       <li><a href="/" hreflang="de" lang="de">{{ t.deutschLabel }}</a></li>
     </ul>
+    {% include "sprachen/wahl.njk" %}
   </nav>
   <div class="fgs-mobile-contact">
     <a class="fgs-btn fgs-btn--primary" href="#enquiry">{{ t.anfrage }}</a>
