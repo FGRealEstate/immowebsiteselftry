@@ -125,7 +125,9 @@ function pruefe(dir, { plan, hinweise = [] } = {}) {
       .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
     // Update 62 §4: Der Name darf vorn im Titel stehen („Partner von Fischer & Geserich | Fischer & Geserich“, Brief), aber nicht
     // als zweite Endung davor (alte Endung „– Fischer & Geserich …“ oder „| Fischer & Geserich“ doppelt).
-    if (!OHNE_ENDUNG.has(titel) && !titelEndungOk(titel)) fehler.push(`Titel: ${loc} „${titel}“ endet nicht genau einmal auf „ | Fischer & Geserich“`);
+    // Update 133 B: Titel über 39 Zeichen stehen ohne Firmennamen, sonst würden sie länger als 60
+    const langOhneNamen = titel.length > 39 && !/Fischer & Geserich/.test(titel);
+    if (!OHNE_ENDUNG.has(titel) && !langOhneNamen && !titelEndungOk(titel)) fehler.push(`Titel: ${loc} „${titel}“ endet nicht genau einmal auf „ | Fischer & Geserich“`);
     if (titel.length > 60) hinweise.push(`Titel: ${loc} hat ${titel.length} Zeichen`);
     if (titelSeiten.has(titel)) hinweise.push(`Titel: „${titel}“ doppelt (${titelSeiten.get(titel)} und ${loc})`);
     titelSeiten.set(titel, loc);

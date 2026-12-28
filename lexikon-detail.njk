@@ -145,6 +145,10 @@ eleventyComputed:
       <h2 class="fgs-small">Passende Leistung</h2>
       {{ textlink(lk.leistung.href, lk.leistung.label) }}
       <p class="fgs-small">{{ lk.leistung.note }}</p>
+      {%- if weiterlesen[entry.slug] and weiterlesen[entry.slug].href != lk.leistung.href %}
+      <h2 class="fgs-small">Zum Weiterlesen</h2>
+      {{ textlink(weiterlesen[entry.slug].href, weiterlesen[entry.slug].label) }}
+      {%- endif %}
     </aside>
   </div>
 

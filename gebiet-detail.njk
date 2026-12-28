@@ -425,6 +425,17 @@ eleventyComputed:
 {% endcall %}
 {% endif %}
 
+{# Update 133 A: weitere Gebiete als Textlinks (_data/gebieteNahe.json, höchstens fünf, keine Doppelung mit den Karten darüber). #}
+{%- set weitereGebiete = gebieteNahe[g.slug] %}
+{%- if weitereGebiete and weitereGebiete.length %}
+<section class="fgs-section fgs-weitere-gebiete" aria-label="Weitere Gebiete"><div class="fgs-wrap">
+  <p class="fgs-small">Weitere Gebiete</p>
+  <div class="fgs-links">
+      {%- for w in weitereGebiete %}{% for n in gebiete %}{% if n.slug == w %}{{ textlink(n.url, (["Immobilienpreise ", "Haus oder Wohnung verkaufen ", "Immobilienmakler "][(loop.index0 + loop.length) % 3]) + n.inOrt) }}{% endif %}{% endfor %}{% endfor %}
+  </div>
+</div></section>
+{%- endif %}
+
 {# 10d. Quellen zum Aufklappen; ein Klick auf eine Fußnote öffnet die Liste (fg-system.js) #}
 <section class="fgs-section fgs-section--tight fgs-place-sources" aria-labelledby="quellen-titel">
   <div class="fgs-wrap">
@@ -447,7 +458,7 @@ eleventyComputed:
   <p>Die Wertermittlung Ihres Objektes erstellen wir kostenlos, meistens innerhalb weniger Stunden und häufig noch am selben Tag.</p>
   <ul class="fgs-closing-points" role="list">
     <li><h3>Vollständige Unterlagen vor dem Verkaufsstart</h3><p>Fehlt zum Beispiel die Wohnflächenberechnung, kann die Käuferfinanzierung ins Stocken geraten.</p></li>
-    <li><h3>Kosten vor der ersten Besichtigung</h3><p>Provision und Teilungspflicht nennen wir vorher. <a href="/maklerprovision/">Alle Fälle im Detail</a>.</p></li>
+    <li><h3>Kosten vor der ersten Besichtigung</h3><p>Provision und Teilungspflicht nennen wir vorher. <a href="/maklerprovision/">So wird die Maklerprovision geteilt</a>.</p></li>
   </ul>
 {% endcall %}
 

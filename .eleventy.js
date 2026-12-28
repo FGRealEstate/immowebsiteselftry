@@ -126,7 +126,7 @@ module.exports = function(eleventyConfig) {
   const seitenTitel = (t) => {
     const s = String(t == null ? "" : t).trim()
       .replace(/\s*[|–-]\s*Fischer & Geserich(?: Real Estate)?(?: GmbH)?\s*$/, "").trim();
-    return !s || s === MARKE || s === `${MARKE} Real Estate` ? MARKE : `${s} | ${MARKE}`;
+    return !s || s === MARKE || s === `${MARKE} Real Estate` ? MARKE : s.length > 39 ? s : `${s} | ${MARKE}`; // Update 133 B: höchstens 60 Zeichen, lange Titel ohne Endung
   };
   eleventyConfig.addFilter("seitenTitel", seitenTitel);
   eleventyConfig.addFilter("navHref", (item) => (item && (item.fallback || item.href)) || "#");
@@ -226,6 +226,50 @@ module.exports = function(eleventyConfig) {
     return content.split(NAME_STUECKE).map((teil, i) => (i % 2 ? teil : teil
       .replace(NAME_FG, "Fischer&nbsp;&amp;&nbsp;Geserich")
       .replace(NAME_RE, "F&amp;G&nbsp;Real&nbsp;Estate"))).join("");
+  });
+  // Update 133 A: Textlinks nach _data/textlinks.js. Text bleibt gleich, nur ein vorhandenes Wort wird zum Link.
+  const textlinks = require("./_data/textlinks.js");
+  const TL_AUS = /(<(nav|form|aside|table|figure|button|blockquote|script|style|summary)\b[\s\S]*?<\/\2>)/;
+  let tlArtikel;
+  eleventyConfig.addTransform("textlinks", function (content) {
+    const url = String(this.page && this.page.url || "").replace(/\.html$/, "");
+    if (!String(this.page && this.page.outputPath || "").endsWith(".html") || /<meta name="robots" content="[^"]*noindex/.test(content)) return content;
+    const von = content.search(/<main\b/), bis = content.lastIndexOf("</main>");
+    if (von < 0 || bis < 0) return content;
+    tlArtikel = tlArtikel || new Set(require("./_data/blogArtikel.js")().map((p) => p.url).concat("/blog/aenderungen-immobilien/"));
+    const main = content.slice(von, bis);
+    const hat = (ziel) => new RegExp(`href="${ziel.replace(/\/$/, "")}/?["#?]`).test(main);
+    let regeln = textlinks.regeln.filter((r) => r.ziel.replace(/\/$/, "") !== url.replace(/\/$/, "") && (!r.auf || r.auf.some((a) => url.startsWith(a)))
+      && !(r.nicht && r.nicht.some((a) => url.startsWith(a)))
+      && (!r.ziel.startsWith("/blog/") || tlArtikel.has(r.ziel)) && !hat(r.ziel));
+    let frei = textlinks.hoechstens[url] || textlinks.hoechstens.standard;
+    if (!regeln.length) return content;
+    const teile = main.split(TL_AUS);
+    // Durch die zweite Klammer im Muster: 0 Text, 1 ausgenommener Block, 2 sein Name, 3 Text …
+    const absaetze = [];
+    let erster = true;
+    for (let i = 0; i < teile.length; i += 3) teile[i] = teile[i].replace(/(<p>)([\s\S]*?)(<\/p>)/g, (g, auf, innen, zu) => {
+      if (erster) { erster = false; return g; }
+      absaetze.push({ stuecke: innen.split(/(<a\b[\s\S]*?<\/a>|<sup\b[\s\S]*?<\/sup>|<[^>]+>)/), belegt: false });
+      return `${auf}\u0000${absaetze.length - 1}\u0000${zu}`;
+    });
+    for (const r of regeln) {
+      if (!frei) break;
+      let gesetzt = false;
+      for (const a of absaetze) {
+        if (a.belegt || gesetzt) continue;
+        for (let k = 0; k < a.stuecke.length; k += 2) {
+          const roh = a.stuecke[k].replace(/&nbsp;|\u00a0/g, "\u00a0");
+          const m = roh.replace(/\u00a0/g, " ").match(r.re);
+          if (!m) continue;
+          a.stuecke[k] = `${roh.slice(0, m.index)}<a href="${r.ziel}">${roh.slice(m.index, m.index + m[0].length)}</a>${roh.slice(m.index + m[0].length)}`;
+          a.belegt = gesetzt = true; frei--;
+          break;
+        }
+      }
+    }
+    const neu = teile.filter((_, i) => i % 3 !== 2).join("").replace(/\u0000(\d+)\u0000/g, (_, n) => absaetze[n].stuecke.join(""));
+    return content.slice(0, von) + neu + content.slice(bis);
   });
   eleventyConfig.on("eleventy.after", ({ dir }) => bilder.kopieren(dir.output));
   // Exposé-Texte aus Propstack kommen meist als reiner Text mit Leerzeilen und „- “-Listen.

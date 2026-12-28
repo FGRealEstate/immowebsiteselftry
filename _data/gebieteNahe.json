@@ -1,0 +1,198 @@
+{
+ "barnim": [
+  "oranienburg",
+  "berlin/tempelhof-schoeneberg",
+  "erkner",
+  "oder-spree"
+ ],
+ "berlin/charlottenburg-wilmersdorf": [
+  "potsdam",
+  "berlin/pankow",
+  "falkensee",
+  "havelland",
+  "oberhavel"
+ ],
+ "berlin/pankow": [
+  "berlin/tempelhof-schoeneberg",
+  "berlin/charlottenburg-wilmersdorf",
+  "oranienburg",
+  "eberswalde",
+  "erkner"
+ ],
+ "berlin/steglitz-zehlendorf": [
+  "potsdam",
+  "teltow-flaeming",
+  "falkensee",
+  "havelland",
+  "dahme-spreewald"
+ ],
+ "berlin/tempelhof-schoeneberg": [
+  "berlin/pankow",
+  "erkner",
+  "teltow",
+  "potsdam",
+  "bernau"
+ ],
+ "berlin": [
+  "potsdam",
+  "barnim",
+  "eberswalde",
+  "koenigs-wusterhausen",
+  "oranienburg"
+ ],
+ "bernau": [
+  "berlin/pankow",
+  "maerkisch-oderland",
+  "oberhavel",
+  "berlin/charlottenburg-wilmersdorf",
+  "falkensee"
+ ],
+ "dahme-spreewald": [
+  "teltow-flaeming",
+  "oder-spree",
+  "berlin/tempelhof-schoeneberg",
+  "maerkisch-oderland"
+ ],
+ "eberswalde": [
+  "oberhavel",
+  "berlin/pankow",
+  "erkner",
+  "oder-spree"
+ ],
+ "erkner": [
+  "maerkisch-oderland",
+  "dahme-spreewald",
+  "eberswalde",
+  "berlin/pankow",
+  "barnim"
+ ],
+ "falkensee": [
+  "berlin/charlottenburg-wilmersdorf",
+  "potsdam",
+  "oberhavel",
+  "berlin/pankow",
+  "potsdam-mittelmark"
+ ],
+ "havelland": [
+  "potsdam",
+  "berlin/charlottenburg-wilmersdorf",
+  "potsdam-mittelmark",
+  "oranienburg",
+  "bernau"
+ ],
+ "koenigs-wusterhausen": [
+  "teltow-flaeming",
+  "oder-spree",
+  "berlin/tempelhof-schoeneberg",
+  "maerkisch-oderland",
+  "potsdam"
+ ],
+ "maerkisch-oderland": [
+  "berlin/pankow",
+  "bernau",
+  "koenigs-wusterhausen",
+  "berlin/tempelhof-schoeneberg",
+  "dahme-spreewald"
+ ],
+ "oberhavel": [
+  "eberswalde",
+  "barnim",
+  "havelland",
+  "maerkisch-oderland"
+ ],
+ "oder-spree": [
+  "koenigs-wusterhausen",
+  "teltow-flaeming"
+ ],
+ "oranienburg": [
+  "havelland",
+  "eberswalde",
+  "barnim",
+  "potsdam",
+  "erkner"
+ ],
+ "potsdam-mittelmark": [
+  "teltow-flaeming",
+  "berlin/charlottenburg-wilmersdorf",
+  "berlin/steglitz-zehlendorf",
+  "koenigs-wusterhausen"
+ ],
+ "potsdam": [
+  "havelland",
+  "berlin/charlottenburg-wilmersdorf",
+  "teltow-flaeming",
+  "koenigs-wusterhausen",
+  "dahme-spreewald"
+ ],
+ "teltow-flaeming": [
+  "potsdam",
+  "koenigs-wusterhausen",
+  "berlin/tempelhof-schoeneberg",
+  "berlin/steglitz-zehlendorf",
+  "oder-spree"
+ ],
+ "teltow": [
+  "berlin/tempelhof-schoeneberg",
+  "berlin/steglitz-zehlendorf",
+  "berlin/charlottenburg-wilmersdorf",
+  "teltow-flaeming",
+  "havelland"
+ ],
+ "leipzig": [
+  "dresden/sued",
+  "dresden/ost",
+  "dresden/blasewitz-striesen",
+  "dresden/nord"
+ ],
+ "leipzig/nord": [
+  "dresden/sued",
+  "dresden/ost",
+  "dresden/blasewitz-striesen",
+  "dresden/nord",
+  "dresden"
+ ],
+ "leipzig/west": [
+  "dresden/sued",
+  "dresden/ost",
+  "dresden/blasewitz-striesen",
+  "dresden/nord",
+  "dresden"
+ ],
+ "leipzig/zentrum": [
+  "dresden/sued",
+  "dresden/ost",
+  "dresden/blasewitz-striesen",
+  "dresden/nord",
+  "dresden"
+ ],
+ "dresden": [
+  "leipzig/nord",
+  "leipzig/west",
+  "leipzig/zentrum"
+ ],
+ "dresden/nord": [
+  "dresden/sued",
+  "leipzig/nord",
+  "leipzig/west",
+  "leipzig/zentrum",
+  "leipzig"
+ ],
+ "dresden/ost": [
+  "leipzig/nord",
+  "leipzig/west",
+  "leipzig/zentrum",
+  "leipzig"
+ ],
+ "dresden/sued": [
+  "leipzig/nord",
+  "leipzig/west",
+  "leipzig/zentrum",
+  "leipzig"
+ ],
+ "dresden/blasewitz-striesen": [
+  "leipzig/nord",
+  "leipzig/west",
+  "leipzig/zentrum",
+  "leipzig"
+ ]
+}

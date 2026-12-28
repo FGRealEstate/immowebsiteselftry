@@ -31,7 +31,6 @@ Die Fischer & Geserich Real Estate GmbH ist ein inhabergeführtes Unternehmen mi
 - [Immobilie vermieten](https://fg-realestate.de/vermieten): Miethöhe, Mieterauswahl mit Bonitätsprüfung, Mietvertrag und Übergabe in Berlin
 - [Mieten](https://fg-realestate.de/mieten): Mietgesuch für Berlin, Leipzig, Dresden und das Berliner Umland anlegen
 - [Betreuung nach dem Kauf](https://fg-realestate.de/betreuung-nach-dem-kauf/): Übergabe, Unterlagen für die Steuer und Mietstrategie nach dem Notartermin
-- [Bodenrichtwerte Berlin und Brandenburg](https://fg-realestate.de/bodenrichtwert/): amtliche Werte je Adresse mit Rechner für den Bodenwert
 - [Maklerprovision](https://fg-realestate.de/maklerprovision/): wer die Provision zahlt und wie sie geteilt wird, nach §§ 656a bis 656d BGB und dem Bestellerprinzip
 
 ## Gebiete
@@ -74,6 +73,14 @@ Die Fischer & Geserich Real Estate GmbH ist ein inhabergeführtes Unternehmen mi
 ### Artikel im Ratgeber
 {% for post in blog %}
 - [{{ post.titel | replace("&nbsp;", " ") | replace("&amp;", "&") | safe }}](https://fg-realestate.de{{ post.url }}): {{ post.kurz | replace("&nbsp;", " ") | replace("&amp;", "&") | safe }}
+{%- endfor %}
+
+## Zahlen und Rechner
+
+- [Bodenrichtwerte Berlin und Brandenburg](https://fg-realestate.de/bodenrichtwert/): amtliche Werte je Adresse mit Rechner für den Bodenwert
+- [Alle Rechner](https://fg-realestate.de/rechner/): Übersicht der kostenlosen Rechner
+{%- for r in rechnerSeiten.liste %}
+- [{{ r.name }}](https://fg-realestate.de{{ r.url }}): {{ r.kurz }}
 {%- endfor %}
 
 ## Häufige Fragen

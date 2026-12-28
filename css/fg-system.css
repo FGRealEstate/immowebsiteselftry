@@ -1257,7 +1257,9 @@ button.fgs-link { border: 0; padding: 0 0 2px; cursor: pointer; background-color
 .fgs-lex-aside ul { list-style: none; margin-top: 12px; border-left: 1px solid var(--fgs-line); }
 .fgs-lex-aside li a { display: block; padding: 6px 0 6px 16px; font-size: 16px; line-height: 1.4; color: var(--fgs-ink); text-decoration: none; }
 .fgs-lex-aside li a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.fgs-lex-aside ul + h2 { margin-top: 40px; }
+.fgs-lex-aside ul + h2, .fgs-lex-aside p + h2 { margin-top: 40px; }
+/* Update 133 A: Textlinks unter „In der Nähe“ */
+.fgs .fgs-section.fgs-weitere-gebiete.fgs-weitere-gebiete { padding-top: 32px; } .fgs-section.fgs-weitere-gebiete::before, .fgs-section.fgs-weitere-gebiete > .fgs-wrap::before { display: none; } .fgs-weitere-gebiete .fgs-links { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 16px; } .fgs-weitere-gebiete .fgs-link { margin-top: 0; }
 .fgs-lex-aside h2 + .fgs-link { margin-top: 14px; }
 .fgs-lex-aside .fgs-link + .fgs-small { margin-top: 8px; }
 @media (max-width: 1023px) { .fgs-lex-aside { grid-column: 1 / -1; grid-row: 2; position: static; margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--fgs-line); } }
