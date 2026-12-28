@@ -1,0 +1,65 @@
+---
+layout: fgs-page.njk
+fgsHero: false
+title: "Presse: Zahlen und Ansprechpartner | Fischer & Geserich"
+permalink: presse/index.html
+description: "Für Redaktionen: amtliche Bodenrichtwerte und Kaufpreise für Berlin und Brandenburg, dazu die Ansprechpartner je Thema und Gebiet."
+canonicalPath: /presse/
+# Update 132 §3 (27.12.2026): Seite für Redaktionen. Bewusst kein „bekannt aus“ und keine Zeitungslogos.
+# Der Marktbericht erscheint nur mit freigaben.marktbericht. Satz zur Übernahme wörtlich aus dem Brief.
+pg:
+  crumb: "Presse"
+  h1: "Für Redaktionen"
+  intro: "Hier finden Sie amtliche Preise und Bodenrichtwerte für Berlin und Brandenburg und die passende Ansprechperson."
+  closing: { title: "Fragen zu den Zahlen?", button: gespraech }
+  schema: { type: "WebPage" }
+---
+{% from "fgs-macros.njk" import pic with context %}
+<section class="fgs-section" id="unternehmen" aria-labelledby="unternehmen-titel">
+  <div class="fgs-wrap fgs-cols">
+    <div class="fgs-cols-head"><h2 id="unternehmen-titel">Über Fischer &amp; Geserich</h2></div>
+    <div class="fgs-cols-body fgs-prose">
+      <p>Die Fischer &amp; Geserich Real Estate GmbH ist ein Immobilienmakler mit Büro in Berlin-Steglitz. Geschäftsführer sind Timon Fischer und Lennart Geserich. Das Unternehmen verkauft, vermietet und bewertet Immobilien in Berlin, Brandenburg, Leipzig und Dresden und vermittelt Finanzierungen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fgs-section" id="zahlen" aria-labelledby="zahlen-titel">
+  <div class="fgs-wrap fgs-cols">
+    <div class="fgs-cols-head"><h2 id="zahlen-titel">Zahlen zum Übernehmen</h2></div>
+    <div class="fgs-cols-body">
+      <p class="fgs-lead">Sie dürfen Zahlen und Grafiken mit der amtlichen Quelle und einem Link auf die jeweilige Seite übernehmen.</p>
+      <ul class="fgs-points" role="list">
+        <li><h3><a href="/bodenrichtwert/">Bodenrichtwerte {{ bodenrichtwerte.jahr }}</a></h3><p>Berlin nach Bezirken und 30 Orte in Brandenburg, mit dem Wert des Vorjahres.</p></li>
+        {%- if freigaben.marktbericht %}
+        <li><h3><a href="/blog/immobilienpreise-berlin-umland-2026/">Immobilienpreise Berlin und Umland 2026</a></h3><p>Gezahlte Preise für Häuser und Wohnungen aus den Kaufverträgen von 2025, mit Zahl der Verkäufe.</p></li>
+        {%- endif %}
+        <li><h3><a href="{{ bodenrichtwerte.csv }}" download>Bodenrichtwerte als CSV-Datei</a></h3><p>Beide Tabellen für Ihre eigene Auswertung. Lizenz: Berlin {{ bodenrichtwerte.lizenz.berlin.lizenz }}, Brandenburg {{ bodenrichtwerte.lizenz.brandenburg.lizenz }}.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="fgs-section" id="ansprechpartner" aria-labelledby="ansprechpartner-titel">
+  <div class="fgs-wrap">
+    <div class="fgs-head"><h2 id="ansprechpartner-titel">Wer beantwortet welche Frage?</h2></div>
+    <div class="fgs-presse{{ " fgs-presse--ohne-bild" if not freigaben.pressefotos }}">
+      {%- for p in [
+        { k: kontakte.lennart, datei: "lennart-geserich", themen: "Verkauf, Vermietung und Bewertung", gebiet: "Süd- und West-Berlin, Potsdam und Südbrandenburg" },
+        { k: kontakte.timon, datei: "timon-fischer", themen: "Finanzierung und Kapitalanlage", gebiet: "Nord- und Ost-Berlin, Nordbrandenburg, Leipzig und Dresden" }
+      ] %}
+      <div class="fgs-presse-person">
+        {% if freigaben.pressefotos %}<div class="fgs-presse-bild">{{ pic(("/images/team/" + p.datei + "-hell") | bild, "Porträt von " + p.k.name, "(min-width: 700px) 240px, 45vw") }}</div>{% endif %}
+        <div>
+          <h3><a href="/team/{{ p.datei }}/">{{ p.k.name }}</a></h3>
+          <p><strong>Themen:</strong> {{ p.themen }}</p>
+          <p><strong>Gebiete:</strong> {{ p.gebiet }}</p>
+          <p><a href="{{ p.k.phone.href }}">{{ p.k.phone.display }}</a><br><a href="mailto:{{ nav.email }}">{{ nav.email }}</a></p>
+          {% if freigaben.pressefotos %}<p><a class="fgs-link" href="/images/presse/{{ p.datei }}-presse.jpg" download>Foto herunterladen (JPG)</a></p>{% endif %}
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+    {% if freigaben.pressefotos %}<p class="fgs-small">Die Porträts dürfen Sie für Berichte über Fischer &amp; Geserich verwenden. Bildnachweis: Fischer &amp; Geserich.</p>{% endif %}
+  </div>
+</section>

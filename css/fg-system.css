@@ -4274,3 +4274,13 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
 .fgs-brw h3 { margin-top: 28px; } .fgs-brw h3 + p { margin-top: 8px; } .fgs-brw .fgs-brw-ergebnis h3 { margin-top: 0; }
 .fgs-brw .fgs-links { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 32px; } .fgs-brw .fgs-links .fgs-link { margin-top: 0; }
 .fgs-brw--gebiet { margin: 20px 0 48px; }
+
+/* Update 132 §3: Ansprechpartner auf /presse/ */
+.fgs-presse { display: grid; gap: 48px; margin-top: 40px; }
+.fgs-presse-person { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.fgs-presse-bild img { display: block; width: 100%; height: auto; }
+.fgs-presse--ohne-bild .fgs-presse-person { grid-template-columns: 1fr; }
+.fgs-presse-person p { margin-top: 12px; }
+.fgs-presse + .fgs-small { margin-top: 32px; }
+@media (min-width: 1000px) { .fgs-presse { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 519px) { .fgs-presse-person { grid-template-columns: 1fr; gap: 20px; } .fgs-presse-bild { max-width: 240px; } }
