@@ -1,18 +1,139 @@
 {
   "term": "Abgeschlossenheitsbescheinigung",
-  "definition": "Bestätigung, dass Einheiten baulich abgeschlossen sind.",
-  "beschreibung": "Die Abgeschlossenheitsbescheinigung bestätigt dem Grundbuchamt, dass Einheiten baulich abgeschlossen sind, meist Voraussetzung für Wohnungseigentum.",
+  "titel": "Abgeschlossenheitsbescheinigung: Zweck und Antrag",
+  "definition": "Bestätigung der Baubehörde, dass Wohnungen in sich abgeschlossen sind.",
+  "beschreibung": "Ohne Abgeschlossenheitsbescheinigung lässt sich ein Haus nicht in Eigentumswohnungen teilen. Welche Unterlagen Sie brauchen und wo Sie sie beantragen.",
   "id": "abgeschlossenheitsbescheinigung",
   "slug": "abgeschlossenheitsbescheinigung",
   "url": "/lexikon/abgeschlossenheitsbescheinigung/",
   "keywords": [
-    "abgeschlossenheitsbescheinigung"
+    "abgeschlossenheitsbescheinigung",
+    "abgeschlossenheit",
+    "abgeschlossenheitsbescheinigung beantragen",
+    "aufteilungsplan",
+    "haus in wohnungen aufteilen"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Bestätigung, dass Einheiten baulich abgeschlossen sind. Die Abgeschlossenheitsbescheinigung bestätigt gegenüber dem Grundbuchamt, dass Einheiten baulich hinreichend abgeschlossen sind und ist regelmäßig Voraussetzung für die Begründung von Wohnungs-/Teileigentum.",
-  "explanation": "Die Abgeschlossenheitsbescheinigung bestätigt gegenüber dem Grundbuchamt, dass Einheiten baulich hinreichend abgeschlossen sind und ist regelmäßig Voraussetzung für die Begründung von Wohnungs-/Teileigentum.",
-  "practiceExample": "Soll ein Mehrfamilienhaus in einzelne Eigentumswohnungen aufgeteilt werden, werden Aufteilungspläne und Abgeschlossenheitsbescheinigung für die grundbuchliche Teilung benötigt."
+  "assistantAnswer": "Die Abgeschlossenheitsbescheinigung ist die Bestätigung der Baubehörde, dass Wohnungen in sich abgeschlossen sind. Sie brauchen sie, wenn Sie ein Haus in Eigentumswohnungen aufteilen wollen.",
+  "explanation": "Sondereigentum soll nur eingeräumt werden, wenn die Wohnungen oder sonstigen Räume in sich abgeschlossen sind. Zum Antrag beim Grundbuchamt gehören deshalb ein Aufteilungsplan und eine Bescheinigung der Baubehörde, dass die Voraussetzung erfüllt ist.",
+  "practiceExample": "Ein Haus mit vier Wohnungen soll unter vier Geschwistern aufgeteilt werden. Ein Architekt zeichnet die Pläne für 3.000 €. Dabei fällt auf, dass man in Wohnung 2 nur durch den Flur von Wohnung 1 kommt. So ist sie nicht abgeschlossen. Eine neue Tür zum Treppenhaus und eine Trennwand kosten 6.000 €. Danach stellt die Behörde die Bescheinigung aus. Die Teilung kostet also schon 9.000 €, bevor Notar, Behörde und Grundbuchamt ihre Gebühren berechnen. Alle Beträge sind Annahmen.",
+  "ausbau": {
+    "frage": "Wofür brauche ich eine Abgeschlossenheitsbescheinigung?",
+    "antwort": "Die Abgeschlossenheitsbescheinigung ist die Bestätigung der Baubehörde, dass Wohnungen in sich abgeschlossen sind. Sie brauchen sie, wenn Sie ein Haus in Eigentumswohnungen aufteilen wollen.",
+    "kurz": [
+      "Die Bescheinigung gehört zusammen mit dem Aufteilungsplan zum Antrag beim Grundbuchamt.",
+      "Sie sagt nichts über Zustand, Schallschutz oder Baugenehmigung.",
+      "In Berlin kann zusätzlich eine Genehmigung für die Umwandlung nötig sein."
+    ],
+    "einordnung": [
+      "<a href=\"/lexikon/sondereigentum/\">Sondereigentum</a> soll nur eingeräumt werden, wenn die Wohnungen oder sonstigen Räume in sich abgeschlossen sind.[[1]] Zum Antrag beim Grundbuchamt gehören deshalb ein Aufteilungsplan und eine Bescheinigung der Baubehörde, dass die Voraussetzung erfüllt ist.[[2]]",
+      "Im Aufteilungsplan tragen alle Räume einer Wohnung dieselbe Nummer.[[2]] Wohnung 3 und Keller 3 gehören so eindeutig zusammen. Gehören Stellplätze oder Flächen außerhalb des Gebäudes dazu, müssen sie mit Maßen im Plan stehen.[[1]]"
+    ],
+    "beispiel": [
+      "Ein Haus mit vier Wohnungen soll unter vier Geschwistern aufgeteilt werden. Ein Architekt zeichnet die Pläne für 3.000 €. Dabei fällt auf, dass man in Wohnung 2 nur durch den Flur von Wohnung 1 kommt. So ist sie nicht abgeschlossen.",
+      "Eine neue Tür zum Treppenhaus und eine Trennwand kosten 6.000 €. Danach stellt die Behörde die Bescheinigung aus. Die Teilung kostet also schon 9.000 €, bevor Notar, Behörde und Grundbuchamt ihre Gebühren berechnen. Alle Beträge sind Annahmen."
+    ],
+    "abschnitte": [
+      {
+        "h2": "Wann eine Wohnung als abgeschlossen gilt",
+        "absaetze": [
+          "Die Wohnung braucht einen eigenen Zugang, der sich abschließen lässt. Er muss direkt von außen, vom Treppenhaus oder von einem Vorraum kommen. In die Wohnung gehören eine Küche oder Kochgelegenheit, Wasser und ein WC.[[3]]"
+        ]
+      },
+      {
+        "h2": "So läuft der Antrag",
+        "absaetze": [
+          "Zuständig ist die Bauaufsicht, in Berlin also das Bezirksamt. In Brandenburg fragen Sie bei der unteren Bauaufsichtsbehörde von Landkreis oder Stadt. Den Antrag stellt der Eigentümer oder der Erbbauberechtigte.[[3]] Die Tabelle zeigt, was das Bezirksamt Charlottenburg-Wilmersdorf verlangt.",
+          "Andere Bezirke können abweichen. Treptow-Köpenick nennt fast dieselben Unterlagen und berechnet eine Gebühr nach der Baugebührenordnung.[[4]] Die Pläne müssen zum gebauten Zustand passen und der wiederum zur Bauakte.[[3]] Prüfen Sie das zuerst, denn ein ungenehmigter Umbau hält den Antrag auf."
+        ],
+        "tabelle": {
+          "titel": "Unterlagen in Charlottenburg-Wilmersdorf",
+          "kopf": [
+            "Unterlage",
+            "Anzahl",
+            "Hinweis"
+          ],
+          "zeilen": [
+            [
+              "Schriftlicher Antrag",
+              "1",
+              "Vom Eigentümer unterschrieben[[3]]"
+            ],
+            [
+              "Aktueller Grundbuchauszug",
+              "1",
+              "Zeigt, wem das Haus gehört"
+            ],
+            [
+              "Lageplan",
+              "2",
+              "Zusätzlich digital"
+            ],
+            [
+              "Grundrisse aller Geschosse",
+              "2",
+              "Auch Keller und Dach[[3]]"
+            ],
+            [
+              "Schnitt und Ansichten",
+              "2",
+              "Höchstens Format DIN A3[[3]]"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Was es für Sie heißt",
+        "absaetze": [
+          "Klären Sie bei einem Haus mit mehr als fünf Wohnungen in Berlin zuerst, ob die <a href=\"/lexikon/umwandlung/\">Umwandlung</a> genehmigt wird.[[5]] Sonst bezahlen Sie Pläne, die Sie nicht verwenden können. Danach folgen Aufteilungsplan, Bescheinigung, <a href=\"/lexikon/teilungserklaerung/\">Teilungserklärung</a> und der Antrag beim Grundbuchamt.",
+          "Als Käufer vergleichen Sie den Aufteilungsplan mit der Wohnung vor Ort. Wurden zwei Wohnungen verbunden, stimmt der Plan nicht mehr. Das kann Finanzierung und Weiterverkauf stören.",
+          "Wir prüfen beim Verkauf eines <a href=\"/mehrfamilienhaus\">Mehrfamilienhauses</a> mit Ihnen, ob eine Aufteilung überhaupt in Frage kommt. Dazu stellen wir den Wert des ganzen Hauses den Kosten und offenen Fragen einer Teilung gegenüber."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wer beantragt die Abgeschlossenheitsbescheinigung?",
+        "a": "Der Eigentümer oder der Erbbauberechtigte.[[3]] Ein Architekt kann die Pläne zeichnen und den Antrag vorbereiten. In Charlottenburg-Wilmersdorf ist dafür kein Bauvorlageberechtigter vorgeschrieben.[[3]]"
+      },
+      {
+        "q": "Wie lange dauert es?",
+        "a": "Das hängt von der Behörde und den Plänen ab. Fragen Sie vor dem Notartermin nach. Unvollständige oder veraltete Pläne kosten am meisten Zeit."
+      },
+      {
+        "q": "Ist die Bescheinigung eine Baugenehmigung?",
+        "a": "Nein. Sie betrifft nur die Abgeschlossenheit. Einen ungenehmigten Ausbau unter dem Dach macht sie nicht zulässig."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 3 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__3.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 7 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__7.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Bezirksamt Charlottenburg-Wilmersdorf: Hinweisblatt Abgeschlossenheit",
+        "url": "https://www.berlin.de/ba-charlottenburg-wilmersdorf/verwaltung/aemter/stadtentwicklung/bauaufsicht/hinweisblatt-abgeschlossenheit-charlottenburg-wilmersdorf-2026.pdf",
+        "stand": "Stand 08.06.2026, abgerufen 26.12.2026"
+      },
+      {
+        "name": "Bezirksamt Treptow-Köpenick: Abgeschlossenheitsbescheinigung",
+        "url": "https://www.berlin.de/ba-treptow-koepenick/politik-und-verwaltung/aemter/stadtentwicklungsamt/bau-und-wohnungsaufsicht/artikel.96615.php",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin: Umwandlungsverordnung",
+        "url": "https://www.berlin.de/sen/wohnen/rechtliches/umwandlungsverordnung/",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

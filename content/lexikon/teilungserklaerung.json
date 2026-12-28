@@ -1,18 +1,144 @@
 {
   "term": "Teilungserklärung",
-  "definition": "Dokument zur Aufteilung eines Grundstücks in Wohnungs- oder Teileigentum.",
-  "beschreibung": "Die Teilungserklärung legt Sonder- und Gemeinschaftseigentum sowie Miteigentumsanteile fest. Sie ist zentrale Grundlage beim Kauf einer Eigentumswohnung.",
+  "titel": "Teilungserklärung: Inhalt und wo Sie sie bekommen",
+  "definition": "Urkunde, die ein Haus in einzelne Eigentumswohnungen aufteilt.",
+  "beschreibung": "Die Teilungserklärung legt fest, was Ihnen in einem Haus allein gehört. Was Käufer zuerst lesen und wo Sie die Urkunde bekommen, mit Beispiel.",
   "id": "teilungserklaerung",
   "slug": "teilungserklaerung",
   "url": "/lexikon/teilungserklaerung/",
   "keywords": [
-    "teilungserklärung"
+    "teilungserklärung",
+    "teilungserklärung wohnung",
+    "gemeinschaftsordnung",
+    "aufteilungsplan",
+    "teilungserklärung weg",
+    "teilungserklärung anfordern"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Dokument zur Aufteilung eines Grundstücks in Wohnungs- oder Teileigentum. Die Teilungserklärung legt bei Wohnungseigentum die Aufteilung in Sonder- und Gemeinschaftseigentum sowie Miteigentumsanteile und häufig Nutzungs-/Kostenregelungen fest. Sie ist eine zentrale Rechtsgrundlage der ETW-Prüfung.",
-  "explanation": "Die Teilungserklärung legt bei Wohnungseigentum die Aufteilung in Sonder- und Gemeinschaftseigentum sowie Miteigentumsanteile und häufig Nutzungs-/Kostenregelungen fest. Sie ist eine zentrale Rechtsgrundlage der ETW-Prüfung.",
-  "practiceExample": "Ein als „Terrasse“ genutzter Bereich kann Gemeinschaftseigentum mit Sondernutzungsrecht statt Sondereigentum sein. Das beeinflusst Umbau- und Nutzungsrechte."
+  "assistantAnswer": "Die Teilungserklärung ist die Urkunde, die ein Haus in einzelne Eigentumswohnungen aufteilt. Sie nennt den Anteil jeder Wohnung am Grundstück und enthält meist auch die Regeln für Kosten und Nutzung.",
+  "explanation": "Der Eigentümer eines Grundstücks kann das Eigentum durch Erklärung gegenüber dem Grundbuchamt in Miteigentumsanteile teilen. Mit jedem Anteil ist das Sondereigentum an einer Wohnung verbunden. Für jeden Anteil legt das Amt ein eigenes Grundbuchblatt an. Dazu gehört ein Aufteilungsplan.",
+  "practiceExample": "Eine Wohnung im Erdgeschoss hat 80 von 1.000 Anteilen. Der Aufzug kostet im Jahr 6.000 €. Nach Anteilen zahlt sie dafür 480 €, auch wenn der Eigentümer nie damit fährt. Steht in der Gemeinschaftsordnung, dass das Erdgeschoss keine Aufzugskosten trägt, spart er 480 € im Jahr. In zehn Jahren sind das 4.800 €. Für die übrigen 920 Anteile wird es entsprechend teurer. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was steht in der Teilungserklärung einer Eigentumswohnung?",
+    "antwort": "Die Teilungserklärung ist die Urkunde, die ein Haus in einzelne Eigentumswohnungen aufteilt. Sie nennt den Anteil jeder Wohnung am Grundstück und enthält meist auch die Regeln für Kosten und Nutzung.",
+    "kurz": [
+      "Sie bekommen die Urkunde beim Grundbuchamt oder bei der Hausverwaltung.",
+      "Eine Kostenregel kann vom Gesetz abweichen und für Sie teuer sein.",
+      "Spätere Beschlüsse stehen nicht in der Teilungserklärung."
+    ],
+    "einordnung": [
+      "Der Eigentümer eines Grundstücks kann das Eigentum durch Erklärung gegenüber dem Grundbuchamt in Miteigentumsanteile teilen. Mit jedem Anteil ist das <a href=\"/lexikon/sondereigentum/\">Sondereigentum</a> an einer Wohnung verbunden.[[1]] Für jeden Anteil legt das Amt ein eigenes Grundbuchblatt an. Dazu gehört ein Aufteilungsplan.[[2]]",
+      "Die Eigentümer können Regeln vereinbaren, die vom Gesetz abweichen. Gegen einen späteren Käufer wirken solche Vereinbarungen nur, wenn sie im Grundbuch eingetragen sind.[[3]] Dieser Teil heißt oft Gemeinschaftsordnung und steht meist in derselben Urkunde."
+    ],
+    "beispiel": [
+      "Eine Wohnung im Erdgeschoss hat 80 von 1.000 Anteilen. Der Aufzug kostet im Jahr 6.000 €. Nach Anteilen zahlt sie dafür 480 €, auch wenn der Eigentümer nie damit fährt.",
+      "Steht in der Gemeinschaftsordnung, dass das Erdgeschoss keine Aufzugskosten trägt, spart er 480 € im Jahr. In zehn Jahren sind das 4.800 €. Für die übrigen 920 Anteile wird es entsprechend teurer. Alle Werte sind Annahmen."
+    ],
+    "abschnitte": [
+      {
+        "h2": "Was ein Käufer zuerst liest",
+        "absaetze": [
+          "Lesen Sie nicht von vorn nach hinten. Diese fünf Stellen beantworten die wichtigsten Fragen."
+        ],
+        "tabelle": {
+          "titel": "Fünf Stellen in der Teilungserklärung",
+          "kopf": [
+            "Stelle",
+            "Frage",
+            "Warum es zählt"
+          ],
+          "zeilen": [
+            [
+              "Aufteilungsplan",
+              "Stimmen Lage, Zimmer, Keller und Stellplatz?",
+              "Nur was dort steht, gehört zur Wohnung"
+            ],
+            [
+              "Miteigentumsanteil",
+              "Wie viele von 1.000 Anteilen?",
+              "Danach richten sich viele Kosten[[4]]"
+            ],
+            [
+              "Zweckbestimmung",
+              "Wohnung, Büro oder Hobbyraum?",
+              "Ein Hobbyraum ist keine Wohnung"
+            ],
+            [
+              "Kostenregeln",
+              "Wer zahlt Fenster, Aufzug, Garage?",
+              "Abweichungen kosten oder sparen Geld"
+            ],
+            [
+              "Verkauf",
+              "Muss die Verwaltung zustimmen?",
+              "Das kann vereinbart sein[[5]]"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Wo Sie die Teilungserklärung bekommen",
+        "absaetze": [
+          "Das Grundbuchamt bewahrt sie auf. Einsehen darf sie, wer ein berechtigtes Interesse darlegt. Dann können Sie auch eine Abschrift verlangen.[[6]] Eigentümer haben es damit leicht. Als Käufer bitten Sie den Verkäufer um die Urkunde oder um eine Vollmacht. Oft hat auch die Hausverwaltung eine Kopie.",
+          "Lassen Sie sich alle Nachträge und Pläne geben. Fragen Sie die Verwaltung außerdem nach der Beschlusssammlung. Einzelne Kosten kann die Gemeinschaft nämlich per Beschluss anders verteilen.[[4]]"
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Käufer und Banken fragen früh nach der Teilungserklärung. Fehlt sie, verzögert sich der Notartermin. Prüfen Sie als Verkäufer auch, ob die Wohnung noch dem Plan entspricht. Wurde ein Zimmer dem Nachbarn überlassen oder ein Keller getauscht, gehört das vor dem Verkauf geklärt.",
+          "Wir fordern die Unterlagen beim <a href=\"/verkaufen\">Verkauf</a> für Sie an, wenn sie fehlen. Was sonst dazugehört, steht in unserer Liste der <a href=\"/verkaufen#unterlagen\">Unterlagen für den Verkauf</a>. Kaufen Sie, lesen wir in der <a href=\"/ankaufsberatung\">Ankaufsberatung</a> Teilungserklärung und Protokolle mit. Möchten Sie ein ganzes Haus aufteilen, brauchen Sie zusätzlich eine <a href=\"/lexikon/abgeschlossenheitsbescheinigung/\">Abgeschlossenheitsbescheinigung</a>. Soll eine Wohnung als Büro oder Ferienwohnung dienen, prüfen Sie zusätzlich die Regeln zur <a href=\"/lexikon/zweckentfremdung/\">Zweckentfremdung</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ist die Teilungserklärung dasselbe wie der Grundbuchauszug?",
+        "a": "Nein. Der Auszug zeigt Eigentümer und Belastungen. Die Teilungserklärung beschreibt, was zu der Wohnung gehört und welche Regeln gelten."
+      },
+      {
+        "q": "Was ist der Unterschied zum Aufteilungsplan?",
+        "a": "Der Aufteilungsplan ist die Bauzeichnung dazu. Alle Räume einer Wohnung tragen dort dieselbe Nummer.[[2]] So erkennen Sie, welcher Keller zu welcher Wohnung gehört."
+      },
+      {
+        "q": "Lässt sich eine Teilungserklärung ändern?",
+        "a": "Vereinbarungen lassen sich in der Regel nur ändern, wenn alle Eigentümer mitmachen. Für einzelne Kosten genügt ein Beschluss.[[4]] Lassen Sie eine Änderung von einem Notar begleiten."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 8 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__8.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 7 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__7.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 10 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__10.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 16 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__16.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 12 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__12.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 12 Grundbuchordnung (GBO)",
+        "url": "https://www.gesetze-im-internet.de/gbo/__12.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

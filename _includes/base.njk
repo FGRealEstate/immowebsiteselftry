@@ -26,7 +26,7 @@
     {% set socialImageAlt = ogImageAlt or ((ogAuto.alt or socialTitle) if ogAuto else ('Logo von ' + siteName)) %}
     {% set robotsContent = robots or "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" %}
 
-    <title>{% if seo and seo.title %}{{ seo.title }}{% else %}{{ pageTitle | seitenTitel }}{% endif %}</title>{#- Update 57 §6: Endung „| Fischer & Geserich“ über den Filter seitenTitel (.eleventy.js) #}
+    <title>{% if seo and seo.title %}{{ seo.title }}{% elif entry and entry.titel and entry.titel.length > 39 %}{{ entry.titel }}{% else %}{{ pageTitle | seitenTitel }}{% endif %}</title>{#- Update 127: lange Lexikontitel ohne Endung, sonst über 60 Zeichen #}{#- Update 57 §6: Endung „| Fischer & Geserich“ über den Filter seitenTitel (.eleventy.js) #}
     <meta name="description" content="{{ metaDescription }}">
     <meta name="application-name" content="{{ siteName }}">
     <meta name="apple-mobile-web-app-title" content="{{ siteName }}">

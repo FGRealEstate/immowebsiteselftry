@@ -1,21 +1,28 @@
 {
   "term": "Mietpreisbremse",
   "definition": "Gesetzliche Begrenzung der Wiedervermietungsmiete in bestimmten Gebieten.",
-  "beschreibung": "Die Mietpreisbremse begrenzt die Miete bei Neuvermietung in angespannten Gebieten auf höchstens 10 % über der Vergleichsmiete, längstens bis Ende 2029.",
+  "beschreibung": "Mit der Mietpreisbremse darf eine neue Miete höchstens 10 % über der Vergleichsmiete liegen. Beispiel, Ausnahmen und die Gebiete rund um Berlin.",
   "id": "mietpreisbremse",
   "slug": "mietpreisbremse",
   "url": "/lexikon/mietpreisbremse/",
   "keywords": [
     "mietpreisbremse"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Vermietung",
   "formula": "Höchstmiete bei Mietbeginn = ortsübliche Vergleichsmiete × 1,10 (Ausnahmen siehe unten)",
   "sources": [],
-  "assistantAnswer": "Gesetzliche Begrenzung der Wiedervermietungsmiete in bestimmten Gebieten. Die Mietpreisbremse begrenzt in ausgewiesenen Gebieten die zulässige Neuvertragsmiete grundsätzlich nach §§ 556d ff. BGB, vorbehaltlich gesetzlicher Ausnahmen und Vormietenregeln. Sie ist von der Kappungsgrenze im laufenden Mietverhältnis zu unterscheiden.",
+  "assistantAnswer": "Gilt die Mietpreisbremse, darf die neue Miete höchstens 10 % über der ortsüblichen Vergleichsmiete liegen. Bei 10 € Vergleichsmiete sind das 11 € je Quadratmeter. Die Regel gilt in ganz Berlin und in 36 Städten und Gemeinden in Brandenburg. Es gibt aber Ausnahmen.",
   "explanation": "Die Mietpreisbremse begrenzt die Miete zu Beginn eines neuen Mietvertrags: In Gebieten mit angespanntem Wohnungsmarkt darf sie die ortsübliche Vergleichsmiete um höchstens 10 % übersteigen. Welche Gebiete das sind, bestimmen die Landesregierungen per Verordnung; jede Verordnung muss spätestens mit Ablauf des 31.12.2029 außer Kraft treten.",
   "practiceExample": "Angenommen, Sie besitzen eine vermietete Wohnung in Bernau bei Berlin: 65 m², Baujahr 1995, 9 € Kaltmiete je m², also 585 € im Monat und 7.020 € im Jahr, und sie wird frei. Bernau hat keinen Mietspiegel; angenommen ist eine Vergleichsmiete von 10 €/m². Neu dürfen Sie dann höchstens 11 €/m² verlangen, also 715 € im Monat, 130 € mehr als bisher. Das liegt im Bereich der Bernauer Mietdaten von 5,8 bis 16,2 €/m². Im laufenden Vertrag gilt stattdessen die Kappungsgrenze: in Bernau höchstens 15 % in drei Jahren, festgelegt bis Ende 2030, und höchstens bis zur Vergleichsmiete.",
   "ausbau": {
+    "frage": "Wie hoch darf die Miete bei einem neuen Mietvertrag sein?",
+    "antwort": "Gilt die Mietpreisbremse, darf die neue Miete höchstens 10 % über der ortsüblichen Vergleichsmiete liegen. Bei 10 € Vergleichsmiete sind das 11 € je Quadratmeter. Die Regel gilt in ganz Berlin und in 36 Städten und Gemeinden in Brandenburg. Es gibt aber Ausnahmen.",
+    "kurz": [
+      "Hat der letzte Mieter zulässig mehr bezahlt, dürfen Sie diese Miete wieder verlangen.",
+      "Neubauten ab Oktober 2014 sind ausgenommen.",
+      "Nennen Sie dem Mieter den Grund für eine Ausnahme vor der Unterschrift."
+    ],
     "einordnung": [
       "Die Mietpreisbremse begrenzt die Miete zu Beginn eines neuen Mietvertrags: In Gebieten mit angespanntem Wohnungsmarkt darf sie die ortsübliche Vergleichsmiete um höchstens 10 % übersteigen. Welche Gebiete das sind, bestimmen die Landesregierungen per Verordnung; jede Verordnung muss spätestens mit Ablauf des 31.12.2029 außer Kraft treten.[[1]]",
       "In Berlin gilt sie seit 1. Januar 2026 erneut für die ganze Stadt, bis Ende 2029.[[2]] In Brandenburg gilt sie seit 1. Januar 2026 in 36 Städten und Gemeinden, für Gebäude, die vor dem 1. Oktober 2014 fertiggestellt und bezogen wurden.[[3]] Bernau gehört dazu.[[4]]"
@@ -36,6 +43,26 @@
         "absaetze": [
           "Zu viel gezahlte Miete kann der Mieter zurückverlangen, wenn er den Verstoß gerügt hat. Rügt er mehr als 30 Monate nach Mietbeginn oder nach Vertragsende, bekommt er die Miete ab der Rüge zurück. Auskunft und Rüge brauchen Textform.[[10]] F&G leitet die Miethöhe aus Markt und rechtlichem Rahmen ab, nicht aus einem pauschalen Wunschwert.[[11]]"
         ]
+      },
+      {
+        "h2": "So rechnen Sie als Vermieter",
+        "absaetze": [
+          "Suchen Sie zuerst die Vergleichsmiete für Ihre Wohnung. Rechnen Sie 10 % dazu. Vergleichen Sie das Ergebnis mit der letzten Miete und nehmen Sie den höheren Wert, wenn die Vormiete zulässig war. Bei einer geförderten Wohnung prüfen Sie zuerst, ob eine <a href=\"/lexikon/mietbindung/\">Mietbindung</a> besteht."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Gilt die Mietpreisbremse auch für möblierte Wohnungen?",
+        "a": "Ja. Für die Möbel ist ein Zuschlag üblich. Ausgenommen sind Wohnungen, die nur zum vorübergehenden Gebrauch vermietet werden."
+      },
+      {
+        "q": "Gilt sie bei Indexmiete und Staffelmiete?",
+        "a": "Bei der <a href=\"/lexikon/indexmiete/\">Indexmiete</a> nur für die Miete am Anfang. Bei der <a href=\"/lexikon/staffelmiete/\">Staffelmiete</a> wird jede Stufe geprüft."
+      },
+      {
+        "q": "Wo finde ich die Vergleichsmiete?",
+        "a": "Im Mietspiegel, wenn Ihre Stadt einen hat. Berlin und Potsdam veröffentlichen einen. Sonst helfen vergleichbare Wohnungen oder ein Gutachten."
       }
     ],
     "quellen": [

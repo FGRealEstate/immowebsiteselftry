@@ -8,11 +8,11 @@
   "keywords": [
     "wertsteigerung"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Kapitalanlage",
   "formula": "Wert nach n Jahren = Kaufpreis × (1 + jährliche Veränderung)ⁿ",
   "sources": [],
-  "assistantAnswer": "Zunahme des Marktwerts; keine garantierte Größe. Wertsteigerung ist die Zunahme des Marktwerts über die Zeit. Sie ist kein garantierter Cashflow und sollte in Investmentrechnungen als Szenario statt als sichere Renditekomponente behandelt werden.",
+  "assistantAnswer": "Wertsteigerung heißt, dass der Marktwert einer Immobilie mit der Zeit zunimmt. Sicher ist sie nicht: 2023 und 2024 sind die Preise in Deutschland gefallen. Rechnen Sie deshalb immer auch ein Szenario ohne Wertsteigerung.",
   "explanation": "Wertsteigerung ist die Zunahme des Marktwerts einer Immobilie über die Zeit. Sie hängt unter anderem von Lage, Zustand, Zinsniveau und Nachfrage ab und ist keine feste Größe: Immobilienpreise können auch sinken.",
   "practiceExample": "Sie kaufen eine Wohnung für 300.000 €. Steigt ihr Wert zehn Jahre lang um 2 % im Jahr, liegt er rechnerisch bei rund 365.700 €. Bleibt er gleich, sind es 300.000 €; fällt er um 1 % im Jahr, rund 271.300 €. Die drei Zahlen sind Szenarien, keine Prognose.",
   "ausbau": {
@@ -27,9 +27,22 @@
     ],
     "abschnitte": [
       {
+        "h2": "Wie Fremdkapital die Wirkung verstärkt",
+        "absaetze": [
+          "Sie kaufen für 300.000 € und bringen 60.000 € Eigenkapital ein. Steigt der Wert um 10 %, sind das 30.000 €, also die Hälfte Ihres Eigenkapitals. Fällt er um 10 %, ist rechnerisch die Hälfte weg. Kaufnebenkosten und Tilgung sind dabei nicht berücksichtigt.",
+          "Der Kredit bleibt in beiden Fällen gleich hoch. Je weniger Eigenkapital im Kauf steckt, desto stärker schlagen Preisänderungen durch. Mehr dazu steht unter <a href=\"/lexikon/fremdkapitalhebel/\">Fremdkapitalhebel</a>."
+        ]
+      },
+      {
+        "h2": "Was Sie beeinflussen können",
+        "absaetze": [
+          "Zinsen und Nachfrage können Sie nicht steuern. Zustand, Energieverbrauch, Vermietung und vollständige Unterlagen schon. Ob sich eine Maßnahme lohnt, zeigt erst der Vergleich: Was kostet sie und welchen Mehrpreis zahlt ein Käufer dafür? Eine teure Küche bringt beim Verkauf oft weniger, als sie gekostet hat."
+        ]
+      },
+      {
         "h2": "Was es für Anleger heißt",
         "absaetze": [
-          "Wertsteigerung gehört in einer Investmentrechnung zu den Annahmen, nicht zu den sicheren Einnahmen. Rechnen Sie mit mehreren Szenarien, auch mit einem ohne Wertsteigerung. Verkaufen Sie eine vermietete Immobilie innerhalb von zehn Jahren nach dem Kauf, ist der Gewinn steuerpflichtig.[[4]]"
+          "Wertsteigerung gehört in einer Investmentrechnung zu den Annahmen, nicht zu den sicheren Einnahmen. Rechnen Sie mit mehreren Szenarien, auch mit einem ohne Wertsteigerung. Verkaufen Sie eine vermietete Immobilie innerhalb von zehn Jahren nach dem Kauf, ist der Gewinn steuerpflichtig.[[4]] Sichtbar wird die Wertsteigerung erst beim <a href=\"/lexikon/exit/\">Exit</a>, also wenn Sie verkaufen."
         ]
       },
       {
@@ -90,6 +103,27 @@
       {
         "zahl": "300.000 × 1,02¹⁰ = 365.698 € (rund 365.700); × 0,99¹⁰ = 271.315 € (rund 271.300)",
         "fundstelle": "Rechnung; Szenarien ohne Prognose, Marktprüfung runde-1.md"
+      }
+    ],
+    "frage": "Was ist die Wertsteigerung einer Immobilie und wie rechnet man damit?",
+    "antwort": "Wertsteigerung heißt, dass der Marktwert einer Immobilie mit der Zeit zunimmt. Sicher ist sie nicht: 2023 und 2024 sind die Preise in Deutschland gefallen. Rechnen Sie deshalb immer auch ein Szenario ohne Wertsteigerung.",
+    "kurz": [
+      "300.000 € werden bei 2 % im Jahr in zehn Jahren rechnerisch zu rund 365.700 €.",
+      "Fällt der Wert um 1 % im Jahr, sind es nur rund 271.300 €.",
+      "Eine Rechnung, die nur mit Wertsteigerung aufgeht, steht auf wackligem Boden."
+    ],
+    "faq": [
+      {
+        "q": "Wie berechne ich die Wertsteigerung pro Jahr?",
+        "a": "Teilen Sie den heutigen Wert durch den Kaufpreis, ziehen Sie daraus die Wurzel mit der Zahl der Jahre und ziehen Sie 1 ab. Aus 300.000 € wurden in zehn Jahren 365.700 €: Das sind rund 2 % im Jahr."
+      },
+      {
+        "q": "Muss ich die Wertsteigerung versteuern?",
+        "a": "Solange Sie nicht verkaufen, nicht. Verkaufen Sie eine vermietete Immobilie innerhalb von zehn Jahren nach dem Kauf, ist der Gewinn steuerpflichtig.[[4]]"
+      },
+      {
+        "q": "Steigen Immobilienpreise immer?",
+        "a": "Nein. Der Häuserpreisindex fiel 2023 um 8,5 % und 2024 um 1,5 %. 2025 stieg er um 3,2 %.[[1]]"
       }
     ]
   }

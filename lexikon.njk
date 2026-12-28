@@ -9,7 +9,7 @@ pg:
   crumb: Lexikon
   kicker: "Begriffe verstehen, bevor sie Entscheidungen beeinflussen."
   h1: "Immobilienlexikon: Begriffe zu Kauf, Finanzierung, Vermietung und Kapitalanlage"
-  intro: "Kurz erklärt, was hinter Begriffen aus Kaufvertrag, Darlehensangebot, Exposé und Hausgeldabrechnung steht. Jeder Eintrag ordnet den Begriff ein, zeigt meist ein Beispiel und verweist auf verwandte Begriffe und die passende Leistung."
+  intro: "Kurz erklärt, was hinter Begriffen aus Kaufvertrag, Darlehensangebot, Exposé und Hausgeldabrechnung steht. Jeder Eintrag ordnet den Begriff ein, zeigt ein Beispiel und verweist auf verwandte Begriffe und die passende Leistung."
   buttons:
     - { label: "Begriff suchen", href: "#suche" }
     - { label: "Zum Investment Lab", href: "/investment-lab" }
@@ -20,42 +20,37 @@ pg:
     button: gespraech
   schema: { type: "CollectionPage" }
 ---
-{#- Lexikon-Übersicht im neuen Design (Brief Design-Pass §4.7): Buchstabenleiste A–Z und Suche, Begriffe nach Buchstaben.
-    Einträge aus content/lexikon/*.json über _data/labContent.js; Verweise je Eintrag aus _data/lexikonLinks.js.
-    CP4 (28.10.2026, Design-Sprint-Brief 5.6 „A–Z bar“): Vorlage fgs-page.njk; Suche als Linienfeld, Buchstabenleiste als Textzeile,
-    je Buchstabe die Begriffe als Zeilen (Begriff, Bereich, Kurzdefinition). Suche und data-*-Felder unverändert.
-    Entfallen: Kicker über den H2 (Update 6 §3.0), Inhaltsverzeichnis und Linkliste unten (pg.toc, pg.related). -#}
-{% set buchstaben = "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | list %}
-{% set gruppen = labContent.lexicon | lexGruppen %}
-
+{#- Lexikon-Übersicht. Update 127 §6.3 (26.12.2026): Einträge nach sechs Themen (_data/lexikonThemen.js) mit einem Satz je Thema,
+    vorher nach Buchstaben. Suche und data-*-Felder unverändert; Einträge aus content/lexikon/*.json über _data/labContent.js. -#}
 <section class="fgs-section fgs-lex" id="suche" aria-labelledby="suche-titel">
   <div class="fgs-wrap">
     <div class="fgs-lex-tools">
-      <h2 id="suche-titel">{{ labContent.lexicon.length }} Begriffe, nach Buchstaben sortiert</h2>
+      <h2 id="suche-titel">{{ labContent.lexicon.length }} Begriffe, nach Themen sortiert</h2>
       <form class="fgs-lex-search" role="search" onsubmit="return false">
         <label for="lex-suche">Begriff suchen</label>
         <input id="lex-suche" type="search" placeholder="z. B. Grundschuld, Hausgeld, AfA" autocomplete="off" data-lex-search>
         <p class="fgs-small" aria-live="polite"><b data-lex-count>{{ labContent.lexicon.length }}</b> Begriffe</p>
       </form>
     </div>
-    <nav class="fgs-lex-az" aria-label="Buchstaben">
-      <ol>
-        {% for b in buchstaben %}{% if gruppen[b] %}<li><a href="#buchstabe-{{ b | lower }}" data-lex-letter="{{ b }}">{{ b }}</a></li>{% else %}<li><span aria-hidden="true">{{ b }}</span></li>{% endif %}{% endfor %}
-      </ol>
+    <nav class="fgs-lex-az fgs-lex-themen" aria-label="Themen">
+      <ul role="list">
+        {% for t in lexikonThemen %}<li><a href="#{{ t.id }}" data-lex-letter="{{ t.id }}">{{ t.name }}</a></li>{% endfor %}
+      </ul>
     </nav>
     <div class="fgs-lex-groups" id="begriffe">
-      {% for b in buchstaben %}{% if gruppen[b] %}
-      <section class="fgs-lex-group" id="buchstabe-{{ b | lower }}" aria-labelledby="titel-{{ b | lower }}" data-lex-group>
-        <h2 id="titel-{{ b | lower }}">{{ b }}</h2>
+      {% for t in lexikonThemen %}
+      <section class="fgs-lex-group fgs-lex-thema" id="{{ t.id }}" aria-labelledby="titel-{{ t.id }}" data-lex-group>
+        <div><h2 id="titel-{{ t.id }}">{{ t.name }}</h2>
+        <p>{{ t.satz }}</p></div>
         <ul role="list">
-          {% for e in gruppen[b] %}
+          {% for e in t.eintraege %}
           <li data-lex-item data-search="{{ e.term }} {{ e.category }} {{ e.definition }} {{ e.keywords | join(' ') }}">
-            <a href="/lexikon/{{ e.slug }}/"><strong>{{ e.term }}</strong><small>{{ e.category }}</small><span>{{ e.definition }}</span></a>
+            <a href="/lexikon/{{ e.slug }}/"><strong>{{ e.term }}</strong><span>{{ e.definition }}</span></a>
           </li>
           {% endfor %}
         </ul>
       </section>
-      {% endif %}{% endfor %}
+      {% endfor %}
       <p class="fgs-lead" data-lex-empty hidden>Kein Begriff passt zu dieser Suche. Versuchen Sie einen kürzeren Wortteil oder fragen Sie uns direkt.</p>
     </div>
   </div>
@@ -75,7 +70,7 @@ pg:
 }
 </script>
 <script>
-/* Suche: blendet Begriffe und leere Buchstaben aus, graut die Buchstabenleiste entsprechend */
+/* Suche: blendet Begriffe und leere Themen aus, graut die Themenleiste entsprechend */
 (function () {
   var input = document.querySelector('[data-lex-search]');
   if (!input) return;
@@ -91,7 +86,7 @@ pg:
     groups.forEach(function (g) {
       var any = g.querySelector('[data-lex-item]:not([hidden])');
       g.hidden = !any;
-      var a = document.querySelector('[data-lex-letter="' + g.id.slice(-1).toUpperCase() + '"]');
+      var a = document.querySelector('[data-lex-letter="' + g.id + '"]');
       if (a) a.classList.toggle('is-off', !any);
     });
     if (count) count.textContent = n;

@@ -1,18 +1,180 @@
 {
   "term": "Wohnrecht",
-  "definition": "Recht, Räume zu Wohnzwecken zu nutzen.",
-  "beschreibung": "Ein dingliches Wohnrecht sichert dem Berechtigten die Nutzung bestimmter Räume. Es kann Wert und Verfügbarkeit einer Immobilie erheblich einschränken.",
+  "titel": "Wohnrecht: Bedeutung, Wert und Verkauf der Immobilie",
+  "definition": "Recht, eine fremde Wohnung oder einzelne Räume zu bewohnen.",
+  "beschreibung": "Ein Wohnrecht erlaubt, eine fremde Wohnung zu bewohnen. Was es wert ist, wer Kosten trägt und wie es sich vom Nießbrauch unterscheidet.",
   "id": "wohnrecht",
   "slug": "wohnrecht",
   "url": "/lexikon/wohnrecht/",
   "keywords": [
-    "wohnrecht"
+    "wohnrecht",
+    "wohnungsrecht",
+    "dingliches wohnrecht",
+    "wohnrecht auf lebenszeit",
+    "lebenslanges wohnrecht",
+    "wohnrecht oder nießbrauch"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
-  "formula": null,
+  "formula": "Wert mit Wohnrecht = Wert ohne Belastung − Jahresmiete der Räume × Barwertfaktor",
   "sources": [],
-  "assistantAnswer": "Recht, Räume zu Wohnzwecken zu nutzen. Ein dingliches Wohnrecht sichert dem Berechtigten die Nutzung bestimmter Räume. Es kann den wirtschaftlichen Wert und die freie Verfügbarkeit einer Immobilie erheblich einschränken.",
-  "explanation": "Ein dingliches Wohnrecht sichert dem Berechtigten die Nutzung bestimmter Räume. Es kann den wirtschaftlichen Wert und die freie Verfügbarkeit einer Immobilie erheblich einschränken.",
-  "practiceExample": "Beim Kauf eines Hauses mit lebenslangem Wohnrecht kann die Immobilie nicht ohne Weiteres selbst genutzt oder vollständig vermietet werden."
+  "assistantAnswer": "Ein Wohnrecht ist das Recht, eine fremde Wohnung oder einzelne Räume zu bewohnen. Steht es im Grundbuch, gilt es auch nach einem Verkauf weiter und endet spätestens mit dem Tod des Berechtigten.",
+  "explanation": "Ein Gebäude oder ein Teil davon kann so belastet werden, dass jemand es unter Ausschluss des Eigentümers als Wohnung benutzen darf. Er darf seine Familie und Personen für die Pflege aufnehmen. Anlagen, die für alle Bewohner gedacht sind, kann er mitbenutzen. Das kann zum Beispiel die Waschküche sein.",
+  "practiceExample": "Ein Haus ist ohne Belastung 450.000 € wert. Die Mutter hat ein Wohnrecht für eine Wohnung im Erdgeschoss. Diese Wohnung würde 900 € Miete im Monat bringen, also 10.800 € im Jahr. Angenommen wird eine Dauer von zwölf Jahren. Mit 3 % Zins umgerechnet sind das heute rund 107.500 €. Für einen Käufer bleibt ein Wert von etwa 342.500 €. Dauert das Recht länger als gedacht, war der Abzug zu klein. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was bedeutet ein Wohnrecht im Grundbuch?",
+    "antwort": "Ein Wohnrecht ist das Recht, eine fremde Wohnung oder einzelne Räume zu bewohnen. Steht es im Grundbuch, gilt es auch nach einem Verkauf weiter und endet spätestens mit dem Tod des Berechtigten.",
+    "kurz": [
+      "Vermieten darf der Berechtigte nur, wenn es ihm ausdrücklich gestattet ist.",
+      "Im Beispiel senkt das Wohnrecht den Wert des Hauses um rund 107.500 €.",
+      "Wer welche Kosten trägt, sollte genau im Vertrag stehen."
+    ],
+    "einordnung": [
+      "Ein Gebäude oder ein Teil davon kann so belastet werden, dass jemand es unter Ausschluss des Eigentümers als Wohnung benutzen darf. Er darf seine Familie und Personen für die Pflege aufnehmen. Anlagen, die für alle Bewohner gedacht sind, kann er mitbenutzen.[[1]] Das kann zum Beispiel die Waschküche sein.",
+      "Das Recht ist nicht übertragbar.[[2]] Mit dem Tod des Berechtigten erlischt es.[[3,4]] Eingetragen wird es in Abteilung II des <a href=\"/lexikon/grundbuch/\">Grundbuchs</a>.[[5]] Das Gesetz nennt es Wohnungsrecht."
+    ],
+    "beispiel": [
+      "Ein Haus ist ohne Belastung 450.000 € wert. Die Mutter hat ein Wohnrecht für eine Wohnung im Erdgeschoss. Diese Wohnung würde 900 € Miete im Monat bringen, also 10.800 € im Jahr. Angenommen wird eine Dauer von zwölf Jahren.",
+      "Mit 3 % Zins umgerechnet sind das heute rund 107.500 €. Für einen Käufer bleibt ein Wert von etwa 342.500 €. Dauert das Recht länger als gedacht, war der Abzug zu klein. Alle Werte sind Annahmen."
+    ],
+    "abschnitte": [
+      {
+        "h2": "Wohnrecht und Nießbrauch im Vergleich",
+        "absaetze": [
+          "Wer nur selbst wohnen möchte, kommt mit dem Wohnrecht aus. Wer später Miete einnehmen will, braucht den <a href=\"/lexikon/niessbrauch/\">Nießbrauch</a>."
+        ],
+        "tabelle": {
+          "titel": "Unterschied zwischen Wohnrecht und Nießbrauch",
+          "kopf": [
+            "Punkt",
+            "Wohnrecht",
+            "Nießbrauch"
+          ],
+          "zeilen": [
+            [
+              "Selbst bewohnen",
+              "Ja, die vereinbarten Räume[[1]]",
+              "Ja, die ganze Immobilie[[6]]"
+            ],
+            [
+              "Vermieten",
+              "Nur wenn es gestattet ist[[2]]",
+              "Ja, die Miete gehört dem Nießbraucher[[6]]"
+            ],
+            [
+              "Kleine Reparaturen",
+              "Der Berechtigte[[1,7]]",
+              "Der Nießbraucher[[7]]"
+            ],
+            [
+              "Laufende öffentliche Lasten",
+              "Im Vertrag regeln",
+              "Der Nießbraucher[[8]]"
+            ],
+            [
+              "Verkaufen oder vererben",
+              "Nein[[2,4]]",
+              "Nein[[9,4]]"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Kosten und Umzug ins Pflegeheim",
+        "absaetze": [
+          "Miete zahlt der Bewohner nur, wenn das vereinbart ist. Er sorgt für die gewöhnliche Unterhaltung seiner Räume. Schreiben Sie für Heizung, Wasser, Dach und Grundsteuer einzeln auf, wer zahlt. Eine halbe Seite im Notarvertrag erspart später viele Gespräche.",
+          "Zieht der Berechtigte in ein Pflegeheim, endet das Wohnrecht nicht von selbst. Die Wohnung steht dann vielleicht leer. Regeln Sie im Vertrag, was in diesem Fall gilt. Zu den Folgen für Sozialleistungen lassen Sie sich beraten."
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Als Verkäufer sprechen Sie zuerst mit dem Berechtigten. Ist er zu einer Löschung bereit, muss er sie bewilligen und die Unterschrift öffentlich beglaubigen lassen, in der Regel bei einem Notar.[[10,11]] Häufig wird dafür eine Zahlung vereinbart.",
+          "Als Käufer lesen Sie die Urkunde, auf die das Grundbuch verweist. Dort steht, welche Räume betroffen sind. Klären Sie die Finanzierung früh, denn Banken bewerten ein belastetes Haus vorsichtiger.",
+          "Wir lesen diese Urkunde vor der <a href=\"/immobilienbewertung/\">kostenlosen Bewertung</a> und rechnen den Abzug offen vor. So wissen Sie vor dem ersten Gespräch mit Käufern, welcher Preis mit und welcher ohne Wohnrecht zu begründen ist."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist ein Wohnrecht auf Lebenszeit wert?",
+        "a": "Nehmen Sie die ortsübliche Jahresmiete der Räume und rechnen Sie sie über die erwartete Dauer auf heute um. Im Beispiel sind das rund 107.500 €. Für eine Übertragung oder ein Gericht rechnet ein Gutachter genauer."
+      },
+      {
+        "q": "Gilt ein Wohnrecht ohne Eintrag im Grundbuch?",
+        "a": "Zwischen den Beteiligten kann eine Vereinbarung wirken. Gegenüber einem Käufer sichert erst die Eintragung, denn ohne sie entsteht das Recht am Grundstück nicht.[[12]]"
+      },
+      {
+        "q": "Wie lässt sich ein Wohnrecht löschen?",
+        "a": "Der Berechtigte gibt es auf und es wird im Grundbuch gelöscht.[[13]] Der Eigentümer allein kann das nicht entscheiden. Nach dem Tod oder nach Ablauf einer vereinbarten Frist ist das Recht erloschen."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 1093 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1093.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1092 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1092.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1090 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1090.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1061 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1061.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 10 Grundbuchverfügung (GBV)",
+        "url": "https://www.gesetze-im-internet.de/gbvfg/__10.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1030 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1030.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1041 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1041.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1047 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1047.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1059 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1059.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 19 Grundbuchordnung (GBO)",
+        "url": "https://www.gesetze-im-internet.de/gbo/__19.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 29 Grundbuchordnung (GBO)",
+        "url": "https://www.gesetze-im-internet.de/gbo/__29.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 873 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__873.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 875 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__875.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

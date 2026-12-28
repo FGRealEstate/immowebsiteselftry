@@ -6,31 +6,49 @@
   "slug": "bodenrichtwert",
   "url": "/lexikon/bodenrichtwert/",
   "keywords": [
-    "bodenrichtwert"
+    "bodenrichtwert",
+    "bodenwert",
+    "bodenwert berechnen",
+    "grundstückswert"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "explanation": "Der Bodenrichtwert ist ein durchschnittlicher Lagewert für den Boden in einer Richtwertzone. Der Gutachterausschuss ermittelt ihn aus der Kaufpreissammlung, an die die Notare eine Abschrift jedes Grundstückskaufvertrags schicken. In bebauten Gebieten wird der Wert so ermittelt, als wäre der Boden unbebaut.",
-  "practiceExample": "In der Richtwertzone „Oranienburg Süd“ lag der Bodenrichtwert zum 1. Januar 2026 bei 350 €/m², ein Jahr zuvor bei 370 €/m². Er gilt für ein baureifes, beitragsfreies Wohngrundstück mit 750 m². Für ein Grundstück dieser Art ergibt sich ein rechnerischer Bodenwert von 750 m² × 350 €/m² = 262.500 €. Das Haus darauf ist darin nicht enthalten. Weicht das Grundstück etwa in Größe, Nutzung oder Erschließung ab, wird angepasst.",
+  "practiceExample": "In der Richtwertzone „Oranienburg Süd“ lag der Bodenrichtwert zum 1. Januar 2026 bei 350 €/m², ein Jahr zuvor bei 370 €/m². Er gilt für ein baureifes, beitragsfreies Wohngrundstück mit 750 m². Für ein Grundstück dieser Art ergibt sich ein rechnerischer Bodenwert von 750 m² × 350 €/m² = 262.500 €. Das Haus darauf ist darin nicht enthalten. Bodenrichtwerte für weitere Orte stehen auf unseren Gebietsseiten, etwa für Königs Wusterhausen. Weicht das Grundstück etwa in Größe, Nutzung oder Erschließung ab, wird angepasst.",
   "formula": "Bodenwert grob = Grundstücksfläche × Bodenrichtwert",
-  "sources": [
-    {
-      "label": "§ 196 BauGB",
-      "url": "https://www.gesetze-im-internet.de/bbaug/__196.html"
-    }
-  ],
-  "assistantAnswer": "Durchschnittlicher Bodenwert eines räumlich abgegrenzten Richtwertgebiets. Bodenrichtwert ist ein durchschnittlicher Lagewert des Bodens für eine Bodenrichtwertzone. Er ist kein verbindlicher Einzelgrundstückswert; Nutzung, Größe, Zuschnitt, Erschließung und weitere Merkmale können Anpassungen erforderlich machen.",
+  "sources": [],
+  "assistantAnswer": "Der Bodenrichtwert ist der durchschnittliche Wert eines Quadratmeters Boden in einem bestimmten Gebiet. Er wird aus tatsächlichen Verkäufen abgeleitet. Für Ihr Grundstück ist er ein guter Ausgangswert, aber kein fertiger Preis.",
   "ausbau": {
+    "frage": "Was ist der Bodenrichtwert und was sagt er über mein Grundstück?",
+    "antwort": "Der Bodenrichtwert ist der durchschnittliche Wert eines Quadratmeters Boden in einem bestimmten Gebiet. Er wird aus tatsächlichen Verkäufen abgeleitet. Für Ihr Grundstück ist er ein guter Ausgangswert, aber kein fertiger Preis.",
+    "kurz": [
+      "750 m² zu 350 €/m² ergeben rechnerisch 262.500 € Bodenwert.",
+      "Das Haus auf dem Grundstück ist darin nicht enthalten.",
+      "Die Werte sind öffentlich: in Berlin und Brandenburg im Portal BORIS."
+    ],
     "einordnung": [
       "Der Bodenrichtwert ist ein durchschnittlicher Lagewert für den Boden in einer Richtwertzone. Der Gutachterausschuss ermittelt ihn aus der Kaufpreissammlung,[[1]] an die die Notare eine Abschrift jedes Grundstückskaufvertrags schicken.[[2]] In bebauten Gebieten wird der Wert so ermittelt, als wäre der Boden unbebaut.[[1]]",
       "Das Gesetz verlangt eine Ermittlung zu Beginn jedes zweiten Kalenderjahres, wenn keine häufigere bestimmt ist. Die Werte sind öffentlich; jeder kann bei der Geschäftsstelle Auskunft verlangen.[[1]] In Berlin stehen sie kostenlos in BORIS Berlin, mit Stichtagen bis zum 1. Januar 2026,[[3]] in Brandenburg in BORIS Brandenburg.[[4]]",
-      "Für ein einzelnes Grundstück ist der Bodenrichtwert ein Ausgangswert. In der Wertermittlung wird der Bodenwert vorrangig aus Vergleichspreisen bestimmt; ein Bodenrichtwert kann verwendet werden, wenn er an das Grundstück angepasst wird.[[5]]"
+      "Für ein einzelnes Grundstück ist der Bodenrichtwert ein Ausgangswert. In der Wertermittlung wird der Bodenwert vorrangig aus Vergleichspreisen bestimmt; ein Bodenrichtwert kann verwendet werden, wenn er an das Grundstück angepasst wird.[[5]]",
+      "Der Bodenwert ist der Wert des Grundstücks ohne Gebäude. Bei 600 m² und einem Bodenrichtwert von 900 €/m² liegt der Ausgangswert bei 540.000 €. Danach folgen Anpassungen etwa für Nutzung, Zuschnitt und Erschließung."
     ],
     "beispiel": [
       "In der Richtwertzone „Oranienburg Süd“ lag der Bodenrichtwert zum 1. Januar 2026 bei 350 €/m², ein Jahr zuvor bei 370 €/m². Er gilt für ein baureifes, beitragsfreies Wohngrundstück mit 750 m².[[4]]",
       "Für ein Grundstück dieser Art ergibt sich ein rechnerischer Bodenwert von 750 m² × 350 €/m² = 262.500 €. Das Haus darauf ist darin nicht enthalten. Bodenrichtwerte für weitere Orte stehen auf unseren Gebietsseiten, etwa für <a href=\"/standorte/koenigs-wusterhausen/\">Königs Wusterhausen</a>. Weicht das Grundstück etwa in Größe, Nutzung oder Erschließung ab, wird angepasst."
     ],
     "abschnitte": [
+      {
+        "h2": "Wann Ihr Grundstück abweicht",
+        "absaetze": [
+          "Der Richtwert gilt für ein typisches Grundstück der Zone. Vergleichen Sie Ihres mit dessen Merkmalen: Größe, Art der Nutzung, erlaubte Bebauung, Erschließung. Ein doppelt so großes Grundstück ist oft nicht doppelt so viel wert, weil der hintere Teil sich schlechter bebauen lässt. Lärm, Zuschnitt oder ein Wegerecht drücken den Wert zusätzlich. Welche Nummer Ihr Grundstück hat, steht im Grundbuch, mehr dazu unter <a href=\"/lexikon/flurstueck/\">Flurstück</a>."
+        ]
+      },
+      {
+        "h2": "Bodenwert einer Eigentumswohnung",
+        "absaetze": [
+          "Bei einer Wohnung zählt nur Ihr Anteil am Grundstück. Rechnen Sie Grundstücksfläche mal Bodenrichtwert mal <a href=\"/lexikon/miteigentumsanteil/\">Miteigentumsanteil</a>. Bei 750 m², 350 €/m² und einem Anteil von 120/1.000 sind das 31.500 €. Vermieter brauchen den Betrag für die <a href=\"/lexikon/afa/\">AfA</a>, denn Boden wird nicht abgeschrieben. In Berlin, Brandenburg und Sachsen fließt der Bodenrichtwert auch in die <a href=\"/lexikon/grundsteuer/\">Grundsteuer</a> ein."
+        ]
+      },
       {
         "h2": "Was es für Verkäufer heißt",
         "absaetze": [
@@ -40,8 +58,22 @@
       {
         "h2": "Was es für Käufer heißt",
         "absaetze": [
-          "Liegt der Preis eines Grundstücks deutlich über dem Bodenrichtwert, fragen Sie nach dem Grund, etwa einer höheren Bebaubarkeit oder einer besseren Lage innerhalb der Zone. Bedenken Sie dabei, dass der Bodenrichtwert auf Verkäufen der Vergangenheit beruht."
+          "Liegt der Preis eines Grundstücks deutlich über dem Bodenrichtwert, fragen Sie nach dem Grund, etwa einer höheren Bebaubarkeit oder einer besseren Lage innerhalb der Zone. Bedenken Sie dabei, dass der Bodenrichtwert auf Verkäufen der Vergangenheit beruht. Gehört der Boden jemand anderem, lesen Sie zuerst, was für ein <a href=\"/lexikon/erbbaurecht/\">Erbbaurecht</a> gilt."
         ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wo finde ich den Bodenrichtwert für mein Grundstück?",
+        "a": "Im Portal BORIS Ihres Bundeslandes. Dort suchen Sie die Adresse und wählen den Stichtag. Auskunft gibt auch die Geschäftsstelle des Gutachterausschusses.[[1]]"
+      },
+      {
+        "q": "Ist der Bodenrichtwert der Verkaufspreis?",
+        "a": "Nein. Er ist ein Durchschnitt aus vergangenen Verkäufen. Ein einzelnes Grundstück kann mehr oder weniger bringen, je nach Lage, Bebaubarkeit und Nachfrage."
+      },
+      {
+        "q": "Wie oft wird der Bodenrichtwert aktualisiert?",
+        "a": "Mindestens zu Beginn jedes zweiten Kalenderjahres, wenn keine häufigere Ermittlung bestimmt ist.[[1]] Achten Sie immer auf den Stichtag."
       }
     ],
     "quellen": [

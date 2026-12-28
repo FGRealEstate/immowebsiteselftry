@@ -1,4 +1,5 @@
 {
+  "titel": "Leerstand: Bedeutung, Kosten und Beispiel",
   "term": "Leerstand",
   "definition": "Nicht vermietete Fläche oder Einheit.",
   "beschreibung": "Leerstand heißt, eine Wohnung ist nicht vermietet und bringt keine Miete. Beim Zensus 2022 standen bundesweit rund 1,9 Millionen Wohnungen leer, 4,3 %.",
@@ -6,25 +7,73 @@
   "slug": "leerstand",
   "url": "/lexikon/leerstand/",
   "keywords": [
-    "leerstand"
+    "leerstand",
+    "leerstandsquote",
+    "leerstand wohnung",
+    "leerstandskosten"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-26",
   "category": "Vermietung",
   "formula": "Mietverlust durch Leerstand = Kaltmiete je Monat × leere Monate (dazu laufende Kosten)",
   "sources": [],
-  "assistantAnswer": "Nicht vermietete Fläche oder Einheit. Leerstand ist der Zeitraum oder Anteil ohne zahlenden Nutzer. Wirtschaftlich muss zwischen kurzfristigem Vermietungsleerstand, strategischem Leerstand und strukturellem Leerstand unterschieden werden.",
+  "assistantAnswer": "Leerstand heißt, dass eine Fläche oder Einheit nicht vermietet ist und keine Miete bringt. Die laufenden Kosten zahlt in dieser Zeit der Eigentümer, zwei leere Monate kosten im Beispiel rund 1.494 €.",
   "explanation": "Leerstand heißt, dass eine Wohnung oder Fläche nicht vermietet ist und keine Miete bringt. Beim Zensus standen am 15. Mai 2022 bundesweit rund 1,9 Millionen Wohnungen leer, eine Quote von 4,3 %. Etwa 38 % davon waren innerhalb von drei Monaten beziehbar; bei fast jeder vierten leeren Wohnung waren Baumaßnahmen oder Sanierungen geplant oder im Gang.",
   "practiceExample": "Angenommen, Sie besitzen eine vermietete Wohnung in Bernau bei Berlin: 65 m², Baujahr 1995, 9 € Kaltmiete je m², also 585 € im Monat und 7.020 € im Jahr. Beim Mieterwechsel steht sie zwei Monate leer. Dann fehlen 1.170 € Kaltmiete, 16,7 % der Jahresmiete. Die Betriebskosten von 161,85 € im Monat zahlen Sie in dieser Zeit über das Hausgeld selbst, zusammen 323,70 €. Der Leerstand kostet also 1.493,70 €. Die Pauschale von 2 % ergibt 140,40 € im Jahr; allein die fehlende Kaltmiete entspricht gut acht Jahren dieser Pauschale. Sie ist ein Durchschnitt über viele Jahre, kein Puffer für das einzelne Jahr.",
   "ausbau": {
+    "frage": "Was bedeutet Leerstand und was kostet er?",
+    "antwort": "Leerstand heißt, dass eine Fläche oder Einheit nicht vermietet ist und keine Miete bringt. Die laufenden Kosten zahlt in dieser Zeit der Eigentümer, zwei leere Monate kosten im Beispiel rund 1.494 €.",
+    "kurz": [
+      "Kurzer Leerstand beim Mieterwechsel ist normal, planen Sie ihn ein.",
+      "Bei der Beispielwohnung fehlen je leerem Monat 585 € Miete, dazu kommen rund 162 € Betriebskosten.",
+      "Beim Kauf zählt, warum eine Wohnung leer steht und wie lange schon."
+    ],
     "einordnung": [
       "Leerstand heißt, dass eine Wohnung oder Fläche nicht vermietet ist und keine Miete bringt. Beim Zensus standen am 15. Mai 2022 bundesweit rund 1,9 Millionen Wohnungen leer, eine Quote von 4,3 %. Etwa 38 % davon waren innerhalb von drei Monaten beziehbar; bei fast jeder vierten leeren Wohnung waren Baumaßnahmen oder Sanierungen geplant oder im Gang.[[1]]",
-      "Kurzer Leerstand gehört zum Mieterwechsel: In Berlin standen 41 % der leeren Wohnungen weniger als drei Monate leer, 29 % zwölf Monate oder länger.[[1]] Während die Miete fehlt, laufen die Kosten weiter.[[2]] In der Wertermittlung zählt vorübergehender Leerstand samt den Kosten, die der Eigentümer dann zusätzlich trägt, zum Mietausfallwagnis.[[3]] Angesetzt werden dafür 2 % der Jahresmiete.[[4,5]]"
+      "Kurzer Leerstand gehört zum Mieterwechsel: In Berlin standen 41 % der leeren Wohnungen weniger als drei Monate leer, 29 % zwölf Monate oder länger.[[1]] Während die Miete fehlt, laufen die Kosten weiter.[[2]] In der Wertermittlung zählt vorübergehender Leerstand samt den Kosten, die der Eigentümer dann zusätzlich trägt, zum <a href=\"/lexikon/ausfallwagnis/\">Mietausfallwagnis</a>.[[3]] Angesetzt werden dafür 2 % der Jahresmiete.[[4,5]]"
     ],
     "beispiel": [
       "Angenommen, Sie besitzen eine vermietete Wohnung in Bernau bei Berlin: 65 m², Baujahr 1995, 9 € Kaltmiete je m², also 585 € im Monat und 7.020 € im Jahr. Beim Mieterwechsel steht sie zwei Monate leer. Dann fehlen 1.170 € Kaltmiete, 16,7 % der Jahresmiete. Die Betriebskosten von 161,85 € im Monat zahlen Sie in dieser Zeit über das Hausgeld selbst, zusammen 323,70 €.",
       "Der Leerstand kostet also 1.493,70 €. Die Pauschale von 2 % ergibt 140,40 € im Jahr; allein die fehlende Kaltmiete entspricht gut acht Jahren dieser Pauschale. Sie ist ein Durchschnitt über viele Jahre, kein Puffer für das einzelne Jahr."
     ],
+    "beispielTabelle": {
+      "titel": "Zwei Monate Leerstand",
+      "kopf": [
+        "Posten",
+        "Im Monat",
+        "Für zwei Monate"
+      ],
+      "zeilen": [
+        [
+          "Fehlende Kaltmiete",
+          "585,00 €",
+          "1.170,00 €"
+        ],
+        [
+          "Betriebskosten über das Hausgeld",
+          "161,85 €",
+          "323,70 €"
+        ],
+        [
+          "Summe",
+          "746,85 €",
+          "1.493,70 €"
+        ]
+      ],
+      "summe": true
+    },
     "abschnitte": [
+      {
+        "h2": "Leerstandsquote berechnen",
+        "absaetze": [
+          "Teilen Sie die leeren Wohnungen durch alle Wohnungen im Haus. Stehen in einem Haus mit zehn Wohnungen zwei leer, liegt die Quote bei 20 %. Aussagekräftiger ist oft die fehlende Miete: Kosten die beiden leeren Wohnungen je 600 € und das Haus voll vermietet 6.000 € im Monat, fehlen ebenfalls 20 %. Sind es die beiden größten, fehlt mehr."
+        ]
+      },
+      {
+        "h2": "Leerstand beim Kauf richtig lesen",
+        "absaetze": [
+          "Fragen Sie nach dem letzten Mietvertrag, dem Auszugsdatum und dem Zustand. Eine Wohnung, die nach einem Auszug renoviert wird, ist etwas anderes als eine, für die seit einem Jahr niemand unterschreibt. Rechnen Sie leere Wohnungen in der <a href=\"/lexikon/jahresnettokaltmiete/\">Jahresnettokaltmiete</a> erst mit Miete, wenn Sie Kosten und Dauer bis zur Vermietung angesetzt haben. In Berlin müssen Sie dem Bezirksamt einen Leerstand von mehr als drei Monaten melden, mehr dazu unter <a href=\"/lexikon/zweckentfremdung/\">Zweckentfremdung</a>."
+        ]
+      },
       {
         "h2": "Leerstand und Steuer",
         "absaetze": [
@@ -32,10 +81,25 @@
         ]
       },
       {
-        "h2": "Leerstand vermeiden",
+        "h2": "Was es für Vermieter heißt",
         "absaetze": [
-          "Laut Finanztip ist das Leerstandsrisiko in Großstädten meist geringer, die Renditen sind dort niedriger.[[5]] F&G setzt bei der Vermietung auf die richtige Miethöhe, eine klare Zielgruppe, vollständige Unterlagen und eine Auswahl nach objektiven Kriterien.[[8]] Beim Mehrfamilienhaus prüft F&G Ist- und Soll-Miete, Leerstand und Entwicklungspotenzial.[[9]] Ein geplanter Leerstand für eine Sanierung gehört mit der fehlenden Miete in die Rechnung der Maßnahme."
+          "Laut Finanztip ist das Leerstandsrisiko in Großstädten meist geringer, die Renditen sind dort niedriger.[[5]] Ein geplanter Leerstand für eine Sanierung gehört mit der fehlenden Miete in die Rechnung der Maßnahme.",
+          "Wir setzen bei der <a href=\"/vermieten\">Vermietung</a> auf die richtige Miethöhe, eine klare Zielgruppe, vollständige Unterlagen und eine Auswahl nach objektiven Kriterien.[[8]] Beim <a href=\"/mehrfamilienhaus\">Mehrfamilienhaus</a> prüfen wir Ist-Miete, Soll-Miete und Leerstand.[[9]]"
         ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wer zahlt die Nebenkosten bei Leerstand?",
+        "a": "Der Eigentümer. Die Kosten laufen weiter, auch wenn keine Miete kommt.[[2]] Verteilen Sie den Anteil der leeren Wohnung nicht auf die übrigen Mieter."
+      },
+      {
+        "q": "Kann ich die Kosten während des Leerstands absetzen?",
+        "a": "Solange Sie wirklich vermieten wollen, in der Regel ja. Heben Sie Anzeigen, Maklerauftrag und Absagen auf, damit Sie das bei längerem Leerstand zeigen können.[[2]]"
+      },
+      {
+        "q": "Wie viel Leerstand sollte ich einplanen?",
+        "a": "Die amtlichen Modellwerte setzen für das Mietausfallwagnis bei Wohnungen 2 % der Jahresmiete an.[[4]] Das ist ein Durchschnitt. Halten Sie zusätzlich eine Rücklage für zwei leere Monate bereit, im Beispiel rund 1.500 €."
       }
     ],
     "quellen": [

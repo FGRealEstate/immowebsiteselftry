@@ -1,18 +1,151 @@
 {
   "term": "Sondereigentum",
-  "definition": "Alleineigentum an bestimmten Räumen einer WEG.",
-  "beschreibung": "Sondereigentum ist das Alleineigentum an bestimmten Räumen einer WEG, etwa dem Innenausbau. Tragende Teile und Fassade bleiben Gemeinschaftseigentum.",
+  "definition": "Alleineigentum an bestimmten Räumen einer Wohnanlage.",
+  "beschreibung": "Zum Sondereigentum gehören die Räume Ihrer Wohnung, Innentüren und Bodenbeläge. Tabelle: was Ihnen allein gehört und was allen Eigentümern.",
   "id": "sondereigentum",
   "slug": "sondereigentum",
   "url": "/lexikon/sondereigentum/",
   "keywords": [
-    "sondereigentum"
+    "sondereigentum",
+    "sondereigentum wohnung",
+    "sondereigentum gemeinschaftseigentum",
+    "teileigentum"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Alleineigentum an bestimmten Räumen einer WEG. Sondereigentum ist das dem einzelnen Wohnungseigentümer allein zugeordnete Eigentum an bestimmten Räumen und Bestandteilen. Tragende Teile und viele gemeinschaftlich dienende Bauteile bleiben Gemeinschaftseigentum.",
-  "explanation": "Sondereigentum ist das dem einzelnen Wohnungseigentümer allein zugeordnete Eigentum an bestimmten Räumen und Bestandteilen. Tragende Teile und viele gemeinschaftlich dienende Bauteile bleiben Gemeinschaftseigentum.",
-  "practiceExample": "Der Innenausbau einer Wohnung kann Sondereigentum sein; die tragende Außenwand oder Fassade ist typischerweise Gemeinschaftseigentum."
+  "assistantAnswer": "Sondereigentum ist das Alleineigentum an bestimmten Räumen einer Wohnanlage, zum Beispiel an Ihrer Wohnung. Dazu gehört auch, was Sie darin ändern können, ohne andere Eigentümer zu beeinträchtigen oder das Haus von außen zu verändern.",
+  "explanation": "Das Gesetz zählt dazu die bestimmten Räume und die Bestandteile, die Sie verändern, beseitigen oder einfügen können, ohne das gemeinschaftliche Eigentum oder andere Eigentümer über das unvermeidliche Maß hinaus zu beeinträchtigen oder das Äußere des Gebäudes zu verändern. Teile, die für Bestand oder Sicherheit des Gebäudes nötig sind, sowie Anlagen für den gemeinsamen Gebrauch gehören nicht dazu.",
+  "practiceExample": "Sie erneuern in Ihrer Wohnung das Bad für 12.000 €. Fliesen, Wanne und Waschbecken gehören Ihnen, also zahlen Sie den ganzen Betrag selbst und brauchen in der Regel keinen Beschluss. Im selben Jahr lässt die Gemeinschaft die Fassade für 120.000 € sanieren. Ihr Miteigentumsanteil beträgt 6,5 %. Auf Sie entfallen 7.800 €. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was gehört zum Sondereigentum und was nicht?",
+    "antwort": "Sondereigentum ist das Alleineigentum an bestimmten Räumen einer Wohnanlage, zum Beispiel an Ihrer Wohnung. Dazu gehört auch, was Sie darin ändern können, ohne andere Eigentümer zu beeinträchtigen oder das Haus von außen zu verändern.",
+    "kurz": [
+      "Für Ihr Sondereigentum entscheiden und zahlen Sie in der Regel allein.",
+      "Was das Gebäude trägt oder schützt, gehört allen, auch innerhalb der Wohnung.",
+      "Welche Räume Ihnen gehören, steht in der Teilungserklärung und im Aufteilungsplan."
+    ],
+    "einordnung": [
+      "Das Gesetz zählt dazu die bestimmten Räume und die Bestandteile, die Sie verändern, beseitigen oder einfügen können, ohne das gemeinschaftliche Eigentum oder andere Eigentümer über das unvermeidliche Maß hinaus zu beeinträchtigen oder das Äußere des Gebäudes zu verändern. Teile, die für Bestand oder Sicherheit des Gebäudes nötig sind, sowie Anlagen für den gemeinsamen Gebrauch gehören nicht dazu.[[1]]",
+      "Mit Ihrem Sondereigentum dürfen Sie grundsätzlich machen, was Sie wollen, es also bewohnen, vermieten oder verkaufen.[[2]] Gleichzeitig müssen Sie Beschlüsse einhalten und das Betreten dulden, wenn es für Arbeiten am Haus nötig ist.[[3]]"
+    ],
+    "beispiel": [
+      "Sie erneuern in Ihrer Wohnung das Bad für 12.000 €. Fliesen, Wanne und Waschbecken gehören Ihnen, also zahlen Sie den ganzen Betrag selbst und brauchen in der Regel keinen Beschluss.",
+      "Im selben Jahr lässt die Gemeinschaft die Fassade für 120.000 € sanieren. Ihr <a href=\"/lexikon/miteigentumsanteil/\">Miteigentumsanteil</a> beträgt 6,5 %. Auf Sie entfallen 7.800 €. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Sondereigentum oder Gemeinschaftseigentum?",
+      "kopf": [
+        "Bauteil",
+        "Gehört in der Regel",
+        "Hinweis"
+      ],
+      "zeilen": [
+        [
+          "Bodenbelag und Wandfarbe",
+          "Ihnen allein",
+          "Estrich und Dämmung darunter meist allen"
+        ],
+        [
+          "Innentüren",
+          "Ihnen allein",
+          ""
+        ],
+        [
+          "Badfliesen, Wanne, Waschbecken",
+          "Ihnen allein",
+          "Abdichtung darunter meist allen"
+        ],
+        [
+          "Nicht tragende Innenwand",
+          "Ihnen allein",
+          "vor dem Abriss Leitungen prüfen"
+        ],
+        [
+          "Tragende Wand",
+          "allen",
+          "auch mitten in der Wohnung"
+        ],
+        [
+          "Fenster und Wohnungstür",
+          "allen",
+          "prägen Fassade oder Treppenhaus"
+        ],
+        [
+          "Balkon",
+          "allen",
+          "Belag oft Ihnen allein"
+        ],
+        [
+          "Steigleitungen, Dach, Fassade",
+          "allen",
+          ""
+        ],
+        [
+          "Kellerraum und Stellplatz",
+          "je nach Aufteilung",
+          "Teilungserklärung lesen"
+        ]
+      ]
+    },
+    "abschnitte": [
+      {
+        "h2": "Stellplatz, Terrasse und Garten",
+        "absaetze": [
+          "Auch Stellplätze können Sondereigentum sein. Es lässt sich außerdem auf Flächen außerhalb des Gebäudes erstrecken, zum Beispiel auf eine Terrasse.[[4]] Häufig besteht aber nur ein Sondernutzungsrecht. Dann dürfen Sie den Garten allein nutzen, er gehört trotzdem allen. Für einen Umbau brauchen Sie dann die Gemeinschaft. Dass eine Wohnung in sich abgeschlossen ist, bestätigt die <a href=\"/lexikon/abgeschlossenheitsbescheinigung/\">Abgeschlossenheitsbescheinigung</a>."
+        ]
+      },
+      {
+        "h2": "Wo Sie die Grenze nachlesen",
+        "absaetze": [
+          "Maßgeblich sind die <a href=\"/lexikon/teilungserklaerung/\">Teilungserklärung</a> und der Aufteilungsplan. Dort haben alle Räume einer Wohnung dieselbe Nummer. Die Eigentümer können auch vereinbaren, dass ein Bauteil zum <a href=\"/lexikon/gemeinschaftseigentum/\">Gemeinschaftseigentum</a> gehört, obwohl es Sondereigentum sein könnte.[[1]] Lesen Sie deshalb nach, bevor Sie einen Handwerker beauftragen."
+        ]
+      },
+      {
+        "h2": "Was es für Käufer und Vermieter heißt",
+        "absaetze": [
+          "Vergleichen Sie vor dem Kauf den Aufteilungsplan mit der Wohnung, die Sie sehen. Prüfen Sie dabei auch, ob der Keller wirklich dazugehört. Fragen Sie, ob ein Voreigentümer umgebaut hat. Eine verglaste Loggia oder eine Klimaanlage an der Fassade braucht in der Regel einen Beschluss.",
+          "Als Vermieter halten Sie Ihr Sondereigentum selbst instand. Möchten Sie das abgeben, übernimmt das eine <a href=\"/lexikon/sondereigentumsverwaltung/\">Sondereigentumsverwaltung</a>. Wir verwalten nicht selbst, vermitteln Ihnen aber kostenlos eine Verwaltung aus unserem Netzwerk."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wer zahlt Schäden am Sondereigentum?",
+        "a": "Reparaturen an Ihrem Sondereigentum zahlen Sie in der Regel selbst. Bei einem Wasserschaden kommt es auf die Ursache an. Melden Sie ihn sofort der Hausverwaltung und fragen Sie nach der Gebäudeversicherung."
+      },
+      {
+        "q": "Was ist der Unterschied zwischen Sondereigentum und Sondernutzungsrecht?",
+        "a": "Sondereigentum gehört Ihnen allein. Ein Sondernutzungsrecht erlaubt Ihnen nur, eine gemeinsame Fläche allein zu nutzen, zum Beispiel einen Garten."
+      },
+      {
+        "q": "Was ist Teileigentum?",
+        "a": "Das ist Sondereigentum an Räumen, die nicht zum Wohnen dienen, zum Beispiel an einem Laden."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 5 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__5.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 13 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__13.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 14 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__14.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 3 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__3.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Sondereigentum: Was gehört dazu?"
 }

@@ -1,18 +1,170 @@
 {
   "term": "Ertragswert",
+  "titel": "Ertragswert berechnen: Formel und Beispiel",
   "definition": "Aus nachhaltig erzielbaren Erträgen abgeleiteter Wert.",
-  "beschreibung": "Der Ertragswert leitet den Wert aus nachhaltigen Erträgen ab. Eingangsgrößen sind Bewirtschaftungskosten, Liegenschaftszins und Restnutzungsdauer.",
+  "beschreibung": "Der Ertragswert zeigt, was ein vermietetes Haus nach seinen Mieten wert ist. Mit Formel und vollständiger Rechnung für zehn Wohnungen.",
   "id": "ertragswert",
   "slug": "ertragswert",
   "url": "/lexikon/ertragswert/",
   "keywords": [
-    "ertragswert"
+    "ertragswert",
+    "ertragswertverfahren",
+    "ertragswert immobilie",
+    "ertragswert formel",
+    "ertragswert berechnen",
+    "barwertfaktor"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
-  "formula": null,
+  "formula": "Vorläufiger Ertragswert = (Reinertrag − Bodenwert × Liegenschaftszins) × Barwertfaktor + Bodenwert",
   "sources": [],
-  "assistantAnswer": "Aus nachhaltig erzielbaren Erträgen abgeleiteter Wert. Der Ertragswert ist ein im Ertragswertverfahren abgeleiteter Grundstückswert, der wesentlich auf nachhaltig erzielbaren Erträgen, Bewirtschaftungskosten, Liegenschaftszins und Restnutzungsdauer beruht.",
-  "explanation": "Der Ertragswert ist ein im Ertragswertverfahren abgeleiteter Grundstückswert, der wesentlich auf nachhaltig erzielbaren Erträgen, Bewirtschaftungskosten, Liegenschaftszins und Restnutzungsdauer beruht.",
-  "practiceExample": "Eine Veränderung des nachhaltig angesetzten Reinertrags oder Liegenschaftszinses kann den Ertragswert stark verschieben; deshalb ist die Wahl der Eingangsgrößen wichtiger als die reine Formel."
+  "assistantAnswer": "Der Ertragswert ist der aus nachhaltig erzielbaren Erträgen abgeleitete Wert einer Immobilie. Er setzt sich aus dem Bodenwert und dem heutigen Wert der künftigen Erträge des Gebäudes zusammen.",
+  "explanation": "Beim Ertragswertverfahren wird der Wert aus marktüblich erzielbaren Erträgen ermittelt. Dafür braucht es vier Größen: den Bodenwert, den Reinertrag, die Restnutzungsdauer des Gebäudes und den Liegenschaftszinssatz.",
+  "practiceExample": "Ein Haus mit zehn Wohnungen bringt 72.000 € Kaltmiete im Jahr. Nach 18.000 € Bewirtschaftungskosten bleiben 54.000 € Reinertrag. Der Bodenwert beträgt 300.000 €, der Liegenschaftszins 3,5 %, die Restnutzungsdauer 40 Jahre. Zusammen ergibt das 1.228.946 €, rund das 17-Fache der Jahresmiete. Zu- und Abschläge, etwa für einen Reparaturstau, kommen danach. Alle Ausgangswerte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist der Ertragswert einer Immobilie und wie wird er berechnet?",
+    "antwort": "Der Ertragswert ist der aus nachhaltig erzielbaren Erträgen abgeleitete Wert einer Immobilie. Er setzt sich aus dem Bodenwert und dem heutigen Wert der künftigen Erträge des Gebäudes zusammen.",
+    "kurz": [
+      "Das Beispielhaus mit 72.000 € Jahresmiete kommt auf rund 1.229.000 €.",
+      "Steigt der Liegenschaftszins von 3,5 auf 4 %, sind es nur noch rund 1.131.000 €.",
+      "Es zählt die marktübliche Miete, nicht jede Miete, die im Vertrag steht."
+    ],
+    "einordnung": [
+      "Beim Ertragswertverfahren wird der Wert aus marktüblich erzielbaren Erträgen ermittelt. Dafür braucht es vier Größen: den Bodenwert, den Reinertrag, die Restnutzungsdauer des Gebäudes und den Liegenschaftszinssatz.[[1]]",
+      "Der Reinertrag ist die Jahresmiete abzüglich der <a href=\"/lexikon/bewirtschaftungskosten/\">Bewirtschaftungskosten</a>, die nicht umgelegt werden.[[2,3]] Der <a href=\"/lexikon/liegenschaftszins/\">Liegenschaftszins</a> ist der Zinssatz, mit dem Immobilien einer Art im Durchschnitt marktüblich verzinst werden.[[4]]"
+    ],
+    "beispiel": [
+      "Ein Haus mit zehn Wohnungen bringt 72.000 € Kaltmiete im Jahr. Nach 18.000 € Bewirtschaftungskosten bleiben 54.000 € Reinertrag. Der Bodenwert beträgt 300.000 €, der Liegenschaftszins 3,5 %, die Restnutzungsdauer 40 Jahre.",
+      "Zusammen ergibt das 1.228.946 €, rund das 17-Fache der Jahresmiete. Zu- und Abschläge, etwa für einen Reparaturstau, kommen danach. Alle Ausgangswerte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Ertragswert für ein Haus mit zehn Wohnungen",
+      "kopf": [
+        "Schritt",
+        "Rechnung",
+        "Betrag"
+      ],
+      "zeilen": [
+        [
+          "Jahresmiete",
+          "Marktübliche Kaltmiete",
+          "72.000 €"
+        ],
+        [
+          "Bewirtschaftungskosten",
+          "25 % der Miete",
+          "−18.000 €"
+        ],
+        [
+          "Reinertrag",
+          "72.000 € − 18.000 €",
+          "54.000 €"
+        ],
+        [
+          "Verzinsung des Bodens",
+          "300.000 € × 3,5 %",
+          "−10.500 €"
+        ],
+        [
+          "Ertrag des Gebäudes",
+          "54.000 € − 10.500 €",
+          "43.500 €"
+        ],
+        [
+          "Wert des Gebäudes",
+          "43.500 € × 21,3551",
+          "928.946 €"
+        ],
+        [
+          "Bodenwert",
+          "Annahme",
+          "300.000 €"
+        ],
+        [
+          "Vorläufiger Ertragswert",
+          "928.946 € + 300.000 €",
+          "1.228.946 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Die Formel in fünf Schritten",
+        "absaetze": [
+          "Zuerst bestimmen Sie die marktübliche Jahresmiete. Davon ziehen Sie Verwaltung, Instandhaltung, Mietausfallwagnis und nicht umgelegte Betriebskosten ab. Dann ziehen Sie die Verzinsung des Bodens ab. Den Rest nehmen Sie mit dem Barwertfaktor mal, der sich aus Liegenschaftszins und Restnutzungsdauer ergibt.[[5]] Zum Schluss rechnen Sie den Bodenwert wieder dazu.[[6]] Der Zins, mit dem die Erträge umgerechnet werden, heißt auch <a href=\"/lexikon/kapitalisierungszins/\">Kapitalisierungszins</a>."
+        ]
+      },
+      {
+        "h2": "Warum der Liegenschaftszins so viel ausmacht",
+        "absaetze": [
+          "Rechnen Sie dasselbe Haus mit 4 statt 3,5 %, sinkt der Wert auf 1.131.297 €. Ein halber Prozentpunkt kostet hier fast 98.000 €. Fragen Sie deshalb bei jedem Gutachten, woher der Zinssatz stammt. Für Berliner Mietshäuser veröffentlicht ihn der Gutachterausschuss.[[7]]"
+        ]
+      },
+      {
+        "h2": "Ertragswert, Vergleichswert und Sachwert",
+        "absaetze": [
+          "Bei Eigentumswohnungen gibt es oft genug Verkäufe für einen direkten Vergleich. Bei selbst genutzten Häusern zählt eher der <a href=\"/lexikon/sachwert/\">Sachwert</a>. Der Ertragswert passt, wenn Käufer vor allem auf die Miete schauen. Das Ergebnis dient als Grundlage für den <a href=\"/lexikon/verkehrswert/\">Verkehrswert</a>."
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Legen Sie Mietverträge, Flächen und Kosten vollständig vor. Fehlende Angaben werden sonst vorsichtig geschätzt. Käufer prüfen, ob mit der heutigen Miete oder mit einer erhofften gerechnet wurde und ob anstehende Arbeiten abgezogen sind.",
+          "Wir stellen den Ertragswert in der <a href=\"/immobilienbewertung/mehrfamilienhaus/\">Bewertung für Mehrfamilienhäuser</a> neben den <a href=\"/lexikon/kaufpreisfaktor/\">Kaufpreisfaktor</a> und tatsächliche Verkäufe. Liegen die Ergebnisse weit auseinander, suchen wir zuerst den Grund. Die Bewertung ist kostenlos und kommt meist noch am selben Tag."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kann ich den Ertragswert selbst berechnen?",
+        "a": "Grob ja, mit den fünf Schritten oben. Bodenrichtwert und Liegenschaftszins finden Sie beim Gutachterausschuss. Für ein Gericht oder das Finanzamt brauchen Sie in der Regel ein Gutachten."
+      },
+      {
+        "q": "Was ist der Unterschied zwischen Ertragswert und Verkehrswert?",
+        "a": "Der Ertragswert ist das Ergebnis eines Rechenverfahrens. Der Verkehrswert ist der Preis, der am Markt voraussichtlich zu erzielen ist. Der Ertragswert ist ein Weg dorthin."
+      },
+      {
+        "q": "Zählt die tatsächliche oder die marktübliche Miete?",
+        "a": "Grundlage sind marktüblich erzielbare Erträge. Weicht die tatsächliche Miete deutlich davon ab, kann das gesondert berücksichtigt werden.[[1]]"
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 27 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__27.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 31 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__31.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 32 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__32.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 21 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__21.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 34 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__34.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 28 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__28.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Gutachterausschuss Berlin: Liegenschaftszinssätze 2026",
+        "url": "https://www.berlin.de/gutachterausschuss/_assets/amarktinformationen/adaten-zur-wertermittlung/05-02-010-2600.pdf",
+        "stand": "Amtsblatt Nr. 47 vom 30.10.2026, Stichtag 31.12.2025, abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

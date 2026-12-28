@@ -8,14 +8,21 @@
   "keywords": [
     "restschuld"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Finanzierung",
   "formula": "Restschuld = Darlehen − bisherige Tilgung, einschließlich Sondertilgungen",
   "sources": [],
-  "assistantAnswer": "Noch nicht zurückgezahlter Darlehensbetrag. Restschuld ist der nach geleisteten Tilgungen noch offene Darlehensbetrag. Sie bestimmt am Ende der Zinsbindung den Finanzierungsbedarf für die Anschlussfinanzierung.",
+  "assistantAnswer": "Das hängt von Darlehen, Zins und Tilgung ab. Bei 300.000 €, 4 % Zins und 2 % Tilgung schulden Sie nach zehn Jahren noch 226.375 €. Mit 1 % Tilgung sind es 263.188 €. Sondertilgungen senken den Betrag zusätzlich. Die genaue Zahl steht im Tilgungsplan Ihrer Bank.",
   "explanation": "Die Restschuld ist der Betrag, den Sie der Bank zu einem bestimmten Zeitpunkt noch schulden. Beim Annuitätendarlehen sinkt sie mit jeder Rate, anfangs langsam, später schneller, weil der Tilgungsanteil wächst.",
   "practiceExample": "300.000 € zu einem Beispielzins von 4 %: Nach zehn Jahren bleiben bei 1 % Tilgung 263.188 €, bei 1,5 % 244.781 € und bei 2 % 226.375 €. Auch der Zins verändert die Restschuld. Zahlen Sie dieselbe Rate von 1.375 €, aber zu 4,2 % statt 4 %, bleiben nach zehn Jahren 251.636 € statt 244.781 €.",
   "ausbau": {
+    "frage": "Wie hoch ist meine Restschuld nach zehn Jahren?",
+    "antwort": "Das hängt von Darlehen, Zins und Tilgung ab. Bei 300.000 €, 4 % Zins und 2 % Tilgung schulden Sie nach zehn Jahren noch 226.375 €. Mit 1 % Tilgung sind es 263.188 €. Sondertilgungen senken den Betrag zusätzlich. Die genaue Zahl steht im Tilgungsplan Ihrer Bank.",
+    "kurz": [
+      "Die Restschuld sinkt am Anfang langsam und später schneller.",
+      "Am Ende der Zinsbindung brauchen Sie für die Restschuld einen neuen Zins.",
+      "Beim Verkauf wird sie zuerst aus dem Kaufpreis bezahlt."
+    ],
     "einordnung": [
       "Die Restschuld ist der Betrag, den Sie der Bank zu einem bestimmten Zeitpunkt noch schulden. Beim Annuitätendarlehen sinkt sie mit jeder Rate, anfangs langsam, später schneller, weil der Tilgungsanteil wächst.[[1]]",
       "Wichtig wird sie am Ende der Zinsbindung: Für die Restschuld brauchen Sie dann einen neuen Zins, bei Ihrer Bank oder einer anderen. Die neue Kreditsumme kann höher oder niedriger sein. Verringern Sie sie zu diesem Zeitpunkt, fällt keine Vorfälligkeitsentschädigung an.[[2]] Zum Ende der Bindung können Sie mit einem Monat Frist kündigen.[[3]]",
@@ -35,8 +42,29 @@
       {
         "h2": "Was es für Verkäufer heißt",
         "absaetze": [
-          "Planen Sie den Erlös erst nach Ablösung der Restschuld und einer möglichen Vorfälligkeitsentschädigung. Fischer & Geserich denkt Verkauf und Anschlussfinanzierung auf Wunsch zusammen.[[6]]"
+          "Planen Sie den Erlös erst nach Ablösung der Restschuld und einer möglichen Vorfälligkeitsentschädigung. Fischer & Geserich denkt Verkauf und Anschlussfinanzierung auf Wunsch zusammen.[[6]] Reicht der Erlös dafür nicht, spricht man von einer <a href=\"/lexikon/unterdeckung/\">Unterdeckung</a>."
         ]
+      },
+      {
+        "h2": "Was eine Sondertilgung ausmacht",
+        "absaetze": [
+          "Zahlen Sie im Beispiel mit 2 % Tilgung nach fünf Jahren einmalig 15.000 € zurück, sinkt die Restschuld nach zehn Jahren nicht nur um diese 15.000 €. Sie sparen fünf Jahre lang auch die Zinsen darauf. Zusammen sind es rund 18.300 € weniger. Behalten Sie trotzdem eine Reserve, denn das Geld bekommen Sie von der Bank nicht einfach zurück. Mehr dazu steht unter <a href=\"/blog/tilgung-oder-sondertilgung/\">Sondertilgung</a>.",
+          "Fragen Sie die Bank vorher, ob und wie oft Sie außer der Reihe zurückzahlen dürfen."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wo finde ich meine Restschuld?",
+        "a": "Im Kontoauszug des Darlehens, den die Bank meist einmal im Jahr schickt. Für einen Verkauf fragen Sie nach dem Stand zu einem bestimmten Tag."
+      },
+      {
+        "q": "Was ist, wenn der Verkaufspreis unter der Restschuld liegt?",
+        "a": "Dann müssen Sie den Unterschied aus eigenem Geld zahlen oder mit der Bank eine Lösung vereinbaren. Sprechen Sie mit ihr, bevor Sie den Kaufvertrag unterschreiben."
+      },
+      {
+        "q": "Ist die Grundschuld so hoch wie die Restschuld?",
+        "a": "Meistens nicht. Die <a href=\"/lexikon/grundschuld/\">Grundschuld</a> bleibt in voller Höhe im Grundbuch stehen, auch wenn Sie schon viel zurückgezahlt haben."
       }
     ],
     "quellen": [

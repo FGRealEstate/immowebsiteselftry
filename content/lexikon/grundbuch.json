@@ -1,21 +1,28 @@
 {
   "term": "Grundbuch",
   "definition": "Öffentliches Register der Grundstücksrechte.",
-  "beschreibung": "Das Grundbuch zeigt, wem ein Grundstück gehört und welche Rechte und Lasten darauf liegen. Es wird bei den Amtsgerichten geführt und hat drei Abteilungen.",
+  "beschreibung": "Das Grundbuch zeigt, wem ein Grundstück gehört und welche Rechte und Lasten darauf liegen. So lesen Sie die drei Abteilungen vor einem Kauf.",
   "id": "grundbuch",
   "slug": "grundbuch",
   "url": "/lexikon/grundbuch/",
   "keywords": [
     "grundbuch"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Öffentliches Register der Grundstücksrechte. Das Grundbuch dokumentiert Eigentum und dingliche Rechte an Grundstücken. Abteilung I enthält Eigentümer, Abteilung II unter anderem Lasten/Beschränkungen und Abteilung III Grundpfandrechte.",
+  "assistantAnswer": "Im Grundbuch steht, wem ein Grundstück gehört und was darauf lastet, zum Beispiel ein Wohnrecht oder eine Grundschuld. Sehen darf es nur, wer einen guten Grund dafür nachweist. Als Kaufinteressent bekommen Sie den Auszug am einfachsten vom Verkäufer oder über den Notar.",
   "explanation": "Das Grundbuch zeigt, wem ein Grundstück gehört und welche Rechte und Lasten darauf liegen. Geführt wird es von den Amtsgerichten, den Grundbuchämtern. Jedes Grundbuchblatt besteht aus der Aufschrift, dem Bestandsverzeichnis und drei Abteilungen.",
   "practiceExample": "Sie kaufen eine Wohnung für 300.000 €. In Abteilung III steht noch eine Grundschuld über 150.000 € für die Bank des Verkäufers. Der Notar berücksichtigt sie bei Gestaltung und Abwicklung des Vertrags, damit Sie die Wohnung lastenfrei erhalten. Nach dem Notartermin wird für Sie eine Vormerkung eingetragen. Verfügungen des Verkäufers danach sind unwirksam, soweit sie Ihren Anspruch beeinträchtigen. Sind Kaufpreis und Grunderwerbsteuer bezahlt, beantragt der Notar die Umschreibung auf Sie.",
   "ausbau": {
+    "frage": "Was steht im Grundbuch und wer darf es sehen?",
+    "antwort": "Im Grundbuch steht, wem ein Grundstück gehört und was darauf lastet, zum Beispiel ein Wohnrecht oder eine Grundschuld. Sehen darf es nur, wer einen guten Grund dafür nachweist. Als Kaufinteressent bekommen Sie den Auszug am einfachsten vom Verkäufer oder über den Notar.",
+    "kurz": [
+      "Abteilung I nennt den Eigentümer, II die Lasten und III die Grundschulden.",
+      "Eigentümer werden Sie mit der Eintragung und nicht mit der Unterschrift beim Notar.",
+      "Baulasten stehen in einem anderen Verzeichnis."
+    ],
     "einordnung": [
       "Das Grundbuch zeigt, wem ein Grundstück gehört und welche Rechte und Lasten darauf liegen. Geführt wird es von den Amtsgerichten, den Grundbuchämtern.[[1]] Jedes Grundbuchblatt besteht aus der Aufschrift, dem Bestandsverzeichnis und drei Abteilungen.[[2]]",
       "In Abteilung I steht der Eigentümer.[[3]] Abteilung II enthält die Lasten und Beschränkungen außer den Grundpfandrechten, etwa ein Wohnrecht oder eine Vormerkung für einen Käufer.[[4]] In Abteilung III stehen Hypotheken, Grundschulden und Rentenschulden.[[5]]",
@@ -37,6 +44,27 @@
         "absaetze": [
           "Eine Grundschuld muss vor dem Verkauf nicht gelöscht sein. Der Notar regelt im Vertrag, wie sie aus dem Kaufpreis abgelöst wird.[[7]] Halten Sie einen aktuellen Grundbuchauszug bereit, damit Käufer und Notar die Lasten früh sehen."
         ]
+      },
+      {
+        "h2": "So lesen Sie einen Auszug",
+        "absaetze": [
+          "Schauen Sie zuerst auf das Datum. Ein Auszug von vor zwei Jahren hilft wenig. Vergleichen Sie dann im Bestandsverzeichnis die Fläche und das Flurstück mit dem Angebot. Lesen Sie jeden Eintrag in Abteilung II. Rot unterstrichene Einträge sind gelöscht. Verweist ein Eintrag auf eine Urkunde, lassen Sie sich diese geben, denn die genauen Regeln stehen nur dort.",
+          "Notieren Sie sich offene Fragen und schicken Sie sie dem Notar vor dem Termin. Er erklärt Ihnen, was gelöscht wird und was bleibt."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was kostet ein Grundbuchauszug?",
+        "a": "Beim Grundbuchamt kostet ein einfacher Ausdruck 10 € und ein amtlicher 20 €. Vermittler im Internet verlangen oft mehr für dasselbe Papier."
+      },
+      {
+        "q": "Wie lange dauert die Umschreibung nach dem Kauf?",
+        "a": "Das hängt vom Amtsgericht ab und kann einige Wochen oder mehrere Monate dauern. Die Vormerkung schützt Sie in dieser Zeit."
+      },
+      {
+        "q": "Stehen Mietverträge im Grundbuch?",
+        "a": "Nein. Fragen Sie den Verkäufer danach und lassen Sie sich die Verträge zeigen. Auch eine <a href=\"/lexikon/baulast/\">Baulast</a> finden Sie dort nicht."
       }
     ],
     "quellen": [

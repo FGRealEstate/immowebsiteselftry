@@ -6,19 +6,32 @@
   "slug": "kaufpreisfaktor",
   "url": "/lexikon/kaufpreisfaktor/",
   "keywords": [
-    "kaufpreisfaktor"
+    "kaufpreisfaktor",
+    "exit-faktor",
+    "exit faktor",
+    "preis-miet-verhältnis",
+    "vervielfältiger",
+    "multiplikator",
+    "mietmultiplikator"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-26",
   "category": "Kapitalanlage",
-  "explanation": "Der Kaufpreisfaktor sagt, wie viele Jahreskaltmieten Sie für eine Immobilie zahlen. Er heißt auch Multiplikator oder einfach Faktor. Je höher er ist, desto teurer ist die Immobilie im Verhältnis zur Miete. Sein Kehrwert ist die Bruttomietrendite: Faktor 25 entspricht 4 %, Faktor 30 rund 3,33 %.",
+  "explanation": "Der Kaufpreisfaktor sagt, wie viele Jahreskaltmieten Sie für eine Immobilie zahlen. Er heißt auch Multiplikator, Vervielfältiger, Preis-Miet-Verhältnis oder einfach Faktor. Je höher er ist, desto teurer ist die Immobilie im Verhältnis zur Miete. Sein Kehrwert ist die Bruttomietrendite: Faktor 25 entspricht 4 %, Faktor 30 rund 3,33 %.",
   "practiceExample": "Angenommen, Sie kaufen eine vermietete Wohnung im Berliner Umland, etwa in Bernau: 65 m², Baujahr 1995, 9 € Kaltmiete je m², also 585 € im Monat und 7.020 € im Jahr, für 160.000 €. Der Faktor liegt bei 22,8 und damit nahe am Mittel der vermieteten Wohnungen im Barnimer Umland. Rechnen Sie die Kaufnebenkosten von 18.512 € dazu, zahlen Sie 25,4 Jahresmieten. Läge die Miete bei 8 € statt 9 € je m², stiege der Faktor auf 25,6.",
   "formula": "Kaufpreisfaktor = Kaufpreis / Jahresnettokaltmiete",
   "sources": [],
-  "assistantAnswer": "Kaufpreis geteilt durch Jahresnettokaltmiete. Der Kaufpreisfaktor setzt Kaufpreis und Jahresnettokaltmiete ins Verhältnis. Er ist bei identischer Basis der Kehrwert der Bruttomietrendite und ignoriert Nebenkosten, Bewirtschaftung, Finanzierung und CapEx.",
+  "assistantAnswer": "Teilen Sie den Kaufpreis durch die Jahresnettokaltmiete. Das Ergebnis sagt, wie viele Jahresmieten die Immobilie kostet. Bei 160.000 € Kaufpreis und 7.020 € Jahresmiete liegt der Kaufpreisfaktor bei 22,8.",
   "ausbau": {
+    "frage": "Was ist der Kaufpreisfaktor und wie berechne ich ihn?",
+    "antwort": "Teilen Sie den Kaufpreis durch die Jahresnettokaltmiete. Das Ergebnis sagt, wie viele Jahresmieten die Immobilie kostet. Bei 160.000 € Kaufpreis und 7.020 € Jahresmiete liegt der Kaufpreisfaktor bei 22,8.",
+    "kurz": [
+      "Ein hoher Faktor heißt teuer im Verhältnis zur Miete, ein niedriger günstig.",
+      "Faktor 20 entspricht 5 % Bruttomietrendite, Faktor 25 sind 4 %, Faktor 30 rund 3,3 %.",
+      "Nutzen Sie ihn zum Vergleichen, nicht als Kaufentscheidung."
+    ],
     "einordnung": [
-      "Der Kaufpreisfaktor sagt, wie viele Jahreskaltmieten Sie für eine Immobilie zahlen. Er heißt auch Multiplikator oder einfach Faktor. Je höher er ist, desto teurer ist die Immobilie im Verhältnis zur Miete. Sein Kehrwert ist die Bruttomietrendite: Faktor 25 entspricht 4 %, Faktor 30 rund 3,33 %.[[1]]",
-      "Gutachterausschüsse werten echte Kaufpreise aus; der Gutachterausschuss Barnim weist den Faktor als Rohertragsfaktor aus. Für vermietete Eigentumswohnungen im Berliner Umland des Landkreises lag er im Marktbericht 2025 zwischen 13 und 38, im Mittel bei 23. Bei Mehrfamilienhäusern lag er zwischen 13 und 22, im Mittel bei 17.[[2]] Die Spannen sind groß; der einzelne Faktor hängt von Lage, Zustand und Miethöhe ab.",
+      "Der Kaufpreisfaktor sagt, wie viele Jahreskaltmieten Sie für eine Immobilie zahlen. Er heißt auch Multiplikator, Vervielfältiger, Preis-Miet-Verhältnis oder einfach Faktor. Je höher er ist, desto teurer ist die Immobilie im Verhältnis zur Miete. Sein Kehrwert ist die Bruttomietrendite: Faktor 25 entspricht 4 %, Faktor 30 rund 3,33 %.[[1]]",
+      "Gutachterausschüsse werten beurkundete Kaufpreise aus; der Gutachterausschuss Barnim weist den Faktor als Rohertragsfaktor aus. Für vermietete Eigentumswohnungen im Berliner Umland des Landkreises lag er im Marktbericht 2025 zwischen 13 und 38, im Mittel bei 23. Bei Mehrfamilienhäusern lag er zwischen 13 und 22, im Mittel bei 17.[[2]] Die Spannen sind groß; der einzelne Faktor hängt von Lage, Zustand und Miethöhe ab.",
       "Der Faktor ist eine schnelle Vergleichszahl. F&G schreibt zum Mehrfamilienhaus: Der Faktor allein reicht nicht; Ist- und Soll-Miete, Leerstand und Capex gehören in die Aufbereitung.[[3]]"
     ],
     "beispiel": [
@@ -26,6 +39,19 @@
       "Rechnen Sie die Kaufnebenkosten von 18.512 € dazu, zahlen Sie 25,4 Jahresmieten. Läge die Miete bei 8 € statt 9 € je m², stiege der Faktor auf 25,6."
     ],
     "abschnitte": [
+      {
+        "h2": "Vom Faktor zum Preis",
+        "absaetze": [
+          "Der Faktor funktioniert auch rückwärts. Bringt eine Wohnung 7.020 € im Jahr und werden vergleichbare Wohnungen zum 23-Fachen verkauft, ergibt sich ein Preis von rund 161.500 €. So erkennen Sie schnell, ob ein Angebot aus dem Rahmen fällt. Zwei Punkte im Faktor machen bei dieser Wohnung schon 14.040 € aus.",
+          "Rechnen Sie mit einem späteren Verkauf, heißt der dafür angenommene Kaufpreisfaktor Exit-Faktor. Er ist eine Annahme. Für einen Vergleich mit dem heutigen Faktor müssen Miete, Zeitraum und einbezogene Kosten gleich sein. Wie Sie einen Verkauf schon beim Kauf einplanen, steht unter <a href=\"/lexikon/exit/\">Exit</a>."
+        ]
+      },
+      {
+        "h2": "Warum ein niedriger Faktor kein Schnäppchen sein muss",
+        "absaetze": [
+          "Der Faktor kennt weder das Dach noch das Hausgeld. Eine Wohnung zum 18-Fachen mit einer anstehenden Sonderumlage von 20.000 € kann teurer sein als eine zum 21-Fachen in einem sanierten Haus. Fragen Sie bei auffällig niedrigen Faktoren zuerst nach Zustand, Mietverträgen und geplanten Arbeiten."
+        ]
+      },
       {
         "h2": "Was es für Käufer heißt",
         "absaetze": [
@@ -35,8 +61,22 @@
       {
         "h2": "Was es für Anleger heißt",
         "absaetze": [
-          "F&G betrachtet beim Ankauf Ist- und Soll-Miete getrennt und berücksichtigt nicht umlagefähige Kosten und Rücklagen.[[4]] Niedrige Faktoren, also hohe Renditen, sind laut Finanztip eher in kleineren Städten und ländlichen Regionen möglich, bei geringerer Wertsteigerung und höherem Vermietungsrisiko. In Großstädten sind hohe Renditen selten; dafür kann die Wertsteigerung höher ausfallen und das Leerstandsrisiko ist meist geringer.[[1]] Was das für ein einzelnes Objekt heißt, zeigen Nettomietrendite und Cashflow."
+          "F&G betrachtet beim Ankauf Ist- und Soll-Miete getrennt und berücksichtigt nicht umlagefähige Kosten und Rücklagen.[[4]] Niedrige Faktoren, also hohe Renditen, sind laut Finanztip eher in kleineren Städten und ländlichen Regionen möglich, bei geringerer Wertsteigerung und höherem Vermietungsrisiko. In Großstädten sind hohe Renditen selten; dafür kann die Wertsteigerung höher ausfallen und das Leerstandsrisiko ist meist geringer.[[1]] Was das für ein einzelnes Objekt heißt, zeigen Nettomietrendite und Cashflow. Welche Kosten Sie dabei abziehen, erklärt der Eintrag <a href=\"/lexikon/mietrendite/\">Mietrendite</a>."
         ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist ein guter Kaufpreisfaktor?",
+        "a": "Einen Wert für alle Lagen gibt es nicht. Im Berliner Umland des Landkreises Barnim lag er bei vermieteten Eigentumswohnungen im Mittel bei 23, die Spanne reichte von 13 bis 38.[[2]] Vergleichen Sie mit Verkäufen in derselben Lage."
+      },
+      {
+        "q": "Wie rechne ich den Faktor in Rendite um?",
+        "a": "Teilen Sie 100 durch den Faktor. Aus Faktor 25 werden 4 % <a href=\"/lexikon/bruttomietrendite/\">Bruttomietrendite</a>. Kosten und Kaufnebenkosten sind darin noch nicht enthalten."
+      },
+      {
+        "q": "Ist der Vervielfältiger dasselbe wie der Kaufpreisfaktor?",
+        "a": "Im Alltag ja. Vervielfältiger, Multiplikator, Mietfaktor und Kaufpreisfaktor meinen meist den Kaufpreis geteilt durch die Jahresnettokaltmiete. In älteren Gutachten steht Vervielfältiger auch für den Barwertfaktor im <a href=\"/lexikon/ertragswert/\">Ertragswertverfahren</a>."
       }
     ],
     "quellen": [

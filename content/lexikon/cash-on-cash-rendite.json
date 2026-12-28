@@ -1,17 +1,127 @@
 {
+  "titel": "Cash-on-Cash-Rendite: Formel und Beispiel",
   "term": "Cash-on-Cash-Rendite",
   "definition": "Laufender Cashflow im Verhältnis zum eingesetzten Eigenkapital.",
-  "beschreibung": "Die Cash-on-Cash-Rendite setzt den laufenden Cashflow ins Verhältnis zum eingesetzten Eigenkapital. Für Vergleiche müssen Zeitraum und Kosten gleich sein.",
+  "beschreibung": "Die Cash-on-Cash-Rendite teilt den jährlichen Cashflow durch Ihr Eigenkapital. Beispiel: 2.400 € Überschuss auf 60.000 € eigenes Geld sind 4 %.",
   "id": "cash-on-cash-rendite",
   "slug": "cash-on-cash-rendite",
   "url": "/lexikon/cash-on-cash-rendite/",
   "keywords": [
-    "cash-on-cash-rendite"
+    "cash-on-cash-rendite",
+    "cash on cash return",
+    "cash-on-cash-rendite berechnen",
+    "cash on cash"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Kapitalanlage",
-  "explanation": "Laufender Cashflow im Verhältnis zum eingesetzten Eigenkapital. Cash-on-Cash-Rendite ist eine Investmentkennzahl bzw. Risikogröße. Für Vergleiche müssen Definition, Zeitraum und einbezogene Kosten identisch sein.",
-  "formula": null,
+  "explanation": "Auf Englisch heißt die Kennzahl Cash-on-Cash Return. Sie setzt den jährlichen Cashflow vor Steuern ins Verhältnis zum eingesetzten Geld. Sie beantwortet eine einfache Frage: Was kommt jedes Jahr tatsächlich an, gemessen an dem, was ich eingezahlt habe?",
+  "formula": "Cash-on-Cash-Rendite = jährlicher Cashflow vor Steuern / eingesetztes Eigenkapital × 100",
   "sources": [],
-  "assistantAnswer": "Laufender Cashflow im Verhältnis zum eingesetzten Eigenkapital. Laufender Cashflow im Verhältnis zum eingesetzten Eigenkapital. Cash-on-Cash-Rendite ist eine Investmentkennzahl bzw. Risikogröße. Für Vergleiche müssen Definition, Zeitraum und einbezogene Kosten identisch sein."
+  "assistantAnswer": "Die Cash-on-Cash-Rendite ist der laufende Cashflow im Verhältnis zum eingesetzten Eigenkapital. Sie teilen den Überschuss eines Jahres nach Zins und Tilgung, aber vor Steuern, durch das Geld, das Sie selbst eingesetzt haben.",
+  "ausbau": {
+    "frage": "Was ist die Cash-on-Cash-Rendite und wie berechne ich sie?",
+    "antwort": "Die Cash-on-Cash-Rendite ist der laufende Cashflow im Verhältnis zum eingesetzten Eigenkapital. Sie teilen den Überschuss eines Jahres nach Zins und Tilgung, aber vor Steuern, durch das Geld, das Sie selbst eingesetzt haben.",
+    "kurz": [
+      "2.400 € Überschuss auf 60.000 € Eigenkapital sind 4 % im Jahr.",
+      "Ist der Cashflow negativ, ist es auch die Cash-on-Cash-Rendite.",
+      "Die Kaufnebenkosten gehören zum Eigenkapital, wenn Sie sie selbst bezahlen."
+    ],
+    "einordnung": [
+      "Auf Englisch heißt die Kennzahl Cash-on-Cash Return. Sie setzt den jährlichen <a href=\"/lexikon/cashflow/\">Cashflow</a> vor Steuern ins Verhältnis zum eingesetzten Geld.[[1]] Sie beantwortet eine einfache Frage: Was kommt jedes Jahr tatsächlich an, gemessen an dem, was ich eingezahlt habe?",
+      "Der Cashflow ist der Reinertrag, also die Jahresmiete abzüglich der nicht umgelegten Bewirtschaftungskosten,[[2,3]] minus Zins und Tilgung. Zum eingesetzten Eigenkapital zählen der selbst bezahlte Teil des Kaufpreises, die Kaufnebenkosten und Arbeiten direkt nach dem Kauf."
+    ],
+    "beispiel": [
+      "Eine vermietete Wohnung kostet 200.000 € plus 20.000 € Nebenkosten. Sie leihen 160.000 € und zahlen 60.000 € selbst. Die Wohnung bringt 12.000 € Kaltmiete im Jahr. Nach 1.600 € für Verwaltung, Instandhaltung und Mietausfall bleiben 10.400 €. Zins und Tilgung kosten bei 3,5 % und 1,5 % zusammen 8.000 €. Es bleiben 2.400 €. Geteilt durch 60.000 € ergibt das 4 %.",
+      "Steht die Wohnung zwei Monate leer, fehlen 2.000 €. Aus 2.400 € werden 400 € und aus 4 % rund 0,7 %. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Cash-on-Cash-Rendite bei 60.000 € Eigenkapital",
+      "kopf": [
+        "Posten",
+        "Im Jahr"
+      ],
+      "zeilen": [
+        [
+          "Kaltmiete",
+          "12.000 €"
+        ],
+        [
+          "Verwaltung, Instandhaltung, Mietausfall",
+          "minus 1.600 €"
+        ],
+        [
+          "Zins und Tilgung",
+          "minus 8.000 €"
+        ],
+        [
+          "Überschuss",
+          "2.400 €"
+        ],
+        [
+          "Cash-on-Cash-Rendite",
+          "4 %"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Was die Kennzahl nicht zeigt",
+        "absaetze": [
+          "In den 8.000 € stecken im ersten Jahr rund 2.400 € Tilgung. Dieses Geld ist nicht verloren, es senkt Ihre Schuld. Rechnen Sie es zum Überschuss dazu, kommen Sie auf 4.800 € und damit auf 8 % des Eigenkapitals. Auch Steuern, Mieterhöhungen und eine mögliche Wertveränderung fehlen."
+        ]
+      },
+      {
+        "h2": "Cash-on-Cash-Rendite und Eigenkapitalrendite",
+        "absaetze": [
+          "Beide teilen durch das eingesetzte Eigenkapital. Die Eigenkapitalrendite nimmt aber mehr auf, je nach Rechenweg etwa die Tilgung, die Steuerwirkung oder die Wertentwicklung. Wie Sie dabei vorgehen, steht im Artikel <a href=\"/blog/wie-berechnet-man-die-eigenkapitalrendite/\">Eigenkapitalrendite berechnen</a>."
+        ]
+      },
+      {
+        "h2": "Typische Fehler",
+        "absaetze": [
+          "Oft fehlen die Kaufnebenkosten im Eigenkapital oder die Instandhaltung im Cashflow. Beides macht die Zahl schöner, als sie ist. Ein weiterer Fehler: Ein sehr kleines Eigenkapital lässt schon wenige Euro Überschuss wie eine hohe Rendite aussehen, obwohl kaum ein Puffer da ist."
+        ]
+      },
+      {
+        "h2": "Was es für Anleger heißt",
+        "absaetze": [
+          "Nutzen Sie die Kennzahl, um dieselbe Wohnung mit verschiedenen Finanzierungen zu vergleichen. Rechnen Sie dazu den Betrag in Euro aus. Einen Fehlbetrag müssen Sie auch dann zahlen können, wenn die Wohnung gerade leer steht.",
+          "Wir rechnen vor dem Kauf Miete, Kosten, Finanzierung, Cashflow und Restschuld für das konkrete Objekt. Mehr dazu steht unter <a href=\"/kapitalanlage\">Immobilien als Kapitalanlage</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist eine gute Cash-on-Cash-Rendite?",
+        "a": "Eine feste Grenze gibt es nicht. Über null trägt sich die Immobilie laufend selbst, darunter zahlen Sie zu. Vergleichen Sie Objekte mit gleicher Finanzierung und gleichen Kostenansätzen."
+      },
+      {
+        "q": "Rechne ich vor oder nach Steuern?",
+        "a": "Üblich ist die Rechnung vor Steuern.[[1]] Nach Steuern hängt das Ergebnis von Ihrem persönlichen Steuersatz ab und ist mit anderen Anlegern nicht mehr vergleichbar."
+      },
+      {
+        "q": "Ist die Cash-on-Cash-Rendite dasselbe wie die Nettomietrendite?",
+        "a": "Nein. Die <a href=\"/lexikon/nettomietrendite/\">Nettomietrendite</a> teilt den Reinertrag durch die gesamte Investition und lässt das Darlehen außen vor. Im Beispiel sind das 10.400 € geteilt durch 220.000 €, also rund 4,7 %."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "Wikipedia (englisch): Cash on cash return",
+        "url": "https://en.wikipedia.org/wiki/Cash_on_cash_return",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 31 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__31.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 32 ImmoWertV",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__32.html",
+        "stand": "abgerufen 24.12.2026"
+      }
+    ]
+  },
+  "practiceExample": "Eine vermietete Wohnung kostet 200.000 € plus 20.000 € Nebenkosten. Sie leihen 160.000 € und zahlen 60.000 € selbst. Die Wohnung bringt 12.000 € Kaltmiete im Jahr. Nach 1.600 € für Verwaltung, Instandhaltung und Mietausfall bleiben 10.400 €. Zins und Tilgung kosten bei 3,5 % und 1,5 % zusammen 8.000 €. Es bleiben 2.400 €. Geteilt durch 60.000 € ergibt das 4 %. Steht die Wohnung zwei Monate leer, fehlen 2.000 €. Aus 2.400 € werden 400 € und aus 4 % rund 0,7 %. Alle Werte sind Annahmen."
 }

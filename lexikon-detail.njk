@@ -12,7 +12,7 @@ pagination:
   alias: entry
 permalink: "lexikon/{{ entry.slug }}/index.html"
 eleventyComputed:
-  title: "{{ entry.term }} erklärt | Fischer & Geserich"
+  title: "{% if entry.titel %}{{ entry.titel }}{% else %}{{ entry.term }} erklärt | Fischer & Geserich{% endif %}"  # Update 127: eigener Titel je Eintrag (titel)
   description: "{{ entry.beschreibung or entry.definition }}"  # Update 57 §8: eigene Meta-Beschreibung, 120–155 Zeichen
   canonicalPath: "/lexikon/{{ entry.slug }}/"
 ---
@@ -26,6 +26,12 @@ eleventyComputed:
     Text in der S5-Spalte (7 Spalten), links mitlaufend verwandte Begriffe und die passende Leistung als Textlinks, S8 als Abschluss.
     Entfallen: Navy-Kasten (Navy nur im Abschlussband), Kurzdefinitionen in der Begriffsliste, Pfeilsymbole an den Quellen. -#}
 {% from "fgs-macros.njk" import textlink, closing with context %}
+{#- Update 127: Tabelle im Beispiel (ausbau.beispielTabelle) oder in einem Abschnitt (tabelle): { titel, kopf: [], zeilen: [[]], summe: true } -#}
+{% macro lexTabelle(t) %}{% if t %}<div class="fgs-tabelle fgs-lex-tabelle"><table>
+          {% if t.titel %}<caption>{{ t.titel | nbsp }}</caption>{% endif %}
+          <thead><tr>{% for k in t.kopf %}<th scope="col">{{ k | nbsp }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for z in t.zeilen %}<tr{% if t.summe and loop.last %} class="is-summe"{% endif %}>{% for c in z %}{% if loop.first %}<th scope="row">{{ c | nbsp | fn | safe }}</th>{% else %}<td data-label="{{ t.kopf[loop.index0] }}">{{ c | nbsp | fn | safe }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
+        </table></div>{% endif %}{% endmacro %}
 {% set lk = lexikonLinks[entry.slug] %}
 {% set nb = labContent.lexicon | lexNachbarn(entry.slug) %}
 {% set pageUrl = "https://fg-realestate.de/lexikon/" + entry.slug + "/" %}
@@ -34,8 +40,11 @@ eleventyComputed:
   <div class="fgs-wrap">
     {#- Update 23 B1: keine sichtbaren Brotkrumen mehr; die BreadcrumbList im JSON-LD unten bleibt. -#}
     <p class="fgs-label">Immobilienlexikon · {{ entry.category or "Begriff" }}</p>
-    <h1 id="seiten-titel" style="--fgs-h1-wort: {{ (entry.term | string).split(" ") | sort(true, false, "length") | first | length }}">{{ entry.term }}</h1>
-    <p class="fgs-lead">{{ entry.definition }}</p>
+    {#- Update 118 §5: Frage als Überschrift und Antwort im ersten Absatz (ausbau.frage, ausbau.antwort), sonst Begriff und Definition -#}
+    {#- Update 127: Einträge mit eigenem Titel tragen das Wort selbst als Überschrift -#}
+    {% set h1 = entry.h1 or (entry.term if entry.titel else ((entry.ausbau and entry.ausbau.frage) or entry.term)) %}
+    <h1 id="seiten-titel" style="--fgs-h1-wort: {{ (h1 | string).split(" ") | sort(true, false, "length") | first | length }}">{{ h1 }}</h1>
+    <p class="fgs-lead">{{ (entry.ausbau and entry.ausbau.antwort) or entry.definition }}</p>
   </div>
 </section>
 
@@ -44,6 +53,12 @@ eleventyComputed:
     <article class="fgs-chapters-body fgs-lex-text">
       {% set ab = entry.ausbau %}
       {% if ab %}
+      {% if ab.kurz %}
+      <section class="fgs-chapter fgs-lex-kurz" aria-labelledby="kurz">
+        <h2 id="kurz">Das Wichtigste in Kürze</h2>
+        <ul>{% for p in ab.kurz %}<li>{{ p | nbsp }}</li>{% endfor %}</ul>
+      </section>
+      {% endif %}
       <section class="fgs-chapter" aria-labelledby="einordnung">
         <h2 id="einordnung">Einordnung</h2>
         {% for p in ab.einordnung %}<p>{{ p | nbsp | fn | safe }}</p>{% endfor %}
@@ -57,6 +72,7 @@ eleventyComputed:
       <section class="fgs-chapter" aria-labelledby="beispiel">
         <h2 id="beispiel">Beispiel</h2>
         <div class="fgs-lex-example">{% for p in ab.beispiel %}<p>{{ p | nbsp | fn | safe }}</p>{% endfor %}</div>
+        {{ lexTabelle(ab.beispielTabelle) }}
       </section>
       {% if entry.slug in ["ertragswert", "kaufpreisfaktor", "verkehrswert"] %}<p>Wie aus Miete und Faktor der Wert eines Mietshauses wird, steht mit Rechenbeispiel auf der Seite <a href="/immobilienbewertung/mehrfamilienhaus/">Mehrfamilienhaus kostenlos bewerten lassen</a>.</p>{% endif %}
       {% set weiterThema = weiter.lexikon[entry.slug] %}{% include "fgs-weiter.njk" %}
@@ -64,6 +80,7 @@ eleventyComputed:
       <section class="fgs-chapter" aria-labelledby="abschnitt-{{ loop.index }}">
         <h2 id="abschnitt-{{ loop.index }}">{{ a.h2 }}</h2>
         {% for p in a.absaetze %}<p>{{ p | nbsp | fn | safe }}</p>{% endfor %}
+        {{ lexTabelle(a.tabelle) }}
       </section>
       {% endfor %}
       {#- Update 117: optionale Fragen (ausbau.faq: [{ q, a }]), dieselbe Liste wie im FAQPage-Markup unten -#}
@@ -110,7 +127,7 @@ eleventyComputed:
       {% endif %}
       {% endif %}
       <p class="fgs-note">{% if entry.updated %}Stand {{ entry.updated | lexDatum }}. {% endif %}Der Eintrag erklärt den Begriff allgemein; er ersetzt keine Steuer-, Rechts- oder Finanzierungsberatung im Einzelfall.</p>
-      {#- Update 62 §3: Partnerzeile Gutachten.org auf /lexikon/restnutzungsdauer/ und /lexikon/verkehrswert/ (nur mit freigaben.partner) #}
+      {#- Update 62 §3: Partnerzeile Gutachten.org auf /blog/restnutzungsdauergutachten-erklaert/ und /lexikon/verkehrswert/ (nur mit freigaben.partner) #}
       {%- set partnerProdukt = partner.lexikon[entry.slug] %}
       {% include "fgs-partner-zeile.njk" %}
     </article>
@@ -128,7 +145,7 @@ eleventyComputed:
 
   <div class="fgs-wrap"><nav class="fgs-lex-pager" aria-label="Weitere Begriffe">
     {% if nb.prev %}<a href="/lexikon/{{ nb.prev.slug }}/"><small>Vorheriger Begriff</small><strong>{{ nb.prev.term }}</strong></a>{% else %}<span></span>{% endif %}
-    <a class="fgs-lex-all" href="/lexikon/">Alle Begriffe von A bis Z</a>
+    <a class="fgs-lex-all" href="/lexikon/">Alle Begriffe</a>
     {% if nb.next %}<a class="fgs-lex-next" href="/lexikon/{{ nb.next.slug }}/"><small>Nächster Begriff</small><strong>{{ nb.next.term }}</strong></a>{% else %}<span></span>{% endif %}
   </nav></div>
 </section>

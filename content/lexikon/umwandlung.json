@@ -1,18 +1,145 @@
 {
   "term": "Umwandlung",
+  "titel": "Umwandlung in Eigentumswohnungen: Regeln in Berlin",
   "definition": "Aufteilung eines Mietshauses in Wohnungseigentum.",
-  "beschreibung": "Umwandlung heißt meist, ein Mietshaus in Wohnungseigentum aufzuteilen. Sie kann Genehmigungs-, Miet- und Milieuschutzrecht berühren.",
+  "beschreibung": "Wer ein Mietshaus in Eigentumswohnungen aufteilt, braucht in Berlin ab sechs Wohnungen eine Genehmigung. Was für Eigentümer, Mieter und Käufer gilt.",
   "id": "umwandlung",
   "slug": "umwandlung",
   "url": "/lexikon/umwandlung/",
   "keywords": [
-    "umwandlung"
+    "umwandlung",
+    "umwandlung in eigentumswohnungen",
+    "umwandlung mietwohnung in eigentumswohnung",
+    "umwandlungsverordnung",
+    "kündigungssperrfrist",
+    "umwandlungsverbot"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Aufteilung eines Mietshauses in Wohnungseigentum. Umwandlung bezeichnet im Immobilienkontext häufig die Aufteilung eines Mietshauses in Wohnungseigentum. Sie kann genehmigungs-, miet- und milieuschutzrechtliche Besonderheiten auslösen.",
-  "explanation": "Umwandlung bezeichnet im Immobilienkontext häufig die Aufteilung eines Mietshauses in Wohnungseigentum. Sie kann genehmigungs-, miet- und milieuschutzrechtliche Besonderheiten auslösen.",
-  "practiceExample": "Ein MFH mit 12 Mietwohnungen kann nicht allein durch wirtschaftliche Planung zu 12 frei verfügbaren Eigentumswohnungen werden; rechtliche Aufteilung und Mieterschutz sind separat zu prüfen."
+  "assistantAnswer": "Umwandlung ist die Aufteilung eines Mietshauses in Wohnungseigentum. In Berlin brauchen Sie dafür bei bestehenden Wohngebäuden mit mehr als fünf Wohnungen eine Genehmigung, die nur in bestimmten Fällen vorgesehen ist.",
+  "explanation": "Technisch ist die Umwandlung eine Teilung im Grundbuch. Aus einem Grundstück mit einem Haus werden mehrere Miteigentumsanteile, jeder verbunden mit einer Wohnung. Die Mietverträge laufen weiter. Für den Mieter ändert sich zunächst nur, dass seine Wohnung jetzt einzeln verkauft werden kann.",
+  "practiceExample": "Ein Haus mit zwölf vermieteten Wohnungen soll geteilt werden. Der Eigentümer möchte die Wohnungen an die Mieter verkaufen, die selbst darin wohnen. Dafür müssen mindestens zwei Drittel der Mieter kaufen, hier also acht von zwölf. Neun Mieter möchten kaufen. Die Voraussetzung ist damit erfüllt. Die drei übrigen Mieter wohnen mit ihren Verträgen weiter. Wird eine dieser Wohnungen später verkauft und der Käufer am 1. März 2028 eingetragen, kann er sich bis zum 1. März 2038 nicht auf Eigenbedarf berufen. Alle Angaben sind Annahmen.",
+  "ausbau": {
+    "frage": "Wann darf ein Mietshaus in Eigentumswohnungen umgewandelt werden?",
+    "antwort": "Umwandlung ist die Aufteilung eines Mietshauses in Wohnungseigentum. In Berlin brauchen Sie dafür bei bestehenden Wohngebäuden mit mehr als fünf Wohnungen eine Genehmigung, die nur in bestimmten Fällen vorgesehen ist.",
+    "kurz": [
+      "Die Berliner Verordnung gilt seit 1. Januar 2026 und läuft bis Ende 2030.",
+      "Mieter haben beim ersten Verkauf nach der Aufteilung ein Vorkaufsrecht.",
+      "Wegen Eigenbedarf kann ein Käufer in Berlin erst nach zehn Jahren kündigen."
+    ],
+    "einordnung": [
+      "Technisch ist die Umwandlung eine Teilung im <a href=\"/lexikon/grundbuch/\">Grundbuch</a>. Aus einem Grundstück mit einem Haus werden mehrere Miteigentumsanteile, jeder verbunden mit einer Wohnung.[[1]] Die Mietverträge laufen weiter. Für den Mieter ändert sich zunächst nur, dass seine Wohnung jetzt einzeln verkauft werden kann.",
+      "In Gebieten mit angespanntem Wohnungsmarkt kann ein Land die Aufteilung von einer Genehmigung abhängig machen.[[2]] Berlin hat das für die ganze Stadt getan. Die Regel soll Mietwohnungen erhalten."
+    ],
+    "beispiel": [
+      "Ein Haus mit zwölf vermieteten Wohnungen soll geteilt werden. Der Eigentümer möchte die Wohnungen an die Mieter verkaufen, die selbst darin wohnen. Dafür müssen mindestens zwei Drittel der Mieter kaufen, hier also acht von zwölf.",
+      "Neun Mieter möchten kaufen. Die Voraussetzung ist damit erfüllt. Die drei übrigen Mieter wohnen mit ihren Verträgen weiter. Wird eine dieser Wohnungen später verkauft und der Käufer am 1. März 2028 eingetragen, kann er sich bis zum 1. März 2038 nicht auf Eigenbedarf berufen. Alle Angaben sind Annahmen."
+    ],
+    "abschnitte": [
+      {
+        "h2": "Was genehmigt werden muss",
+        "absaetze": [
+          "Die Tabelle gibt den Stand vom 26. Dezember 2026 wieder. Fragen Sie vor dem Zeichnen der Pläne beim Bezirksamt nach. Dort erfahren Sie auch, ob eine geplante andere Nutzung als <a href=\"/lexikon/zweckentfremdung/\">Zweckentfremdung</a> gilt."
+        ],
+        "tabelle": {
+          "titel": "Aufteilung und Genehmigung in Berlin",
+          "kopf": [
+            "Vorhaben",
+            "Genehmigung"
+          ],
+          "zeilen": [
+            [
+              "Bestehendes Wohngebäude mit mehr als fünf Wohnungen",
+              "Ja[[3]]"
+            ],
+            [
+              "Bestehendes Wohngebäude mit bis zu fünf Wohnungen",
+              "Nach dieser Verordnung nicht[[3]], im Milieuschutzgebiet beim Bezirksamt fragen"
+            ],
+            [
+              "Neuer Wohnraum durch Anbau, Aufstockung oder Dachausbau",
+              "Für diese Flächen nicht[[3]]"
+            ],
+            [
+              "Verkauf einer bereits aufgeteilten Wohnung",
+              "In der Regel nicht, der Bescheid kann es aber verlangen[[2]]"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Wann die Genehmigung zu erteilen ist",
+        "absaetze": [
+          "Das Gesetz nennt die Fälle. Dazu gehören die Aufteilung unter Miterben, der Verkauf an Familienangehörige zur eigenen Nutzung und der Verkauf an mindestens zwei Drittel der Mieter zur eigenen Nutzung. Auch wenn es dem Eigentümer nicht mehr zuzumuten ist, auf die Aufteilung zu verzichten, ist sie zu erteilen.[[2]]"
+        ]
+      },
+      {
+        "h2": "Was für Mieter gilt",
+        "absaetze": [
+          "Wird eine Wohnung nach der Aufteilung zum ersten Mal verkauft, hat der Mieter ein Vorkaufsrecht. Es gilt nicht, wenn der Käufer zur Familie oder zum Haushalt des Vermieters gehört.[[4]] Der Mieter hat zwei Monate Zeit, sich zu entscheiden.[[5]]",
+          "Kauft jemand anders, gilt eine Sperrfrist für Kündigungen wegen Eigenbedarf. Das Bundesgesetz sieht drei Jahre vor und erlaubt den Ländern bis zu zehn.[[6]] In ganz Berlin sind es zehn Jahre. Die Frist beginnt, wenn der erste Käufer nach der Aufteilung im Grundbuch steht.[[5]]"
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Rechnen Sie als Eigentümer eines Mietshauses zuerst mit dem Wert des ganzen Hauses. Planen Sie nicht mit Einzelverkäufen, solange die Genehmigung fehlt. Kaufen Sie eine vermietete Wohnung, fragen Sie nach dem Datum der Aufteilung und nach dem ersten Verkauf danach. Fragen Sie auch, ob für das Haus eine <a href=\"/lexikon/mietbindung/\">Mietbindung</a> gilt.",
+          "Wir bewerten ein <a href=\"/mehrfamilienhaus\">Mehrfamilienhaus</a> so, wie es heute dasteht, also als Ganzes und mit den laufenden Mietverträgen. Ob eine spätere Aufteilung in Frage kommt, sprechen wir offen an. Käufern sagen wir, welche Fristen für eine vermietete Wohnung gelten."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie lange ist die Sperrfrist in Berlin?",
+        "a": "Zehn Jahre. Sie beginnt mit dem ersten Verkauf nach der Aufteilung und der Eintragung des neuen Eigentümers.[[5]]"
+      },
+      {
+        "q": "Endet der Mietvertrag durch die Umwandlung?",
+        "a": "Nein. Der Käufer tritt mit allen Rechten und Pflichten in den Mietvertrag ein.[[7]]"
+      },
+      {
+        "q": "Welche Unterlagen brauche ich für die Aufteilung?",
+        "a": "Einen Aufteilungsplan, eine <a href=\"/lexikon/abgeschlossenheitsbescheinigung/\">Abgeschlossenheitsbescheinigung</a>, eine <a href=\"/lexikon/teilungserklaerung/\">Teilungserklärung</a> und, wo nötig, die Genehmigung."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 8 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__8.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 250 Baugesetzbuch (BauGB)",
+        "url": "https://www.gesetze-im-internet.de/bbaug/__250.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin: Umwandlungsverordnung",
+        "url": "https://www.berlin.de/sen/wohnen/rechtliches/umwandlungsverordnung/",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 577 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__577.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Berliner Mietratgeber: Umwandlung in Eigentumswohnungen",
+        "url": "https://www.berlin.de/sen/wohnen/wissen-fuer-mieter/berliner-mietratgeber/umwandlung/",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 577a BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__577a.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 566 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__566.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

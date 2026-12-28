@@ -1,17 +1,20 @@
 {
   "term": "Staffelmiete",
-  "definition": "Miete mit im Voraus vereinbarten Erhöhungsbeträgen.",
-  "beschreibung": "Bei der Staffelmiete stehen künftige Erhöhungen als Eurobetrag im Vertrag. Zwischen den Staffeln muss die Miete jeweils mindestens ein Jahr gleich bleiben.",
+  "definition": "Miete, bei der künftige Erhöhungen als Eurobetrag schon im Vertrag stehen.",
+  "beschreibung": "Bei der Staffelmiete stehen alle Erhöhungen als Eurobetrag im Vertrag. Regeln, Mietpreisbremse und ein Beispiel mit drei Stufen ab 1.000 €.",
   "id": "staffelmiete",
   "slug": "staffelmiete",
   "url": "/lexikon/staffelmiete/",
   "keywords": [
-    "staffelmiete"
+    "staffelmiete",
+    "staffelmietvertrag",
+    "staffelmiete mietpreisbremse",
+    "staffelmiete beispiel"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Vermietung",
-  "explanation": "Bei der Staffelmiete werden zukünftige Mietbeträge beziehungsweise Erhöhungen bereits im Vertrag als Geldbetrag festgelegt. Zwischen den Staffeln muss die Miete jeweils mindestens ein Jahr unverändert bleiben.",
-  "practiceExample": "Vertraglich: 1.000 € ab Mietbeginn, 1.030 € ab Jahr 2, 1.061 € ab Jahr 3. Diese Eurobeträge werden in der Investmentrechnung als konkrete Zahlungsreihe angesetzt, nicht als frei gewählte Wachstumsrate.",
+  "explanation": "Die Staffelmiete muss schriftlich vereinbart sein. Im Vertrag steht entweder die jeweilige Miete oder die jeweilige Erhöhung als Geldbetrag. Jede Miete bleibt mindestens ein Jahr gleich.",
+  "practiceExample": "Der Vertrag beginnt am 1. März 2027 mit 1.000 € Kaltmiete. Ab dem 1. März 2028 sind es 1.030 € und ab dem 1. März 2029 sind es 1.061 €. In drei Jahren kommen so 37.092 € zusammen. Bei gleichbleibender Miete wären es 36.000 €. Der Unterschied beträgt 1.092 €. Die Beträge sind Annahmen. Steht im Vertrag nur, dass die Miete jedes Jahr um 3 % steigt, erfüllt das die Form nicht.",
   "formula": "Zahlungsreihe folgt den vertraglich festgelegten Eurobeträgen",
   "sources": [
     {
@@ -19,5 +22,113 @@
       "url": "https://www.gesetze-im-internet.de/bgb/__557a.html"
     }
   ],
-  "assistantAnswer": "Miete mit im Voraus vereinbarten Erhöhungsbeträgen. Bei der Staffelmiete werden zukünftige Mietbeträge beziehungsweise Erhöhungen bereits im Vertrag als Geldbetrag festgelegt. Zwischen den Staffeln muss die Miete jeweils mindestens ein Jahr unverändert bleiben."
+  "assistantAnswer": "Die Staffelmiete ist eine Miete, bei der künftige Erhöhungen als Eurobetrag schon im Vertrag stehen. Jede Stufe muss mindestens ein Jahr gelten und andere Mieterhöhungen auf die Vergleichsmiete oder nach einer Modernisierung sind in dieser Zeit ausgeschlossen.",
+  "ausbau": {
+    "frage": "Was ist eine Staffelmiete und was ist dabei erlaubt?",
+    "antwort": "Die Staffelmiete ist eine Miete, bei der künftige Erhöhungen als Eurobetrag schon im Vertrag stehen. Jede Stufe muss mindestens ein Jahr gelten und andere Mieterhöhungen auf die Vergleichsmiete oder nach einer Modernisierung sind in dieser Zeit ausgeschlossen.",
+    "kurz": [
+      "Eine Angabe nur in Prozent reicht nicht, im Vertrag muss ein Geldbetrag stehen.",
+      "Im Beispiel bringen drei Stufen zusammen 1.092 € mehr als eine gleichbleibende Miete.",
+      "Die Mietpreisbremse gilt für jede einzelne Stufe."
+    ],
+    "einordnung": [
+      "Die Staffelmiete muss schriftlich vereinbart sein. Im Vertrag steht entweder die jeweilige Miete oder die jeweilige Erhöhung als Geldbetrag. Jede Miete bleibt mindestens ein Jahr gleich.[[1]]",
+      "Das unterscheidet sie von der <a href=\"/lexikon/indexmiete/\">Indexmiete</a>. Dort folgt die Miete den Verbraucherpreisen.[[2]] Bei der Staffelmiete kennen beide Seiten die Beträge von Anfang an."
+    ],
+    "beispiel": [
+      "Der Vertrag beginnt am 1. März 2027 mit 1.000 € Kaltmiete. Ab dem 1. März 2028 sind es 1.030 € und ab dem 1. März 2029 sind es 1.061 €. In drei Jahren kommen so 37.092 € zusammen.",
+      "Bei gleichbleibender Miete wären es 36.000 €. Der Unterschied beträgt 1.092 €. Die Beträge sind Annahmen. Steht im Vertrag nur, dass die Miete jedes Jahr um 3 % steigt, erfüllt das die Form nicht."
+    ],
+    "beispielTabelle": {
+      "titel": "Drei Stufen in einem Vertrag",
+      "kopf": [
+        "Zeitraum",
+        "Kaltmiete im Monat",
+        "Erhöhung",
+        "Kaltmiete im Jahr"
+      ],
+      "zeilen": [
+        [
+          "ab 1. März 2027",
+          "1.000 €",
+          "",
+          "12.000 €"
+        ],
+        [
+          "ab 1. März 2028",
+          "1.030 €",
+          "30 €",
+          "12.360 €"
+        ],
+        [
+          "ab 1. März 2029",
+          "1.061 €",
+          "31 €",
+          "12.732 €"
+        ],
+        [
+          "Drei Jahre zusammen",
+          "",
+          "",
+          "37.092 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Mietpreisbremse und Kündigung",
+        "absaetze": [
+          "Gilt in einer Gemeinde die <a href=\"/lexikon/mietpreisbremse/\">Mietpreisbremse</a>, wird sie für jede Stufe geprüft. Maßgeblich ist der Zeitpunkt, zu dem die erste Miete der neuen Stufe fällig wird. Eine wirksam erreichte Miethöhe bleibt erhalten.[[1]] Mit Mietpreisbremse darf die Miete bei Beginn höchstens 10 % über der ortsüblichen Vergleichsmiete liegen.[[3]]",
+          "Das Kündigungsrecht des Mieters darf für höchstens vier Jahre ab Abschluss der Vereinbarung ausgeschlossen werden.[[1]]"
+        ]
+      },
+      {
+        "h2": "Diese Angaben gehören in den Vertrag",
+        "absaetze": [
+          "Schreiben Sie für jede Stufe das genaue Datum und die neue Kaltmiete auf. Trennen Sie die Kaltmiete von den Vorauszahlungen für <a href=\"/lexikon/betriebskosten/\">Betriebskosten</a>, denn die Staffel betrifft nur die Miete. Vorauszahlungen passen Sie nach der Abrechnung an. Lassen Sie die Klausel rechtlich prüfen, bevor beide Seiten unterschreiben.",
+          "Heben Sie als Vermieter auch die Belege zur zulässigen Miethöhe auf. Fragt der Mieter später nach, können Sie zeigen, warum jede Stufe erlaubt war."
+        ]
+      },
+      {
+        "h2": "Was es für Vermieter und Käufer heißt",
+        "absaetze": [
+          "Als Vermieter wissen Sie, welche Miete wann kommt. Steigen die Vergleichsmieten schneller, können Sie aber nicht nachziehen, solange Stufen laufen. Kaufen Sie eine vermietete Wohnung, lesen Sie die Stufen im Vertrag nach und rechnen Sie nur mit diesen Beträgen.",
+          "Vermieten Sie mit uns, prüfen wir die Miete nach <a href=\"/lexikon/mietspiegel/\">Mietspiegel</a> und Mietpreisbremse, bevor die Anzeige online geht. Eine Vergütung fällt bei der <a href=\"/vermieten\">Vermietung</a> nur an, wenn ein Mietvertrag unterschrieben wird."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie hoch darf eine Staffelmiete steigen?",
+        "a": "Das Gesetz nennt keinen festen Prozentsatz je Stufe. Wo die Mietpreisbremse gilt, wird jede Stufe an der Vergleichsmiete gemessen.[[1]]"
+      },
+      {
+        "q": "Wie lange darf eine Staffelmiete laufen?",
+        "a": "Eine Höchstdauer steht nicht im Gesetz. Jede Stufe muss mindestens ein Jahr gelten. Nur der Ausschluss der Kündigung ist auf vier Jahre begrenzt.[[1]]"
+      },
+      {
+        "q": "Was passiert, wenn die Staffelmiete ausläuft?",
+        "a": "Die letzte Miete gilt weiter. Danach sind wieder Erhöhungen bis zur ortsüblichen Vergleichsmiete möglich, mit den üblichen Fristen und der <a href=\"/lexikon/kappungsgrenze/\">Kappungsgrenze</a>."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 557a BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__557a.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 557b BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__557b.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 556d BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__556d.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Staffelmiete: Regeln und Beispiel"
 }

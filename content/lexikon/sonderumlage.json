@@ -1,18 +1,144 @@
 {
   "term": "Sonderumlage",
-  "definition": "Zusätzliche Zahlung der Wohnungseigentümer aufgrund eines WEG-Beschlusses.",
-  "beschreibung": "Eine Sonderumlage ist eine Zusatzzahlung der Eigentümer per WEG-Beschluss, wenn laufende Mittel und Rücklage nicht reichen. Käufer prüfen die Protokolle.",
+  "titel": "Sonderumlage: Bedeutung, Beispiel und wer zahlt",
+  "definition": "Zusätzliche, beschlossene Zahlung aller Wohnungseigentümer.",
+  "beschreibung": "Eine Sonderumlage zahlen Wohnungseigentümer zusätzlich zum Hausgeld. Rechnung für ein neues Dach und wer beim Verkauf der Wohnung zahlt.",
   "id": "sonderumlage",
   "slug": "sonderumlage",
   "url": "/lexikon/sonderumlage/",
   "keywords": [
-    "sonderumlage"
+    "sonderumlage",
+    "sonderumlage weg",
+    "sonderumlage eigentumswohnung",
+    "sonderumlage verkauf",
+    "sonderumlage dach"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
-  "formula": null,
+  "formula": "Ihr Anteil = Sonderumlage × Miteigentumsanteil / Summe aller Anteile",
   "sources": [],
-  "assistantAnswer": "Zusätzliche Zahlung der Wohnungseigentümer aufgrund eines WEG-Beschlusses. Eine Sonderumlage ist ein zusätzlicher Finanzierungsbeitrag der Wohnungseigentümer, wenn laufende Mittel und Rücklage nicht ausreichen. Für Käufer sind sowohl bereits beschlossene Umlagen als auch aus Protokollen erkennbare größere Maßnahmen wirtschaftlich relevant.",
-  "explanation": "Eine Sonderumlage ist ein zusätzlicher Finanzierungsbeitrag der Wohnungseigentümer, wenn laufende Mittel und Rücklage nicht ausreichen. Für Käufer sind sowohl bereits beschlossene Umlagen als auch aus Protokollen erkennbare größere Maßnahmen wirtschaftlich relevant.",
-  "practiceExample": "Kaufpreis 300.000 € und kurz nach Erwerb fällige Sonderumlage 20.000 €: wirtschaftliche Kapitalbindung 320.000 € vor weiteren Kaufnebenkosten. Die Bruttorendite auf den Kaufpreis allein würde das Risiko verschleiern."
+  "assistantAnswer": "Eine Sonderumlage ist eine zusätzliche, beschlossene Zahlung aller Wohnungseigentümer. Sie wird nötig, wenn Hausgeld und Rücklage nicht reichen, etwa für ein neues Dach.",
+  "explanation": "Das Wort steht so nicht im Gesetz. Die Eigentümer beschließen über Vorschüsse zur Kostentragung und zu den Rücklagen. Reicht der Wirtschaftsplan nicht aus, beschließen sie einen weiteren Vorschuss. Das ist die Sonderumlage.",
+  "practiceExample": "Das neue Dach kostet 180.000 €. In der Rücklage liegen 60.000 € und werden ganz verwendet. Es fehlen 120.000 €. Die Eigentümer beschließen dafür im März eine Sonderumlage. Eine Wohnung mit 65 von 1.000 Anteilen zahlt 7.800 €. Je die Hälfte ist am 1. Mai und am 1. Oktober fällig, also 3.900 €. Wird die Wohnung verkauft und der Käufer am 15. August ins Grundbuch eingetragen, schuldet der Verkäufer die erste und der Käufer die zweite Rate. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist eine Sonderumlage und wer muss sie zahlen?",
+    "antwort": "Eine Sonderumlage ist eine zusätzliche, beschlossene Zahlung aller Wohnungseigentümer. Sie wird nötig, wenn Hausgeld und Rücklage nicht reichen, etwa für ein neues Dach.",
+    "kurz": [
+      "Grundlage ist ein Beschluss der Eigentümer.",
+      "Im Beispiel zahlt eine Wohnung mit 65 von 1.000 Anteilen 7.800 €.",
+      "Beim Verkauf zählt, wer Eigentümer ist, wenn die Zahlung fällig wird."
+    ],
+    "einordnung": [
+      "Das Wort steht so nicht im Gesetz. Die Eigentümer beschließen über Vorschüsse zur Kostentragung und zu den Rücklagen.[[1]] Reicht der <a href=\"/lexikon/wirtschaftsplan/\">Wirtschaftsplan</a> nicht aus, beschließen sie einen weiteren Vorschuss. Das ist die Sonderumlage.",
+      "Verteilt wird nach <a href=\"/lexikon/miteigentumsanteil/\">Miteigentumsanteilen</a>, wenn nichts anderes vereinbart oder beschlossen ist.[[2]] Bei baulichen Veränderungen, zum Beispiel einem neuen Aufzug, gelten eigene Regeln. Dort zahlen unter Umständen nur die Eigentümer, die zugestimmt haben.[[3]]"
+    ],
+    "beispiel": [
+      "Das neue Dach kostet 180.000 €. In der Rücklage liegen 60.000 € und werden ganz verwendet. Es fehlen 120.000 €. Die Eigentümer beschließen dafür im März eine Sonderumlage.",
+      "Eine Wohnung mit 65 von 1.000 Anteilen zahlt 7.800 €. Je die Hälfte ist am 1. Mai und am 1. Oktober fällig, also 3.900 €. Wird die Wohnung verkauft und der Käufer am 15. August ins Grundbuch eingetragen, schuldet der Verkäufer die erste und der Käufer die zweite Rate. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Sonderumlage von 120.000 € für ein neues Dach",
+      "kopf": [
+        "Wohnung",
+        "Anteil",
+        "Betrag"
+      ],
+      "zeilen": [
+        [
+          "Wohnung 1",
+          "50 von 1.000",
+          "6.000 €"
+        ],
+        [
+          "Wohnung 2",
+          "65 von 1.000",
+          "7.800 €"
+        ],
+        [
+          "Wohnung 3",
+          "80 von 1.000",
+          "9.600 €"
+        ],
+        [
+          "Alle übrigen Wohnungen",
+          "805 von 1.000",
+          "96.600 €"
+        ],
+        [
+          "Zusammen",
+          "1.000 von 1.000",
+          "120.000 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Wer beim Verkauf zahlt",
+        "absaetze": [
+          "Gegenüber der Gemeinschaft zahlt, wer bei Fälligkeit Eigentümer ist. Das kann auch der Käufer sein, obwohl er beim Beschluss noch nicht dabei war. So hat es der Bundesgerichtshof 2017 entschieden, damals noch zum alten Wohnungseigentumsgesetz.[[4]] Wann gezahlt werden muss, können die Eigentümer selbst beschließen.[[1]]",
+          "Käufer und Verkäufer können im Kaufvertrag etwas anderes regeln. Das gilt dann nur zwischen ihnen. Oft übernimmt der Verkäufer, was vor dem Notartermin beschlossen wurde. Lassen Sie sich die Stelle im Entwurf zeigen."
+        ]
+      },
+      {
+        "h2": "So erkennen Sie eine drohende Umlage",
+        "absaetze": [
+          "Lesen Sie die Protokolle der letzten drei Versammlungen. Wird über Risse, Feuchtigkeit oder ein Gutachten gesprochen, kann eine große Ausgabe folgen. Vergleichen Sie dann die <a href=\"/lexikon/erhaltungsruecklage/\">Erhaltungsrücklage</a> mit dem Alter des Hauses. 20.000 € für ein Haus mit 1.500 m² sind rund 13 € je Quadratmeter. Ein Dach lässt sich damit nicht bezahlen."
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Sagen Sie Käufern, welche Umlagen beschlossen oder im Gespräch sind. Verschwiegene Beschlüsse stehen später im Protokoll und führen zu Streit. Als Vermieter tragen Sie die Umlage selbst, rechnen Sie sie nicht in die Nebenkosten ein.",
+          "Wir fragen beim <a href=\"/verkaufen\">Verkauf</a> einer Wohnung die Protokolle und den Stand der Rücklage bei der Verwaltung ab. Käufern zeigen wir in der <a href=\"/ankaufsberatung\">Ankaufsberatung</a>, was in den nächsten Jahren auf sie zukommen kann. Die Verwaltung selbst übernehmen wir nicht. Wir vermitteln Ihnen aber kostenlos eine Hausverwaltung."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Reicht eine einfache Mehrheit für eine Sonderumlage?",
+        "a": "Ja, es reicht die Mehrheit der abgegebenen Stimmen.[[5]] Der Beschluss sollte Betrag, Verteilung und Fälligkeit klar nennen."
+      },
+      {
+        "q": "Kann ich die Zahlung verweigern?",
+        "a": "Nicht, solange der Beschluss gilt. Sie können ihn innerhalb eines Monats vor Gericht anfechten.[[6]] Holen Sie sich dafür schnell rechtlichen Rat."
+      },
+      {
+        "q": "Kann ich eine Sonderumlage in Raten zahlen?",
+        "a": "Ja, wenn die Gemeinschaft das beschließt. Sprechen Sie vor der Versammlung mit der Verwaltung, damit die Raten im Beschluss stehen."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 28 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__28.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 16 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__16.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 21 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__21.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Bundesgerichtshof: Urteil vom 15.12.2017, V ZR 257/16 (Volltext bei rewis.io)",
+        "url": "https://rewis.io/urteile/urteil/hbl-14-12-2017-v-zr-25716/",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 25 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__25.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 45 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__45.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

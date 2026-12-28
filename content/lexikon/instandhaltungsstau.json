@@ -1,18 +1,131 @@
 {
+  "titel": "Instandhaltungsstau: Bedeutung und Folgen für den Preis",
   "term": "Instandhaltungsstau",
-  "definition": "Aufgeschobener Erhaltungsbedarf.",
-  "beschreibung": "Instandhaltungsstau ist aufgeschobener Erhaltungsbedarf. Beispiel: 30.000 € Preisabschlag helfen wenig, wenn Dach, Heizung und Leitungen 70.000 € kosten.",
+  "definition": "Aufgeschobener Erhaltungsbedarf an einem Gebäude.",
+  "beschreibung": "Instandhaltungsstau ist aufgeschobener Erhaltungsbedarf an einem Gebäude. Beispiel: Dach, Fenster und Heizung kosten 70.000 € und senken den Preis.",
   "id": "instandhaltungsstau",
   "slug": "instandhaltungsstau",
   "url": "/lexikon/instandhaltungsstau/",
   "keywords": [
-    "instandhaltungsstau"
+    "instandhaltungsstau",
+    "sanierungsstau",
+    "reparaturstau",
+    "instandhaltungsstau berechnen"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Aufgeschobener Erhaltungsbedarf. Instandhaltungsstau bezeichnet aufgeschobene notwendige Erhaltungsmaßnahmen. Er ist ein wirtschaftliches Risiko, weil vermeintlich niedrige Kaufpreise durch kurzfristig erforderlichen CapEx neutralisiert werden können.",
-  "explanation": "Instandhaltungsstau bezeichnet aufgeschobene notwendige Erhaltungsmaßnahmen. Er ist ein wirtschaftliches Risiko, weil vermeintlich niedrige Kaufpreise durch kurzfristig erforderlichen CapEx neutralisiert werden können.",
-  "practiceExample": "30.000 € Preisabschlag wirken wenig attraktiv, wenn Dach, Heizung und Leitungen kurzfristig 70.000 € Investitionen erfordern."
+  "assistantAnswer": "Instandhaltungsstau ist aufgeschobener Erhaltungsbedarf an einem Gebäude, also nötige Arbeiten, die über Jahre verschoben wurden. Wer kauft, übernimmt sie und sollte ihre Kosten vor der Zusage vom Preis abziehen.",
+  "explanation": "Der Begriff steht nicht als feste Größe im Gesetz. Die Wertermittlung spricht von Baumängeln und Bauschäden. Sie zählen zu den besonderen Merkmalen eines Grundstücks und werden durch marktübliche Zu- oder Abschläge berücksichtigt, wenn sie nicht schon an anderer Stelle eingerechnet sind.",
+  "practiceExample": "Ein vergleichbares Haus in gutem Zustand kostet 420.000 €. Bei Ihrem Haus stehen Dach, Fenster und Heizung an, zusammen 70.000 €. Rechnerisch bleiben 350.000 €. Verlangt der Verkäufer 390.000 €, zahlen Sie mit den Arbeiten 460.000 €, also 40.000 € mehr als für das Haus in gutem Zustand. Die 70.000 € gehören von Anfang an in die Finanzierung. Alle Werte sind Annahmen. Was Arbeiten wirklich kosten, zeigt erst ein Angebot.",
+  "ausbau": {
+    "frage": "Was ist ein Instandhaltungsstau und was bedeutet er für den Preis?",
+    "antwort": "Instandhaltungsstau ist aufgeschobener Erhaltungsbedarf an einem Gebäude, also nötige Arbeiten, die über Jahre verschoben wurden. Wer kauft, übernimmt sie und sollte ihre Kosten vor der Zusage vom Preis abziehen.",
+    "kurz": [
+      "Dach, Fenster und Heizung kosten im Beispiel zusammen 70.000 €. Aus 420.000 € werden rechnerisch 350.000 €.",
+      "In Gutachten werden Mängel und Schäden meist als Abschlag berücksichtigt.",
+      "Bei Eigentumswohnungen zählen vor allem das Gemeinschaftseigentum und der Stand der Rücklage."
+    ],
+    "einordnung": [
+      "Der Begriff steht nicht als feste Größe im Gesetz. Die Wertermittlung spricht von Baumängeln und Bauschäden. Sie zählen zu den besonderen Merkmalen eines Grundstücks und werden durch marktübliche Zu- oder Abschläge berücksichtigt, wenn sie nicht schon an anderer Stelle eingerechnet sind.[[1]]",
+      "Ein Vermieter muss die Wohnung während der Mietzeit in einem Zustand erhalten, der zum Vertrag passt.[[2]] Bei einem vermieteten Haus betrifft der Stau deshalb auch laufende Mietverträge. Der Erwerber tritt in die Pflichten des bisherigen Vermieters ein.[[3]]"
+    ],
+    "beispiel": [
+      "Ein vergleichbares Haus in gutem Zustand kostet 420.000 €. Bei Ihrem Haus stehen Dach, Fenster und Heizung an, zusammen 70.000 €. Rechnerisch bleiben 350.000 €.",
+      "Verlangt der Verkäufer 390.000 €, zahlen Sie mit den Arbeiten 460.000 €, also 40.000 € mehr als für das Haus in gutem Zustand. Die 70.000 € gehören von Anfang an in die Finanzierung. Alle Werte sind Annahmen. Was Arbeiten wirklich kosten, zeigt erst ein Angebot."
+    ],
+    "beispielTabelle": {
+      "titel": "Abzug vom Preis eines Hauses",
+      "kopf": [
+        "Posten",
+        "Betrag"
+      ],
+      "zeilen": [
+        [
+          "Vergleichbares Haus in gutem Zustand",
+          "420.000 €"
+        ],
+        [
+          "Dach erneuern",
+          "minus 30.000 €"
+        ],
+        [
+          "Fenster ersetzen",
+          "minus 18.000 €"
+        ],
+        [
+          "Heizung ersetzen",
+          "minus 22.000 €"
+        ],
+        [
+          "Rechnerischer Preis",
+          "350.000 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "So erkennen Sie einen Stau",
+        "absaetze": [
+          "Fragen Sie nach dem Baujahr von Dach, Fenstern, Heizung und Leitungen und lassen Sie sich Rechnungen zeigen. Achten Sie auf Feuchtigkeit im Keller, Risse und alte Elektrik. Bei einer Eigentumswohnung lesen Sie die Protokolle der letzten Versammlungen, den <a href=\"/lexikon/wirtschaftsplan/\">Wirtschaftsplan</a> und den Stand der <a href=\"/lexikon/erhaltungsruecklage/\">Erhaltungsrücklage</a>. Wurden Arbeiten mehrmals vertagt, droht eine <a href=\"/lexikon/sonderumlage/\">Sonderumlage</a>."
+        ]
+      },
+      {
+        "h2": "Was es für Käufer heißt",
+        "absaetze": [
+          "Notieren Sie zu jedem Punkt, ob er sofort, in drei oder in zehn Jahren fällig ist. So sehen Sie, welche Beträge Sie zum Kauf brauchen und welche Sie ansparen können. Kaufen Sie zum Vermieten, achten Sie auf die Steuer: Kosten Instandsetzung und Modernisierung in den ersten drei Jahren ohne Umsatzsteuer mehr als 15 % der Anschaffungskosten des Gebäudes, zählen sie zu den Herstellungskosten und wirken nur über die Abschreibung.[[4]]",
+          "Wir prüfen in der <a href=\"/ankaufsberatung\">Ankaufsberatung</a> Zustand, Unterlagen und absehbaren Investitionsbedarf, bei Wohnungen auch die Lage der Eigentümergemeinschaft."
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Legen Sie bekannte Mängel offen und holen Sie ein Angebot ein. Eine belegte Zahl gibt beiden Seiten eine Grundlage für das Gespräch über den Preis. Wir ermitteln den Wert Ihrer Immobilie kostenlos, meist am selben Tag, mehr unter <a href=\"/verkaufen\">Verkaufen</a>. Große einzelne Ausgaben wie Dach oder Heizung planen Anleger getrennt als <a href=\"/lexikon/capex/\">CapEx</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie wird ein Instandhaltungsstau berechnet?",
+        "a": "Listen Sie jede nötige Arbeit mit Kosten auf und holen Sie Angebote ein. Die Summe ist Ihr Ausgangspunkt. Ein Gutachter zieht oft nicht den vollen Betrag ab. Es zählt, was der Markt dafür abzieht."
+      },
+      {
+        "q": "Muss der Verkäufer darauf hinweisen?",
+        "a": "Bekannte erhebliche Mängel sollte er nennen. Wer sie arglistig verschweigt, kann sich später nicht auf einen Ausschluss der Haftung berufen.[[5]] Fragen Sie schriftlich nach."
+      },
+      {
+        "q": "Lohnt sich ein Haus mit Instandhaltungsstau?",
+        "a": "Das ist möglich, wenn der Preis die Arbeiten abdeckt und Sie Geld, Zeit und Handwerker dafür haben. Rechnen Sie einen Puffer ein."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 8 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__8.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 535 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__535.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 566 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__566.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 6 Einkommensteuergesetz (EStG)",
+        "url": "https://www.gesetze-im-internet.de/estg/__6.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 444 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__444.html",
+        "stand": "abgerufen 24.12.2026"
+      }
+    ]
+  }
 }

@@ -1,21 +1,28 @@
 {
   "term": "WEG",
   "definition": "Wohnungseigentümergemeinschaft.",
-  "beschreibung": "WEG steht für Wohnungseigentümergemeinschaft und Wohnungseigentumsgesetz. Käufer erwerben Sondereigentum und einen Anteil am Gemeinschaftseigentum.",
+  "beschreibung": "WEG steht für die Wohnungseigentümergemeinschaft. Wer abstimmt, wer zahlt und was Sie vor dem Kauf einer Eigentumswohnung lesen sollten, mit Beispiel.",
   "id": "weg",
   "slug": "weg",
   "url": "/lexikon/weg/",
   "keywords": [
     "weg"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Wohnungseigentümergemeinschaft. WEG bezeichnet je nach Kontext das Wohnungseigentumsgesetz oder die Gemeinschaft der Wohnungseigentümer. Für ETW-Investoren sind Beschlüsse, Kostenverteilung, Rücklagen und Zustand des Gemeinschaftseigentums zentrale Risikofaktoren.",
+  "assistantAnswer": "Mit einer Eigentumswohnung werden Sie automatisch Teil der Wohnungseigentümergemeinschaft, kurz WEG. Sie entscheidet zusammen über Dach, Fassade, Verwaltung und Kosten. Sie dürfen abstimmen und müssen Ihren Anteil bezahlen. Austreten können Sie nur, indem Sie die Wohnung verkaufen.",
   "explanation": "WEG steht für die Wohnungseigentümergemeinschaft und ist zugleich die Abkürzung des Wohnungseigentumsgesetzes. Wer eine Eigentumswohnung kauft, erwirbt Sondereigentum an der Wohnung und einen Miteigentumsanteil am gemeinschaftlichen Eigentum, also am Grundstück und an den Teilen des Gebäudes, die nicht Sondereigentum sind. Die Gemeinschaft entsteht mit Anlegung der Wohnungsgrundbücher; sie kann Rechte erwerben, Verbindlichkeiten eingehen und klagen. Gläubigern haften die Eigentümer nach ihrem Anteil.",
   "practiceExample": "Angenommen, Ihre Wohnung in Bernau mit 65 m² liegt in einer Anlage mit 15 Wohnungen und zusammen 1.000 m². Ist der Anteil nach der Fläche bemessen, halten Sie 65/1.000, also 6,5 %. Legt die Gemeinschaft 10 €/m² im Jahr zurück, sind das 10.000 €, Ihr Anteil 650 €. Über ein neues Fahrradhaus im Hof stimmen 12 anwesende Eigentümer ab, 9 sind dafür: 75 % der abgegebenen Stimmen. Damit alle die Kosten nach Anteil tragen, verlangt das Gesetz mehr als zwei Drittel der abgegebenen Stimmen und die Hälfte aller Miteigentumsanteile; es kommt also auch darauf an, wie viele Anteile die 9 zusammen halten.",
   "ausbau": {
+    "frage": "Was bedeutet WEG und was habe ich als Eigentümer damit zu tun?",
+    "antwort": "Mit einer Eigentumswohnung werden Sie automatisch Teil der Wohnungseigentümergemeinschaft, kurz WEG. Sie entscheidet zusammen über Dach, Fassade, Verwaltung und Kosten. Sie dürfen abstimmen und müssen Ihren Anteil bezahlen. Austreten können Sie nur, indem Sie die Wohnung verkaufen.",
+    "kurz": [
+      "Sie zahlen auch, wenn Sie gegen einen Beschluss gestimmt haben.",
+      "Mindestens einmal im Jahr gibt es eine Eigentümerversammlung.",
+      "Die Protokolle verraten mehr über ein Haus als jede Besichtigung."
+    ],
     "einordnung": [
       "WEG steht für die Wohnungseigentümergemeinschaft und ist zugleich die Abkürzung des Wohnungseigentumsgesetzes. Wer eine Eigentumswohnung kauft, erwirbt Sondereigentum an der Wohnung und einen Miteigentumsanteil am gemeinschaftlichen Eigentum, also am Grundstück und an den Teilen des Gebäudes, die nicht Sondereigentum sind.[[1]] Die Gemeinschaft entsteht mit Anlegung der Wohnungsgrundbücher; sie kann Rechte erwerben, Verbindlichkeiten eingehen und klagen. Gläubigern haften die Eigentümer nach ihrem Anteil.[[2]]",
       "Entschieden wird in der Eigentümerversammlung. Der Verwalter beruft sie mindestens einmal im Jahr ein; die Frist soll mindestens drei Wochen betragen, außer in besonders dringenden Fällen.[[3]] Es entscheidet die Mehrheit der abgegebenen Stimmen, jeder Eigentümer hat eine Stimme.[[4]] Der Verwalter wird für höchstens fünf Jahre bestellt, beim ersten Mal für höchstens drei, und kann jederzeit abberufen werden.[[5]]"
@@ -36,6 +43,26 @@
         "absaetze": [
           "Beschlüsse stehen in der Beschluss-Sammlung, die der Verwalter führt. Einsicht bekommt jeder Eigentümer und ein Dritter, den ein Eigentümer ermächtigt, etwa ein Kaufinteressent mit Vollmacht des Verkäufers.[[3]] F&G prüft in der Ankaufsberatung beim Objekt unter anderem die WEG.[[11]]"
         ]
+      },
+      {
+        "h2": "Was Ihre Stimme wert ist",
+        "absaetze": [
+          "Lesen Sie in der Teilungserklärung nach, wie abgestimmt wird. Manchmal zählt nicht jeder Eigentümer gleich, sondern jede Wohnung oder jeder Anteil. Gehört einem Eigentümer die Hälfte des Hauses, kann er dann viele Beschlüsse allein bestimmen."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Muss ich zur Eigentümerversammlung gehen?",
+        "a": "Nein. Sie können jemandem eine Vollmacht in Textform geben. Gehen Sie hin, wenn über große Ausgaben entschieden wird."
+      },
+      {
+        "q": "Wie wehre ich mich gegen einen Beschluss?",
+        "a": "Mit einer Klage innerhalb eines Monats nach der Beschlussfassung. Danach gilt der Beschluss in der Regel auch dann, wenn er fehlerhaft war."
+      },
+      {
+        "q": "Was macht der Verwalter?",
+        "a": "Er führt Beschlüsse aus, zahlt Rechnungen, beauftragt kleinere Reparaturen und erstellt <a href=\"/lexikon/wirtschaftsplan/\">Wirtschaftsplan</a> und Abrechnung. Er arbeitet für die Gemeinschaft und nicht für einzelne Eigentümer."
       }
     ],
     "quellen": [

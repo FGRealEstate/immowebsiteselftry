@@ -8,14 +8,21 @@
   "keywords": [
     "grundsteuer"
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "category": "Steuern",
   "formula": "Grundsteuer = Grundsteuerwert × Steuermesszahl × Hebesatz",
   "sources": [],
-  "assistantAnswer": "Laufende Steuer auf Grundbesitz. Grundsteuer ist eine laufende Objektsteuer auf Grundbesitz. Bei vermietetem Wohnraum kann sie bei wirksamer Betriebskostenvereinbarung grundsätzlich umlagefähig sein.",
+  "assistantAnswer": "Nehmen Sie den Messbetrag aus dem Bescheid des Finanzamts und multiplizieren Sie ihn mit dem Hebesatz Ihrer Gemeinde. Bei einem Grundsteuerwert von 150.000 € sind das in Berlin 218,55 € im Jahr und in Potsdam 153,45 €. Sie zahlen meist in vier Teilen.",
   "explanation": "Grundsteuer ist eine laufende Objektsteuer auf Grundbesitz. Bei vermietetem Wohnraum kann sie bei wirksamer Betriebskostenvereinbarung grundsätzlich umlagefähig sein.",
   "practiceExample": "600 € Grundsteuer p.a. entsprechen 50 € monatlich; bei Leerstand trägt der Eigentümer die Belastung selbst.",
   "ausbau": {
+    "frage": "Wie viel Grundsteuer zahle ich für meine Immobilie?",
+    "antwort": "Nehmen Sie den Messbetrag aus dem Bescheid des Finanzamts und multiplizieren Sie ihn mit dem Hebesatz Ihrer Gemeinde. Bei einem Grundsteuerwert von 150.000 € sind das in Berlin 218,55 € im Jahr und in Potsdam 153,45 €. Sie zahlen meist in vier Teilen.",
+    "kurz": [
+      "Zahlen muss, wem die Immobilie am Anfang des Jahres gehört.",
+      "Vermieter können die Grundsteuer umlegen, wenn es im Mietvertrag steht.",
+      "Gleicher Wert, andere Gemeinde: Der Hebesatz macht den Unterschied."
+    ],
     "einordnung": [
       "Die Grundsteuer ist eine jährliche Steuer auf Grundbesitz, also auf Grundstücke, Häuser und Eigentumswohnungen.[[1]] Sie geht an die Gemeinden und bringt ihnen bundesweit rund 16 Mrd. € im Jahr.[[2]]",
       "Zahlen muss sie der Eigentümer. Gehört die Immobilie mehreren Personen, haftet jede für den ganzen Betrag.[[3]] Maßgebend sind die Verhältnisse zu Beginn des Kalenderjahres.[[4]]",
@@ -32,7 +39,7 @@
       {
         "h2": "Ist die Grundsteuer auf Mieter umlagefähig?",
         "absaetze": [
-          "Ja, wenn der Mietvertrag es vorsieht. Bei Wohnraum müssen Vermieter und Mieter vereinbaren, dass der Mieter die Betriebskosten trägt.[[11]] Die Grundsteuer steht ausdrücklich in der Liste der <a href=\"/lexikon/betriebskosten/\">Betriebskosten</a> (§ 2 Nr. 1 BetrKV).[[12]] Fehlt die Vereinbarung, zahlt der Vermieter sie selbst.",
+          "Ja, wenn der Mietvertrag es vorsieht. Bei Wohnraum müssen Vermieter und Mieter vereinbaren, dass der Mieter die Betriebskosten trägt.[[11]] Die Grundsteuer steht ausdrücklich in der Liste der <a href=\"/lexikon/betriebskosten/\">Betriebskosten</a> (§ 2 Nr. 1 BetrKV).[[12]] Fehlt die Vereinbarung, zahlt der Vermieter sie selbst. In der Erklärung zur Grundsteuer geben Sie auch das <a href=\"/lexikon/flurstueck/\">Flurstück</a> an.",
           "Zahlt der Mieter monatliche Vorauszahlungen, rechnen Sie einmal im Jahr ab. Die Abrechnung muss spätestens zwölf Monate nach Ende des Abrechnungszeitraums beim Mieter sein.[[11]] Steht die Wohnung leer, gibt es keinen Mieter, der die Kosten übernimmt. Dann bleibt die Grundsteuer beim Eigentümer."
         ]
       },

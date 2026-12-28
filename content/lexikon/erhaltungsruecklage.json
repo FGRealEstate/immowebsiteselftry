@@ -1,21 +1,31 @@
 {
   "term": "Erhaltungsrücklage",
   "definition": "Von einer WEG angesparte Mittel für Gemeinschaftseigentum.",
-  "beschreibung": "Die Erhaltungsrücklage spart eine WEG für Dach, Fassade oder Heizung an. Beispiel: Bei 10 €/m² im Jahr zahlen Sie für 65 m² 54,17 € im Monat.",
+  "beschreibung": "Die Erhaltungsrücklage spart Geld für Dach, Fassade und Heizung an. Beispiel: 10 € je m² im Jahr sind bei 65 m² rund 54 € im Monat.",
   "id": "erhaltungsruecklage",
   "slug": "erhaltungsruecklage",
   "url": "/lexikon/erhaltungsruecklage/",
   "keywords": [
-    "erhaltungsrücklage"
+    "erhaltungsrücklage",
+    "rücklage",
+    "instandhaltungsrücklage",
+    "weg-rücklage"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Von einer WEG angesparte Mittel für Gemeinschaftseigentum. Die Erhaltungsrücklage ist Gemeinschaftsvermögen der WEG für künftige Maßnahmen am Gemeinschaftseigentum. Der rechnerisch auf eine Wohnung entfallende Anteil ist kein frei auszahlbares Guthaben des einzelnen Eigentümers.",
+  "assistantAnswer": "Eine feste Zahl gibt es im Gesetz nicht. Die Rücklage muss zum Alter und Zustand des Hauses passen. Vergleichen Sie, was in den nächsten Jahren ansteht, mit dem Geld auf dem Konto. Legt eine Gemeinschaft 10 € je Quadratmeter im Jahr zurück, zahlen Sie für 65 m² rund 54 € im Monat.",
   "explanation": "Die Erhaltungsrücklage ist das Geld, das eine Eigentümergemeinschaft für größere Reparaturen und Sanierungen am gemeinschaftlichen Eigentum anspart, etwa für Dach, Fassade oder Heizung; oft heißt sie noch Instandhaltungsrücklage. Eine angemessene Rücklage gehört zur ordnungsmäßigen Verwaltung. Die Eigentümer beschließen die Zuführung zusammen mit den übrigen Vorschüssen.",
   "practiceExample": "Angenommen, Sie besitzen eine vermietete Wohnung in Bernau mit 65 m² und die Gemeinschaft legt 10 €/m² im Jahr zurück. Ihr Anteil beträgt dann 54,17 € im Monat oder 650 € im Jahr. Nach zehn Jahren haben Sie 6.500 € eingezahlt, ohne Entnahmen und Zinsen. Steuerlich ziehen Sie die 650 € nicht im Jahr der Zahlung ab, sondern erst, wenn und soweit die Gemeinschaft das Geld für Erhaltung ausgibt.",
   "ausbau": {
+    "frage": "Wie hoch sollte die Erhaltungsrücklage einer WEG sein?",
+    "antwort": "Eine feste Zahl gibt es im Gesetz nicht. Die Rücklage muss zum Alter und Zustand des Hauses passen. Vergleichen Sie, was in den nächsten Jahren ansteht, mit dem Geld auf dem Konto. Legt eine Gemeinschaft 10 € je Quadratmeter im Jahr zurück, zahlen Sie für 65 m² rund 54 € im Monat.",
+    "kurz": [
+      "Die Rücklage gehört der Gemeinschaft, Sie bekommen Ihren Anteil nicht ausgezahlt.",
+      "Auf den Mieter können Sie die Einzahlung nicht umlegen.",
+      "Wichtiger als der Betrag ist, was am Haus demnächst gemacht werden muss."
+    ],
     "einordnung": [
       "Die Erhaltungsrücklage ist das Geld, das eine Eigentümergemeinschaft für größere Reparaturen und Sanierungen am gemeinschaftlichen Eigentum anspart, etwa für Dach, Fassade oder Heizung; oft heißt sie noch Instandhaltungsrücklage.[[1]] Eine angemessene Rücklage gehört zur ordnungsmäßigen Verwaltung.[[2]] Die Eigentümer beschließen die Zuführung zusammen mit den übrigen Vorschüssen.[[3]]",
       "Die Rücklage gehört der Gemeinschaft, nicht dem einzelnen Eigentümer: Eingezahltes Geld können Sie nicht zurückfordern und beim Verkauf geht Ihr Anteil auf den Käufer über.[[1]] Den Stand weist der Verwalter jedes Jahr im Vermögensbericht aus, den jeder Eigentümer erhält.[[3]]"
@@ -36,6 +46,32 @@
         "absaetze": [
           "Das Gesetz nennt keinen Betrag, sondern verlangt eine angemessene Rücklage.[[2]] Eine niedrige Rücklage hält das Hausgeld klein; reicht sie für eine größere Maßnahme nicht, können die Eigentümer zusätzliche Vorschüsse beschließen.[[3]] Sehen Sie sich vor dem Kauf den Vermögensbericht an, nach Finanztip die wichtigste Unterlage.[[1]] F&G berücksichtigt in der Ankaufsberatung Rücklagen und den absehbaren Investitionsbedarf.[[6]]"
         ]
+      },
+      {
+        "h2": "Rücklage der Gemeinschaft und eigene Reserve",
+        "absaetze": [
+          "Eine Rücklage ist allgemein ein zurückgehaltener Betrag für künftige Ausgaben oder Risiken. Bei einer Wohnung gibt es zwei davon, die eigene und die der <a href=\"/lexikon/weg/\">Eigentümergemeinschaft</a>. Über 10.000 € eigene Reserve für Reparaturen können Sie frei verfügen. Über Ihren rechnerischen Anteil an 100.000 € Rücklage der Gemeinschaft können Sie das nicht. Halten Sie deshalb beides auseinander, wenn Sie Ihr Vermögen zusammenrechnen."
+        ]
+      },
+      {
+        "h2": "So prüfen Sie, ob das Geld reicht",
+        "absaetze": [
+          "Teilen Sie den Stand der Rücklage durch die gesamte Wohnfläche. 60.000 € bei 1.000 m² sind 60 € je Quadratmeter. Schreiben Sie dann auf, wann Dach, Fassade, Fenster und Heizung zuletzt erneuert wurden. Kostet eine neue Heizung 80.000 €, fehlen schon 20.000 €. Auf eine Wohnung mit 65 m² entfallen davon 1.300 € als <a href=\"/lexikon/sonderumlage/\">Sonderumlage</a>. Die Preise sind Annahmen."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Zahle ich als Käufer extra für die Rücklage?",
+        "a": "Sie wird meist im Kaufpreis berücksichtigt. Ihr Anteil bleibt bei der Gemeinschaft und kommt Ihnen bei künftigen Reparaturen zugute."
+      },
+      {
+        "q": "Darf die Gemeinschaft das Geld für laufende Kosten verwenden?",
+        "a": "Es ist für die Erhaltung des Hauses gedacht. Wird es für etwas anderes verwendet, braucht es dafür einen Beschluss. Achten Sie im Vermögensbericht auf solche Entnahmen."
+      },
+      {
+        "q": "Kann eine WEG ganz ohne Rücklage auskommen?",
+        "a": "Jeder Eigentümer kann eine ordnungsmäßige Verwaltung verlangen und dazu gehört eine angemessene Rücklage. Bei kleinen Häusern fehlt sie trotzdem manchmal."
       }
     ],
     "quellen": [

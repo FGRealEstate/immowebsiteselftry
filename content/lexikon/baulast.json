@@ -1,18 +1,124 @@
 {
   "term": "Baulast",
-  "definition": "Öffentlich-rechtliche Verpflichtung eines Grundstückseigentümers.",
-  "beschreibung": "Eine Baulast ist eine öffentlich-rechtliche Pflicht des Eigentümers, etwa eine Zufahrtsbaulast für den Nachbarn. Sie kann Nutzung und Wert mindern.",
+  "titel": "Baulast: Bedeutung und Folgen beim Verkauf",
+  "definition": "Öffentlich-rechtliche Verpflichtung eines Grundstücks gegenüber der Baubehörde.",
+  "beschreibung": "Eine Baulast steht im Baulastenverzeichnis und kann ein Grundstück einschränken. Wo Sie in Berlin und Brandenburg nachsehen, mit Beispiel.",
   "id": "baulast",
   "slug": "baulast",
   "url": "/lexikon/baulast/",
   "keywords": [
-    "baulast"
+    "baulast",
+    "baulastenverzeichnis",
+    "baulastenauskunft",
+    "baulasteintragung",
+    "baulast löschen",
+    "baulast grundstück"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Öffentlich-rechtliche Verpflichtung eines Grundstückseigentümers. Eine Baulast ist eine öffentlich-rechtliche Verpflichtung eines Grundstückseigentümers gegenüber der Bauaufsichtsbehörde. Sie steht je nach Bundesland im Baulastenverzeichnis und kann Nutzung, Bebaubarkeit oder Wert beeinflussen.",
-  "explanation": "Eine Baulast ist eine öffentlich-rechtliche Verpflichtung eines Grundstückseigentümers gegenüber der Bauaufsichtsbehörde. Sie steht je nach Bundesland im Baulastenverzeichnis und kann Nutzung, Bebaubarkeit oder Wert beeinflussen.",
-  "practiceExample": "Eine Abstandsflächen- oder Zufahrtsbaulast kann zugunsten eines Nachbargrundstücks bestehen und die eigene bauliche Nutzung einschränken."
+  "assistantAnswer": "Eine Baulast ist eine öffentlich-rechtliche Verpflichtung eines Grundstücks gegenüber der Baubehörde. Sie steht im Baulastenverzeichnis der Bauaufsicht und nicht im Grundbuch.",
+  "explanation": "Mit einer Baulast verpflichtet sich ein Eigentümer freiwillig gegenüber der Bauaufsicht, auf seinem Grundstück etwas zu tun, zu dulden oder zu unterlassen. Typische Inhalte sind Zufahrten, Wege für die Feuerwehr und Fluchtwege. Oft hilft das dem Nachbarn, damit er bauen darf.",
+  "practiceExample": "Ein Grundstück ist 800 m² groß und kostet 300 € je Quadratmeter, zusammen 240.000 €. Über die linke Seite führt eine Zufahrt zum Haus dahinter. Sie ist 3 m breit und 30 m lang und durch eine Baulast gesichert. Diese 90 m² dürfen Sie nicht bebauen. Das sind gut 11 % der Fläche und rechnerisch 27.000 €. Was der Nachteil wirklich wert ist, hängt davon ab, ob Ihr geplantes Haus trotzdem passt. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist eine Baulast und wo finde ich sie?",
+    "antwort": "Eine Baulast ist eine öffentlich-rechtliche Verpflichtung eines Grundstücks gegenüber der Baubehörde. Sie steht im Baulastenverzeichnis der Bauaufsicht und nicht im Grundbuch.",
+    "kurz": [
+      "Ein sauberer Grundbuchauszug schließt eine Baulast nicht aus.",
+      "In Brandenburg prüfen Sie das Baulastenverzeichnis und das Grundbuch.",
+      "Im Beispiel gehen durch eine Zufahrt 90 m² Baufläche verloren."
+    ],
+    "einordnung": [
+      "Mit einer Baulast verpflichtet sich ein Eigentümer freiwillig gegenüber der Bauaufsicht, auf seinem Grundstück etwas zu tun, zu dulden oder zu unterlassen. Typische Inhalte sind Zufahrten, Wege für die Feuerwehr und Fluchtwege.[[1]] Oft hilft das dem Nachbarn, damit er bauen darf.",
+      "In Brandenburg wird die Baulast mit der Eintragung in das Verzeichnis wirksam und gilt auch für spätere Eigentümer.[[2]] Sie geht also beim Verkauf mit über."
+    ],
+    "beispiel": [
+      "Ein Grundstück ist 800 m² groß und kostet 300 € je Quadratmeter, zusammen 240.000 €. Über die linke Seite führt eine Zufahrt zum Haus dahinter. Sie ist 3 m breit und 30 m lang und durch eine Baulast gesichert.",
+      "Diese 90 m² dürfen Sie nicht bebauen. Das sind gut 11 % der Fläche und rechnerisch 27.000 €. Was der Nachteil wirklich wert ist, hängt davon ab, ob Ihr geplantes Haus trotzdem passt. Alle Werte sind Annahmen."
+    ],
+    "abschnitte": [
+      {
+        "h2": "Wo Sie in Berlin und Brandenburg nachsehen",
+        "absaetze": [
+          "In Brandenburg gibt es eine Besonderheit. Früher wurden solche Verpflichtungen dort als Dienstbarkeit im <a href=\"/lexikon/grundbuch/\">Grundbuch</a> gesichert. Diese Einträge gelten weiter, bis eine Baulast sie ersetzt und sie im Grundbuch gelöscht sind.[[2]] Sehen Sie deshalb an beiden Stellen nach."
+        ],
+        "tabelle": {
+          "titel": "Baulast nachsehen",
+          "kopf": [
+            "Punkt",
+            "Berlin",
+            "Brandenburg"
+          ],
+          "zeilen": [
+            [
+              "Verzeichnis",
+              "Beim Bezirksamt[[1]]",
+              "Bei der unteren Bauaufsichtsbehörde[[3]]"
+            ],
+            [
+              "Wer Auskunft bekommt",
+              "Wer ein berechtigtes Interesse nachweist[[1]]",
+              "Wer ein berechtigtes Interesse darlegt, Notare auch ohne[[2]]"
+            ],
+            [
+              "Antrag",
+              "Formlos schriftlich, gern per E-Mail, mit Gebühr[[1]]",
+              "Bei der Behörde nachfragen"
+            ],
+            [
+              "Zusätzlich prüfen",
+              "Grundbuch, etwa auf ein Wegerecht",
+              "Grundbuch, auch auf ältere Dienstbarkeiten[[2]]"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "So stellen Sie die Anfrage",
+        "absaetze": [
+          "Nennen Sie Straße, Hausnummer, Grundbuchblatt, Flur und <a href=\"/lexikon/flurstueck/\">Flurstück</a>.[[1]] Die Angaben stehen im Grundbuchauszug. Als Käufer legen Sie am besten eine Vollmacht des Verkäufers bei. Fragen Sie auch nach dem Nachbargrundstück, wenn Ihr Haus auf eine fremde Zufahrt angewiesen ist.",
+          "Eine Baulast besteht gegenüber der Behörde, ein Wegerecht gegenüber dem Nachbarn. Für dieselbe Zufahrt gibt es oft beides. Fehlt das Wegerecht, ist noch nicht geklärt, ob der Nachbar Ihren Boden benutzen darf und was er dafür zahlt."
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Sagen Sie Käufern von Anfang an, was eingetragen ist. Verschweigen Sie eine bekannte Baulast, kann der Käufer später Ansprüche stellen. Käufer eines Baugrundstücks sprechen am besten mit einem Architekten, bevor sie über den Preis reden.",
+          "Wir klären beim <a href=\"/verkaufen\">Verkauf</a>, ob Baulasten eingetragen sind und legen die Auskunft zu den Unterlagen. So steht das Thema auf dem Tisch, bevor jemand ein Angebot macht. In der <a href=\"/ankaufsberatung\">Ankaufsberatung</a> gehört die Frage nach Baulasten zur Prüfung vor dem Kaufvertrag. Wie groß der Abzug ausfällt, zeigt der Vergleich mit dem <a href=\"/lexikon/bodenrichtwert/\">Bodenrichtwert</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Steht eine Baulast im Grundbuch?",
+        "a": "Nein, sie steht im Baulastenverzeichnis. In Brandenburg können ältere Sicherungen aber als Dienstbarkeit im Grundbuch stehen.[[2]]"
+      },
+      {
+        "q": "Kann eine Baulast gelöscht werden?",
+        "a": "In Brandenburg ja, wenn kein öffentliches Interesse mehr daran besteht. Die Behörde verzichtet dann darauf und löscht den Eintrag.[[2]] In Berlin beantragen Sie die Löschung beim Bezirksamt.[[1]] Eine Einigung mit dem Nachbarn allein reicht nicht."
+      },
+      {
+        "q": "Bekomme ich Geld für eine Baulast?",
+        "a": "Mit dem Nachbarn können Sie eine Zahlung vereinbaren, bevor Sie die Erklärung unterschreiben. Lassen Sie sich dabei beraten, denn die Verpflichtung bleibt auch nach einem Verkauf bestehen."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "Bezirksamt Treptow-Köpenick: Baulast, Eintragung, Löschung und Auskunft",
+        "url": "https://www.berlin.de/ba-treptow-koepenick/politik-und-verwaltung/aemter/stadtentwicklungsamt/bau-und-wohnungsaufsicht/artikel.96644.php",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Brandenburgische Bauordnung (BbgBO), § 84",
+        "url": "https://bravors.brandenburg.de/gesetze/bbgbo_2016",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Brandenburg: Verwaltungsvorschrift zu Baulasten",
+        "url": "https://bravors.brandenburg.de/verwaltungsvorschriften/vv_baulasten_2019",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

@@ -1,18 +1,139 @@
 {
   "term": "Wirtschaftsplan",
-  "definition": "Plan der WEG zu Einnahmen, Ausgaben und Vorschüssen.",
-  "beschreibung": "Der Wirtschaftsplan der WEG enthält Einnahmen, Ausgaben und Vorschüsse. Für Anleger zählt die Trennung in umlagefähige Kosten, übrige Kosten und Rücklage.",
+  "definition": "Plan der WEG zu Einnahmen, Ausgaben und Vorschüssen für ein Jahr.",
+  "beschreibung": "Der Wirtschaftsplan zeigt Einnahmen und Ausgaben der WEG für ein Jahr. Beispiel: Aus 45.000 € im Plan werden 300 € Hausgeld im Monat.",
   "id": "wirtschaftsplan",
   "slug": "wirtschaftsplan",
   "url": "/lexikon/wirtschaftsplan/",
   "keywords": [
-    "wirtschaftsplan"
+    "wirtschaftsplan",
+    "wirtschaftsplan weg",
+    "einzelwirtschaftsplan",
+    "hausgeld berechnen"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Plan der WEG zu Einnahmen, Ausgaben und Vorschüssen. Der Wirtschaftsplan der WEG enthält die voraussichtlichen Einnahmen/Ausgaben und Vorschüsse der Eigentümer. Für Kapitalanleger ist die Aufteilung in umlagefähige Kosten, nicht umlagefähige Kosten und Rücklagenzuführung entscheidend.",
-  "explanation": "Der Wirtschaftsplan der WEG enthält die voraussichtlichen Einnahmen/Ausgaben und Vorschüsse der Eigentümer. Für Kapitalanleger ist die Aufteilung in umlagefähige Kosten, nicht umlagefähige Kosten und Rücklagenzuführung entscheidend.",
-  "practiceExample": "Hausgeld 350 € monatlich kann etwa 220 € umlagefähige Kosten, 60 € nicht umlagefähige Kosten und 70 € Rücklagenzuführung enthalten. Für den Cashflow sind die drei Teile unterschiedlich zu behandeln."
+  "assistantAnswer": "Der Wirtschaftsplan ist der Plan der WEG zu Einnahmen, Ausgaben und Vorschüssen für ein Jahr. Die Verwaltung stellt ihn auf, die Eigentümer beschließen die Vorschüsse und daraus ergibt sich Ihr monatliches Hausgeld.",
+  "explanation": "Die Eigentümer beschließen über die Vorschüsse zur Kostentragung und zu den Rücklagen. Dafür muss der Verwalter für jedes Kalenderjahr einen Wirtschaftsplan aufstellen. Beschlossen werden also die Zahlungen. Der Plan ist die Rechnung dahinter.",
+  "practiceExample": "Der Plan einer WEG enthält Ausgaben und Rücklage von zusammen 45.000 € für das Jahr. Ihre Wohnung hat 80/1.000 Anteile. Auf Sie entfallen 3.600 € im Jahr. Geteilt durch zwölf sind das 300 € Hausgeld im Monat. Ist die Wohnung vermietet, können Sie Betriebskosten und Heizung umlegen, hier 200 € im Monat. Die übrigen 100 € tragen Sie selbst. Zur Vereinfachung ist alles nach Anteilen verteilt, auch die Heizung. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was steht im Wirtschaftsplan einer WEG?",
+    "antwort": "Der Wirtschaftsplan ist der Plan der WEG zu Einnahmen, Ausgaben und Vorschüssen für ein Jahr. Die Verwaltung stellt ihn auf, die Eigentümer beschließen die Vorschüsse und daraus ergibt sich Ihr monatliches Hausgeld.",
+    "kurz": [
+      "Der Plan schaut nach vorn, die Jahresabrechnung zeigt später die tatsächlichen Kosten.",
+      "Im Beispiel ergeben 45.000 € im Plan bei 80/1.000 Anteilen 300 € Hausgeld im Monat.",
+      "Ein niedriges Hausgeld kann heißen, dass zu wenig für Reparaturen zurückgelegt wird."
+    ],
+    "einordnung": [
+      "Die Eigentümer beschließen über die Vorschüsse zur Kostentragung und zu den Rücklagen. Dafür muss der Verwalter für jedes Kalenderjahr einen Wirtschaftsplan aufstellen.[[1]] Beschlossen werden also die Zahlungen. Der Plan ist die Rechnung dahinter.",
+      "Nach Ablauf des Jahres stellt der Verwalter die Jahresabrechnung auf. Dann beschließen die Eigentümer über Nachschüsse oder passen die Vorschüsse an.[[1]] Verteilt werden die Kosten in der Regel nach dem <a href=\"/lexikon/miteigentumsanteil/\">Miteigentumsanteil</a>. Die Gemeinschaft kann für einzelne Kosten etwas anderes beschließen.[[2]]"
+    ],
+    "beispiel": [
+      "Der Plan einer <a href=\"/lexikon/weg/\">WEG</a> enthält Ausgaben und Rücklage von zusammen 45.000 € für das Jahr. Ihre Wohnung hat 80/1.000 Anteile. Auf Sie entfallen 3.600 € im Jahr. Geteilt durch zwölf sind das 300 € <a href=\"/lexikon/hausgeld/\">Hausgeld</a> im Monat.",
+      "Ist die Wohnung vermietet, können Sie Betriebskosten und Heizung umlegen, hier 200 € im Monat. Die übrigen 100 € tragen Sie selbst. Zur Vereinfachung ist alles nach Anteilen verteilt, auch die Heizung. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Vom Wirtschaftsplan zum Hausgeld",
+      "kopf": [
+        "Posten",
+        "Ganzes Haus im Jahr",
+        "Ihr Anteil 80/1.000",
+        "Im Monat"
+      ],
+      "zeilen": [
+        [
+          "Wasser, Müll, Versicherung, Reinigung",
+          "18.000 €",
+          "1.440 €",
+          "120 €"
+        ],
+        [
+          "Heizung",
+          "12.000 €",
+          "960 €",
+          "80 €"
+        ],
+        [
+          "Verwaltung und Bank",
+          "4.200 €",
+          "336 €",
+          "28 €"
+        ],
+        [
+          "Laufende Instandhaltung",
+          "3.000 €",
+          "240 €",
+          "20 €"
+        ],
+        [
+          "Zuführung zur Rücklage",
+          "7.800 €",
+          "624 €",
+          "52 €"
+        ],
+        [
+          "Hausgeld",
+          "45.000 €",
+          "3.600 €",
+          "300 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "So lesen Sie den Plan",
+        "absaetze": [
+          "Suchen Sie zuerst den Einzelplan für Ihre Wohnung. Schauen Sie dann auf drei Zeilen, nämlich Betriebskosten, Verwaltung mit laufender Instandhaltung und die Zuführung zur <a href=\"/lexikon/erhaltungsruecklage/\">Erhaltungsrücklage</a>. Legen Sie die letzte Jahresabrechnung daneben. Steht im Plan weniger für Heizung als im Vorjahr tatsächlich bezahlt wurde, ist eine Nachzahlung wahrscheinlich."
+        ]
+      },
+      {
+        "h2": "Woran Sie einen zu knappen Plan erkennen",
+        "absaetze": [
+          "Fragen Sie nach dem Alter von Dach, Fassade und Heizung und nach dem Stand der Rücklage. Ist wenig Geld da und steht eine große Reparatur an, folgt oft eine <a href=\"/lexikon/sonderumlage/\">Sonderumlage</a>. Den Stand der Rücklage finden Sie im Vermögensbericht, den der Verwalter jedes Jahr erstellt.[[1]]"
+        ]
+      },
+      {
+        "h2": "Was es für Käufer und Verkäufer heißt",
+        "absaetze": [
+          "Als Käufer lassen Sie sich den aktuellen Plan, die letzten drei Abrechnungen und die Protokolle geben. Rechnen Sie außerdem mit der <a href=\"/lexikon/grundsteuer/\">Grundsteuer</a>. Sie steht nicht im Plan, die Gemeinde schickt Ihnen den Bescheid direkt. Als Verkäufer legen Sie diese Unterlagen von Anfang an bereit. Banken fragen ebenfalls danach.",
+          "Wir verwalten keine Eigentümergemeinschaften. Sucht Ihre WEG eine neue Verwaltung, vermitteln wir Ihnen kostenlos eine Hausverwaltung. Mehr dazu lesen Sie bei der <a href=\"/betreuung-nach-dem-kauf/\">Betreuung nach dem Kauf</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie lange gilt ein Wirtschaftsplan der WEG?",
+        "a": "Er wird für ein Kalenderjahr aufgestellt.[[1]] Viele Gemeinschaften beschließen, dass die Vorschüsse bis zum nächsten Beschluss weiterlaufen. Schauen Sie ins Protokoll."
+      },
+      {
+        "q": "Ist ein Wirtschaftsplan für die WEG Pflicht?",
+        "a": "Ja. Der Verwalter muss ihn für jedes Kalenderjahr aufstellen.[[1]]"
+      },
+      {
+        "q": "Kann ich gegen den Beschluss zum Wirtschaftsplan vorgehen?",
+        "a": "Ja, mit einer Anfechtungsklage. Sie muss innerhalb eines Monats nach dem Beschluss erhoben werden.[[3]] Lassen Sie sich vorher rechtlich beraten."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 28 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__28.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 16 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__16.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 45 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__45.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Wirtschaftsplan der WEG: Inhalt und Beispiel"
 }

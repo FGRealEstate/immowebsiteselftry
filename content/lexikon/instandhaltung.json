@@ -1,4 +1,5 @@
 {
+  "titel": "Instandhaltung: Bedeutung, Kosten und Beispiel",
   "term": "Instandhaltung",
   "definition": "Maßnahmen zum Erhalt des bestimmungsgemäßen Zustands.",
   "beschreibung": "Instandhaltung beseitigt Mängel durch Abnutzung, Alterung und Witterung. Für eine 65-m²-Wohnung setzen wir je nach Zustand 5 bis 15 €/m² im Jahr an.",
@@ -6,58 +7,126 @@
   "slug": "instandhaltung",
   "url": "/lexikon/instandhaltung/",
   "keywords": [
-    "instandhaltung"
+    "instandhaltung",
+    "instandhaltungskosten",
+    "instandhaltung kosten pro m2",
+    "instandhaltungsrücklage berechnen"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": "Instandhaltung pro Jahr = Ansatz in €/m² × Wohnfläche",
   "sources": [],
-  "assistantAnswer": "Maßnahmen zum Erhalt des bestimmungsgemäßen Zustands. Instandhaltung umfasst Maßnahmen, die den ordnungsgemäßen Zustand erhalten und Verschleiß vorbeugen. Sie ist von Modernisierung und größerer Instandsetzung zu unterscheiden.",
+  "assistantAnswer": "Instandhaltung umfasst alle Maßnahmen zum Erhalt des bestimmungsgemäßen Zustands einer Immobilie, also Wartung, Pflege und kleinere Reparaturen. Je nach Zustand setzen wir dafür 5 bis 15 € je Quadratmeter Wohnfläche im Jahr an.",
   "explanation": "Instandhaltung umfasst die Arbeiten und Kosten, mit denen Mängel durch Abnutzung, Alterung und Witterung beseitigt werden und der Gebrauch der Immobilie erhalten bleibt. Als Vermieter müssen Sie die Wohnung während der Mietzeit in vertragsgemäßem Zustand erhalten; der Mieter muss Instandhaltung und Instandsetzung dulden.",
-  "practiceExample": "Angenommen, Sie besitzen eine vermietete Wohnung in Bernau: 65 m², Baujahr 1995. Je nach Zustand setzen wir 5 bis 15 €/m² im Jahr an, also 325 bis 975 €; bei ordentlichem Zustand 10 €/m², das sind 650 € im Jahr. Der amtliche Modellwert für die Wertermittlung liegt ab 2026 bei 14,40 €/m², hier 936 € im Jahr. Finanztip nennt als Faustregel 1,5 % des Zeitwerts des Gebäudeteils.",
+  "practiceExample": "Angenommen, Sie besitzen eine vermietete Wohnung in Bernau: 65 m², Baujahr 1995. Je nach Zustand setzen wir 5 bis 15 €/m² im Jahr an, also 325 bis 975 €; bei ordentlichem Zustand 10 €/m², das sind 650 € im Jahr oder rund 54 € im Monat. Der amtliche Modellwert für die Wertermittlung liegt ab 2026 bei 14,40 €/m², hier 936 € im Jahr. Finanztip nennt als Faustregel 1,5 % des Zeitwerts des Gebäudeteils.",
   "ausbau": {
+    "frage": "Was ist Instandhaltung bei Immobilien und was kostet sie?",
+    "antwort": "Instandhaltung umfasst alle Maßnahmen zum Erhalt des bestimmungsgemäßen Zustands einer Immobilie, also Wartung, Pflege und kleinere Reparaturen. Je nach Zustand setzen wir dafür 5 bis 15 € je Quadratmeter Wohnfläche im Jahr an.",
+    "kurz": [
+      "Für eine Wohnung mit 65 m² sind das 325 bis 975 € im Jahr.",
+      "Der Vermieter trägt die Kosten. Über die Nebenkosten abrechnen darf er sie nicht.",
+      "In den ersten drei Jahren nach dem Kauf entscheidet die 15-%-Grenze, ob das Finanzamt die Kosten sofort anerkennt."
+    ],
     "einordnung": [
       "Instandhaltung umfasst die Arbeiten und Kosten, mit denen Mängel durch Abnutzung, Alterung und Witterung beseitigt werden und der Gebrauch der Immobilie erhalten bleibt.[[1]] Als Vermieter müssen Sie die Wohnung während der Mietzeit in vertragsgemäßem Zustand erhalten; der Mieter muss Instandhaltung und Instandsetzung dulden.[[2,3]]",
-      "Instandhaltungskosten sind keine Betriebskosten und werden nicht über die Nebenkosten abgerechnet.[[1]] In der Wertermittlung zählen sie zu den Bewirtschaftungskosten, gerechnet im langjährigen Mittel über die Restnutzungsdauer.[[4]]"
+      "Instandhaltungskosten sind keine Betriebskosten und werden nicht über die Nebenkosten abgerechnet.[[1]] In der Wertermittlung zählen sie zu den <a href=\"/lexikon/bewirtschaftungskosten/\">Bewirtschaftungskosten</a>, gerechnet im langjährigen Mittel über die Restnutzungsdauer.[[4]]"
     ],
     "beispiel": [
-      "Angenommen, Sie besitzen eine vermietete Wohnung in Bernau: 65 m², Baujahr 1995. Je nach Zustand setzen wir 5 bis 15 €/m² im Jahr an, also 325 bis 975 €; bei ordentlichem Zustand 10 €/m², das sind 650 € im Jahr.",
+      "Angenommen, Sie besitzen eine vermietete Wohnung in Bernau: 65 m², Baujahr 1995. Je nach Zustand setzen wir 5 bis 15 €/m² im Jahr an, also 325 bis 975 €; bei ordentlichem Zustand 10 €/m², das sind 650 € im Jahr oder rund 54 € im Monat.",
       "Der amtliche Modellwert für die Wertermittlung liegt ab 2026 bei 14,40 €/m², hier 936 € im Jahr.[[5]] Finanztip nennt als Faustregel 1,5 % des Zeitwerts des Gebäudeteils.[[6]]"
     ],
+    "beispielTabelle": {
+      "titel": "Instandhaltung für 65 m² Wohnfläche",
+      "kopf": [
+        "Ansatz",
+        "Je m² im Jahr",
+        "Im Jahr"
+      ],
+      "zeilen": [
+        [
+          "Guter Zustand, unser unterer Ansatz",
+          "5,00 €",
+          "325 €"
+        ],
+        [
+          "Ordentlicher Zustand",
+          "10,00 €",
+          "650 €"
+        ],
+        [
+          "Amtlicher Modellwert ab 2026",
+          "14,40 €",
+          "936 €"
+        ],
+        [
+          "Hoher Bedarf, unser oberer Ansatz",
+          "15,00 €",
+          "975 €"
+        ]
+      ]
+    },
     "abschnitte": [
       {
-        "h2": "Instandhaltung und Modernisierung",
+        "h2": "Instandhaltung, Instandsetzung und Modernisierung",
         "absaetze": [
-          "Instandhaltung erhält den Zustand, eine Modernisierung verbessert ihn. Kosten, die ohnehin für die Erhaltung nötig gewesen wären, dürfen nicht in eine Modernisierungsumlage einfließen.[[7]] Steuerlich sind Erhaltungsaufwendungen im Jahr der Zahlung als Werbungskosten abziehbar; größere Beträge können Sie auf zwei bis fünf Jahre verteilen.[[8,9]] Übersteigen Instandsetzung und Modernisierung in den ersten drei Jahren nach dem Kauf 15 % der Anschaffungskosten des Gebäudes ohne Umsatzsteuer, werden sie als Herstellungskosten abgeschrieben.[[10]]"
+          "Instandhaltung erhält den Zustand, etwa durch die jährliche Wartung der Heizung oder einen neuen Anstrich der Fenster. Eine <a href=\"/lexikon/instandsetzung/\">Instandsetzung</a> behebt einen Schaden, der schon da ist. Eine <a href=\"/lexikon/modernisierung/\">Modernisierung</a> verbessert die Immobilie.",
+          "Der Unterschied zählt bei der Miete: Kosten, die ohnehin für die Erhaltung nötig gewesen wären, dürfen nicht in eine Modernisierungsumlage einfließen.[[7]]"
+        ]
+      },
+      {
+        "h2": "Instandhaltung und Steuer",
+        "absaetze": [
+          "Bei einer vermieteten Immobilie sind Erhaltungsaufwendungen im Jahr der Zahlung als Werbungskosten abziehbar; größere Beträge können Sie auf zwei bis fünf Jahre verteilen.[[8,9]]",
+          "Vorsicht nach dem Kauf: Übersteigen Instandsetzung und Modernisierung in den ersten drei Jahren 15 % der Anschaffungskosten des Gebäudes ohne Umsatzsteuer, werden sie als Herstellungskosten abgeschrieben.[[10]] Entfallen vom Kaufpreis 120.000 € auf das Gebäude, liegt die Grenze bei 18.000 €. Jährlich übliche Erhaltungsarbeiten zählen dabei nicht mit.[[10]]"
         ]
       },
       {
         "h2": "In der Eigentumswohnung",
         "absaetze": [
-          "Am gemeinschaftlichen Eigentum beschließt die Gemeinschaft die Erhaltung und bezahlt größere Maßnahmen aus der Erhaltungsrücklage.[[11,12]] Die Rücklage dient dem Gemeinschaftseigentum; Reparaturen in Ihrer eigenen Wohnung kommen dazu.[[12]] F&G prüft beim Kauf neben der WEG auch den absehbaren Investitionsbedarf.[[13]]"
+          "Am gemeinschaftlichen Eigentum beschließt die Gemeinschaft die Erhaltung und bezahlt größere Maßnahmen aus der <a href=\"/lexikon/erhaltungsruecklage/\">Erhaltungsrücklage</a>.[[11,12]] Reparaturen in Ihrer eigenen Wohnung kommen dazu.[[12]]"
         ]
+      },
+      {
+        "h2": "Was es für Käufer heißt",
+        "absaetze": [
+          "Fragen Sie, was in den letzten Jahren gemacht wurde und was ansteht. Aufgeschobene Arbeiten heißen <a href=\"/lexikon/instandhaltungsstau/\">Instandhaltungsstau</a> und gehören in die Verhandlung über den Preis. Wir prüfen in der <a href=\"/ankaufsberatung\">Ankaufsberatung</a> neben den Unterlagen der Gemeinschaft auch den absehbaren Investitionsbedarf.[[13]]"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie viel sollte ich für die Instandhaltung zurücklegen?",
+        "a": "Wir rechnen je nach Zustand mit 5 bis 15 € je Quadratmeter Wohnfläche im Jahr. Bei einer Wohnung mit 65 m² in ordentlichem Zustand sind das 650 € im Jahr. Stehen Dach, Heizung oder Leitungen an, reicht das nicht."
+      },
+      {
+        "q": "Kann ich die Instandhaltung auf den Mieter umlegen?",
+        "a": "Nein. Instandhaltungs- und Instandsetzungskosten gehören nicht zu den Betriebskosten.[[1]] Die laufende Wartung der Heizung zählt dagegen zu den Betriebskosten.[[14]]"
+      },
+      {
+        "q": "Muss der Mieter Instandhaltungsarbeiten dulden?",
+        "a": "Ja. Sie müssen die Arbeiten aber rechtzeitig ankündigen, außer sie sind sofort zwingend nötig oder stören kaum. Aufwendungen, die der Mieter dadurch hat, ersetzen Sie in angemessenem Umfang.[[3]]"
       }
     ],
     "quellen": [
       {
         "name": "§ 1 Betriebskostenverordnung (BetrKV)",
         "url": "https://www.gesetze-im-internet.de/betrkv/__1.html",
-        "stand": "abgerufen 27.10.2026"
+        "stand": "abgerufen 24.12.2026"
       },
       {
         "name": "§ 535 BGB",
         "url": "https://www.gesetze-im-internet.de/bgb/__535.html",
-        "stand": "abgerufen 27.10.2026"
+        "stand": "abgerufen 24.12.2026"
       },
       {
         "name": "§ 555a BGB",
         "url": "https://www.gesetze-im-internet.de/bgb/__555a.html",
-        "stand": "abgerufen 27.10.2026"
+        "stand": "abgerufen 24.12.2026"
       },
       {
         "name": "§ 32 Immobilienwertermittlungsverordnung (ImmoWertV)",
         "url": "https://www.gesetze-im-internet.de/immowertv_2022/__32.html",
-        "stand": "abgerufen 27.10.2026"
+        "stand": "abgerufen 24.12.2026"
       },
       {
         "name": "Gutachterausschuss Barnim: Grundstücksmarktbericht 2025",
@@ -72,7 +141,7 @@
       {
         "name": "§ 559 BGB",
         "url": "https://www.gesetze-im-internet.de/bgb/__559.html",
-        "stand": "abgerufen 27.10.2026"
+        "stand": "abgerufen 24.12.2026"
       },
       {
         "name": "Finanztip: Steuertipps für Vermieter",
@@ -82,17 +151,17 @@
       {
         "name": "§ 82b Einkommensteuer-Durchführungsverordnung (EStDV)",
         "url": "https://www.gesetze-im-internet.de/estdv_1955/__82b.html",
-        "stand": "abgerufen 27.10.2026"
+        "stand": "abgerufen 24.12.2026"
       },
       {
         "name": "§ 6 EStG",
         "url": "https://www.gesetze-im-internet.de/estg/__6.html",
-        "stand": "abgerufen 27.10.2026"
+        "stand": "abgerufen 24.12.2026"
       },
       {
         "name": "§ 19 Wohnungseigentumsgesetz (WEG)",
         "url": "https://www.gesetze-im-internet.de/woeigg/__19.html",
-        "stand": "abgerufen 27.10.2026"
+        "stand": "abgerufen 24.12.2026"
       },
       {
         "name": "Finanztip: Hausgeld",
@@ -103,6 +172,11 @@
         "name": "Fischer & Geserich: Ankaufsberatung",
         "url": "https://fg-realestate.de/ankaufsberatung",
         "stand": "abgerufen 27.10.2026"
+      },
+      {
+        "name": "§ 2 Betriebskostenverordnung (BetrKV)",
+        "url": "https://www.gesetze-im-internet.de/betrkv/__2.html",
+        "stand": "abgerufen 24.12.2026"
       }
     ],
     "pruefung": [

@@ -4131,3 +4131,20 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
 .fgs :is(input, select, textarea):autofill { -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: var(--fgs-ink); transition: background-color 99999s linear 0s; }
 /* Safari zeichnet den Fokus-Schatten zusammen mit dem Beschnitt auch an den Seiten: hier liegt die zweite Linie innen */
 .fgs :is(input, select, textarea):-webkit-autofill:focus { box-shadow: inset 0 -1px 0 0 var(--fgs-ink) !important; }
+
+/* Update 127: Tabellen in Lexikoneinträgen. Textspalten links und mit Umbruch, auf dem Handy Zeile für Zeile. */
+.fgs-lex-tabelle caption { caption-side: top; text-align: left; padding-bottom: 10px; font-weight: 600; font-size: 15px; }
+.fgs-lex-tabelle :is(th, td) { vertical-align: top; }
+.fgs-lex-tabelle tbody th { font-weight: 500; }
+.fgs-lex-tabelle td, .fgs-lex-tabelle thead th + th { text-align: left; white-space: normal; }
+.fgs-lex-tabelle .is-summe :is(th, td) { font-weight: 600; border-top: 2px solid var(--fgs-gold); }
+/* Update 127 §6.3: Lexikon-Übersicht nach Themen */
+.fgs-lex-themen ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding: 10px 0; }
+.fgs-lex-themen a { min-height: 40px; }
+.fgs-lex-thema > div { grid-column: 1 / span 3; }
+.fgs-lex-thema h2 { font-size: var(--fgs-h3); line-height: 1.2; hyphens: manual; }
+.fgs-lex-thema > div p { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--fgs-ink-2); max-width: 44ch; }
+.fgs-lex-thema > ul { grid-column: 4 / -1; }
+.fgs-lex-thema + .fgs-lex-thema { margin-top: 32px; }
+@media (max-width: 899px) { .fgs-lex-thema > div, .fgs-lex-thema > ul { grid-column: 1 / -1; } }
+@media (max-width: 599px) { .fgs-lex-themen { overflow-x: auto; } .fgs-lex-themen ul { flex-wrap: nowrap; gap: 0 22px; } .fgs-lex-themen a { white-space: nowrap; } }

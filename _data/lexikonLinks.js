@@ -4,7 +4,7 @@
 //  1. Begriffe, die im Text des Eintrags vorkommen (Definition, Einordnung, Beispiel, Formel), zählen 2 Punkte;
 //  2. Begriffe, deren Text diesen Eintrag nennt, 1 Punkt; gleiche Kategorie 0,5 Punkte dazu;
 //  3. reichen 1 und 2 nicht für drei Verweise, füllen Einträge derselben Kategorie mit den meisten gemeinsamen Wörtern auf.
-// Höchstens vier Verweise. Die Leistung kommt aus der Kategorie, einzelne Begriffe haben eine eigene Zuordnung (LEISTUNG_JE_BEGRIFF).
+// Höchstens vier Verweise, dazu die festen aus AUCH_VERWANDT_IN. Die Leistung kommt aus der Kategorie, einzelne Begriffe haben eine eigene Zuordnung (LEISTUNG_JE_BEGRIFF).
 const lab = require("./labContent.js");
 const nav = require("./nav.js");
 
@@ -25,25 +25,54 @@ const LEISTUNG_JE_KATEGORIE = {
 };
 const LEISTUNG_JE_BEGRIFF = {
   // Wertermittlung
-  bodenrichtwert: "/immobilienbewertung/", bodenwert: "/immobilienbewertung/", ertragswert: "/immobilienbewertung/",
-  sachwert: "/immobilienbewertung/", verkehrswert: "/immobilienbewertung/", vervielfaeltiger: "/immobilienbewertung/",
-  restnutzungsdauer: "/immobilienbewertung/", liegenschaftszins: "/immobilienbewertung/", kapitalisierungszins: "/immobilienbewertung/",
-  // Provision
-  courtage: "/maklerprovision/", maklerprovision: "/maklerprovision/",
+  bodenrichtwert: "/immobilienbewertung/", ertragswert: "/immobilienbewertung/",
+  sachwert: "/immobilienbewertung/", verkehrswert: "/immobilienbewertung/",
+  liegenschaftszins: "/immobilienbewertung/", kapitalisierungszins: "/immobilienbewertung/",
   // Kauf und Verkauf
-  kaufnebenkosten: "/kaufen", grunderwerbsteuer: "/kaufen", zwangsversteigerung: "/kaufen",
-  spekulationsfrist: "/verkaufen",
+  kaufnebenkosten: "/kaufen", grunderwerbsteuer: "/kaufen",
+  spekulationsfrist: "/verkaufen", grundbuch: "/verkaufen", sondereigentum: "/verkaufen", gemeinschaftseigentum: "/verkaufen", miteigentumsanteil: "/verkaufen",
+  // Update 127: Begriffe, die Eigentümer vor einem Verkauf nachschlagen, führen zur Bewertung
+  niessbrauch: "/immobilienbewertung/", wohnrecht: "/immobilienbewertung/", erbbaurecht: "/immobilienbewertung/", baulast: "/immobilienbewertung/",
+  flurstueck: "/immobilienbewertung/", instandhaltungsstau: "/immobilienbewertung/", zwangsversteigerung: "/immobilienbewertung/",
+  bruttogrundflaeche: "/immobilienbewertung/", wohnflaeche: "/immobilienbewertung/",
   teilungserklaerung: "/mehrfamilienhaus", abgeschlossenheitsbescheinigung: "/mehrfamilienhaus", umwandlung: "/mehrfamilienhaus",
   // Finanzierung
-  eigenkapital: "/finanzierungsberatung", restschuld: "/finanzierungsberatung", kreditwuerdigkeitspruefung: "/finanzierungsberatung",
-  "stress-test": "/finanzierungsberatung", vorfaelligkeitsentschaedigung: "/finanzierungsberatung", "debt-service": "/finanzierungsberatung",
+  eigenkapital: "/finanzierungsberatung", restschuld: "/finanzierungsberatung",
+  vorfaelligkeitsentschaedigung: "/finanzierungsberatung", "debt-service": "/finanzierungsberatung",
   // Vermietung
   mietspiegel: "/vermieten", mietpreisbremse: "/vermieten", kappungsgrenze: "/vermieten",
-  nebenkostenabrechnung: "/vermieten", zweckentfremdung: "/vermieten", mietbindung: "/vermieten",
+  nebenkostenabrechnung: "/vermieten", zweckentfremdung: "/vermieten", mietbindung: "/vermieten", grundsteuer: "/vermieten",
   // Verwaltung nach dem Kauf
   hausgeld: "/betreuung-nach-dem-kauf/", weg: "/betreuung-nach-dem-kauf/", wirtschaftsplan: "/betreuung-nach-dem-kauf/",
-  sonderumlage: "/betreuung-nach-dem-kauf/", erhaltungsruecklage: "/betreuung-nach-dem-kauf/", ruecklage: "/betreuung-nach-dem-kauf/",
+  sonderumlage: "/betreuung-nach-dem-kauf/", erhaltungsruecklage: "/betreuung-nach-dem-kauf/",
   verwaltungskosten: "/betreuung-nach-dem-kauf/"
+};
+
+// Update 127: von Hand gewählt, wo die Wortregel Unpassendes ergab (z. B. Zins beim Nießbrauch); ersetzt die Regeln 1 bis 3.
+const VERWANDT_FEST = {
+  niessbrauch: ["wohnrecht", "grundbuch", "erbbaurecht", "verkehrswert"], wohnrecht: ["niessbrauch", "grundbuch", "verkehrswert"],
+  erbbaurecht: ["grundbuch", "niessbrauch", "bodenrichtwert"], baulast: ["grundbuch", "flurstueck", "bodenrichtwert"],
+  flurstueck: ["grundbuch", "baulast", "bodenrichtwert"], zwangsversteigerung: ["verkehrswert", "grundschuld", "vorfaelligkeitsentschaedigung"],
+  instandhaltungsstau: ["instandhaltung", "instandsetzung", "modernisierung", "sachwert"],
+  abgeschlossenheitsbescheinigung: ["teilungserklaerung", "sondereigentum", "umwandlung"],
+  umwandlung: ["teilungserklaerung", "abgeschlossenheitsbescheinigung"], zweckentfremdung: ["leerstand", "umwandlung", "mietpreisbremse"],
+  bodenrichtwert: ["verkehrswert", "sachwert", "liegenschaftszins"], verkehrswert: ["ertragswert", "sachwert", "bodenrichtwert", "liegenschaftszins"],
+  modernisierung: ["instandhaltung", "instandsetzung", "capex"], grundsteuer: ["betriebskosten", "nebenkostenabrechnung", "grunderwerbsteuer"],
+  kaufnebenkosten: ["grunderwerbsteuer", "grundbuch", "eigenkapital", "beleihungsauslauf"]
+};
+
+// Update 127 §6.4: Jeder Eintrag bekommt mindestens drei Verweise aus passenden Einträgen. Hier stehen die, die über den Text allein
+// zu wenige hätten: Eintrag → Einträge, die ihn zusätzlich unter „Verwandte Begriffe“ nennen (höchstens sechs Verweise je Eintrag).
+const AUCH_VERWANDT_IN = {
+  "cash-on-cash-rendite": ["cashflow", "nettomietrendite", "eigenkapital"], mietbindung: ["mietpreisbremse", "kappungsgrenze", "umwandlung"],
+  nachrangdarlehen: ["beleihungsauslauf", "eigenkapital", "grundschuld"], unterdeckung: ["cashflow", "leerstand", "dscr"],
+  exit: ["spekulationsfrist", "vorfaelligkeitsentschaedigung", "wertsteigerung"], flurstueck: ["grundbuch", "baulast", "bodenrichtwert"],
+  kapitalisierungszins: ["liegenschaftszins", "ertragswert", "kaufpreisfaktor"], wertsteigerung: ["exit", "verkehrswert", "bodenrichtwert"],
+  zweckentfremdung: ["umwandlung", "leerstand", "mietpreisbremse"], bereitstellungszins: ["baunebenkosten", "zins", "forward-darlehen"],
+  bruttogrundflaeche: ["wohnflaeche", "sachwert", "baunebenkosten"], "debt-service": ["dscr", "annuitaet", "zinsdeckungsgrad"],
+  fremdkapitalhebel: ["eigenkapital", "cash-on-cash-rendite", "mietrendite"], grundsteuer: ["betriebskosten", "grunderwerbsteuer", "nebenkostenabrechnung"],
+  nebenkostenabrechnung: ["betriebskosten", "hausgeld", "wirtschaftsplan"], niessbrauch: ["wohnrecht", "grundbuch", "erbbaurecht"],
+  prolongation: ["forward-darlehen", "zinsbindung", "restschuld"], zinsdeckungsgrad: ["dscr", "debt-service", "bonitaet"]
 };
 
 // Ansprechpartner im Abschlussblock (Brief §4.0): Timon für Finanzierung (und Steuern wie im Blog), sonst Lennart
@@ -84,6 +113,12 @@ module.exports = () => {
         .map((f) => ({ f, g: gemeinsam(f) }))
         .sort((a, b) => b.g - a.g || a.f.term.localeCompare(b.f.term, "de"));
       rel = rel.concat(fuell.slice(0, 3 - rel.length).map((x) => x.f));
+    }
+    if (VERWANDT_FEST[e.slug]) rel = VERWANDT_FEST[e.slug].map((s) => L.find((x) => x.slug === s) || (() => { throw new Error(`lexikonLinks: ${s} gibt es im Lexikon nicht`); })());
+    for (const [ziel, in_] of Object.entries(AUCH_VERWANDT_IN)) if (in_.includes(e.slug) && !rel.some((f) => f.slug === ziel)) {
+      const f = L.find((x) => x.slug === ziel);
+      if (!f) throw new Error(`lexikonLinks: ${ziel} gibt es im Lexikon nicht`);
+      if (rel.length < 6) rel = rel.concat(f);
     }
     const href = LEISTUNG_JE_BEGRIFF[e.slug] || LEISTUNG_JE_KATEGORIE[e.category];
     if (!href) throw new Error(`lexikonLinks: keine Leistung für ${e.slug} (${e.category})`);

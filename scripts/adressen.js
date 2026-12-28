@@ -30,6 +30,10 @@ const schluessel = (p) => p.replace(/\/+$/, "") || "/"; // Netlify vergleicht Re
 const ENDUNG = " | Fischer & Geserich";
 // Update 106 §2: Titel aus _data/seotexte.json stehen ohne Endung, Google ergänzt den Namen
 const OHNE_ENDUNG = new Set(Object.values(require("../_data/seotexte.json")).map((e) => e.title).filter(Boolean));
+// Update 127: lange eigene Titel im Lexikon stehen ebenfalls ohne Endung (_includes/base.njk, ab 40 Zeichen)
+const LEX = path.join(__dirname, "..", "content", "lexikon");
+const LEX_WEG = new Set(require("./lexikon-weg.json").map((s) => s + ".json"));
+for (const f of fs.readdirSync(LEX).filter((x) => !LEX_WEG.has(x))) { const t = JSON.parse(fs.readFileSync(path.join(LEX, f), "utf8")).titel; if (t && t.length > 39) OHNE_ENDUNG.add(t); }
 function titelEndungOk(titel) {
   if (!titel.endsWith(ENDUNG)) return false;
   const vorn = titel.slice(0, -ENDUNG.length);

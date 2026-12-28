@@ -1,31 +1,158 @@
 {
+  "titel": "Sondereigentumsverwaltung: Aufgaben und Kosten",
   "term": "Sondereigentumsverwaltung (SEV)",
   "definition": "Verwaltung einer einzelnen Eigentumswohnung im Auftrag ihres Eigentümers, vor allem des Mietverhältnisses.",
-  "beschreibung": "Die SEV (Sondereigentumsverwaltung) betreut für einen Eigentümer seine Wohnung, vor allem die Vermietung. Die WEG-Verwaltung arbeitet für die Gemeinschaft.",
+  "beschreibung": "Sondereigentumsverwaltung (SEV) ist die Verwaltung einer einzelnen Eigentumswohnung. Was sie übernimmt, was die WEG-Verwaltung macht und was sie kostet.",
   "id": "sondereigentumsverwaltung",
   "slug": "sondereigentumsverwaltung",
   "url": "/lexikon/sondereigentumsverwaltung/",
   "keywords": [
     "sondereigentumsverwaltung",
-    "sev"
+    "sev",
+    "sondereigentumsverwaltung kosten",
+    "sev verwaltung",
+    "mietverwaltung eigentumswohnung"
   ],
-  "updated": "2026-11-09",
+  "updated": "2026-12-26",
   "category": "Vermietung",
   "formula": null,
-  "sources": [
-    {
-      "label": "§ 13 Wohnungseigentumsgesetz (WEG)",
-      "url": "https://www.gesetze-im-internet.de/woeigg/__13.html"
+  "sources": [],
+  "explanation": "Als Eigentümer dürfen Sie Ihre Wohnung selbst bewohnen, vermieten oder anders nutzen. Die Arbeit, die bei der Vermietung anfällt, können Sie an eine Sondereigentumsverwaltung abgeben.",
+  "assistantAnswer": "Eine Sondereigentumsverwaltung, kurz SEV, ist die Verwaltung einer einzelnen Eigentumswohnung im Auftrag ihres Eigentümers, vor allem des Mietverhältnisses. Die WEG-Verwaltung ist dagegen für das gemeinschaftliche Eigentum im ganzen Haus da.",
+  "ausbau": {
+    "frage": "Was macht eine Sondereigentumsverwaltung (SEV)?",
+    "antwort": "Eine Sondereigentumsverwaltung, kurz SEV, ist die Verwaltung einer einzelnen Eigentumswohnung im Auftrag ihres Eigentümers, vor allem des Mietverhältnisses. Die WEG-Verwaltung ist dagegen für das gemeinschaftliche Eigentum im ganzen Haus da.",
+    "kurz": [
+      "Die SEV arbeitet für Sie, die WEG-Verwaltung für die Gemeinschaft.",
+      "Kostet die SEV 30 € im Monat, sind das 360 € im Jahr.",
+      "Auf den Mieter umlegen können Sie diese Kosten nicht."
+    ],
+    "einordnung": [
+      "Als Eigentümer dürfen Sie Ihre Wohnung selbst bewohnen, vermieten oder anders nutzen.[[1]] Die Arbeit, die bei der Vermietung anfällt, können Sie an eine Sondereigentumsverwaltung abgeben.",
+      "Die Verwaltung des gemeinschaftlichen Eigentums ist dagegen Sache der Gemeinschaft der Wohnungseigentümer.[[2]] Die WEG-Verwaltung ist deshalb nicht der Ansprechpartner Ihres Mieters und erstellt auch keine Nebenkostenabrechnung für ihn, solange Sie das nicht eigens beauftragen."
+    ],
+    "beispiel": [
+      "Sie besitzen eine vermietete Wohnung in Bernau und wohnen in München. Die Wohnung bringt 585 € Nettokaltmiete im Monat. Angenommen, die SEV kostet 30 € im Monat, sind das 360 € im Jahr oder rund 5 % der Jahreskaltmiete von 7.020 €.",
+      "Tropft der Wasserhahn, ruft der Mieter die SEV an und sie schickt den Handwerker. Ist die Steigleitung im Haus undicht, meldet sie es der WEG-Verwaltung, denn die gehört in der Regel zum gemeinschaftlichen Eigentum."
+    ],
+    "beispielTabelle": {
+      "titel": "Wer macht was?",
+      "kopf": [
+        "Aufgabe",
+        "SEV",
+        "WEG-Verwaltung"
+      ],
+      "zeilen": [
+        [
+          "Auftraggeber",
+          "Sie als Eigentümer",
+          "Gemeinschaft der Eigentümer"
+        ],
+        [
+          "Ansprechpartner für Ihren Mieter",
+          "ja",
+          "nein"
+        ],
+        [
+          "Mieteingang prüfen und mahnen",
+          "ja",
+          "nein"
+        ],
+        [
+          "Nebenkostenabrechnung für den Mieter",
+          "ja",
+          "nein"
+        ],
+        [
+          "Reparatur in Ihrer Wohnung",
+          "ja",
+          "nein"
+        ],
+        [
+          "Reparatur an Dach oder Fassade",
+          "meldet den Schaden",
+          "ja"
+        ],
+        [
+          "Eigentümerversammlung einberufen",
+          "nein",
+          "ja[[3]]"
+        ],
+        [
+          "Wirtschaftsplan und Jahresabrechnung",
+          "nein",
+          "ja[[4]]"
+        ]
+      ]
     },
-    {
-      "label": "§ 18 Wohnungseigentumsgesetz (WEG)",
-      "url": "https://www.gesetze-im-internet.de/woeigg/__18.html"
-    },
-    {
-      "label": "§ 34c Gewerbeordnung (GewO)",
-      "url": "https://www.gesetze-im-internet.de/gewo/__34c.html"
-    }
-  ],
-  "explanation": "Eine Sondereigentumsverwaltung (SEV) verwaltet für einen einzelnen Wohnungseigentümer dessen Wohnung, vor allem das Mietverhältnis, wenn die Wohnung vermietet ist. Die WEG-Verwaltung arbeitet dagegen für die Gemeinschaft der Wohnungseigentümer, der die Verwaltung des gemeinschaftlichen Eigentums obliegt; über ihr Sondereigentum, etwa die Vermietung der eigenen Wohnung, entscheiden die Eigentümer selbst. Wer gewerbsmäßig für Dritte Mietverhältnisse über Wohnräume verwaltet, braucht als Wohnimmobilienverwalter eine Erlaubnis nach § 34c GewO. Fischer & Geserich vermittelt auf Wunsch kostenlos an Sondereigentumsverwaltungen.",
-  "assistantAnswer": "Verwaltung einer einzelnen Eigentumswohnung im Auftrag ihres Eigentümers, vor allem des Mietverhältnisses. Eine Sondereigentumsverwaltung (SEV) verwaltet für einen einzelnen Wohnungseigentümer dessen Wohnung, vor allem das Mietverhältnis, wenn die Wohnung vermietet ist. Die WEG-Verwaltung arbeitet dagegen für die Gemeinschaft der Wohnungseigentümer, der die Verwaltung des gemeinschaftlichen Eigentums obliegt; über ihr Sondereigentum, etwa die Vermietung der eigenen Wohnung, entscheiden die Eigentümer selbst. Wer gewerbsmäßig für Dritte Mietverhältnisse über Wohnräume verwaltet, braucht als Wohnimmobilienverwalter eine Erlaubnis nach § 34c GewO. Fischer & Geserich vermittelt auf Wunsch kostenlos an Sondereigentumsverwaltungen."
+    "abschnitte": [
+      {
+        "h2": "Was die SEV kostet",
+        "absaetze": [
+          "Üblich ist ein fester Betrag je Wohnung und Monat. Neuvermietung, Mieterhöhung oder Vertretung in der Eigentümerversammlung werden oft gesondert berechnet. Lassen Sie sich diese Preise vor der Unterschrift geben. Was genau zur laufenden Vergütung gehört, regelt der Vertrag."
+        ]
+      },
+      {
+        "h2": "Woran Sie eine gute SEV erkennen",
+        "absaetze": [
+          "Wer gewerbsmäßig für Dritte Wohnungen verwaltet, braucht eine Erlaubnis nach § 34c der Gewerbeordnung. Dafür muss er eine Berufshaftpflichtversicherung nachweisen und sich in drei Kalenderjahren 20 Stunden weiterbilden.[[5]] Fragen Sie danach.",
+          "Lassen Sie sich auch sagen, wie viele Wohnungen eine Person dort betreut und wer Sie bei Urlaub vertritt. Klären Sie außerdem, auf welches Konto die Miete geht, bis zu welchem Betrag die Verwaltung Reparaturen selbst beauftragen darf und wie Sie den Vertrag kündigen können."
+        ]
+      },
+      {
+        "h2": "Was es für Sie heißt",
+        "absaetze": [
+          "Eine SEV hilft vor allem, wenn Sie weit weg wohnen, mehrere Wohnungen besitzen oder keine Zeit für Mieterfragen haben. Rechnen Sie die Kosten schon beim Kauf in die <a href=\"/lexikon/nettomietrendite/\">Nettomietrendite</a> ein.",
+          "Wir verwalten nicht selbst, vermitteln Sie auf Wunsch aber kostenlos an Sondereigentumsverwaltungen. Mehr dazu steht unter <a href=\"/betreuung-nach-dem-kauf/\">Betreuung nach dem Kauf</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist der Unterschied zwischen SEV und WEG-Verwaltung?",
+        "a": "Die SEV betreut Ihre einzelne Wohnung und das Mietverhältnis in Ihrem Auftrag. Die WEG-Verwaltung betreut das gemeinschaftliche Eigentum für alle Eigentümer. Beides kann dieselbe Firma machen, dann mit zwei Verträgen."
+      },
+      {
+        "q": "Kann ich die Kosten der SEV auf den Mieter umlegen?",
+        "a": "Nein. <a href=\"/lexikon/verwaltungskosten/\">Verwaltungskosten</a> gehören nicht zu den Betriebskosten.[[6]]"
+      },
+      {
+        "q": "Brauche ich eine SEV, wenn es schon eine Hausverwaltung gibt?",
+        "a": "Eine Pflicht gibt es nicht. Die Hausverwaltung der WEG kümmert sich aber nicht um Ihren Mieter. Entweder übernehmen Sie das selbst oder Sie beauftragen eine SEV. Fragen Sie zuerst die WEG-Verwaltung, manche bietet beides an."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 13 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__13.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 18 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__18.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 24 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__24.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 28 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__28.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 34c Gewerbeordnung (GewO)",
+        "url": "https://www.gesetze-im-internet.de/gewo/__34c.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 1 Betriebskostenverordnung (BetrKV)",
+        "url": "https://www.gesetze-im-internet.de/betrkv/__1.html",
+        "stand": "abgerufen 24.12.2026"
+      }
+    ]
+  },
+  "practiceExample": "Sie besitzen eine vermietete Wohnung in Bernau und wohnen in München. Die Wohnung bringt 585 € Nettokaltmiete im Monat. Angenommen, die SEV kostet 30 € im Monat, sind das 360 € im Jahr oder rund 5 % der Jahreskaltmiete von 7.020 €. Tropft der Wasserhahn, ruft der Mieter die SEV an und sie schickt den Handwerker. Ist die Steigleitung im Haus undicht, meldet sie es der WEG-Verwaltung, denn die gehört in der Regel zum gemeinschaftlichen Eigentum."
 }

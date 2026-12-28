@@ -1,21 +1,28 @@
 {
   "term": "Bruttomietrendite",
   "definition": "Jahresnettokaltmiete geteilt durch Kaufpreis.",
-  "beschreibung": "Die Bruttomietrendite ist die Jahresnettokaltmiete geteilt durch den Kaufpreis. Beispiel: 7.020 € Miete bei 160.000 € Kaufpreis ergeben 4,39 %.",
+  "beschreibung": "Die Bruttomietrendite setzt die Jahreskaltmiete ins Verhältnis zum Kaufpreis. Beispiel: 7.020 € Miete bei 160.000 € Kaufpreis ergeben 4,39 %.",
   "id": "bruttomietrendite",
   "slug": "bruttomietrendite",
   "url": "/lexikon/bruttomietrendite/",
   "keywords": [
     "bruttomietrendite"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Kapitalanlage",
   "explanation": "Die Bruttomietrendite setzt die Jahreskaltmiete ins Verhältnis zum Kaufpreis. Kosten des Eigentümers, Kaufnebenkosten und Finanzierung bleiben außen vor. Sie ist der Kehrwert des Kaufpreisfaktors: 4 % brutto entsprechen Faktor 25.",
   "practiceExample": "Angenommen, Sie kaufen eine vermietete Wohnung im Berliner Umland, etwa in Bernau: 65 m², Baujahr 1995, 9 € Kaltmiete je m², also 585 € im Monat und 7.020 € im Jahr, für 160.000 €. Die Bruttomietrendite liegt bei 4,39 %. Nach Verwaltung, Instandhaltung und Mietausfall und mit den Kaufnebenkosten bleiben netto 3,25 % (siehe Nettomietrendite). Kostet dieselbe Wohnung 150.000 €, sind es brutto 4,68 %, bei 170.000 € 4,13 %.",
   "formula": "Bruttomietrendite = Jahresnettokaltmiete / Kaufpreis × 100",
   "sources": [],
-  "assistantAnswer": "Jahresnettokaltmiete geteilt durch Kaufpreis. Die Bruttomietrendite ist eine schnelle Screeningkennzahl aus Jahresnettokaltmiete und Kaufpreis. Sie berücksichtigt weder Kaufnebenkosten noch laufende Eigentümerkosten oder Finanzierung.",
+  "assistantAnswer": "Teilen Sie die Kaltmiete eines Jahres durch den Kaufpreis und nehmen Sie das Ergebnis mal 100. Bei 7.020 € Miete und 160.000 € Kaufpreis sind das 4,39 %. Kosten sind darin nicht enthalten. Die Zahl hilft beim ersten Vergleich, für eine Kaufentscheidung reicht sie nicht.",
   "ausbau": {
+    "frage": "Wie berechne ich die Bruttomietrendite?",
+    "antwort": "Teilen Sie die Kaltmiete eines Jahres durch den Kaufpreis und nehmen Sie das Ergebnis mal 100. Bei 7.020 € Miete und 160.000 € Kaufpreis sind das 4,39 %. Kosten sind darin nicht enthalten. Die Zahl hilft beim ersten Vergleich, für eine Kaufentscheidung reicht sie nicht.",
+    "kurz": [
+      "Nehmen Sie immer die Kaltmiete und nie die Warmmiete.",
+      "Im Beispiel bleiben von 4,39 % brutto nur 3,25 % netto.",
+      "Eine sehr hohe Bruttorendite ist ein Grund, genauer hinzusehen."
+    ],
     "einordnung": [
       "Die Bruttomietrendite setzt die Jahreskaltmiete ins Verhältnis zum Kaufpreis. Kosten des Eigentümers, Kaufnebenkosten und Finanzierung bleiben außen vor. Sie ist der Kehrwert des Kaufpreisfaktors: 4 % brutto entsprechen Faktor 25.[[1]]",
       "Finanztip nutzt die Bruttomietrendite als groben Filter, um uninteressante Objekte auszusortieren. Eine gute Mietrendite beginnt nach Finanztip-Einschätzung bei 4 % brutto; das ist die Schwelle, ab der sich ein näherer Blick lohnt. In kleineren Städten oder ländlichen Regionen sind laut Finanztip 5 bis 7 % möglich, bei geringerer Wertsteigerung und höherem Vermietungsrisiko.[[1]]",
@@ -37,6 +44,26 @@
         "absaetze": [
           "Welche Rendite für Sie gut ist, hängt laut Finanztip von Lage, Immobilientyp und Ihren Zielen ab. In Großstädten sind hohe Mietrenditen selten; dafür kann die Wertsteigerung höher ausfallen und das Leerstandsrisiko ist meist geringer.[[1]] Für Ihre Rechnung kommen Zins, Eigenkapital und Steuer dazu. Rechnen Sie deshalb Rendite, Cashflow und mögliche Wertentwicklung zusammen."
         ]
+      },
+      {
+        "h2": "So sortieren Sie Angebote vor",
+        "absaetze": [
+          "Legen Sie eine Tabelle mit Kaufpreis, Kaltmiete und Bruttomietrendite an. Bei 200.000 € und 600 € Kaltmiete im Monat sind es 3,6 %, bei 200.000 € und 750 € schon 4,5 %. Schauen Sie sich dann die oberen drei Angebote genauer an. Fragen Sie dort nach Hausgeld, Zustand und Mietvertrag, bevor Sie einen Termin machen."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Welche Bruttomietrendite ist gut?",
+        "a": "Eine feste Grenze gibt es nicht. Vergleichen Sie Wohnungen in derselben Gegend und mit ähnlichem Zustand. Danach entscheidet die <a href=\"/lexikon/nettomietrendite/\">Nettomietrendite</a>."
+      },
+      {
+        "q": "Rechne ich mit der heutigen oder der möglichen Miete?",
+        "a": "Mit der Miete, die im Vertrag steht. Eine höhere Miete können Sie als zweite Rechnung danebenstellen. Ob sie erlaubt ist, müssen Sie vorher prüfen."
+      },
+      {
+        "q": "Warum steht im Inserat eine höhere Rendite?",
+        "a": "Oft fehlen Angaben zur Berechnung. Manchmal wird mit einer erhofften Miete gerechnet oder ein Stellplatz weggelassen. Rechnen Sie selbst mit Mietvertrag und vollem Kaufpreis nach."
       }
     ],
     "quellen": [

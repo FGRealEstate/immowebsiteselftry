@@ -1,18 +1,176 @@
 {
   "term": "Nießbrauch",
-  "definition": "Umfassendes Nutzungsrecht an einer Sache.",
-  "beschreibung": "Nießbrauch ist das Recht, die Nutzungen einer Sache zu ziehen, etwa dort zu wohnen oder Mieten einzunehmen. Er prägt Verkehrswert und Finanzierbarkeit.",
+  "titel": "Nießbrauch an der Immobilie: Rechte, Wert und Verkauf",
+  "definition": "Recht, eine fremde Immobilie umfassend zu nutzen.",
+  "beschreibung": "Beim Nießbrauch gehört das Haus dem einen und die Nutzung dem anderen. Wer Miete bekommt, wer Kosten trägt und wie der Wert sinkt, mit Rechnung.",
   "id": "niessbrauch",
   "slug": "niessbrauch",
   "url": "/lexikon/niessbrauch/",
   "keywords": [
-    "nießbrauch"
+    "nießbrauch",
+    "nießbrauch haus",
+    "nießbrauchrecht",
+    "nießbraucher",
+    "vorbehaltsnießbrauch",
+    "nießbrauch hausverkauf"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
-  "formula": null,
+  "formula": "Wert mit Nießbrauch = Wert ohne Belastung − Jahresertrag × Barwertfaktor",
   "sources": [],
-  "assistantAnswer": "Umfassendes Nutzungsrecht an einer Sache. Nießbrauch gewährt dem Berechtigten typischerweise das Recht, die Nutzungen einer Sache zu ziehen, etwa selbst zu wohnen oder Mieten zu vereinnahmen. Ein eingetragener Nießbrauch kann Verkehrswert, Finanzierbarkeit und Verfügbarkeit für den Käufer stark beeinflussen.",
-  "explanation": "Nießbrauch gewährt dem Berechtigten typischerweise das Recht, die Nutzungen einer Sache zu ziehen, etwa selbst zu wohnen oder Mieten zu vereinnahmen. Ein eingetragener Nießbrauch kann Verkehrswert, Finanzierbarkeit und Verfügbarkeit für den Käufer stark beeinflussen.",
-  "practiceExample": "Ein lebenslanger Nießbrauch kann dazu führen, dass der Käufer zwar Eigentümer wird, die Mieterträge aber weiterhin dem Nießbraucher zustehen."
+  "assistantAnswer": "Nießbrauch ist das Recht, eine fremde Immobilie umfassend zu nutzen. Der Nießbraucher darf selbst darin wohnen oder sie vermieten und die Miete behalten, Eigentümer ist aber ein anderer.",
+  "explanation": "Eine Sache kann so belastet werden, dass jemand anders die Nutzungen daraus ziehen darf. Einzelne Nutzungen lassen sich ausschließen. Bei einem Grundstück entsteht das Recht mit Einigung und Eintragung im Grundbuch. Dort steht es in Abteilung II.",
+  "practiceExample": "Eltern übertragen ihr Haus auf ihre Tochter und bleiben darin wohnen. Dafür lassen sie sich den Nießbrauch eintragen. Ohne Belastung ist das Haus 600.000 € wert. Vermietet brächte es nach Kosten 18.000 € im Jahr. Angenommen wird, dass der Nießbrauch noch 15 Jahre besteht. Mit 3 % Zins umgerechnet ist das Recht heute rund 214.883 € wert. Für die Tochter bleibt ein Wert von rund 385.117 €. Ziehen die Eltern später aus, können sie das Haus vermieten und die Miete behalten. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was bedeutet Nießbrauch an einer Immobilie?",
+    "antwort": "Nießbrauch ist das Recht, eine fremde Immobilie umfassend zu nutzen. Der Nießbraucher darf selbst darin wohnen oder sie vermieten und die Miete behalten, Eigentümer ist aber ein anderer.",
+    "kurz": [
+      "Der Nießbrauch bleibt bestehen, wenn das Haus verkauft wird.",
+      "Das Recht endet spätestens mit dem Tod des Nießbrauchers und lässt sich nicht verkaufen.",
+      "Im Beispiel ist das Haus mit Nießbrauch rund 215.000 € weniger wert."
+    ],
+    "einordnung": [
+      "Eine Sache kann so belastet werden, dass jemand anders die Nutzungen daraus ziehen darf. Einzelne Nutzungen lassen sich ausschließen.[[1]] Bei einem Grundstück entsteht das Recht mit Einigung und Eintragung im <a href=\"/lexikon/grundbuch/\">Grundbuch</a>.[[2]] Dort steht es in Abteilung II.[[3]]",
+      "Der Nießbrauch ist nicht übertragbar. Die Ausübung kann der Nießbraucher aber einem anderen überlassen.[[4]] Mit seinem Tod erlischt er.[[5]] Sie können auch eine kürzere Dauer vereinbaren, zum Beispiel zehn Jahre."
+    ],
+    "beispiel": [
+      "Eltern übertragen ihr Haus auf ihre Tochter und bleiben darin wohnen. Dafür lassen sie sich den Nießbrauch eintragen. Ohne Belastung ist das Haus 600.000 € wert. Vermietet brächte es nach Kosten 18.000 € im Jahr. Angenommen wird, dass der Nießbrauch noch 15 Jahre besteht.",
+      "Mit 3 % Zins umgerechnet ist das Recht heute rund 214.883 € wert. Für die Tochter bleibt ein Wert von rund 385.117 €. Ziehen die Eltern später aus, können sie das Haus vermieten und die Miete behalten. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Wert des Hauses mit Nießbrauch",
+      "kopf": [
+        "Posten",
+        "Rechnung",
+        "Betrag"
+      ],
+      "zeilen": [
+        [
+          "Wert ohne Belastung",
+          "Annahme",
+          "600.000 €"
+        ],
+        [
+          "Ertrag im Jahr nach Kosten",
+          "Annahme",
+          "18.000 €"
+        ],
+        [
+          "Wert des Nießbrauchs heute",
+          "18.000 € × 11,9379",
+          "214.883 €"
+        ],
+        [
+          "Wert mit Nießbrauch",
+          "600.000 € − 214.883 €",
+          "385.117 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Wer welche Kosten trägt",
+        "absaetze": [
+          "Der Nießbraucher sorgt für die gewöhnliche Unterhaltung, also zum Beispiel für kleine Reparaturen und Wartung.[[6]] Er zahlt die laufenden öffentlichen Lasten und die Zinsen für Grundschulden, die schon vorher auf dem Haus lagen.[[7]] Auch die Versicherung gegen Brand und andere Schäden ist seine Sache, soweit sie zu einer ordentlichen Wirtschaft gehört.[[8]]",
+          "Ein neues Dach geht über die gewöhnliche Unterhaltung hinaus. Regeln Sie im Notarvertrag, wer große Arbeiten bezahlt. Sonst wartet am Ende jeder auf den anderen."
+        ]
+      },
+      {
+        "h2": "Nießbrauch oder Wohnrecht",
+        "absaetze": [
+          "Beim <a href=\"/lexikon/wohnrecht/\">Wohnrecht</a> darf jemand bestimmte Räume selbst bewohnen. Vermieten darf er sie nur, wenn es ihm gestattet ist.[[9]] Der Nießbrauch reicht weiter. Zieht der Nießbraucher in ein Pflegeheim, kann er das Haus vermieten und die Miete für die Kosten verwenden."
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Der Eigentümer kann das Haus verkaufen, ohne dass der Nießbrauch endet. Soll er vorher gelöscht werden, muss der Nießbraucher das Recht aufgeben.[[10]] Oft wird dafür eine Zahlung vereinbart. Sprechen Sie deshalb zuerst miteinander und erst dann über den Preis.",
+          "Käufer fragen am besten auch nach den Mietverträgen. Hat der Nießbraucher über das Ende seines Rechts hinaus vermietet, tritt der Eigentümer in den Mietvertrag ein. Er kann mit der gesetzlichen Frist kündigen,[[11]] braucht bei einer Wohnung dafür aber einen berechtigten Grund.[[12]]",
+          "Wir schätzen bei der <a href=\"/immobilienbewertung/\">kostenlosen Bewertung</a> beide Werte, mit und ohne Nießbrauch. Dafür brauchen wir die Urkunde und den Grundbuchauszug. Die Finanzierung des Käufers prüfen wir, bevor der Kaufvertrag beim Notar beauftragt wird. Den Vergleich mit dem <a href=\"/lexikon/verkehrswert/\">Verkehrswert</a> ohne Belastung zeigen wir Ihnen offen."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kann man ein Haus mit Nießbrauch verkaufen?",
+        "a": "Ja. Der Käufer wird Eigentümer und der Nießbrauch bleibt bestehen. Der Preis fällt niedriger aus, weil der Käufer das Haus vorerst weder bewohnen noch vermieten kann."
+      },
+      {
+        "q": "Was ist ein Haus mit Nießbrauch wert?",
+        "a": "Vom Wert ohne Belastung wird der Wert des Nießbrauchs abgezogen. Er hängt vom jährlichen Ertrag, von der erwarteten Dauer und vom Zins ab. Für die Steuer gelten eigene Tabellen nach Alter und Geschlecht mit einem Zinssatz von 5,5 %.[[13]]"
+      },
+      {
+        "q": "Was passiert mit dem Nießbrauch im Pflegeheim?",
+        "a": "Er endet durch den Umzug nicht. Der Nießbraucher kann das Haus vermieten. Wie sich das auf Sozialleistungen auswirkt, klären Sie mit einer Beratungsstelle oder einem Anwalt."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 1030 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1030.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 873 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__873.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 10 Grundbuchverfügung (GBV)",
+        "url": "https://www.gesetze-im-internet.de/gbvfg/__10.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1059 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1059.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1061 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1061.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1041 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1041.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1047 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1047.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1045 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1045.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1092 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1092.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 875 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__875.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1056 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1056.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 573 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__573.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 14 Bewertungsgesetz (BewG)",
+        "url": "https://www.gesetze-im-internet.de/bewg/__14.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

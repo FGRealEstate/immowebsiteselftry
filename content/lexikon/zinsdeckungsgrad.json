@@ -1,18 +1,117 @@
 {
+  "titel": "Zinsdeckungsgrad: Formel und Beispiel",
   "term": "Zinsdeckungsgrad",
   "definition": "Verhältnis von Ergebnisgröße zu Zinsaufwand.",
-  "beschreibung": "Der Zinsdeckungsgrad misst, wie oft eine Ergebnisgröße den reinen Zinsaufwand deckt. Beispiel: 45.000 € NOI bei 30.000 € Zinsen ergeben 1,5.",
+  "beschreibung": "Der Zinsdeckungsgrad teilt den Mietüberschuss eines Jahres durch die Zinsen. Beispiel: 45.000 € Überschuss und 30.000 € Zinsen ergeben 1,5.",
   "id": "zinsdeckungsgrad",
   "slug": "zinsdeckungsgrad",
   "url": "/lexikon/zinsdeckungsgrad/",
   "keywords": [
-    "zinsdeckungsgrad"
+    "zinsdeckungsgrad",
+    "interest coverage ratio",
+    "icr",
+    "zinsdeckungsgrad formel",
+    "zinsdeckungsgrad berechnen"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Finanzierung",
-  "formula": null,
+  "formula": "Zinsdeckungsgrad = Nettoertrag im Jahr ÷ Zinsen im Jahr",
   "sources": [],
-  "assistantAnswer": "Verhältnis von Ergebnisgröße zu Zinsaufwand. Der Zinsdeckungsgrad misst, wie oft eine definierte Ergebnisgröße den reinen Zinsaufwand deckt. Anders als der DSCR berücksichtigt er typischerweise nicht die Tilgung.",
-  "explanation": "Der Zinsdeckungsgrad misst, wie oft eine definierte Ergebnisgröße den reinen Zinsaufwand deckt. Anders als der DSCR berücksichtigt er typischerweise nicht die Tilgung.",
-  "practiceExample": "NOI 45.000 € und Zinsaufwand 30.000 € ergeben Zinsdeckungsgrad 1,5. Fällt der NOI auf 25.000 €, liegt er nur noch bei 0,83."
+  "assistantAnswer": "Der Zinsdeckungsgrad ist das Verhältnis von Ergebnis zu Zinsaufwand, bei Immobilien also der Mietüberschuss eines Jahres geteilt durch die Zinsen desselben Jahres. Ein Wert von 1,5 heißt, dass der Überschuss eineinhalbmal so hoch ist wie die Zinsen.",
+  "explanation": "In englischen Unterlagen heißt die Kennzahl Interest Coverage Ratio, kurz ICR. Der Mietüberschuss ist die Miete nach Abzug der Bewirtschaftungskosten. In der Wertermittlung heißt dieser Betrag Reinertrag. Zu den abgezogenen Kosten zählen Verwaltung, Instandhaltung und Mietausfallwagnis.",
+  "practiceExample": "Ein Mietshaus bringt nach allen Bewirtschaftungskosten 45.000 € Überschuss im Jahr. Das Darlehen über 750.000 € kostet bei 4 % im Jahr 30.000 € Zinsen. Der Zinsdeckungsgrad liegt bei 45.000 ÷ 30.000 = 1,5. Fällt der Überschuss auf 25.000 €, etwa durch Leerstand, sind es nur noch 0,83. Auch der Zins bewegt den Wert. Sind nach der Zinsbindung noch 750.000 € offen und kostet das Darlehen dann 6 %, steigen die Zinsen auf 45.000 €. Der Zinsdeckungsgrad fällt auf 1,0, obwohl sich an der Miete nichts geändert hat. Alle Werte sind Annahmen, die Tilgung ist zur Vereinfachung nicht berücksichtigt.",
+  "ausbau": {
+    "frage": "Was ist der Zinsdeckungsgrad und wie berechnen Sie ihn?",
+    "antwort": "Der Zinsdeckungsgrad ist das Verhältnis von Ergebnis zu Zinsaufwand, bei Immobilien also der Mietüberschuss eines Jahres geteilt durch die Zinsen desselben Jahres. Ein Wert von 1,5 heißt, dass der Überschuss eineinhalbmal so hoch ist wie die Zinsen.",
+    "kurz": [
+      "45.000 € Mietüberschuss und 30.000 € Zinsen ergeben einen Zinsdeckungsgrad von 1,5.",
+      "Unter 1,0 reicht der Überschuss nicht einmal für die Zinsen.",
+      "Die Tilgung ist nicht enthalten. Dafür gibt es den DSCR."
+    ],
+    "einordnung": [
+      "In englischen Unterlagen heißt die Kennzahl Interest Coverage Ratio, kurz ICR. Der Mietüberschuss ist die Miete nach Abzug der <a href=\"/lexikon/bewirtschaftungskosten/\">Bewirtschaftungskosten</a>. In der Wertermittlung heißt dieser Betrag Reinertrag.[[1]] Zu den abgezogenen Kosten zählen Verwaltung, Instandhaltung und Mietausfallwagnis.[[2]]",
+      "Einheitlich festgelegt ist die Kennzahl nicht. Manche rechnen mit der vertraglichen Miete, andere ziehen Leerstand und Instandhaltung vorher ab. Vergleichen Sie zwei Werte deshalb nur, wenn beide gleich gerechnet sind. Fragen Sie nach, welche Größe über dem Bruchstrich steht."
+    ],
+    "beispiel": [
+      "Ein Mietshaus bringt nach allen Bewirtschaftungskosten 45.000 € Überschuss im Jahr. Das Darlehen über 750.000 € kostet bei 4 % im Jahr 30.000 € Zinsen. Der Zinsdeckungsgrad liegt bei 45.000 ÷ 30.000 = 1,5. Fällt der Überschuss auf 25.000 €, etwa durch Leerstand, sind es nur noch 0,83.",
+      "Auch der Zins bewegt den Wert. Sind nach der Zinsbindung noch 750.000 € offen und kostet das Darlehen dann 6 %, steigen die Zinsen auf 45.000 €. Der Zinsdeckungsgrad fällt auf 1,0, obwohl sich an der Miete nichts geändert hat. Alle Werte sind Annahmen, die Tilgung ist zur Vereinfachung nicht berücksichtigt."
+    ],
+    "beispielTabelle": {
+      "titel": "Mietüberschuss und Zinsen im Jahr",
+      "kopf": [
+        "",
+        "Heute",
+        "Mit Leerstand",
+        "Mit 6 % Zins"
+      ],
+      "zeilen": [
+        [
+          "Mietüberschuss",
+          "45.000 €",
+          "25.000 €",
+          "45.000 €"
+        ],
+        [
+          "Zinsen",
+          "30.000 €",
+          "30.000 €",
+          "45.000 €"
+        ],
+        [
+          "Zinsdeckungsgrad",
+          "1,50",
+          "0,83",
+          "1,00"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Zinsdeckungsgrad und DSCR im Vergleich",
+        "absaetze": [
+          "Der <a href=\"/lexikon/dscr/\">DSCR</a> stellt den Überschuss der ganzen Rate gegenüber, also Zins und Tilgung. Zahlen Sie im Beispiel zusätzlich 15.000 € Tilgung, liegt der DSCR bei 45.000 ÷ 45.000 = 1,0. Der Zinsdeckungsgrad bleibt bei 1,5. Er zeigt, ob der Überschuss die Zinsen trägt. Der DSCR zeigt, ob auch die Rückzahlung aus der Miete gelingt."
+        ]
+      },
+      {
+        "h2": "Was ist ein guter Zinsdeckungsgrad?",
+        "absaetze": [
+          "Eine feste Grenze gibt es nicht. Jede Bank setzt eigene Maßstäbe. Bei 1,0 bleibt kein Puffer. Je höher der Wert, desto mehr Leerstand oder Zinsanstieg hält die Finanzierung aus. Bei 1,5 dürfte der Überschuss im Beispiel um ein Drittel fallen, bevor die Zinsen nicht mehr gedeckt sind."
+        ]
+      },
+      {
+        "h2": "Was es für Anleger heißt",
+        "absaetze": [
+          "Setzen Sie einmal den Zins nach der Zinsbindung höher an und einmal die Miete niedriger. Bleibt der Wert in beiden Fällen über 1,0, sind zumindest die Zinsen aus dem Objekt gedeckt. Wie Sie dabei vorgehen, steht im Artikel <a href=\"/blog/zinsaenderungsstress-testen/\">Zinsänderungsstress testen</a>.",
+          "Wir rechnen vor dem Kauf Miete, Kosten, Finanzierung und Cashflow für das konkrete Objekt. Bei Mehrfamilienhäusern gehört dazu, ob die Miete Zins und Tilgung trägt, mehr unter <a href=\"/finanzierungsberatung\">Finanzierungsberatung</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was bedeutet ein Zinsdeckungsgrad unter 1 oder unter 0?",
+        "a": "Unter 1 deckt der Überschuss die Zinsen nicht. Sie zahlen einen Teil der Zinsen und die ganze Tilgung aus anderem Einkommen. Negativ wird der Wert, wenn schon die Bewirtschaftungskosten höher sind als die Miete."
+      },
+      {
+        "q": "Steigt der Zinsdeckungsgrad mit der Zeit?",
+        "a": "Bei einem Annuitätendarlehen ja, wenn Miete und Kosten gleich bleiben. Mit jeder Rate sinkt die Restschuld und damit der Zinsanteil."
+      },
+      {
+        "q": "Brauche ich die Kennzahl als privater Anleger?",
+        "a": "Bei einer einzelnen Wohnung reicht oft der <a href=\"/lexikon/cashflow/\">Cashflow</a>. Bei einem Mietshaus oder mehreren Darlehen fragt die Bank eher nach Kennzahlen wie dieser."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 31 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__31.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 32 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__32.html",
+        "stand": "abgerufen 24.12.2026"
+      }
+    ]
+  }
 }

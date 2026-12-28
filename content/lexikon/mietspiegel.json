@@ -6,19 +6,30 @@
   "slug": "mietspiegel",
   "url": "/lexikon/mietspiegel/",
   "keywords": [
-    "mietspiegel"
+    "mietspiegel",
+    "angebotsmiete",
+    "angebotsmieten",
+    "ortsübliche vergleichsmiete"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-26",
   "category": "Vermietung",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Übersicht ortsüblicher Vergleichsmieten. Mietspiegel geben die ortsübliche Vergleichsmiete nach gesetzlichen Kriterien wieder. Sie dienen insbesondere als Begründungsmittel für Mieterhöhungen und sind von Portal-Angebotsmieten zu unterscheiden.",
+  "assistantAnswer": "Ein Mietspiegel zeigt, welche Mieten in einer Gemeinde für vergleichbare Wohnungen üblich sind. Vermieter begründen damit eine Mieterhöhung. Mieter prüfen damit, ob eine geforderte Miete im Rahmen liegt.",
   "explanation": "Ein Mietspiegel ist eine Übersicht über die ortsübliche Vergleichsmiete. Erstellt oder anerkannt wird er von der zuständigen Behörde oder gemeinsam von Vertretern der Vermieter und Mieter; er soll alle zwei Jahre angepasst werden und Gemeinden mit mehr als 50.000 Einwohnern müssen einen erstellen. Ein qualifizierter Mietspiegel folgt anerkannten wissenschaftlichen Grundsätzen; bei ihm wird vermutet, dass er die Vergleichsmiete wiedergibt.",
   "practiceExample": "Bernau hat keinen Mietspiegel. Der Gutachterausschuss weist für 2024 und 2025 Mieten von 5,8 bis 16,2 €/m² aus, im Mittel 10,3 €/m², und betont, dass das kein Mietspiegel ist. Für eine Wohnung mit 65 m², Baujahr 1995, heute 9 €/m² oder 585 € im Monat, nehmen wir eine Vergleichsmiete von 10 €/m² an. Erhöhen können Sie dann bis 650 € im Monat; die Kappungsgrenze von 15 % läge mit 10,35 €/m² höher. Zum Vergleich Berlin: Der qualifizierte Mietspiegel 2026 nennt für 65 bis unter 70 m² in mittlerer Wohnlage, bezugsfertig 1991 bis 2001, eine Spanne von 7,79 bis 11,36 €/m² und einen Mittelwert von 9,80 €/m², bei 65 m² also 637 € im Monat.",
   "ausbau": {
+    "frage": "Was ist ein Mietspiegel und wofür brauche ich ihn?",
+    "antwort": "Ein Mietspiegel zeigt, welche Mieten in einer Gemeinde für vergleichbare Wohnungen üblich sind. Vermieter begründen damit eine Mieterhöhung. Mieter prüfen damit, ob eine geforderte Miete im Rahmen liegt.",
+    "kurz": [
+      "Im Beispiel steigt die Miete einer 65-m²-Wohnung mit der Vergleichsmiete von 585 auf höchstens 650 €.",
+      "Er soll alle zwei Jahre angepasst werden. Gemeinden mit mehr als 50.000 Einwohnern müssen einen haben.",
+      "Angebotsmieten aus Portalen sind kein Mietspiegel."
+    ],
     "einordnung": [
       "Ein Mietspiegel ist eine Übersicht über die ortsübliche Vergleichsmiete. Erstellt oder anerkannt wird er von der zuständigen Behörde oder gemeinsam von Vertretern der Vermieter und Mieter; er soll alle zwei Jahre angepasst werden und Gemeinden mit mehr als 50.000 Einwohnern müssen einen erstellen.[[1]] Ein qualifizierter Mietspiegel folgt anerkannten wissenschaftlichen Grundsätzen; bei ihm wird vermutet, dass er die Vergleichsmiete wiedergibt.[[2]]",
-      "Die ortsübliche Vergleichsmiete bilden die üblichen Mieten für Wohnungen vergleichbarer Art, Größe, Ausstattung, Beschaffenheit und Lage, vereinbart oder geändert in den letzten sechs Jahren.[[3]] Sie ist der Maßstab für Mieterhöhungen im laufenden Vertrag und für die Mietpreisbremse.[[3,4]]"
+      "Die ortsübliche Vergleichsmiete bilden die üblichen Mieten für Wohnungen vergleichbarer Art, Größe, Ausstattung, Beschaffenheit und Lage, vereinbart oder geändert in den letzten sechs Jahren.[[3]] Sie ist der Maßstab für Mieterhöhungen im laufenden Vertrag und für die Mietpreisbremse.[[3,4]]",
+      "Davon zu unterscheiden ist die Angebotsmiete. Das ist die Miete, die in Inseraten verlangt wird. Sie ist nicht automatisch die vereinbarte oder rechtlich zulässige Miete. Stehen im Portal 18 €/m² und werden Verträge zu 16 €/m² geschlossen, überschätzt eine Rechnung mit der Angebotsmiete die Einnahmen."
     ],
     "beispiel": [
       "Bernau hat keinen Mietspiegel. Der Gutachterausschuss weist für 2024 und 2025 Mieten von 5,8 bis 16,2 €/m² aus, im Mittel 10,3 €/m², und betont, dass das kein Mietspiegel ist.[[5]] Für eine Wohnung mit 65 m², Baujahr 1995, heute 9 €/m² oder 585 € im Monat, nehmen wir eine Vergleichsmiete von 10 €/m² an. Erhöhen können Sie dann bis 650 € im Monat; die Kappungsgrenze von 15 % läge mit 10,35 €/m² höher.[[3,6]]",
@@ -26,9 +37,15 @@
     ],
     "abschnitte": [
       {
+        "h2": "Einfacher und qualifizierter Mietspiegel",
+        "absaetze": [
+          "Beide zeigen die ortsübliche Vergleichsmiete. Der qualifizierte ist nach wissenschaftlichen Grundsätzen erstellt, wird nach zwei Jahren angepasst und nach vier Jahren neu erstellt. Nur bei ihm wird vermutet, dass seine Werte die Vergleichsmiete wiedergeben.[[2]] Prüfen Sie deshalb zuerst, welche Art Ihre Gemeinde hat und zu welchem Stichtag die Daten erhoben wurden."
+        ]
+      },
+      {
         "h2": "Mieterhöhung mit dem Mietspiegel",
         "absaetze": [
-          "Bis zur Vergleichsmiete erhöhen können Sie, wenn die Miete seit 15 Monaten unverändert ist, frühestens ein Jahr nach der letzten Erhöhung und um höchstens 20 % in drei Jahren, in bestimmten Gebieten 15 %.[[3]] Das Verlangen begründen Sie in Textform mit einem Mietspiegel, einer Mietdatenbank, einem Gutachten oder drei vergleichbaren Wohnungen; bei einem Mietspiegel mit Spannen reicht ein Wert in der Spanne. Fehlt ein aktueller Mietspiegel, kann auch ein veralteter oder der einer vergleichbaren Gemeinde dienen.[[8]] Normale Wohnungen liegen um den Mittelwert, schlechter ausgestattete im unteren, besser ausgestattete im oberen Bereich.[[7]]"
+          "Bis zur Vergleichsmiete erhöhen können Sie, wenn die Miete seit 15 Monaten unverändert ist, frühestens ein Jahr nach der letzten Erhöhung und um höchstens 20 % in drei Jahren, in bestimmten Gebieten 15 %.[[3]] Das Verlangen begründen Sie in Textform mit einem Mietspiegel, einer Mietdatenbank, einem Gutachten oder drei vergleichbaren Wohnungen; bei einem Mietspiegel mit Spannen reicht ein Wert in der Spanne. Fehlt ein aktueller Mietspiegel, kann auch ein veralteter oder der einer vergleichbaren Gemeinde dienen.[[8]] Normale Wohnungen liegen um den Mittelwert, schlechter ausgestattete im unteren, besser ausgestattete im oberen Bereich.[[7]] Für geförderte Wohnungen mit einer <a href=\"/lexikon/mietbindung/\">Mietbindung</a> gelten eigene Grenzen."
         ]
       },
       {
@@ -36,6 +53,20 @@
         "absaetze": [
           "Daneben können Sie eine Erhöhung mit dem Mieter vereinbaren, eine Staffel- oder Indexmiete festlegen oder nach einer Modernisierung umlegen.[[9]] Beim Mieterwechsel gilt für die neue Miete die Mietpreisbremse, wo sie eingeführt ist.[[4]] F&G leitet die Miethöhe aus Markt und rechtlichem Rahmen ab und betrachtet Mikrolage, Zustand, Ausstattung und Mietstatus.[[10]]"
         ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie lese ich einen Mietspiegel?",
+        "a": "Suchen Sie die Zeile, die zu Größe, Baujahr und Lage Ihrer Wohnung passt. Dort stehen eine Spanne und ein Mittelwert. Ausstattung und Zustand entscheiden, wo in der Spanne Ihre Wohnung liegt."
+      },
+      {
+        "q": "Was mache ich, wenn es keinen Mietspiegel gibt?",
+        "a": "Sie können eine Mieterhöhung auch mit einer Mietdatenbank, einem Gutachten oder drei vergleichbaren Wohnungen begründen. Auch der Mietspiegel einer vergleichbaren Gemeinde kommt infrage.[[8]]"
+      },
+      {
+        "q": "Gilt der Mietspiegel auch bei einer Neuvermietung?",
+        "a": "Dort, wo die Mietpreisbremse eingeführt ist, richtet sich die neue Miete nach der ortsüblichen Vergleichsmiete.[[4]] Mehr dazu steht unter <a href=\"/lexikon/mietpreisbremse/\">Mietpreisbremse</a>."
       }
     ],
     "quellen": [

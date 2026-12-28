@@ -1,18 +1,143 @@
 {
+  "titel": "Mietbindung: Bedeutung und Dauer",
   "term": "Mietbindung",
-  "definition": "Rechtliche Bindung von Miethöhe oder Belegung.",
-  "beschreibung": "Mietbindung schränkt Miethöhe, Belegung oder Nutzung rechtlich ein, etwa im geförderten Wohnungsbau. Die Rechnung muss die Bindungsdauer abbilden.",
+  "definition": "Rechtliche Bindung von Miethöhe oder Belegung einer Wohnung.",
+  "beschreibung": "Mietbindung ist die rechtliche Bindung von Miethöhe oder Belegung einer Wohnung. Wie lange sie dauert und was sie beim Verkauf ausmacht, mit Rechnung.",
   "id": "mietbindung",
   "slug": "mietbindung",
   "url": "/lexikon/mietbindung/",
   "keywords": [
-    "mietbindung"
+    "mietbindung",
+    "mietpreisbindung",
+    "belegungsbindung",
+    "sozialbindung",
+    "mietbindung dauer"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Vermietung",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Rechtliche Bindung von Miethöhe oder Belegung. Mietbindung bezeichnet rechtliche Bindungen, die Miethöhe, Belegung oder Nutzung einschränken können, etwa im geförderten Wohnungsbau. Sie beeinflusst Ertrag und Verwertungsmöglichkeiten.",
-  "explanation": "Mietbindung bezeichnet rechtliche Bindungen, die Miethöhe, Belegung oder Nutzung einschränken können, etwa im geförderten Wohnungsbau. Sie beeinflusst Ertrag und Verwertungsmöglichkeiten.",
-  "practiceExample": "Eine gebundene Wohnung kann trotz hoher Marktmieten nur zu den zulässigen Konditionen vermietet werden; die Investmentrechnung muss die Bindungsdauer abbilden."
+  "assistantAnswer": "Mietbindung ist die rechtliche Bindung von Miethöhe oder Belegung einer Wohnung, meist nach einer staatlichen Förderung. Wie lange sie dauert, steht in der Förderzusage, bei neuen Berliner Förderungen sind es 30 Jahre.",
+  "explanation": "Bei gefördertem Mietwohnraum stehen die Regeln in der Förderzusage. Sie bestimmt Gegenstand, Art und Dauer der Belegungsbindung sowie Art, Höhe und Dauer der Mietbindung. Die Belegungsbindung sagt, wer einziehen darf. Die Mietbindung sagt, was die Wohnung kosten darf.",
+  "practiceExample": "Sie verkaufen eine vermietete Wohnung mit 60 m². Sie ist für 7 € je Quadratmeter gebunden. Ohne Bindung wären in der Lage 12 € üblich. Es fehlen 300 € im Monat und 3.600 € im Jahr. Rechnet ein Käufer mit dem 20-Fachen der Jahresmiete, liegen 72.000 € zwischen beiden Preisen. Läuft die Bindung noch zehn Jahre, fehlen bis dahin zusammengerechnet 36.000 € Miete. Die beiden Preise sind Eckwerte für das Gespräch. Wo der Kaufpreis dazwischen liegt, hängt vor allem von der Restdauer ab. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was bedeutet Mietbindung bei einer Wohnung?",
+    "antwort": "Mietbindung ist die rechtliche Bindung von Miethöhe oder Belegung einer Wohnung, meist nach einer staatlichen Förderung. Wie lange sie dauert, steht in der Förderzusage, bei neuen Berliner Förderungen sind es 30 Jahre.",
+    "kurz": [
+      "Beim Verkauf geht die Bindung nach den Regeln der Förderzusage auf den Käufer über.",
+      "Im Beispiel fehlen gegenüber einer Wohnung ohne Bindung 3.600 € Miete im Jahr.",
+      "Die zuständige Stelle bestätigt Ihnen auf Antrag schriftlich, wie lange die Bindung läuft."
+    ],
+    "einordnung": [
+      "Bei gefördertem Mietwohnraum stehen die Regeln in der Förderzusage. Sie bestimmt Gegenstand, Art und Dauer der Belegungsbindung sowie Art, Höhe und Dauer der Mietbindung.[[1]] Die Belegungsbindung sagt, wer einziehen darf. Die Mietbindung sagt, was die Wohnung kosten darf.",
+      "Bei einer Belegungsbindung darf nur einziehen, wer einen Wohnberechtigungsschein vorlegt.[[2]] Bindungen können auch aus einem städtebaulichen Vertrag mit der Gemeinde stammen.[[3]] Die Länder regeln die Förderung zum Teil eigenständig, in Berlin und Brandenburg gelten deshalb unterschiedliche Einzelheiten."
+    ],
+    "beispiel": [
+      "Sie verkaufen eine vermietete Wohnung mit 60 m². Sie ist für 7 € je Quadratmeter gebunden. Ohne Bindung wären in der Lage 12 € üblich. Es fehlen 300 € im Monat und 3.600 € im Jahr. Rechnet ein Käufer mit dem 20-Fachen der Jahresmiete, liegen 72.000 € zwischen beiden Preisen.",
+      "Läuft die Bindung noch zehn Jahre, fehlen bis dahin zusammengerechnet 36.000 € Miete. Die beiden Preise sind Eckwerte für das Gespräch. Wo der Kaufpreis dazwischen liegt, hängt vor allem von der Restdauer ab. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Verkauf einer Wohnung mit 60 m²",
+      "kopf": [
+        "",
+        "Mit Bindung",
+        "Ohne Bindung"
+      ],
+      "zeilen": [
+        [
+          "Kaltmiete je m²",
+          "7 €",
+          "12 €"
+        ],
+        [
+          "Kaltmiete im Monat",
+          "420 €",
+          "720 €"
+        ],
+        [
+          "Kaltmiete im Jahr",
+          "5.040 €",
+          "8.640 €"
+        ],
+        [
+          "Preis beim 20-Fachen",
+          "100.800 €",
+          "172.800 €"
+        ]
+      ]
+    },
+    "abschnitte": [
+      {
+        "h2": "Wie lange dauert eine Mietbindung?",
+        "absaetze": [
+          "Die Förderzusage legt eine Frist fest.[[4]] Beim Berliner Programm IBB Wohnungsneubaufonds sind es 30 Jahre ab Bezugsfertigkeit. Wird das Darlehen dort vorzeitig ganz zurückgezahlt, bleibt die Bindung bis zum Ablauf des zwölften Kalenderjahres nach dem Jahr der Rückzahlung, längstens bis zum vereinbarten Ende.[[5]]",
+          "Bei älteren öffentlich geförderten Wohnungen gilt nach einer freiwilligen vorzeitigen Rückzahlung in der Regel eine Nachwirkungsfrist bis zum Ende des zehnten Kalenderjahres nach der Rückzahlung.[[6]]"
+        ]
+      },
+      {
+        "h2": "Was nach dem Ende der Bindung gilt",
+        "absaetze": [
+          "Der Mietvertrag läuft weiter. Eine Erhöhung ist dann höchstens bis zur ortsüblichen Vergleichsmiete möglich und innerhalb von drei Jahren durch die <a href=\"/lexikon/kappungsgrenze/\">Kappungsgrenze</a> begrenzt.[[7]] Bei 420 € Ausgangsmiete und einer Grenze von 15 % wären das in drei Jahren höchstens 63 € mehr. Eine Rechnung, die sofort mit 12 € plant, ist deshalb falsch."
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Nennen Sie die Bindung von Anfang an und legen Sie Förderzusage, Bestätigung über die Dauer und aktuelle Mietberechnung bereit. Die Pflichten gehen nach den Bestimmungen der Förderzusage auf den Käufer über.[[1]] Er prüft deshalb, ob der <a href=\"/lexikon/cashflow/\">Cashflow</a> mit der gebundenen Miete funktioniert. Das Enddatum gehört in den Kaufvertrag.",
+          "Wir klären die Unterlagen vor der Vermarktung und prüfen die Finanzierung des Käufers, bevor der Kaufvertrag beim Notar beauftragt wird. Mehr dazu steht unter <a href=\"/verkaufen\">Verkaufen</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie finde ich heraus, wie lange die Bindung noch läuft?",
+        "a": "Fragen Sie die zuständige Stelle. Sie bestätigt Eigentümern auf Antrag schriftlich und verbindlich, wie lange die Belegungs- und Mietbindung dauert. Auch Mieter können die Bestätigung verlangen, wenn sie ein berechtigtes Interesse haben.[[4]]"
+      },
+      {
+        "q": "Kann ich eine Mietbindung vorzeitig aufheben?",
+        "a": "Die Rückzahlung des Förderdarlehens allein beendet die Bindung meist nicht sofort. Was dann gilt, regelt die Förderzusage.[[4]] Klären Sie das mit der zuständigen Stelle, bevor Sie zurückzahlen."
+      },
+      {
+        "q": "Ist die Mietpreisbremse auch eine Mietbindung?",
+        "a": "Im üblichen Sprachgebrauch nicht. Die <a href=\"/lexikon/mietpreisbremse/\">Mietpreisbremse</a> gilt für ganze Gebiete, die Mietbindung für bestimmte Wohnungen."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 13 Wohnraumförderungsgesetz (WoFG)",
+        "url": "https://www.gesetze-im-internet.de/wofg/__13.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 27 Wohnraumförderungsgesetz (WoFG)",
+        "url": "https://www.gesetze-im-internet.de/wofg/__27.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 11 Baugesetzbuch (BauGB)",
+        "url": "https://www.gesetze-im-internet.de/bbaug/__11.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 29 Wohnraumförderungsgesetz (WoFG)",
+        "url": "https://www.gesetze-im-internet.de/wofg/__29.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Investitionsbank Berlin: IBB Wohnungsneubaufonds",
+        "url": "https://www.ibb.de/de/foerderprogramme/ibb-wohnungsneubaufonds.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 16 Wohnungsbindungsgesetz (WoBindG)",
+        "url": "https://www.gesetze-im-internet.de/wobindg/__16.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 558 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__558.html",
+        "stand": "abgerufen 24.12.2026"
+      }
+    ]
+  }
 }

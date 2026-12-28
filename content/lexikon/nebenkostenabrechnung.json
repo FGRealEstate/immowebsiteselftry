@@ -1,18 +1,162 @@
 {
   "term": "Nebenkostenabrechnung",
-  "definition": "Abrechnung umlagefähiger Betriebskosten gegenüber Mietern.",
-  "beschreibung": "Die Nebenkostenabrechnung verteilt umlagefähige Betriebskosten auf den Mieter. Beispiel: 1.800 € Kosten minus 1.560 € Vorauszahlung sind 240 € Nachzahlung.",
+  "definition": "Jährliche Abrechnung der vorausgezahlten Betriebskosten.",
+  "beschreibung": "Die Nebenkostenabrechnung muss zwölf Monate nach Ende des Zeitraums beim Mieter sein. Was darin steht und eine Musterabrechnung mit 180 € Nachzahlung.",
   "id": "nebenkostenabrechnung",
   "slug": "nebenkostenabrechnung",
   "url": "/lexikon/nebenkostenabrechnung/",
   "keywords": [
-    "nebenkostenabrechnung"
+    "nebenkostenabrechnung",
+    "betriebskostenabrechnung",
+    "nebenkostenabrechnung frist",
+    "nebenkostenabrechnung muster"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Vermietung",
-  "formula": null,
+  "formula": "Anteil des Mieters = Gesamtkosten × Wohnfläche der Wohnung / Wohnfläche des Hauses",
   "sources": [],
-  "assistantAnswer": "Abrechnung umlagefähiger Betriebskosten gegenüber Mietern. Die Nebenkostenabrechnung verteilt tatsächlich entstandene umlagefähige Betriebskosten auf den Mieter nach dem vereinbarten Schlüssel und rechnet Vorauszahlungen an. Formelle und materielle Fehler können Nachforderungen gefährden.",
-  "explanation": "Die Nebenkostenabrechnung verteilt tatsächlich entstandene umlagefähige Betriebskosten auf den Mieter nach dem vereinbarten Schlüssel und rechnet Vorauszahlungen an. Formelle und materielle Fehler können Nachforderungen gefährden.",
-  "practiceExample": "1.800 € umlagefähige Jahreskosten minus 1.560 € Vorauszahlungen ergeben 240 € rechnerische Nachzahlung, sofern Abrechnung und Umlageschlüssel wirksam sind."
+  "assistantAnswer": "Die Nebenkostenabrechnung ist die jährliche Abrechnung der vorausgezahlten Betriebskosten. Sie muss spätestens zwölf Monate nach dem Ende des Abrechnungszeitraums beim Mieter sein, für das Jahr 2025 also bis zum 31. Dezember 2026.",
+  "explanation": "Über Vorauszahlungen für Betriebskosten müssen Sie jedes Jahr abrechnen. Nach Ablauf der Frist sind Nachforderungen ausgeschlossen, außer Sie können nichts für die Verspätung. Für das Jahr 2026 endet die Frist am 31. Dezember 2027. Haben Sie eine Pauschale vereinbart, rechnen Sie nicht ab.",
+  "practiceExample": "Das Haus hat 600 m² Wohnfläche, die Wohnung 60 m². Ohne Heizung fallen 12.000 € Betriebskosten an. Auf die Wohnung entfallen 10 %, also 1.200 €. Für Heizung und Warmwasser kommen 780 € dazu. Zusammen sind das 1.980 €. Der Mieter hat jeden Monat 150 € vorausgezahlt, im Jahr 1.800 €. Er zahlt 180 € nach. Künftig wären 165 € im Monat passend. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Bis wann muss ich die Nebenkosten abrechnen?",
+    "antwort": "Die Nebenkostenabrechnung ist die jährliche Abrechnung der vorausgezahlten Betriebskosten. Sie muss spätestens zwölf Monate nach dem Ende des Abrechnungszeitraums beim Mieter sein, für das Jahr 2025 also bis zum 31. Dezember 2026.",
+    "kurz": [
+      "Es zählt der Tag, an dem die Abrechnung beim Mieter ankommt.",
+      "Der Mieter hat danach zwölf Monate Zeit für Einwände.",
+      "Heizkosten müssen mindestens zur Hälfte nach Verbrauch verteilt werden."
+    ],
+    "einordnung": [
+      "Über Vorauszahlungen für Betriebskosten müssen Sie jedes Jahr abrechnen. Nach Ablauf der Frist sind Nachforderungen ausgeschlossen, außer Sie können nichts für die Verspätung.[[1]] Für das Jahr 2026 endet die Frist am 31. Dezember 2027. Haben Sie eine Pauschale vereinbart, rechnen Sie nicht ab.",
+      "Kosten der zentralen Heizung verteilen Sie zu mindestens 50 % und höchstens 70 % nach dem erfassten Verbrauch.[[2]] Rechnen Sie die Heizung ohne Verbrauch ab, obwohl Sie es müssten, darf der Mieter seinen Anteil um 15 % kürzen.[[3]]"
+    ],
+    "beispiel": [
+      "Das Haus hat 600 m² Wohnfläche, die Wohnung 60 m². Ohne Heizung fallen 12.000 € Betriebskosten an. Auf die Wohnung entfallen 10 %, also 1.200 €. Für Heizung und Warmwasser kommen 780 € dazu.",
+      "Zusammen sind das 1.980 €. Der Mieter hat jeden Monat 150 € vorausgezahlt, im Jahr 1.800 €. Er zahlt 180 € nach. Künftig wären 165 € im Monat passend. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Musterabrechnung für eine Wohnung mit 60 m²",
+      "kopf": [
+        "Kostenart",
+        "Ganzes Haus",
+        "Schlüssel",
+        "Anteil Mieter"
+      ],
+      "zeilen": [
+        [
+          "Grundsteuer",
+          "2.400 €",
+          "Wohnfläche",
+          "240 €"
+        ],
+        [
+          "Wasser und Abwasser",
+          "3.000 €",
+          "Wohnfläche",
+          "300 €"
+        ],
+        [
+          "Müll und Straßenreinigung",
+          "1.800 €",
+          "Wohnfläche",
+          "180 €"
+        ],
+        [
+          "Versicherungen",
+          "2.400 €",
+          "Wohnfläche",
+          "240 €"
+        ],
+        [
+          "Hausreinigung und Garten",
+          "2.400 €",
+          "Wohnfläche",
+          "240 €"
+        ],
+        [
+          "Heizung und Warmwasser",
+          "7.800 €",
+          "Verbrauch und Fläche",
+          "780 €"
+        ],
+        [
+          "Summe",
+          "19.800 €",
+          "",
+          "1.980 €"
+        ],
+        [
+          "Vorauszahlungen",
+          "",
+          "12 × 150 €",
+          "1.800 €"
+        ],
+        [
+          "Nachzahlung",
+          "",
+          "",
+          "180 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Was in der Abrechnung stehen muss",
+        "absaetze": [
+          "Nennen Sie den Zeitraum, die Gesamtkosten jeder Kostenart, den Verteilerschlüssel, den Anteil des Mieters und seine Vorauszahlungen. Ein Mieter ohne Fachwissen soll nachrechnen können. Haben Sie keinen Schlüssel vereinbart, gilt in der Regel die <a href=\"/lexikon/wohnflaeche/\">Wohnfläche</a>. Bei einer vermieteten Eigentumswohnung gilt der Schlüssel der Gemeinschaft.[[4]]"
+        ]
+      },
+      {
+        "h2": "Häufige Fehler",
+        "absaetze": [
+          "Reparaturen, Verwaltung und Bankgebühren gehören nicht in die Abrechnung. Bei einer Eigentumswohnung reicht es auch nicht, die Jahresabrechnung der Gemeinschaft weiterzugeben. Darin stehen Posten wie die Rücklage, die Sie selbst zahlen. Die <a href=\"/lexikon/grundsteuer/\">Grundsteuer</a> fehlt dagegen und muss ergänzt werden. Stand die Wohnung leer, tragen Sie diesen Anteil selbst."
+        ]
+      },
+      {
+        "h2": "Was es für Vermieter und Käufer heißt",
+        "absaetze": [
+          "Sammeln Sie Rechnungen schon während des Jahres. Schicken Sie die Abrechnung im Sommer und nicht kurz vor Weihnachten. Der Mieter darf die Belege einsehen. Sie dürfen sie ihm auch elektronisch bereitstellen.[[1]] Kaufen Sie eine vermietete Wohnung, legen Sie im Kaufvertrag fest, wer das laufende Jahr abrechnet.",
+          "Wir erstellen keine Abrechnungen. Wenn Sie das abgeben möchten, vermitteln wir Ihnen kostenlos eine Hausverwaltung oder eine <a href=\"/lexikon/sondereigentumsverwaltung/\">Sondereigentumsverwaltung</a>. Den Mieter dafür finden wir über unsere <a href=\"/vermieten\">Vermietung</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist, wenn die Nebenkostenabrechnung zu spät kommt?",
+        "a": "Dann kann der Vermieter in der Regel keine Nachzahlung mehr verlangen.[[1]] Ein Guthaben steht dem Mieter trotzdem zu."
+      },
+      {
+        "q": "Wie lange kann der Mieter die Nebenkostenabrechnung prüfen?",
+        "a": "Einwände muss er spätestens zwölf Monate nach Erhalt der Abrechnung mitteilen.[[1]] Er darf dafür die Belege ansehen."
+      },
+      {
+        "q": "Welche Kosten dürfen in die Nebenkostenabrechnung?",
+        "a": "Nur <a href=\"/lexikon/betriebskosten/\">Betriebskosten</a>, die im Mietvertrag vereinbart sind. Dazu gehören zum Beispiel Wasser, Müll, Grundsteuer und Versicherung."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 556 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__556.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 7 Heizkostenverordnung (HeizkostenV)",
+        "url": "https://www.gesetze-im-internet.de/heizkostenv/__7.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 12 Heizkostenverordnung (HeizkostenV)",
+        "url": "https://www.gesetze-im-internet.de/heizkostenv/__12.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 556a BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__556a.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Nebenkostenabrechnung: Fristen und Inhalt"
 }

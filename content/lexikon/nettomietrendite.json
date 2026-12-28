@@ -8,13 +8,13 @@
   "keywords": [
     "nettomietrendite"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Kapitalanlage",
   "explanation": "Die Nettomietrendite zieht von der Jahreskaltmiete die Kosten ab, die Sie als Eigentümer tragen, und setzt den Rest ins Verhältnis zur Investition. Finanztip rechnet mit der Gesamtinvestition, also Kaufpreis plus Nebenkosten. Manche Rechnungen nehmen den Kaufpreis allein; vergleichen Sie deshalb Werte mit gleicher Grundlage.",
   "practiceExample": "Angenommen, Sie kaufen eine vermietete Wohnung im Berliner Umland, etwa in Bernau: 65 m², Baujahr 1995, 9 € Kaltmiete je m², also 585 € im Monat und 7.020 € im Jahr, für 160.000 €, mit Nebenkosten 178.512 €. Nach Verwaltung (420 €), Instandhaltung mit 10 € je m² (650 €) und Mietausfall (140 €) bleiben 5.810 €. Die Nettomietrendite liegt bei 3,25 %, brutto sind es 4,39 %. Mit den amtlichen Werten für 2026 sind es 3,08 %. Mit der Finanztip-Faustregel, 1,5 % auf einen Gebäudewert von 128.000 €, also 1.920 € Instandhaltung, sind es 2,54 %.",
   "formula": "Nettomietrendite = (Jahresnettokaltmiete − nicht umlagefähige Kosten) / (Kaufpreis + Kaufnebenkosten) × 100",
   "sources": [],
-  "assistantAnswer": "Jahresmiete abzüglich definierter Eigentümerkosten im Verhältnis zum Kaufpreis. Die Nettomietrendite berücksichtigt im Gegensatz zur Bruttomietrendite laufende Eigentümerkosten und sollte auf eine klar definierte Investitionsbasis bezogen werden. Unterschiedliche Marktquellen verwenden teils abweichende Definitionen.",
+  "assistantAnswer": "Ziehen Sie von der Jahresnettokaltmiete die Kosten ab, die Sie als Eigentümer selbst tragen. Den Rest teilen Sie durch Kaufpreis plus Kaufnebenkosten. Mal 100 ergibt das die Nettomietrendite in Prozent.",
   "ausbau": {
     "einordnung": [
       "Die Nettomietrendite zieht von der Jahreskaltmiete die Kosten ab, die Sie als Eigentümer tragen, und setzt den Rest ins Verhältnis zur Investition. Finanztip rechnet mit der Gesamtinvestition, also Kaufpreis plus Nebenkosten.[[1]] Manche Rechnungen nehmen den Kaufpreis allein; vergleichen Sie deshalb Werte mit gleicher Grundlage.",
@@ -27,6 +27,13 @@
     ],
     "abschnitte": [
       {
+        "h2": "In drei Schritten zur Nettomietrendite",
+        "absaetze": [
+          "<strong>Erstens:</strong> Nettokaltmiete mal zwölf, ohne Betriebskosten. <strong>Zweitens:</strong> Verwaltung, Instandhaltung und Mietausfall abziehen. <strong>Drittens:</strong> durch die Gesamtinvestition teilen, also durch den Kaufpreis samt Grunderwerbsteuer, Notar, Grundbuch und Makler.",
+          "Wer im dritten Schritt nur den Kaufpreis nimmt, kommt im Beispiel auf 3,63 statt 3,25 %. An der Wohnung hat sich dabei nichts geändert. Fragen Sie deshalb bei jeder Renditeangabe nach, wodurch geteilt wurde."
+        ]
+      },
+      {
         "h2": "Was es für Käufer heißt",
         "absaetze": [
           "Lassen Sie sich bei einer Eigentumswohnung Wirtschaftsplan und Hausgeldabrechnung geben. Dort sehen Sie, welche Kosten anfallen und welche davon Sie auf den Mieter umlegen können. Der Rest gehört in Ihre Rechnung."
@@ -35,7 +42,7 @@
       {
         "h2": "Was es für Anleger heißt",
         "absaetze": [
-          "Die Nettomietrendite zeigt, was die Immobilie vor Finanzierung und Steuern erwirtschaftet. Ob sich der Kauf mit Darlehen rechnet, zeigen Cashflow und Eigenkapitalrendite. F&G führt in der Ankaufsberatung deshalb Finanzierung und Eigenkapitalrendite zusammen.[[5]]"
+          "Die Nettomietrendite zeigt, was die Immobilie vor Finanzierung und Steuern erwirtschaftet. Ob sich der Kauf mit Darlehen rechnet, zeigen Cashflow und Eigenkapitalrendite. F&G führt in der Ankaufsberatung deshalb Finanzierung und Eigenkapitalrendite zusammen.[[5]] Den laufenden Überschuss im Verhältnis zu Ihrem eigenen Geld zeigt die <a href=\"/lexikon/cash-on-cash-rendite/\">Cash-on-Cash-Rendite</a>."
         ]
       }
     ],
@@ -94,6 +101,27 @@
       {
         "zahl": "5.809,60 / 178.512 = 3,25 %; amtlich 5.504,60 / 178.512 = 3,08 %; Finanztip 4.539,60 / 178.512 = 2,54 %",
         "fundstelle": "Rechnung, Marktprüfung runde-3.md"
+      }
+    ],
+    "frage": "Wie berechne ich die Nettomietrendite?",
+    "antwort": "Ziehen Sie von der Jahresnettokaltmiete die Kosten ab, die Sie als Eigentümer selbst tragen. Den Rest teilen Sie durch Kaufpreis plus Kaufnebenkosten. Mal 100 ergibt das die Nettomietrendite in Prozent.",
+    "kurz": [
+      "Im Beispiel unten werden aus 4,39 % brutto nur 3,25 % netto.",
+      "Abzuziehen sind Verwaltung, Instandhaltung und Mietausfall, also alles, was der Mieter nicht zahlt.",
+      "Vergleichen Sie zwei Angebote nur, wenn beide mit denselben Kosten und derselben Basis gerechnet sind."
+    ],
+    "faq": [
+      {
+        "q": "Was ist der Unterschied zwischen Brutto- und Nettomietrendite?",
+        "a": "Die <a href=\"/lexikon/bruttomietrendite/\">Bruttomietrendite</a> teilt die Jahresnettokaltmiete durch den Kaufpreis und lässt alle Kosten weg. Die Nettomietrendite zieht die Eigentümerkosten ab und rechnet die Nebenkosten zur Investition."
+      },
+      {
+        "q": "Welche Kosten ziehe ich ab?",
+        "a": "Verwaltung, Instandhaltung und Mietausfall, soweit der Mieter sie nicht trägt.[[2]] Zins, Tilgung und Steuern gehören nicht hinein, sie kommen erst beim Cashflow dazu."
+      },
+      {
+        "q": "Kann die Nettomietrendite unter dem Bauzins liegen?",
+        "a": "Ja. Das geliehene Geld kostet dann mehr, als die Immobilie vor Steuern einbringt. Jedes zusätzliche Darlehen senkt die laufende Rendite auf Ihr Eigenkapital. Rechnen Sie in diesem Fall vor dem Kauf den <a href=\"/lexikon/cashflow/\">Cashflow</a> durch."
       }
     ]
   }

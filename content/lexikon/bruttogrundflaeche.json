@@ -1,18 +1,170 @@
 {
   "term": "Bruttogrundfläche",
+  "titel": "Bruttogrundfläche (BGF): Berechnung und Beispiel",
   "definition": "Gesamtheit bestimmter Grundflächen eines Bauwerks nach Norm.",
-  "beschreibung": "Die Bruttogrundfläche umfasst mehr als die Wohnfläche, auch konstruktive Flächen. Ein Preis je BGF-m² ist nicht mit einem Preis je Wohn-m² vergleichbar.",
+  "beschreibung": "Die Bruttogrundfläche zählt alle Geschosse mit Wänden. So berechnen Sie sie und so unterscheidet sie sich von der Wohnfläche, mit Beispiel.",
   "id": "bruttogrundflaeche",
   "slug": "bruttogrundflaeche",
   "url": "/lexikon/bruttogrundflaeche/",
   "keywords": [
-    "bruttogrundfläche"
+    "bruttogrundfläche",
+    "bgf",
+    "brutto-grundfläche",
+    "bruttogrundfläche berechnen",
+    "bruttogrundfläche din 277",
+    "bruttogrundfläche wohnfläche"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
-  "formula": null,
+  "formula": "Bruttogrundfläche = Summe der nutzbaren Grundflächen aller Ebenen nach Außenmaßen",
   "sources": [],
-  "assistantAnswer": "Gesamtheit bestimmter Grundflächen eines Bauwerks nach Norm. Die Bruttogrundfläche ist eine Flächengröße aus dem Bau-/Bewertungsbereich und umfasst deutlich mehr als die Wohnfläche, unter anderem konstruktive Flächen. Sie ist für €/m²-Wohnungsvergleiche nicht austauschbar mit Wohnfläche.",
-  "explanation": "Die Bruttogrundfläche ist eine Flächengröße aus dem Bau-/Bewertungsbereich und umfasst deutlich mehr als die Wohnfläche, unter anderem konstruktive Flächen. Sie ist für €/m²-Wohnungsvergleiche nicht austauschbar mit Wohnfläche.",
-  "practiceExample": "Ein Haus mit 180 m² BGF kann deutlich weniger als 180 m² Wohnfläche haben; ein Kaufpreis je BGF-m² ist deshalb nicht mit Wohnungsangeboten je Wohn-m² vergleichbar."
+  "assistantAnswer": "Die Bruttogrundfläche ist die Gesamtheit bestimmter Grundflächen eines Bauwerks nach Norm. Sie zählt alle Geschosse mit den Außenwänden und ist deshalb deutlich größer als die Wohnfläche.",
+  "explanation": "Die Bruttogrundfläche ist die Summe der nutzbaren Grundflächen aller Ebenen eines Gebäudes. In der Wertermittlung wird sie in Anlehnung an die DIN 277 berechnet. Gemessen wird in Höhe des Fußbodens an den äußeren Maßen, einschließlich Putz und Verkleidung.",
+  "practiceExample": "Ein Einfamilienhaus misst außen 10 mal 9 m. Es hat einen Keller, ein Erdgeschoss und ein Obergeschoss. Jede Ebene hat 90 m², zusammen sind das 270 m² Bruttogrundfläche. Der niedrige Spitzboden zählt nicht mit. Die Wohnfläche beträgt 149 m². Bei einem Kaufpreis von 450.000 € sind das 1.667 € je Quadratmeter Bruttogrundfläche und 3.020 € je Quadratmeter Wohnfläche. Es ist dasselbe Haus zum selben Preis. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist die Bruttogrundfläche und wie wird sie berechnet?",
+    "antwort": "Die Bruttogrundfläche ist die Gesamtheit bestimmter Grundflächen eines Bauwerks nach Norm. Sie zählt alle Geschosse mit den Außenwänden und ist deshalb deutlich größer als die Wohnfläche.",
+    "kurz": [
+      "Gemessen wird außen, die Wände zählen mit.",
+      "Im Beispiel stehen 270 m² Bruttogrundfläche 149 m² Wohnfläche gegenüber.",
+      "Vergleichen Sie Preise je Quadratmeter nur bei gleicher Flächenart."
+    ],
+    "einordnung": [
+      "Die Bruttogrundfläche ist die Summe der nutzbaren Grundflächen aller Ebenen eines Gebäudes. In der Wertermittlung wird sie in Anlehnung an die DIN 277 berechnet. Gemessen wird in Höhe des Fußbodens an den äußeren Maßen, einschließlich Putz und Verkleidung.[[1]]",
+      "Gebraucht wird sie vor allem für den <a href=\"/lexikon/sachwert/\">Sachwert</a>. Die üblichen Baukosten werden dort je Quadratmeter Bruttogrundfläche angegeben.[[1]] Für Miete und Verkauf einer Wohnung zählt dagegen die <a href=\"/lexikon/wohnflaeche/\">Wohnfläche</a>."
+    ],
+    "beispiel": [
+      "Ein Einfamilienhaus misst außen 10 mal 9 m. Es hat einen Keller, ein Erdgeschoss und ein Obergeschoss. Jede Ebene hat 90 m², zusammen sind das 270 m² Bruttogrundfläche. Der niedrige Spitzboden zählt nicht mit. Die Wohnfläche beträgt 149 m².",
+      "Bei einem Kaufpreis von 450.000 € sind das 1.667 € je Quadratmeter Bruttogrundfläche und 3.020 € je Quadratmeter Wohnfläche. Es ist dasselbe Haus zum selben Preis. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Einfamilienhaus mit 10 mal 9 m Außenmaß",
+      "kopf": [
+        "Bereich",
+        "Bruttogrundfläche",
+        "Wohnfläche"
+      ],
+      "zeilen": [
+        [
+          "Keller",
+          "90 m²",
+          "0 m²"
+        ],
+        [
+          "Erdgeschoss",
+          "90 m²",
+          "74 m²"
+        ],
+        [
+          "Obergeschoss",
+          "90 m²",
+          "70 m²"
+        ],
+        [
+          "Terrasse mit 20 m² zu einem Viertel",
+          "0 m²",
+          "5 m²"
+        ],
+        [
+          "Zusammen",
+          "270 m²",
+          "149 m²"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Bruttogrundfläche und Wohnfläche im Vergleich",
+        "absaetze": [
+          "Die Wohnflächenverordnung misst innen und lässt viele Räume weg. Die Bruttogrundfläche misst außen und nimmt fast alles mit."
+        ],
+        "tabelle": {
+          "titel": "Was zählt wo?",
+          "kopf": [
+            "Bereich",
+            "Bruttogrundfläche",
+            "Wohnfläche"
+          ],
+          "zeilen": [
+            [
+              "Maße",
+              "Außen mit Wänden[[1]]",
+              "Innen zwischen den Wänden[[2]]"
+            ],
+            [
+              "Keller",
+              "Zählt, wenn er nutzbar ist",
+              "Zählt nicht[[3]]"
+            ],
+            [
+              "Dachgeschoss",
+              "Zählt ab etwa 1,25 m Höhe, wenn es begehbar ist[[1]]",
+              "Ab 2 m voll, ab 1 m zur Hälfte[[4]]"
+            ],
+            [
+              "Balkon",
+              "Zählt nicht[[1]]",
+              "In der Regel zu einem Viertel[[4]]"
+            ],
+            [
+              "Treppenhaus",
+              "Zählt",
+              "Treppen mit mehr als drei Stufen zählen nicht[[2]]"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "So berechnen Sie die Bruttogrundfläche",
+        "absaetze": [
+          "Nehmen Sie die Bauzeichnung und messen Sie jede Ebene außen. Länge mal Breite ergibt die Fläche der Ebene. Zählen Sie Keller, Vollgeschosse und ein nutzbares Dachgeschoss zusammen. Lassen Sie Spitzboden, Kriechkeller und Flächen weg, die nur der Wartung dienen.[[1]]",
+          "Überdeckte Flächen zählen auch dann, wenn sie nicht auf allen Seiten geschlossen sind. Nicht überdeckte Flächen bleiben außen vor.[[1]] Einen festen Faktor zwischen beiden Flächen gibt es nicht. Im Beispiel ist die Bruttogrundfläche 1,8-mal so groß wie die Wohnfläche."
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Schreiben Sie im Exposé dazu, welche Fläche gemeint ist. Eine Bruttogrundfläche, die wie Wohnfläche klingt, führt zu falschen Erwartungen und später zu Streit. Als Käufer teilen Sie den Preis durch die Wohnfläche, wenn Sie Angebote vergleichen.",
+          "Wir prüfen beide Flächen, bevor wir einen Preis nennen. Fehlen Bauzeichnungen, fordern wir die Bauakte an. In der <a href=\"/immobilienbewertung/\">kostenlosen Bewertung</a> sehen Sie, mit welcher Fläche gerechnet wurde."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist die Bruttogrundfläche einer Wohnung?",
+        "a": "Die Bruttogrundfläche beschreibt das ganze Gebäude. Für eine einzelne Wohnung nehmen Sie die Wohnfläche. Sie steht meist im Mietvertrag, in den Bauplänen oder in einer Flächenberechnung."
+      },
+      {
+        "q": "Gehört die Garage zur Bruttogrundfläche?",
+        "a": "Eine Garage ist ein eigenes Bauwerk mit eigener Fläche. In der Wertermittlung wird sie deshalb meist getrennt vom Wohnhaus angesetzt."
+      },
+      {
+        "q": "Zählt das Dachgeschoss mit?",
+        "a": "Ja, wenn es nutzbar ist. Dafür braucht es etwa 1,25 m lichte Höhe, einen festen Boden und einen Zugang. Ob es ausgebaut ist, spielt für die Fläche keine Rolle.[[1]]"
+      }
+    ],
+    "quellen": [
+      {
+        "name": "Immobilienwertermittlungsverordnung (ImmoWertV), Anlage 4",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/anlage_4.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 3 Wohnflächenverordnung (WoFlV)",
+        "url": "https://www.gesetze-im-internet.de/woflv/__3.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 2 Wohnflächenverordnung (WoFlV)",
+        "url": "https://www.gesetze-im-internet.de/woflv/__2.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 4 Wohnflächenverordnung (WoFlV)",
+        "url": "https://www.gesetze-im-internet.de/woflv/__4.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

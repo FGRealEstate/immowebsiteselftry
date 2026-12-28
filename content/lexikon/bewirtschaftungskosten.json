@@ -1,18 +1,128 @@
 {
   "term": "Bewirtschaftungskosten",
-  "definition": "Kosten für Verwaltung, Betrieb, Instandhaltung und Mietausfall.",
-  "beschreibung": "Bewirtschaftungskosten sind Verwaltung, Instandhaltung und Mietausfallwagnis. Beispiel: 50.000 € Rohertrag minus 12.000 € ergeben 38.000 € Reinertrag.",
+  "definition": "Laufende Kosten einer Immobilie, die der Eigentümer selbst trägt.",
+  "beschreibung": "Bewirtschaftungskosten trägt der Eigentümer selbst: Verwaltung, Instandhaltung und Mietausfall. Beispiel für ein Haus mit sechs Wohnungen, Werte für 2026.",
   "id": "bewirtschaftungskosten",
   "slug": "bewirtschaftungskosten",
   "url": "/lexikon/bewirtschaftungskosten/",
   "keywords": [
-    "bewirtschaftungskosten"
+    "bewirtschaftungskosten",
+    "bewirtschaftungskosten 2026",
+    "operating expenses",
+    "opex",
+    "nicht umlagefähige kosten"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Vermietung",
-  "formula": null,
+  "formula": "Reinertrag = Rohertrag − Bewirtschaftungskosten",
   "sources": [],
-  "assistantAnswer": "Kosten für Verwaltung, Betrieb, Instandhaltung und Mietausfall. Bewirtschaftungskosten sind laufende Kosten der Nutzung und Verwaltung eines Grundstücks, etwa Verwaltung, Instandhaltung und Mietausfallwagnis nach der jeweiligen Bewertungsdefinition. Sie reduzieren den nachhaltig verfügbaren Ertrag.",
-  "explanation": "Bewirtschaftungskosten sind laufende Kosten der Nutzung und Verwaltung eines Grundstücks, etwa Verwaltung, Instandhaltung und Mietausfallwagnis nach der jeweiligen Bewertungsdefinition. Sie reduzieren den nachhaltig verfügbaren Ertrag.",
-  "practiceExample": "50.000 € Rohertrag minus 12.000 € Bewirtschaftungskosten ergeben 38.000 € Reinertrag vor weiteren bewertungsspezifischen Schritten."
+  "assistantAnswer": "Bewirtschaftungskosten sind die laufenden Kosten einer Immobilie, die der Eigentümer selbst trägt. Dazu zählen Verwaltung, Instandhaltung, das Risiko von Mietausfall und Betriebskosten, die nicht auf den Mieter umgelegt werden.",
+  "explanation": "Die Wertermittlung nennt vier Teile. Das sind die Verwaltungskosten, die Instandhaltungskosten, das Mietausfallwagnis und die Betriebskosten, soweit sie nicht durch Umlagen gedeckt sind. Zur Verwaltung zählt auch Ihre eigene Arbeit. In englischen Unterlagen heißen laufende Kosten Operating Expenses, kurz OpEx. Größere Investitionen stehen dort getrennt als CapEx.",
+  "practiceExample": "Ein vermietetes Haus hat sechs Wohnungen mit je 70 m², zusammen 420 m². Bei 9 € je Quadratmeter bringt es 45.360 € Kaltmiete im Jahr. Mit den Modellwerten für 2026 rechnen Sie 2.202 € Verwaltung, 6.048 € Instandhaltung und 907,20 € Mietausfall. Dazu kommen 300 € Betriebskosten, die Sie nicht umlegen. Zusammen sind das 9.457,20 € im Jahr oder rund 21 % der Miete. Als Reinertrag bleiben 35.902,80 €. Die Miete und die 300 € sind Annahmen.",
+  "ausbau": {
+    "frage": "Was sind Bewirtschaftungskosten und wie hoch sind sie?",
+    "antwort": "Bewirtschaftungskosten sind die laufenden Kosten einer Immobilie, die der Eigentümer selbst trägt. Dazu zählen Verwaltung, Instandhaltung, das Risiko von Mietausfall und Betriebskosten, die nicht auf den Mieter umgelegt werden.",
+    "kurz": [
+      "Im Beispiel gehen rund 21 % der Jahresmiete für Bewirtschaftungskosten weg.",
+      "Zins, Tilgung und Steuern gehören nicht dazu.",
+      "Die Modellwerte sind ein Startpunkt. Rechnen Sie bei älteren Häusern mit eigenen Zahlen."
+    ],
+    "einordnung": [
+      "Die Wertermittlung nennt vier Teile. Das sind die Verwaltungskosten, die Instandhaltungskosten, das Mietausfallwagnis und die Betriebskosten, soweit sie nicht durch Umlagen gedeckt sind. Zur Verwaltung zählt auch Ihre eigene Arbeit.[[1]] In englischen Unterlagen heißen laufende Kosten Operating Expenses, kurz OpEx. Größere Investitionen stehen dort getrennt als <a href=\"/lexikon/capex/\">CapEx</a>.",
+      "Für die Rechnung gibt es amtliche Modellwerte. Sie werden jedes Jahr an die Verbraucherpreise angepasst.[[2]] Seit dem 1. Januar 2026 sind es 367 € Verwaltung je Mietwohnung, 439 € je Eigentumswohnung und 14,40 € Instandhaltung je Quadratmeter Wohnfläche.[[3]] Für den Mietausfall gelten bei Wohnungen 2 % des Rohertrags.[[2]]"
+    ],
+    "beispiel": [
+      "Ein vermietetes Haus hat sechs Wohnungen mit je 70 m², zusammen 420 m². Bei 9 € je Quadratmeter bringt es 45.360 € Kaltmiete im Jahr. Mit den Modellwerten für 2026 rechnen Sie 2.202 € Verwaltung, 6.048 € Instandhaltung und 907,20 € Mietausfall. Dazu kommen 300 € Betriebskosten, die Sie nicht umlegen.",
+      "Zusammen sind das 9.457,20 € im Jahr oder rund 21 % der Miete. Als Reinertrag bleiben 35.902,80 €. Die Miete und die 300 € sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Jährliche Kosten eines Hauses mit sechs Wohnungen",
+      "kopf": [
+        "Bestandteil",
+        "Rechnung",
+        "Im Jahr"
+      ],
+      "zeilen": [
+        [
+          "Verwaltung",
+          "6 × 367 €",
+          "2.202,00 €"
+        ],
+        [
+          "Instandhaltung",
+          "420 m² × 14,40 €",
+          "6.048,00 €"
+        ],
+        [
+          "Mietausfallwagnis",
+          "2 % von 45.360 €",
+          "907,20 €"
+        ],
+        [
+          "Nicht umgelegte Betriebskosten",
+          "Annahme",
+          "300,00 €"
+        ],
+        [
+          "Bewirtschaftungskosten",
+          "",
+          "9.457,20 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Der Unterschied zu Betriebskosten",
+        "absaetze": [
+          "<a href=\"/lexikon/betriebskosten/\">Betriebskosten</a> wie Müll, Wasser oder Hausreinigung kann der Mieter tragen, wenn der Vertrag das vorsieht. Bewirtschaftungskosten sind das, was danach an Ihnen hängen bleibt. Steht eine Wohnung leer, tragen Sie auch deren Betriebskosten selbst."
+        ]
+      },
+      {
+        "h2": "Wie der Reinertrag den Wert bestimmt",
+        "absaetze": [
+          "Aus dem Reinertrag leitet das Ertragswertverfahren den Wert ab. Werden die Kosten zu niedrig angesetzt, fällt der Wert zu hoch aus. Bei 1.000 € mehr Reinertrag, 40 Jahren Nutzung und 3 % <a href=\"/lexikon/liegenschaftszins/\">Liegenschaftszins</a> steigt der Wert um rund 23.100 €. Fragen Sie deshalb bei jedem Angebot, welche Kosten abgezogen wurden. Lassen Sie sich die Abrechnungen dazu zeigen und rechnen Sie mit Ihren eigenen Zahlen nach."
+        ]
+      },
+      {
+        "h2": "Was es für Eigentümer und Anleger heißt",
+        "absaetze": [
+          "Schauen Sie sich an, was in den letzten fünf Jahren wirklich ausgegeben wurde. Bei einem alten Haus mit alter Heizung reicht der Modellwert oft nicht. Bei einer Eigentumswohnung nehmen Sie das Hausgeld und ziehen den Teil ab, den der Mieter trägt. Dazu kommen Reparaturen in der Wohnung selbst.",
+          "Möchten Sie wissen, was Ihr vermietetes Haus wert ist, bewerten wir es kostenlos. Das Ergebnis der <a href=\"/immobilienbewertung/\">Immobilienbewertung</a> haben Sie meist am selben Tag."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist der Unterschied zwischen Bewirtschaftungskosten und Betriebskosten?",
+        "a": "Betriebskosten können Sie auf den Mieter umlegen, wenn der Vertrag das vorsieht. Bewirtschaftungskosten bleiben beim Eigentümer."
+      },
+      {
+        "q": "Wie hoch sind Bewirtschaftungskosten?",
+        "a": "Im Beispiel rund 21 % der Jahresmiete. Bei niedrigen Mieten ist der Anteil höher, weil Verwaltung und Instandhaltung nicht von der Miete abhängen."
+      },
+      {
+        "q": "Gehören Zinsen dazu?",
+        "a": "Nein. Zinsen gehören zur Finanzierung. Sie werden erst danach abgezogen, wenn Sie den <a href=\"/lexikon/cashflow/\">Cashflow</a> ausrechnen."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 32 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__32.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Anlage 3 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/anlage_3.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Gutachterausschuss Barnim: Grundstücksmarktbericht 2025, Anhang, Seite 165",
+        "url": "https://gutachterausschuss.brandenburg.de/sixcms/media.php/9/GMB_BAR.pdf",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Bewirtschaftungskosten: Bestandteile und Beispiel"
 }

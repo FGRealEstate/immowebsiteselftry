@@ -1,21 +1,31 @@
 {
   "term": "Kaufnebenkosten",
   "definition": "Zusätzliche Erwerbskosten neben dem Kaufpreis.",
-  "beschreibung": "Kaufnebenkosten kommen zum Kaufpreis hinzu: Grunderwerbsteuer, Notar und Grundbuch, oft Provision. Bei 300.000 € in Berlin sind das 33.210 bis 34.710 €.",
+  "beschreibung": "Beim Kauf kommen Grunderwerbsteuer, Notar, Grundbuch und oft die Maklerprovision dazu. Beispiel Berlin: 34.710 € bei 300.000 € Kaufpreis.",
   "id": "kaufnebenkosten",
   "slug": "kaufnebenkosten",
   "url": "/lexikon/kaufnebenkosten/",
   "keywords": [
-    "kaufnebenkosten"
+    "kaufnebenkosten",
+    "transaktionskosten",
+    "gesamtinvestition",
+    "erwerbsnebenkosten"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": "Kaufnebenkosten = Kaufpreis × (Grunderwerbsteuersatz + Notar und Grundbuch + Provisionssatz)",
   "sources": [],
-  "assistantAnswer": "Zusätzliche Erwerbskosten neben dem Kaufpreis. Kaufnebenkosten umfassen insbesondere Grunderwerbsteuer, Notar/Grundbuch und gegebenenfalls Maklercourtage. Zusätzlich können Finanzierung, Gutachten, Renovierung oder Möblierung den tatsächlichen Kapitalbedarf erhöhen.",
+  "assistantAnswer": "Rechnen Sie ohne Makler mit rund 8 bis 8,5 % des Kaufpreises und mit Makler mit rund 11,5 bis 12 %. Darin stecken die Grunderwerbsteuer, die Kosten für Notar und Grundbuch und Ihr Anteil an der Provision. Bei 300.000 € in Berlin sind das zusammen 34.710 €.",
   "explanation": "Kaufnebenkosten sind die Kosten, die beim Kauf einer Immobilie zusätzlich zum Kaufpreis anfallen. Den größten Teil machen drei Posten aus: die Grunderwerbsteuer, die Kosten für Notar und Grundbuch und, wenn ein Makler beteiligt ist, die Maklerprovision.",
   "practiceExample": "Eine Eigentumswohnung in Berlin kostet 300.000 €, ein Makler ist beteiligt. Die Grunderwerbsteuer beträgt 18.000 €, Ihr Anteil an der Provision 10.710 €, Notar und Grundbuch kosten rund 6.000 €. Zusammen sind das 34.710 €, also gut 11 % des Kaufpreises. Dieselbe Wohnung in Brandenburg kostet 1.500 € mehr Grunderwerbsteuer. Ohne Makler entfällt die Provision; die Nebenkosten liegen in Berlin dann bei 24.000 €.",
   "ausbau": {
+    "frage": "Wie hoch sind die Kaufnebenkosten in Berlin und Brandenburg?",
+    "antwort": "Rechnen Sie ohne Makler mit rund 8 bis 8,5 % des Kaufpreises und mit Makler mit rund 11,5 bis 12 %. Darin stecken die Grunderwerbsteuer, die Kosten für Notar und Grundbuch und Ihr Anteil an der Provision. Bei 300.000 € in Berlin sind das zusammen 34.710 €.",
+    "kurz": [
+      "Grunderwerbsteuer: 6 % in Berlin, 6,5 % in Brandenburg, 5,5 % in Sachsen.",
+      "Notar und Grundbuch: zusammen rund 2 %.",
+      "Die Nebenkosten zahlen Sie zusätzlich zum Kaufpreis, oft aus eigenem Geld."
+    ],
     "einordnung": [
       "Kaufnebenkosten sind die Kosten, die beim Kauf einer Immobilie zusätzlich zum Kaufpreis anfallen. Den größten Teil machen drei Posten aus: die Grunderwerbsteuer, die Kosten für Notar und Grundbuch und, wenn ein Makler beteiligt ist, die Maklerprovision.",
       "Die Grunderwerbsteuer legt jedes Bundesland selbst fest. In Berlin beträgt sie 6 %,[[1]] in Brandenburg 6,5 %[[2]] und in Sachsen 5,5 % des Kaufpreises.[[3]] Für Notar und Grundbuch zusammen sind rund 2 % anzusetzen; die Gebühren sind gesetzlich festgelegt.[[4]] Nach § 448 BGB trägt sie der Käufer.[[5]] Bei der Maklerprovision sind in Berlin bei Eigentumswohnungen und Einfamilienhäusern ⟦zb.provision⟧ % je Seite häufig.[[6]] Bei Mehrfamilienhäusern, Zweifamilienhäusern und Grundstücken zahlt in der Regel der Käufer die Provision.",
@@ -37,6 +47,34 @@
         "absaetze": [
           "Beziehen Sie die Miete auf Kaufpreis plus Nebenkosten. Wer nur den Kaufpreis ansetzt, rechnet die Rendite höher, als sie auf das tatsächlich eingesetzte Geld ist."
         ]
+      },
+      {
+        "h2": "Gesamtinvestition und Transaktionskosten",
+        "absaetze": [
+          "Die Gesamtinvestition ist der Kaufpreis plus Nebenkosten plus alles, was Sie am Anfang in die Immobilie stecken. Kostet eine Wohnung 300.000 € und kommen 30.000 € Nebenkosten und 20.000 € für eine <a href=\"/lexikon/modernisierung/\">Modernisierung</a> dazu, sind es 350.000 €.",
+          "Transaktionskosten sind alle Kosten, die beim Kaufen, Finanzieren, Halten oder Verkaufen zusätzlich zum Wert der Immobilie anfallen. Die Kaufnebenkosten gehören dazu. Je kürzer Sie eine Immobilie halten, desto stärker fallen sie ins Gewicht. Bei 10 % beim Kauf und 4 % beim Verkauf muss der Wert erst um diese Kosten steigen, bevor etwas übrig bleibt."
+        ]
+      },
+      {
+        "h2": "Wann Sie was bezahlen",
+        "absaetze": [
+          "Die Rechnung des Notars kommt meist wenige Wochen nach der Beurkundung. Die Grunderwerbsteuer wird einen Monat nach Bekanntgabe des Steuerbescheids fällig.[[9]] Bezahlen Sie sie pünktlich, denn ohne die Bescheinigung des Finanzamts werden Sie nicht als Eigentümer in das Grundbuch eingetragen.[[10]]",
+          "Wer den Kaufpreis genau kennt, kann alle Posten mit dem <a href=\"/investment-lab\">Rechner</a> durchspielen. Bauen Sie selbst, kommen statt der Maklerprovision vor allem <a href=\"/lexikon/baunebenkosten/\">Baunebenkosten</a> dazu."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Zählt die Maklerprovision immer zu den Kaufnebenkosten?",
+        "a": "Nur wenn ein Makler beteiligt ist und Sie einen Anteil zahlen. Beim Kauf ohne Makler entfällt dieser Posten."
+      },
+      {
+        "q": "Kann ich Kaufnebenkosten von der Steuer absetzen?",
+        "a": "Wer selbst einzieht, in der Regel nicht. Bei einer vermieteten Immobilie gehören sie zu den Anschaffungskosten und werden anteilig über die <a href=\"/lexikon/afa/\">AfA</a> berücksichtigt. Der Anteil für den Boden bleibt außen vor."
+      },
+      {
+        "q": "Fällt Grunderwerbsteuer auch auf die Küche an?",
+        "a": "Bewegliche Gegenstände wie eine Einbauküche gehören nicht zum Grundstück. Ein eigener, realistischer Preis im Kaufvertrag kann die Steuer senken. Überhöhte Werte erkennt das Finanzamt nicht an."
       }
     ],
     "quellen": [
@@ -79,6 +117,16 @@
         "name": "Finanztip: Aktuelle Bauzinsen",
         "url": "https://www.finanztip.de/baufinanzierung/hypothekenzinsen/",
         "stand": "Stand 25.10.2026"
+      },
+      {
+        "name": "§ 15 Grunderwerbsteuergesetz (GrEStG)",
+        "url": "https://www.gesetze-im-internet.de/grestg_1983/__15.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 22 Grunderwerbsteuergesetz (GrEStG)",
+        "url": "https://www.gesetze-im-internet.de/grestg_1983/__22.html",
+        "stand": "abgerufen 24.12.2026"
       }
     ],
     "pruefung": [

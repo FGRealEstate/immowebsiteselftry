@@ -12,11 +12,11 @@ const themen = {
 const JE_KATEGORIE = { Vermietung: "vermieten", Finanzierung: "finanzierung", Kapitalanlage: "anlage", Immobilienkauf: "bewertung", Steuern: "bewertung" };
 const JE_BEGRIFF = {
   // laufende Kosten und Verwaltung
-  grundsteuer: "vermieten", hausgeld: "vermieten", instandhaltung: "vermieten", ruecklage: "vermieten", erhaltungsruecklage: "vermieten",
+  grundsteuer: "vermieten", hausgeld: "vermieten", instandhaltung: "vermieten", erhaltungsruecklage: "vermieten",
   wirtschaftsplan: "vermieten", sonderumlage: "vermieten", verwaltungskosten: "vermieten",
   // Kaufkosten und Eigenkapital
-  kaufnebenkosten: "finanzierung", gesamtinvestition: "finanzierung", transaktionskosten: "finanzierung",
-  "due-diligence": "anlage", ankaufspruefung: "anlage"
+  kaufnebenkosten: "finanzierung",
+  "due-diligence": "anlage"
 };
 const JE_ARTIKELKATEGORIE = { finanzierung: "finanzierung", "kauf-kapitalanlage": "anlage", "bewertung-markt": "bewertung", vermietung: "vermieten", verkauf: "bewertung", steuern: "anlage" };
 const lab = require("./labContent.js");

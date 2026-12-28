@@ -1,18 +1,164 @@
 {
   "term": "Liegenschaftszins",
-  "definition": "Marktüblicher Zinssatz im Ertragswertverfahren.",
-  "beschreibung": "Der Liegenschaftszins ist der marktübliche Zinssatz im Ertragswertverfahren. Ist er bei sonst gleichen Annahmen höher, sinkt der ermittelte Wert.",
+  "titel": "Liegenschaftszins: Bedeutung und Werte für Berlin",
+  "definition": "Marktüblicher Zinssatz, mit dem im Ertragswertverfahren gerechnet wird.",
+  "beschreibung": "Der Liegenschaftszins bestimmt den Ertragswert mit. Hier stehen die amtlichen Werte 2026 für Berliner Mietshäuser und eine Rechnung dazu.",
   "id": "liegenschaftszins",
   "slug": "liegenschaftszins",
   "url": "/lexikon/liegenschaftszins/",
   "keywords": [
-    "liegenschaftszins"
+    "liegenschaftszins",
+    "liegenschaftszinssatz",
+    "liegenschaftszinssätze",
+    "liegenschaftszinssatz berlin 2026",
+    "liegenschaftszinssatz tabelle"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
-  "formula": null,
+  "formula": "Ertragswert = (Reinertrag − Bodenwert × Liegenschaftszins) × Barwertfaktor + Bodenwert",
   "sources": [],
-  "assistantAnswer": "Marktüblicher Zinssatz im Ertragswertverfahren. Der Liegenschaftszins ist ein marktbezogener Zinssatz in der Immobilienwertermittlung, der die marktübliche Verzinsung von Grundstücken bestimmter Art abbildet. Er ist keine Bankkondition und kein individueller Renditewunsch.",
-  "explanation": "Der Liegenschaftszins ist ein marktbezogener Zinssatz in der Immobilienwertermittlung, der die marktübliche Verzinsung von Grundstücken bestimmter Art abbildet. Er ist keine Bankkondition und kein individueller Renditewunsch.",
-  "practiceExample": "Im Ertragswertverfahren führt bei sonst gleichen Annahmen ein höherer Liegenschaftszins regelmäßig zu einem niedrigeren Barwert der künftigen Erträge."
+  "assistantAnswer": "Der Liegenschaftszins ist der marktübliche Zinssatz, mit dem im Ertragswertverfahren gerechnet wird. Er wird aus beurkundeten Verkäufen abgeleitet und je höher er ist, desto niedriger fällt der Wert aus.",
+  "explanation": "Liegenschaftszinssätze sind Kapitalisierungszinssätze, mit denen Verkehrswerte je nach Grundstücksart im Durchschnitt marktüblich verzinst werden. Ermittelt werden sie aus geeigneten Kaufpreisen und den passenden Reinerträgen. Sie spiegeln also, was Käufer tatsächlich bezahlt haben.",
+  "practiceExample": "Ein Mehrfamilienhaus bringt im Jahr 38.000 € Reinertrag. Der Boden ist 200.000 € wert, das Gebäude lässt sich noch 40 Jahre nutzen. Bei 3 % entfallen 6.000 € auf den Boden und 32.000 € auf das Gebäude. Mal Barwertfaktor 23,1148 plus Bodenwert ergibt das 939.673 €. Bei 4 % sind es 8.000 € für den Boden und 30.000 € für das Gebäude. Der Barwertfaktor beträgt dann 19,7928. Das Haus kommt auf 793.783 €. Ein Prozentpunkt macht hier rund 146.000 € aus. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist der Liegenschaftszins und was bewirkt er?",
+    "antwort": "Der Liegenschaftszins ist der marktübliche Zinssatz, mit dem im Ertragswertverfahren gerechnet wird. Er wird aus beurkundeten Verkäufen abgeleitet und je höher er ist, desto niedriger fällt der Wert aus.",
+    "kurz": [
+      "Für ein Mietshaus mit 1.000 m² und 8 € Kaltmiete liegt er in Berlin bei 3,0 bis 3,2 %.",
+      "Im Beispiel sinkt der Wert von 939.673 € auf 793.783 €, wenn der Zinssatz von 3 % auf 4 % steigt.",
+      "Mit dem Zins Ihrer Bank hat er nichts zu tun."
+    ],
+    "einordnung": [
+      "Liegenschaftszinssätze sind Kapitalisierungszinssätze, mit denen Verkehrswerte je nach Grundstücksart im Durchschnitt marktüblich verzinst werden. Ermittelt werden sie aus geeigneten Kaufpreisen und den passenden Reinerträgen.[[1]] Sie spiegeln also, was Käufer tatsächlich bezahlt haben.",
+      "Der veröffentlichte Wert ist ein Durchschnitt. Für ein einzelnes Objekt prüft der Gutachter, ob er passt. Weicht das Objekt ab, wird er angepasst.[[2]]"
+    ],
+    "beispiel": [
+      "Ein Mehrfamilienhaus bringt im Jahr 38.000 € Reinertrag. Der Boden ist 200.000 € wert, das Gebäude lässt sich noch 40 Jahre nutzen. Bei 3 % entfallen 6.000 € auf den Boden und 32.000 € auf das Gebäude. Mal Barwertfaktor 23,1148 plus Bodenwert ergibt das 939.673 €.",
+      "Bei 4 % sind es 8.000 € für den Boden und 30.000 € für das Gebäude. Der Barwertfaktor beträgt dann 19,7928. Das Haus kommt auf 793.783 €. Ein Prozentpunkt macht hier rund 146.000 € aus. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Dasselbe Haus mit 3 % und 4 %",
+      "kopf": [
+        "Posten",
+        "Bei 3 %",
+        "Bei 4 %"
+      ],
+      "zeilen": [
+        [
+          "Reinertrag",
+          "38.000 €",
+          "38.000 €"
+        ],
+        [
+          "Verzinsung des Bodens",
+          "6.000 €",
+          "8.000 €"
+        ],
+        [
+          "Ertrag des Gebäudes",
+          "32.000 €",
+          "30.000 €"
+        ],
+        [
+          "Barwertfaktor für 40 Jahre",
+          "23,1148",
+          "19,7928"
+        ],
+        [
+          "Ertragswert mit Bodenwert",
+          "939.673 €",
+          "793.783 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Amtliche Werte für Berlin",
+        "absaetze": [
+          "Der Gutachterausschuss für Grundstückswerte in Berlin hat die Liegenschaftszinssätze 2026 zum Stichtag 31. Dezember 2025 veröffentlicht. Ausgewertet wurden 709 Verkäufe aus den Jahren 2023 bis 2025. Die Tabelle gilt für reine Mietshäuser mit 1.000 m² Wohnfläche und Baujahr bis 1972, im Ostteil auch bis 1990.[[3]]",
+          "Die City ist ungefähr das Gebiet innerhalb des S-Bahn-Rings. Für den früheren Bezirk Mitte zieht der Ausschuss 0,7 Prozentpunkte ab. Kleinere Häuser liegen etwas niedriger, größere etwas höher. Für Ein- bis Dreifamilienhäuser und Eigentumswohnungen gelten die Werte nicht. Sie passen außerdem nur, wenn auch sonst nach dem Modell des Ausschusses gerechnet wird.[[3]]"
+        ],
+        "tabelle": {
+          "titel": "Liegenschaftszinssätze Berlin 2026",
+          "kopf": [
+            "Kaltmiete je m² im Monat",
+            "City, Nord, Südost, Südwest",
+            "Ost, West"
+          ],
+          "zeilen": [
+            [
+              "6 €",
+              "2,6 %[[3]]",
+              "2,8 %[[3]]"
+            ],
+            [
+              "8 €",
+              "3,0 %[[3]]",
+              "3,2 %[[3]]"
+            ],
+            [
+              "10 €",
+              "3,4 %[[3]]",
+              "3,6 %[[3]]"
+            ],
+            [
+              "11 €",
+              "3,6 %[[3]]",
+              "3,8 %[[3]]"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Warum der Boden getrennt gerechnet wird",
+        "absaetze": [
+          "Das Gebäude nutzt sich ab, der Boden nicht. Deshalb wird vom Reinertrag zuerst die Verzinsung des <a href=\"/lexikon/bodenrichtwert/\">Bodenwerts</a> abgezogen. Der Rest wird über die Restnutzungsdauer kapitalisiert. Für beide Schritte gilt derselbe Zinssatz.[[4]] Die ganze Rechnung steht beim <a href=\"/lexikon/ertragswert/\">Ertragswert</a>."
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Steht in einem Gutachten ein niedriger Liegenschaftszins, fällt der Wert höher aus. Fragen Sie, woher der Zinssatz stammt, für welches Jahr er gilt und warum er zu Ihrem Haus passt.",
+          "Wir nutzen für die <a href=\"/immobilienbewertung/mehrfamilienhaus/\">Bewertung eines Mehrfamilienhauses</a> die amtlichen Werte und prüfen sie an tatsächlichen Verkäufen. Weichen wir davon ab, sagen wir Ihnen den Grund. Für Brandenburg gelten eigene Werte der Gutachterausschüsse dort."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist ein guter Liegenschaftszins?",
+        "a": "Gut oder schlecht gibt es nicht. Für den Verkäufer bedeutet ein niedriger Zins einen höheren Wert. Für den Käufer bedeutet ein hoher Zins mehr Ertrag je Euro Kaufpreis."
+      },
+      {
+        "q": "Wer legt den Liegenschaftszins fest?",
+        "a": "Niemand setzt ihn frei fest. Der Gutachterausschuss leitet ihn aus Kaufpreisen und Reinerträgen ab[[1]] und veröffentlicht ihn, in Berlin zuletzt im Amtsblatt vom 30. Oktober 2026.[[3]]"
+      },
+      {
+        "q": "Ist er dasselbe wie der Kapitalisierungszins?",
+        "a": "Er ist ein Kapitalisierungszins, den die Wertermittlung aus Marktdaten ableitet. In anderen Rechnungen kann ein <a href=\"/lexikon/kapitalisierungszins/\">Kapitalisierungszins</a> auch eine eigene Vorgabe sein."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 21 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__21.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 33 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__33.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Gutachterausschuss Berlin: Liegenschaftszinssätze 2026",
+        "url": "https://www.berlin.de/gutachterausschuss/_assets/amarktinformationen/adaten-zur-wertermittlung/05-02-010-2600.pdf",
+        "stand": "Amtsblatt Nr. 47 vom 30.10.2026, Stichtag 31.12.2025, abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 28 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__28.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

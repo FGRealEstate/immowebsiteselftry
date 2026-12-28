@@ -1,21 +1,28 @@
 {
   "term": "Werbungskosten",
   "definition": "Aufwendungen zur Erwerbung, Sicherung und Erhaltung steuerpflichtiger Einnahmen.",
-  "beschreibung": "Werbungskosten sind Aufwendungen, um Einnahmen zu erwerben, zu sichern und zu erhalten. Bei Vermietung mindern sie die Einkünfte aus dem Objekt.",
+  "beschreibung": "Diese Kosten ziehen Vermieter von den Mieteinnahmen ab: Zinsen, AfA, Verwaltung und Reparaturen. Mit Beispiel für eine Wohnung mit 7.020 € Jahresmiete.",
   "id": "werbungskosten",
   "slug": "werbungskosten",
   "url": "/lexikon/werbungskosten/",
   "keywords": [
     "werbungskosten"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Steuern",
   "formula": "Einkünfte aus Vermietung = Mieteinnahmen − Werbungskosten",
   "sources": [],
-  "assistantAnswer": "Aufwendungen zur Erwerbung, Sicherung und Erhaltung steuerpflichtiger Einnahmen. Werbungskosten sind Aufwendungen zur Erwerbung, Sicherung und Erhaltung steuerpflichtiger Einnahmen. Bei Vermietung können dazu je nach Sachverhalt etwa Schuldzinsen, Verwaltung oder bestimmte Erhaltungsaufwendungen gehören; Tilgung zählt nicht dazu.",
+  "assistantAnswer": "Vermieter ziehen Zinsen, Abschreibung, Verwaltung, Reparaturen und Fahrtkosten von den Mieteinnahmen ab. Nur was danach übrig ist, wird besteuert. Die Tilgung des Darlehens zählt nicht dazu.",
   "explanation": "Werbungskosten sind Aufwendungen, um Einnahmen zu erwerben, zu sichern und zu erhalten. Bei einer vermieteten Immobilie mindern sie die Einkünfte aus Vermietung und Verpachtung. Ergibt sich ein Verlust, kann er zu einer Steuererstattung führen.",
   "practiceExample": "Angenommen, Sie kaufen eine vermietete Wohnung im Berliner Umland, etwa in Bernau: 65 m², Baujahr 1995, 9 € Kaltmiete je m², also 585 € im Monat und 7.020 € im Jahr, für 160.000 €. Im ersten Jahr zahlen Sie für das Darlehen über 160.000 € bei einem Beispielzins von 4 % rund 6.356 € Zinsen. Dazu kommen 2.856 € AfA und 420 € Verwaltung, zusammen 9.632 €. Das ergibt einen Verlust von rund 2.612 €. Bei einem Grenzsteuersatz von 42 % sinkt Ihre Steuer um rund 1.097 €. Die Tilgung von rund 2.444 € im ersten Jahr wirkt sich steuerlich nicht aus.",
   "ausbau": {
+    "frage": "Welche Werbungskosten können Vermieter abziehen?",
+    "antwort": "Vermieter ziehen Zinsen, Abschreibung, Verwaltung, Reparaturen und Fahrtkosten von den Mieteinnahmen ab. Nur was danach übrig ist, wird besteuert. Die Tilgung des Darlehens zählt nicht dazu.",
+    "kurz": [
+      "Abziehen können Sie Kosten in dem Jahr, in dem Sie bezahlt haben.",
+      "Größere Reparaturen lassen sich auf zwei bis fünf Jahre verteilen.",
+      "Im Beispiel stehen 7.020 € Miete 9.632 € Werbungskosten gegenüber."
+    ],
     "einordnung": [
       "Werbungskosten sind Aufwendungen, um Einnahmen zu erwerben, zu sichern und zu erhalten.[[1]] Bei einer vermieteten Immobilie mindern sie die Einkünfte aus Vermietung und Verpachtung. Ergibt sich ein Verlust, kann er zu einer Steuererstattung führen.[[2]]",
       "Typisch sind laufende Grundstückskosten, Fahrtkosten, Schuldzinsen, Erhaltungsaufwendungen und die Gebäudeabschreibung. Abziehen können Sie Kosten in dem Jahr, in dem Sie sie bezahlt haben (Zu- und Abflussprinzip).[[3]] Die AfA nennt das Gesetz ausdrücklich als Werbungskosten.[[1]] Die Tilgung zählt nicht dazu.[[4]]",
@@ -29,7 +36,7 @@
       {
         "h2": "Was es für Käufer heißt",
         "absaetze": [
-          "Sammeln Sie Belege von Anfang an. Kaufnebenkosten wirken über die AfA, soweit sie auf das Gebäude entfallen.[[4]] Renovierungen in den ersten drei Jahren nach dem Kauf zählen zu den Herstellungskosten, wenn sie ohne Umsatzsteuer 15 % der Anschaffungskosten des Gebäudes übersteigen.[[7]]"
+          "Sammeln Sie Belege von Anfang an. Kaufnebenkosten wirken über die AfA, soweit sie auf das Gebäude entfallen.[[4]] Renovierungen in den ersten drei Jahren nach dem Kauf zählen zu den Herstellungskosten, wenn sie ohne Umsatzsteuer 15 % der Anschaffungskosten des Gebäudes übersteigen.[[7]] Die Abschreibung gibt es nur auf den <a href=\"/lexikon/gebaeudeanteil/\">Gebäudeanteil</a>, nicht auf den Boden."
         ]
       },
       {
@@ -37,6 +44,27 @@
         "absaetze": [
           "Eine Steuererstattung deckt einen Teil der Kosten, nicht alle. Weil der Zinsanteil der Rate sinkt und Mieten steigen können, verschiebt sich das steuerliche Ergebnis über die Jahre. Rechnen Sie deshalb über die ganze Haltedauer und klären Sie Einzelfragen mit einer Steuerberatung."
         ]
+      },
+      {
+        "h2": "Reparatur oder Herstellungskosten",
+        "absaetze": [
+          "Eine Reparatur wirkt meist sofort. Zählt eine Maßnahme zu den Herstellungskosten, verteilt sie sich über die Abschreibung auf viele Jahre. Kostet das Gebäude ohne Boden 120.000 €, liegt die Grenze in den ersten drei Jahren bei 18.000 € ohne Umsatzsteuer.[[7]] Planen Sie größere Arbeiten deshalb vor dem Kauf zusammen mit Ihrer Steuerberatung.",
+          "Führen Sie für jedes Objekt eine eigene Liste mit Datum, Betrag und Beleg. Das spart Zeit bei der Steuererklärung."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Zählen Kosten vor der ersten Vermietung?",
+        "a": "Das ist möglich, wenn Sie nachweisen können, dass Sie vermieten wollen. Heben Sie Inserate und Schriftwechsel auf."
+      },
+      {
+        "q": "Kann ich das Hausgeld abziehen?",
+        "a": "Nicht ganz. Der Anteil für die <a href=\"/lexikon/erhaltungsruecklage/\">Erhaltungsrücklage</a> wirkt nicht schon mit der Einzahlung. Fragen Sie Ihre Steuerberatung, wann er zählt."
+      },
+      {
+        "q": "Gilt das auch für die eigene Wohnung?",
+        "a": "Nein. Wer selbst einzieht, hat keine Mieteinnahmen, von denen er diese Kosten abziehen könnte."
       }
     ],
     "quellen": [

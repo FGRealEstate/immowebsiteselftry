@@ -8,16 +8,11 @@
   "keywords": [
     "verkehrswert"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Immobilienkauf",
   "formula": null,
-  "sources": [
-    {
-      "label": "§ 194 BauGB",
-      "url": "https://www.gesetze-im-internet.de/bbaug/__194.html"
-    }
-  ],
-  "assistantAnswer": "Marktwert nach den gesetzlichen Bewertungsgrundsätzen. Verkehrswert beziehungsweise Marktwert ist nach § 194 BauGB der Preis, der im gewöhnlichen Geschäftsverkehr unter Berücksichtigung der rechtlichen Gegebenheiten, tatsächlichen Eigenschaften und Lage ohne ungewöhnliche oder persönliche Verhältnisse erzielbar wäre.",
+  "sources": [],
+  "assistantAnswer": "Der Verkehrswert ist der Preis, den eine Immobilie an einem bestimmten Tag bei einem gewöhnlichen Verkauf voraussichtlich bringt. Er heißt auch Marktwert. Geregelt ist er in § 194 des Baugesetzbuchs.",
   "explanation": "Der Verkehrswert, auch Marktwert genannt, ist nach § 194 BauGB der Preis, der zum Stichtag im gewöhnlichen Geschäftsverkehr zu erzielen wäre: nach den rechtlichen Gegebenheiten, den tatsächlichen Eigenschaften und der Lage, ohne ungewöhnliche oder persönliche Verhältnisse. Ein Wunschpreis oder ein Angebotspreis auf einem Portal ist deshalb kein Verkehrswert.",
   "practiceExample": "Eine Eigentumswohnung mit 70 m² soll bewertet werden. Vergleichbare Wohnungen in der Lage wurden zuletzt für rund 5.000 € je m² verkauft. Der Vergleichswert liegt damit bei etwa 350.000 €. Weicht die Wohnung im Zustand von den Vergleichsobjekten ab, wird der Wert angepasst. Ein Portalangebot für 400.000 € ändert daran nichts, solange niemand diesen Preis zahlt.",
   "ausbau": {
@@ -31,6 +26,13 @@
       "Weicht die Wohnung im Zustand von den Vergleichsobjekten ab, wird der Wert angepasst. Ein Portalangebot für 400.000 € ändert daran nichts, solange niemand diesen Preis zahlt."
     ],
     "abschnitte": [
+      {
+        "h2": "Welches Verfahren passt zu welcher Immobilie?",
+        "absaetze": [
+          "<strong>Vergleichswert:</strong> üblich bei Eigentumswohnungen und Grundstücken, weil es dafür viele Verkäufe gibt. <strong>Ertragswert:</strong> üblich bei vermieteten Häusern, weil dort die Miete zählt. <strong>Sachwert:</strong> üblich bei Ein- und Zweifamilienhäusern, die selten vermietet sind. Im Ertragswertverfahren hängt das Ergebnis stark vom <a href=\"/lexikon/kapitalisierungszins/\">Kapitalisierungszins</a> ab.",
+          "Bei einem Mehrfamilienhaus rechnen Sachverständige deshalb anders als bei der Wohnung nebenan. Fragen Sie bei jeder Bewertung, welches Verfahren verwendet wurde und warum. Wie die Wege im Einzelnen funktionieren, steht unter <a href=\"/lexikon/ertragswert/\">Ertragswert</a> und <a href=\"/lexikon/sachwert/\">Sachwert</a>. Für ein Haus auf fremdem Boden gelten Besonderheiten, die unter <a href=\"/lexikon/erbbaurecht/\">Erbbaurecht</a> stehen."
+        ]
+      },
       {
         "h2": "Was es für Verkäufer heißt",
         "absaetze": [
@@ -122,6 +124,27 @@
       {
         "zahl": "Beispiel 70 m² × 5.000 €/m² = 350.000 €; Portal 400.000 € (Annahme)",
         "fundstelle": "Rechnung; 5.000 €/m² gegen S04 (5.511 €/m²), Marktprüfung runde-1.md"
+      }
+    ],
+    "frage": "Was ist der Verkehrswert einer Immobilie?",
+    "antwort": "Der Verkehrswert ist der Preis, den eine Immobilie an einem bestimmten Tag bei einem gewöhnlichen Verkauf voraussichtlich bringt. Er heißt auch Marktwert. Geregelt ist er in § 194 des Baugesetzbuchs.",
+    "kurz": [
+      "70 m² zu 5.000 € je m² aus vergleichbaren Verkäufen ergeben rund 350.000 €.",
+      "Es gibt drei Verfahren: Vergleichswert, Ertragswert und Sachwert.",
+      "Der Wert gilt für einen Stichtag. Ein Angebotspreis im Portal ist kein Verkehrswert."
+    ],
+    "faq": [
+      {
+        "q": "Ist der Verkehrswert dasselbe wie der Kaufpreis?",
+        "a": "Nein. Der Verkehrswert ist ein ermittelter Wert zu einem Stichtag. Der Kaufpreis ist das, worauf sich zwei Parteien einigen. Er kann darüber oder darunter liegen."
+      },
+      {
+        "q": "Wer ermittelt den Verkehrswert?",
+        "a": "Gutachten erstellen Sachverständige und die Gutachterausschüsse.[[4]] Für einen geplanten Verkauf reicht oft eine Wertermittlung vom Makler. Für Finanzamt oder Gericht brauchen Sie in der Regel ein Gutachten."
+      },
+      {
+        "q": "Wie lange gilt ein Verkehrswert?",
+        "a": "Er gilt für den Stichtag, auf den er sich bezieht.[[1]] Ändern sich Zinsen, Nachfrage oder der Zustand der Immobilie, ist der Wert ein anderer. Lassen Sie ihn vor einem Verkauf neu ermitteln."
       }
     ]
   }

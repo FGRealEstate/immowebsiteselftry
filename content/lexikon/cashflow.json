@@ -6,16 +6,25 @@
   "slug": "cashflow",
   "url": "/lexikon/cashflow/",
   "keywords": [
-    "cashflow"
+    "cashflow",
+    "mietüberschuss",
+    "cashflow immobilie"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-26",
   "category": "Kapitalanlage",
   "explanation": "Der Cashflow ist das Geld, das Ihnen aus einer vermieteten Immobilie in einem Zeitraum übrig bleibt oder das Sie zuschießen. Gerechnet wird mit Zahlungen: Die Kaltmiete fließt herein, nicht umlagefähige Kosten, Zinsen und Tilgung fließen hinaus. Miethöhe, nicht umlagefähige Kosten, Leerstand und Modernisierung bestimmen das Ergebnis mit.",
   "practiceExample": "Angenommen, Sie kaufen eine vermietete Wohnung im Berliner Umland, etwa in Bernau: 65 m², Baujahr 1995, 9 € Kaltmiete je m², also 585 € im Monat und 7.020 € im Jahr, für 160.000 €. Das Darlehen über 160.000 € kostet bei einem Beispielzins von 4 % und 1,5 % Tilgung 8.800 € im Jahr. Für Verwaltung, Instandhaltung und Mietausfall rechnen Sie 1.210 €. Vor Steuern fehlen damit rund 2.990 € im Jahr, etwa 249 € im Monat. Davon sind im Schnitt rund 204 € Tilgung, die Ihre Schuld senkt. Mit einer Steuerersparnis von rund 1.100 € im ersten Jahr (siehe Werbungskosten) liegt der Fehlbetrag bei etwa 158 € im Monat.",
   "formula": "Cashflow vor Steuern = Kaltmiete − nicht umlagefähige Kosten − Zins − Tilgung",
   "sources": [],
-  "assistantAnswer": "Liquiditätsüberschuss oder -bedarf einer Periode. Cashflow bildet tatsächliche Ein- und Auszahlungen ab. Bei Immobilien sollte zwischen operativem Cashflow vor Finanzierung und Cashflow nach Kapitaldienst unterschieden werden. Tilgung belastet den Cashflow, ist aber gleichzeitig Vermögensumschichtung in das Objekt.",
+  "assistantAnswer": "Der Cashflow zeigt, wie viel Geld eine vermietete Immobilie Ihnen im Monat oder Jahr übrig lässt oder kostet. Sie rechnen Kaltmiete minus nicht umlagefähige Kosten, minus Zins und Tilgung. Ist das Ergebnis negativ, zahlen Sie den Rest aus Ihrem Einkommen.",
   "ausbau": {
+    "frage": "Was ist der Cashflow einer Immobilie und wie berechnen Sie ihn?",
+    "antwort": "Der Cashflow zeigt, wie viel Geld eine vermietete Immobilie Ihnen im Monat oder Jahr übrig lässt oder kostet. Sie rechnen Kaltmiete minus nicht umlagefähige Kosten, minus Zins und Tilgung. Ist das Ergebnis negativ, zahlen Sie den Rest aus Ihrem Einkommen.",
+    "kurz": [
+      "Im Beispiel fehlen vor Steuern rund 249 € im Monat, davon sind rund 204 € Tilgung.",
+      "Tilgung kostet Cashflow, senkt aber Ihre Schuld.",
+      "Abschreibung ist keine Zahlung. Sie wirkt nur über die Steuer."
+    ],
     "einordnung": [
       "Der Cashflow ist das Geld, das Ihnen aus einer vermieteten Immobilie in einem Zeitraum übrig bleibt oder das Sie zuschießen. Gerechnet wird mit Zahlungen: Die Kaltmiete fließt herein, nicht umlagefähige Kosten, Zinsen und Tilgung fließen hinaus. Miethöhe, nicht umlagefähige Kosten, Leerstand und Modernisierung bestimmen das Ergebnis mit.[[1]]",
       "Man unterscheidet den Cashflow vor und nach Steuern. Zinsen mindern den steuerlichen Überschuss, die Tilgung nicht.[[2]] Ergibt die Vermietung steuerlich einen Verlust, verbessert die Erstattung den Cashflow.[[3]] Die Tilgung belastet den Cashflow, senkt aber zugleich Ihre Schuld und baut so Vermögen auf.",
@@ -27,6 +36,13 @@
     ],
     "abschnitte": [
       {
+        "h2": "Mietüberschuss und Cashflow",
+        "absaetze": [
+          "Mietüberschuss bedeutet: Miete abzüglich der laufenden Kosten, die am Eigentümer hängen bleiben. Der Mietüberschuss ist das, was von der Kaltmiete übrig bleibt, wenn Sie die laufenden Kosten des Objekts abziehen. Aus 18.000 € Jahresmiete und 3.000 € Kosten werden 15.000 €. Davon zahlen Sie dann Zins, Tilgung und Steuern.",
+          "Der Mietüberschuss beschreibt das Objekt. Der Cashflow beschreibt Ihr Konto. Kostet das Darlehen im Beispiel 1.200 € im Monat, also 14.400 € im Jahr, bleiben vor Steuern 600 € im Jahr oder 50 € im Monat. Mietüberschuss ist kein Begriff aus dem Gesetz. Am nächsten kommt ihm der Reinertrag aus der Wertermittlung.[[5]]"
+        ]
+      },
+      {
         "h2": "Den Cashflow verbessern",
         "absaetze": [
           "Bei der Miete nennt F&G im laufenden Mietverhältnis drei Wege: eine einvernehmliche Erhöhung, die gesetzliche Kappungsgrenze oder eine Modernisierungsumlage; beim Mieterwechsel wird es einfacher.[[4]] Bei der Finanzierung senken mehr Eigenkapital, ein günstigerer Zins oder eine niedrigere Tilgung die Rate; eine niedrigere Tilgung lässt allerdings mehr Restschuld übrig. Bei den Kosten lohnt ein genauer Blick auf alles, was nicht umgelegt wird, bei der Steuer eine vollständige Erfassung der Werbungskosten."
@@ -35,8 +51,22 @@
       {
         "h2": "Was es für Anleger heißt",
         "absaetze": [
-          "Bewerten Sie den Cashflow zusammen mit Tilgung, Steuer, Mietentwicklung und möglichem Verkaufserlös. Planen Sie einen monatlichen Zuschuss so, dass Sie ihn aus dem laufenden Einkommen tragen können, auch falls der Zins nach der Zinsbindung höher liegt."
+          "Bewerten Sie den Cashflow zusammen mit Tilgung, Steuer, Mietentwicklung und möglichem Verkaufserlös. Planen Sie einen monatlichen Zuschuss so, dass Sie ihn aus dem laufenden Einkommen tragen können, auch falls der Zins nach der Zinsbindung höher liegt. Teilen Sie den Cashflow eines Jahres durch Ihr Eigenkapital, erhalten Sie die <a href=\"/lexikon/cash-on-cash-rendite/\">Cash-on-Cash-Rendite</a>."
         ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist ein guter Cashflow bei einer Immobilie?",
+        "a": "Das hängt von Ihrem Ziel ab. Wer laufende Einnahmen braucht, sucht einen positiven Cashflow. Wer Vermögen aufbauen will, kann einen Zuschuss tragen, wenn er dauerhaft in das eigene Einkommen passt."
+      },
+      {
+        "q": "Was ist der Unterschied zwischen Cashflow und Rendite?",
+        "a": "Der Cashflow ist ein Betrag in Euro, der auf dem Konto ankommt oder fehlt. Die <a href=\"/lexikon/nettomietrendite/\">Rendite</a> setzt einen Ertrag ins Verhältnis zum Preis oder zum eingesetzten Geld."
+      },
+      {
+        "q": "Gehört die Erhaltungsrücklage in den Cashflow?",
+        "a": "Ja, wenn Sie sie zahlen. Bei einer Eigentumswohnung steckt sie im <a href=\"/lexikon/hausgeld/\">Hausgeld</a> und lässt sich nicht auf Mieter umlegen."
       }
     ],
     "quellen": [
@@ -59,6 +89,11 @@
         "name": "Fischer & Geserich: Kapitalanlage",
         "url": "https://fg-realestate.de/kapitalanlage",
         "stand": "abgerufen 27.10.2026"
+      },
+      {
+        "name": "§ 31 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__31.html",
+        "stand": "abgerufen 26.12.2026"
       }
     ],
     "pruefung": [

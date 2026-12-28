@@ -6,16 +6,25 @@
   "slug": "tilgung",
   "url": "/lexikon/tilgung/",
   "keywords": [
-    "tilgung"
+    "tilgung",
+    "tilgungssatz",
+    "anfangstilgung"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-26",
   "category": "Finanzierung",
   "formula": "Tilgung im ersten Jahr ≈ Darlehen × anfänglicher Tilgungssatz",
   "sources": [],
-  "assistantAnswer": "Rückzahlung des Darlehenskapitals. Tilgung ist die Rückzahlung des Darlehenskapitals. Im Annuitätendarlehen steigt der Tilgungsanteil innerhalb der konstanten Rate, weil der Zinsanteil mit sinkender Restschuld abnimmt.",
+  "assistantAnswer": "Tilgung ist der Teil Ihrer Rate, mit dem Sie das Darlehen zurückzahlen. Der andere Teil sind Zinsen. Wie hoch sie sein sollte, ergibt sich aus dem Jahr, in dem Sie schuldenfrei sein wollen: Bei 4 % Zins brauchen Sie rund 2,3 % Tilgungssatz für 25 Jahre.",
   "explanation": "Tilgung ist der Teil Ihrer Rate, mit dem Sie das Darlehen zurückzahlen; der Rest sind Zinsen. Beim Annuitätendarlehen bleibt die Rate gleich, während die Restschuld sinkt. Dadurch wird der Zinsanteil kleiner und der Tilgungsanteil größer.",
   "practiceExample": "Ein Darlehen über 300.000 € zu einem Beispielzins von 4 %. Mit 1 % Tilgung zahlen Sie 1.250 € im Monat, schulden nach zehn Jahren noch 263.188 € und sind nach rund 40 Jahren schuldenfrei. Mit 1,5 % sind es 1.375 €, 244.781 € und rund 32,5 Jahre. Mit 2 % sind es 1.500 €, 226.375 € und rund 27,5 Jahre.",
   "ausbau": {
+    "frage": "Was ist die Tilgung und wie hoch sollte sie sein?",
+    "antwort": "Tilgung ist der Teil Ihrer Rate, mit dem Sie das Darlehen zurückzahlen. Der andere Teil sind Zinsen. Wie hoch sie sein sollte, ergibt sich aus dem Jahr, in dem Sie schuldenfrei sein wollen: Bei 4 % Zins brauchen Sie rund 2,3 % Tilgungssatz für 25 Jahre.",
+    "kurz": [
+      "300.000 € zu 4 % Zins kosten mit 1 % Tilgung 1.250 € und mit 2 % Tilgung 1.500 € im Monat.",
+      "Mit 2 % statt 1 % Tilgung sind Sie rund zwölf Jahre früher schuldenfrei.",
+      "Der Tilgungssatz gilt nur für den Anfang. Der Anteil in der Rate wächst jeden Monat."
+    ],
     "einordnung": [
       "Tilgung ist der Teil Ihrer Rate, mit dem Sie das Darlehen zurückzahlen; der Rest sind Zinsen. Beim Annuitätendarlehen bleibt die Rate gleich, während die Restschuld sinkt. Dadurch wird der Zinsanteil kleiner und der Tilgungsanteil größer.[[1]]",
       "Vereinbart wird ein anfänglicher Tilgungssatz, bezogen auf den Darlehensbetrag. Je höher er ist, desto höher die Rate, desto schneller sinkt die Schuld und desto weniger Zinsen zahlen Sie insgesamt.",
@@ -25,6 +34,12 @@
       "Ein Darlehen über 300.000 € zu einem Beispielzins von 4 %. Mit 1 % Tilgung zahlen Sie 1.250 € im Monat, schulden nach zehn Jahren noch 263.188 € und sind nach rund 40 Jahren schuldenfrei. Mit 1,5 % sind es 1.375 €, 244.781 € und rund 32,5 Jahre. Mit 2 % sind es 1.500 €, 226.375 € und rund 27,5 Jahre.[[1]]"
     ],
     "abschnitte": [
+      {
+        "h2": "Was der Tilgungssatz sagt",
+        "absaetze": [
+          "Der Tilgungssatz beschreibt den anfänglichen jährlichen Kapitalrückzahlungsanteil bezogen auf die Darlehenssumme. Im Annuitätendarlehen steigt der tatsächliche Tilgungsanteil im Zeitverlauf. Bei 300.000 € sind 2 % im ersten Jahr rund 6.000 € und 3 % rund 9.000 €. Man nennt ihn auch Anfangstilgung. Zins und Tilgung zusammen ergeben die <a href=\"/lexikon/annuitaet/\">Annuität</a>."
+        ]
+      },
       {
         "h2": "Was es für Käufer heißt",
         "absaetze": [
@@ -36,6 +51,26 @@
         "absaetze": [
           "Bei einer vermieteten Wohnung entlastet eine niedrigere Tilgung den monatlichen Cashflow. Dafür bleibt mehr Schuld, die nach der Zinsbindung zu einem neuen Zins weiterläuft. Welche Höhe passt, hängt von Alter, Einkommen, weiteren geplanten Käufen und Ihrer Einschätzung der Zinsen ab."
         ]
+      },
+      {
+        "h2": "Vom Zieljahr zurück rechnen",
+        "absaetze": [
+          "Wollen Sie ein Darlehen über 300.000 € zu 4 % in 20 Jahren zurückzahlen, brauchen Sie rund 3,3 % anfängliche Tilgung und eine Rate von 1.818 €. Für 25 Jahre sind es rund 2,3 % und 1.584 €, für 30 Jahre rund 1,7 % und 1.432 €. Die Rechnung nimmt an, dass der Zins über die ganze Zeit gleich bleibt. Nach der <a href=\"/lexikon/zinsbindung/\">Zinsbindung</a> kann er höher oder niedriger sein."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist der Unterschied zwischen Tilgung und Tilgungssatz?",
+        "a": "Die Tilgung ist ein Betrag in Euro. Der Tilgungssatz ist der Anteil des Darlehens, den Sie im ersten Jahr zurückzahlen. Bei 300.000 € und 2 % sind das rund 6.000 €."
+      },
+      {
+        "q": "Kann ich die Tilgung später ändern?",
+        "a": "Während der Zinsbindung nur, wenn der Vertrag einen Wechsel des Tilgungssatzes erlaubt. Fragen Sie danach, bevor Sie unterschreiben."
+      },
+      {
+        "q": "Kann ich die Tilgung von der Steuer absetzen?",
+        "a": "Nein. Bei einer vermieteten Immobilie zählen nur die Zinsen zu den <a href=\"/lexikon/werbungskosten/\">Werbungskosten</a>, nicht die Tilgung."
       }
     ],
     "quellen": [

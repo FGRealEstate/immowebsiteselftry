@@ -1,4 +1,5 @@
 {
+  "titel": "Forward-Darlehen: Bedeutung, Kosten und Beispiel",
   "term": "Forward-Darlehen",
   "definition": "Heute vereinbarte Anschlussfinanzierung mit späterer Auszahlung.",
   "beschreibung": "Mit einem Forward-Darlehen sichern Sie heute den Zins für eine spätere Anschlussfinanzierung, meist bis zu 60 Monate vor Ende der Zinsbindung.",
@@ -6,49 +7,122 @@
   "slug": "forward-darlehen",
   "url": "/lexikon/forward-darlehen/",
   "keywords": [
-    "forward-darlehen"
+    "forward-darlehen",
+    "forwarddarlehen",
+    "forward darlehen",
+    "forward-zins",
+    "forward-aufschlag"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-26",
   "category": "Finanzierung",
-  "explanation": "Mit einem Forward-Darlehen vereinbaren Sie heute den Zins für eine Anschlussfinanzierung, die erst in einigen Jahren beginnt. Möglich ist das meist bis zu 60 Monate vor Ende der laufenden Zinsbindung.",
-  "practiceExample": "Ihre Zinsbindung endet in zwei Jahren, die Restschuld wird dann 250.000 € betragen. Angenommen, für eine sofortige Auszahlung lägen die Zinsen bei 4 % und die Bank verlangt 0,3 Prozentpunkte Aufschlag. Mit 4,3 % und 2 % Tilgung zahlen Sie ab Auszahlung 1.312,50 € im Monat. Liegt der Marktzins in zwei Jahren bei 5,5 %, wären es ohne Forward-Darlehen 1.562,50 €. Liegt er bei 3,5 %, wären es 1.145,83 €; das Forward-Darlehen kostet Sie dann rund 167 € im Monat mehr.",
+  "explanation": "Mit einem Forward-Darlehen vereinbaren Sie heute den Zins für eine Anschlussfinanzierung, die erst in einigen Jahren beginnt. Möglich ist das meist bis zu 60 Monate vor Ende der laufenden Zinsbindung. Bis dahin zahlen Sie Ihr altes Darlehen unverändert weiter.",
+  "practiceExample": "Ihre Zinsbindung endet in zwei Jahren, die Restschuld wird dann 250.000 € betragen. Angenommen, für eine sofortige Auszahlung lägen die Zinsen bei 4 % und die Bank verlangt 0,3 Prozentpunkte Aufschlag. Mit 4,3 % und 2 % Tilgung zahlen Sie ab Auszahlung 1.312,50 € im Monat. Liegt der Marktzins in zwei Jahren bei 5,5 %, wären es ohne Forward-Darlehen 1.562,50 €, also 250 € mehr. Liegt er bei 3,5 %, wären es 1.145,83 €; das Forward-Darlehen kostet Sie dann rund 167 € im Monat mehr. Gleichstand ist genau bei 4,3 %.",
   "formula": "Forward-Zins = Zins für eine sofortige Auszahlung + Forward-Aufschlag",
   "sources": [],
-  "assistantAnswer": "Heute vereinbarte Anschlussfinanzierung mit späterer Auszahlung. Ein Forward-Darlehen ist eine heute vereinbarte Anschlussfinanzierung mit zukünftiger Auszahlung. Der Darlehensnehmer sichert den Zins vor Ende der bestehenden Bindung; dafür kann ein Forward-Aufschlag anfallen. Vorlaufzeiten von mehreren Jahren, häufig bis etwa fünf Jahre, sind marktüblich, aber bankabhängig.",
+  "assistantAnswer": "Ein Forward-Darlehen ist eine heute vereinbarte Anschlussfinanzierung mit späterer Auszahlung, meist bis zu 60 Monate im Voraus. Es lohnt sich, wenn der Marktzins beim Start über Ihrem vereinbarten Zins liegt.",
   "ausbau": {
+    "frage": "Was ist ein Forward-Darlehen und wann lohnt es sich?",
+    "antwort": "Ein Forward-Darlehen ist eine heute vereinbarte Anschlussfinanzierung mit späterer Auszahlung, meist bis zu 60 Monate im Voraus. Es lohnt sich, wenn der Marktzins beim Start über Ihrem vereinbarten Zins liegt.",
+    "kurz": [
+      "Für den Vorlauf zahlen Sie einen Aufschlag, für die ersten zwölf Monate häufig keinen.",
+      "Bei 250.000 € Restschuld und 4,3 % Forward-Zins zahlen Sie mit 2 % Tilgung 1.312,50 € im Monat, egal wo der Markt dann steht.",
+      "Den Vertrag müssen Sie erfüllen, auch wenn die Zinsen fallen."
+    ],
     "einordnung": [
-      "Mit einem Forward-Darlehen vereinbaren Sie heute den Zins für eine Anschlussfinanzierung, die erst in einigen Jahren beginnt. Möglich ist das meist bis zu 60 Monate vor Ende der laufenden Zinsbindung.[[1,2]]",
-      "Für die Vorlaufzeit verlangt die Bank einen Aufschlag auf den Zins; wie hoch er ist, hängt von Bank und Vorlauf ab. Finanztip nannte im September 2026 null bis 0,017 % pro Monat und für die ersten zwölf Monate häufig keinen Aufschlag.[[1]] Fischer & Geserich nennt häufig etwa 0,01 bis 0,03 Prozentpunkte pro Monat Vorlauf.[[2]]",
-      "Ein Forward-Darlehen lohnt sich, wenn die Zinsen bis zum Beginn steigen. Bleiben sie gleich oder sinken sie, zahlen Sie mehr als bei einer Anschlussfinanzierung ohne Aufschlag. An den Vertrag sind Sie fest gebunden.[[1]]"
+      "Mit einem Forward-Darlehen vereinbaren Sie heute den Zins für eine Anschlussfinanzierung, die erst in einigen Jahren beginnt. Möglich ist das meist bis zu 60 Monate vor Ende der laufenden Zinsbindung.[[1,2]] Bis dahin zahlen Sie Ihr altes Darlehen unverändert weiter.",
+      "Es lohnt sich, wenn die Zinsen bis zum Beginn steigen. Bleiben sie gleich oder sinken sie, zahlen Sie mehr als bei einer Anschlussfinanzierung ohne Aufschlag.[[1]] Wie die Wege zum Anschluss zusammenhängen, steht im Ratgeber <a href=\"/blog/anschlussfinanzierung-planen/\">Anschlussfinanzierung planen</a>."
     ],
     "beispiel": [
       "Ihre Zinsbindung endet in zwei Jahren, die Restschuld wird dann 250.000 € betragen. Angenommen, für eine sofortige Auszahlung lägen die Zinsen bei 4 % und die Bank verlangt 0,3 Prozentpunkte Aufschlag. Mit 4,3 % und 2 % Tilgung zahlen Sie ab Auszahlung 1.312,50 € im Monat.",
-      "Liegt der Marktzins in zwei Jahren bei 5,5 %, wären es ohne Forward-Darlehen 1.562,50 €. Liegt er bei 3,5 %, wären es 1.145,83 €; das Forward-Darlehen kostet Sie dann rund 167 € im Monat mehr."
+      "Liegt der Marktzins in zwei Jahren bei 5,5 %, wären es ohne Forward-Darlehen 1.562,50 €, also 250 € mehr. Liegt er bei 3,5 %, wären es 1.145,83 €; das Forward-Darlehen kostet Sie dann rund 167 € im Monat mehr. Gleichstand ist genau bei 4,3 %."
     ],
+    "beispielTabelle": {
+      "titel": "Rate bei 250.000 € Restschuld und 2 % Tilgung",
+      "kopf": [
+        "Marktzins in zwei Jahren",
+        "Rate ohne Forward-Darlehen",
+        "Rate mit 4,3 % Forward-Zins",
+        "Unterschied im Monat"
+      ],
+      "zeilen": [
+        [
+          "5,5 %",
+          "1.562,50 €",
+          "1.312,50 €",
+          "250,00 € gespart"
+        ],
+        [
+          "4,3 %",
+          "1.312,50 €",
+          "1.312,50 €",
+          "kein Unterschied"
+        ],
+        [
+          "3,5 %",
+          "1.145,83 €",
+          "1.312,50 €",
+          "166,67 € mehr"
+        ]
+      ]
+    },
     "abschnitte": [
+      {
+        "h2": "Wie hoch ist der Forward-Aufschlag?",
+        "absaetze": [
+          "Wie hoch er ist, hängt von Bank und Vorlauf ab. Finanztip nennt null bis 0,017 Prozentpunkte pro Monat und für die ersten zwölf Monate häufig keinen Aufschlag.[[1]] Wir sehen häufig etwa 0,01 bis 0,03 Prozentpunkte pro Monat Vorlauf.[[2]]",
+          "Bei 24 Monaten Vorlauf, davon zwölf ohne Aufschlag, macht das 0,12 bis 0,36 Prozentpunkte. Je näher das Ende der Zinsbindung rückt, desto kleiner wird der Aufschlag."
+        ]
+      },
+      {
+        "h2": "Echtes und unechtes Forward-Darlehen",
+        "absaetze": [
+          "Achten Sie darauf, wann die neue Zinsbindung beginnt. Beim echten Forward-Darlehen läuft sie erst ab dem Ende der alten Bindung. Beim unechten beginnt sie schon mit der Unterschrift, der Vorlauf geht also von der neuen Zinsbindung ab.[[1]] Zehn Jahre Bindung mit zwei Jahren Vorlauf sind dann nur acht Jahre Sicherheit nach dem Wechsel."
+        ]
+      },
       {
         "h2": "Was es für Eigentümer heißt",
         "absaetze": [
-          "Ein Forward-Darlehen ist eine Absicherung, keine sichere Ersparnis. Wägen Sie den Aufschlag gegen das Risiko ab, das Sie tragen können: Wie stark dürfte Ihre Rate steigen, ohne dass es eng wird? Prüfen Sie auch, ob Sie die Immobilie bis zum Beginn behalten wollen, denn der Vertrag bindet Sie.[[1]]"
+          "Ein Forward-Darlehen ist eine Absicherung, keine sichere Ersparnis. Wägen Sie den Aufschlag gegen das Risiko ab, das Sie tragen können: Wie stark dürfte Ihre Rate steigen, ohne dass es eng wird? Prüfen Sie auch, ob Sie die Immobilie bis zum Beginn behalten wollen, denn der Vertrag bindet Sie.[[1]]",
+          "Läuft Ihre <a href=\"/lexikon/zinsbindung/\">Zinsbindung</a> länger als zehn Jahre, können Sie das Darlehen zehn Jahre nach der vollständigen Auszahlung mit sechs Monaten Frist kündigen.[[3]] Der Anschluss kann dann früher beginnen, als es im Vertrag steht."
         ]
       },
       {
         "h2": "Was es für Anleger heißt",
         "absaetze": [
-          "Bei einer vermieteten Immobilie schützt der gesicherte Zins den Cashflow nach der Bindung. Bieten Banken kurze Bindungen deutlich günstiger an als lange, kann es sich lohnen, kurz zu binden und den Anschluss per Forward-Darlehen zu sichern. Ob kurze Bindungen gerade günstiger sind, zeigt der Blick in die aktuellen Angebote.[[2]]"
+          "Bei einer vermieteten Immobilie schützt der gesicherte Zins den <a href=\"/lexikon/cashflow/\">Cashflow</a> nach der Bindung. Bieten Banken kurze Bindungen deutlich günstiger an als lange, kann es sich lohnen, kurz zu binden und den Anschluss per Forward-Darlehen zu sichern.[[2]]",
+          "Wir vergleichen das Forward-Darlehen mit der <a href=\"/lexikon/prolongation/\">Prolongation</a> bei Ihrer Bank und dem Wechsel zu einer anderen. Dafür nutzen wir die Konditionen von ⟦zb.banken⟧ Banken. Das Erstgespräch ist kostenlos, mehr unter <a href=\"/finanzierungsberatung\">Finanzierungsberatung</a>."
         ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie lange im Voraus kann ich ein Forward-Darlehen abschließen?",
+        "a": "Meist bis zu 60 Monate vor dem Ende der Zinsbindung.[[1]] Je länger der Vorlauf, desto höher ist in der Regel der Aufschlag."
+      },
+      {
+        "q": "Was passiert, wenn ich das Forward-Darlehen nicht abnehme?",
+        "a": "Die Bank kann eine Nichtabnahmeentschädigung verlangen.[[1]] Schließen Sie es deshalb nur ab, wenn Sie die Immobilie bis dahin behalten wollen."
+      },
+      {
+        "q": "Brauche ich ein Forward-Darlehen, wenn meine Zinsbindung in weniger als einem Jahr endet?",
+        "a": "Oft nicht. Zwölf Monate vor Ablauf lassen sich altes und neues Darlehen bei vielen Banken so abstimmen, dass weder Aufschlag noch Bereitstellungszinsen anfallen.[[1]]"
       }
     ],
     "quellen": [
       {
         "name": "Finanztip: Forward-Darlehen",
         "url": "https://www.finanztip.de/baufinanzierung/forward-darlehen/",
-        "stand": "Stand 16.09.2026"
+        "stand": "abgerufen 24.12.2026"
       },
       {
         "name": "Fischer & Geserich, Ratgeber: Zinsbindung und Forward-Darlehen",
         "url": "https://fg-realestate.de/blog/zinsbindung-strategisch-waehlen/",
         "stand": "Stand Oktober 2026, abgerufen 27.10.2026"
+      },
+      {
+        "name": "§ 489 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__489.html",
+        "stand": "abgerufen 24.12.2026"
       }
     ],
     "pruefung": [

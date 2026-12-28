@@ -1,18 +1,117 @@
 {
+  "titel": "Unterdeckung bei Immobilien: Bedeutung und Beispiel",
   "term": "Unterdeckung",
   "definition": "Situation, in der Erlös oder Wert die Verbindlichkeiten nicht deckt.",
-  "beschreibung": "Unterdeckung heißt, Mittel oder Erlöse decken eine Schuld nicht. Beispiel: 410.000 € Nettoerlös bei 425.000 € Restschuld lassen 15.000 € Lücke.",
+  "beschreibung": "Unterdeckung heißt, dass Erlös oder Miete nicht reichen. Beispiel: 800 € Miete, 950 € Kosten und Kredit, es fehlen 150 € im Monat.",
   "id": "unterdeckung",
   "slug": "unterdeckung",
   "url": "/lexikon/unterdeckung/",
   "keywords": [
-    "unterdeckung"
+    "unterdeckung",
+    "unterdeckung immobilie",
+    "unterdeckung vermietung",
+    "unterdeckung verkauf",
+    "negativer cashflow"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Kapitalanlage",
-  "formula": null,
+  "formula": "Unterdeckung im Monat = Kosten + Kreditrate - Miete; Unterdeckung beim Verkauf = Restschuld - Verkaufserlös nach Kosten",
   "sources": [],
-  "assistantAnswer": "Situation, in der Erlös oder Wert die Verbindlichkeiten nicht deckt. Unterdeckung liegt vor, wenn vorhandene Mittel oder Erlöse eine Verpflichtung nicht vollständig decken. Bei Immobilien kann sie etwa entstehen, wenn Verkaufserlös nach Kosten unter der offenen Darlehensschuld liegt.",
-  "explanation": "Unterdeckung liegt vor, wenn vorhandene Mittel oder Erlöse eine Verpflichtung nicht vollständig decken. Bei Immobilien kann sie etwa entstehen, wenn Verkaufserlös nach Kosten unter der offenen Darlehensschuld liegt.",
-  "practiceExample": "Nettoverkaufserlös 410.000 € bei 425.000 € Restschuld ergibt 15.000 € Unterdeckung, die aus Eigenmitteln ausgeglichen werden muss."
+  "assistantAnswer": "Unterdeckung ist eine Situation, in der Erlös oder Wert die Verbindlichkeiten nicht deckt, etwa wenn der Verkaufspreis nicht für die Restschuld reicht. Bei einer vermieteten Immobilie meint das Wort oft den laufenden Fehlbetrag, wenn die Miete Kosten und Kredit nicht trägt.",
+  "explanation": "Das Wort hat bei Immobilien zwei Bedeutungen. Die eine vergleicht Beträge an einem Stichtag: Reicht der Verkaufserlös oder der Wert der Immobilie für die offenen Schulden? Die andere vergleicht laufende Zahlungen: Reicht die Miete jeden Monat für Kosten und Kredit?",
+  "practiceExample": "Sie vermieten eine Wohnung für 800 € Kaltmiete im Monat. Die Kreditrate beträgt 750 €. Dazu kommen 60 € Verwaltung und 140 € für die Instandhaltung. Zusammen sind das 950 €. Es fehlen 150 € im Monat, also 1.800 € im Jahr. Hinter der Rate steht ein Darlehen über 150.000 € mit 4 % Zins und 2 % Tilgung. Von den 750 € sind im ersten Monat 250 € Tilgung, die Ihre Schuld senken. Sie zahlen also 150 € zu und bauen zugleich 250 € Schulden ab. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was bedeutet Unterdeckung bei einer Immobilie?",
+    "antwort": "Unterdeckung ist eine Situation, in der Erlös oder Wert die Verbindlichkeiten nicht deckt, etwa wenn der Verkaufspreis nicht für die Restschuld reicht. Bei einer vermieteten Immobilie meint das Wort oft den laufenden Fehlbetrag, wenn die Miete Kosten und Kredit nicht trägt.",
+    "kurz": [
+      "Bei der Vermietung: 800 € Miete gegen 950 € Kosten und Kredit ergeben 150 € Unterdeckung im Monat.",
+      "Beim Verkauf: 410.000 € Erlös nach Kosten gegen 425.000 € Restschuld ergeben 15.000 € Unterdeckung.",
+      "In beiden Fällen gleichen Sie den Fehlbetrag aus eigenem Geld aus."
+    ],
+    "einordnung": [
+      "Das Wort hat bei Immobilien zwei Bedeutungen. Die eine vergleicht Beträge an einem Stichtag: Reicht der Verkaufserlös oder der Wert der Immobilie für die offenen Schulden? Die andere vergleicht laufende Zahlungen: Reicht die Miete jeden Monat für Kosten und Kredit?",
+      "Eine laufende Unterdeckung sagt nichts darüber, ob der Wert der Immobilie die Schulden deckt. Umgekehrt kann die Miete reichen, während ein Verkauf die Restschuld nicht decken würde. Das Gegenteil heißt in beiden Fällen Überdeckung."
+    ],
+    "beispiel": [
+      "Sie vermieten eine Wohnung für 800 € Kaltmiete im Monat. Die Kreditrate beträgt 750 €. Dazu kommen 60 € Verwaltung und 140 € für die Instandhaltung. Zusammen sind das 950 €. Es fehlen 150 € im Monat, also 1.800 € im Jahr.",
+      "Hinter der Rate steht ein Darlehen über 150.000 € mit 4 % Zins und 2 % Tilgung. Von den 750 € sind im ersten Monat 250 € Tilgung, die Ihre Schuld senken. Sie zahlen also 150 € zu und bauen zugleich 250 € Schulden ab. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Laufende Unterdeckung im Monat",
+      "kopf": [
+        "Posten",
+        "Betrag"
+      ],
+      "zeilen": [
+        [
+          "Kaltmiete",
+          "800 €"
+        ],
+        [
+          "Kreditrate",
+          "minus 750 €"
+        ],
+        [
+          "Verwaltung",
+          "minus 60 €"
+        ],
+        [
+          "Instandhaltung",
+          "minus 140 €"
+        ],
+        [
+          "Unterdeckung",
+          "minus 150 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Unterdeckung bei der Vermietung",
+        "absaetze": [
+          "Hier geht es um den laufenden <a href=\"/lexikon/cashflow/\">Cashflow</a>. Entscheidend ist, ob Sie den Fehlbetrag jeden Monat aus Ihrem Einkommen tragen können. Das gilt auch, wenn die Wohnung einmal leer steht oder eine Reparatur ansteht. Eine niedrigere Tilgung verkleinert die Lücke, lässt aber mehr <a href=\"/lexikon/restschuld/\">Restschuld</a> übrig."
+        ]
+      },
+      {
+        "h2": "Unterdeckung beim Verkauf",
+        "absaetze": [
+          "Sie verkaufen ein Haus für 435.000 €. Für Provision, <a href=\"/lexikon/vorfaelligkeitsentschaedigung/\">Vorfälligkeitsentschädigung</a>[[1]] und Löschung gehen zusammen 25.000 € ab. Es bleiben 410.000 €. Die Restschuld beträgt 425.000 €. Die Unterdeckung liegt bei 15.000 €.",
+          "Damit die Grundschuld Ihrer Bank gelöscht wird, muss die Bank zustimmen.[[2]] Das tut sie in der Regel erst, wenn ihr Darlehen bezahlt ist. Fehlt Geld, brauchen Sie deshalb vor dem Notartermin eine Lösung, etwa eigenes Geld, eine zusätzliche Sicherheit oder einen Kredit für den fehlenden Betrag."
+        ]
+      },
+      {
+        "h2": "Was es für Sie heißt",
+        "absaetze": [
+          "Vor dem Kauf rechnen wir Miete, Kosten, Finanzierung und Cashflow für das konkrete Objekt, mehr unter <a href=\"/kapitalanlage\">Immobilien als Kapitalanlage</a>. Vor einem Verkauf ermitteln wir den Wert kostenlos, meist am selben Tag. Fordern Sie dazu bei Ihrer Bank die aktuelle Restschuld und eine Berechnung der Vorfälligkeitsentschädigung an, dann sehen Sie früh, ob der Erlös reicht."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kann ich trotz Unterdeckung verkaufen?",
+        "a": "Ja, wenn die Lücke geschlossen ist oder die Bank einer anderen Lösung zustimmt. Sprechen Sie mit ihr, bevor Sie einem Käufer zusagen."
+      },
+      {
+        "q": "Was ist der Unterschied zwischen Unterdeckung und negativem Cashflow?",
+        "a": "Bei der Vermietung meinen beide dasselbe, nämlich den laufenden Fehlbetrag. Unterdeckung ist der allgemeinere Begriff und passt auch, wenn beim Verkauf der Erlös die Schulden nicht deckt."
+      },
+      {
+        "q": "Wie entsteht eine Unterdeckung beim Verkauf?",
+        "a": "Häufig nach einem Kauf mit wenig <a href=\"/lexikon/eigenkapital/\">Eigenkapital</a>, wenn früh wieder verkauft wird. Dann ist erst wenig getilgt und die Kaufnebenkosten bekommen Sie nicht zurück."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 490 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__490.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 875 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__875.html",
+        "stand": "abgerufen 24.12.2026"
+      }
+    ]
+  }
 }

@@ -1,21 +1,32 @@
 {
   "term": "Beleihungsauslauf",
   "definition": "Verhältnis von Darlehen zu bankseitigem Beleihungswert.",
-  "beschreibung": "Der Beleihungsauslauf ist das Darlehen im Verhältnis zum Beleihungswert der Bank. Beispiel: 240.000 € Darlehen auf 270.000 € Beleihungswert sind 88,9 %.",
+  "beschreibung": "Der Beleihungsauslauf ist das Darlehen im Verhältnis zum Beleihungswert der Bank. Formel, Beispiel mit 240.000 € und was die Stufen beim Zins bedeuten.",
   "id": "beleihungsauslauf",
   "slug": "beleihungsauslauf",
   "url": "/lexikon/beleihungsauslauf/",
   "keywords": [
-    "beleihungsauslauf"
+    "beleihungsauslauf",
+    "ltv",
+    "loan to value",
+    "loan-to-value",
+    "finanzierungsquote"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-26",
   "category": "Finanzierung",
   "explanation": "Der Beleihungsauslauf beschreibt das Verhältnis zwischen Ihrem Darlehen und dem Beleihungswert der Immobilie. Der Beleihungswert ist nicht der Kaufpreis, sondern der Wert, der über die gesamte Dauer der Beleihung bei einem Verkauf voraussichtlich erzielt werden kann, ohne vorübergehende Schwankungen und spekulative Anteile. Er darf den Marktwert nicht übersteigen.",
   "practiceExample": "Eine Wohnung kostet 300.000 €, die Bank setzt den Beleihungswert 10 % niedriger an, also bei 270.000 €. Ein Darlehen von 240.000 € ergibt einen Beleihungsauslauf von 88,9 %, ein Darlehen in Höhe des Kaufpreises 111,1 %. Werden auch die Kaufnebenkosten finanziert, steigt er weiter.",
   "formula": "Beleihungsauslauf = Darlehen / Beleihungswert × 100 %",
   "sources": [],
-  "assistantAnswer": "Verhältnis von Darlehen zu bankseitigem Beleihungswert. Der Beleihungsauslauf ist das Verhältnis der relevanten Darlehenssumme zum bankinternen Beleihungswert. Er unterscheidet sich von der einfachen Kaufpreisfinanzierungsquote, weil der Beleihungswert unter dem Kaufpreis liegen kann. Banken nutzen Beleihungsausläufe häufig zur Risikoklassifizierung und Konditionsstaffelung.",
+  "assistantAnswer": "Teilen Sie das Darlehen durch den Beleihungswert der Bank und rechnen Sie das Ergebnis mal 100. Bei 240.000 € Darlehen und 270.000 € Beleihungswert sind es 88,9 %. Je niedriger der Wert ist, umso weniger Risiko trägt die Bank. Das wirkt sich meist auf den Zins aus.",
   "ausbau": {
+    "frage": "Was ist der Beleihungsauslauf und wie berechne ich ihn?",
+    "antwort": "Teilen Sie das Darlehen durch den Beleihungswert der Bank und rechnen Sie das Ergebnis mal 100. Bei 240.000 € Darlehen und 270.000 € Beleihungswert sind es 88,9 %. Je niedriger der Wert ist, umso weniger Risiko trägt die Bank. Das wirkt sich meist auf den Zins aus.",
+    "kurz": [
+      "Gerechnet wird mit dem Beleihungswert der Bank, nicht mit dem Kaufpreis.",
+      "Die Zinsen sind oft nach Stufen gestaffelt, etwa bis 60, 80, 90 und 100 %.",
+      "Wer knapp über einer Stufe liegt, kann mit wenig zusätzlichem Eigenkapital in die günstigere kommen."
+    ],
     "einordnung": [
       "Der Beleihungsauslauf beschreibt das Verhältnis zwischen Ihrem Darlehen und dem Beleihungswert der Immobilie.[[1]] Der Beleihungswert ist nicht der Kaufpreis, sondern der Wert, der über die gesamte Dauer der Beleihung bei einem Verkauf voraussichtlich erzielt werden kann, ohne vorübergehende Schwankungen und spekulative Anteile.[[2]] Er darf den Marktwert nicht übersteigen.[[3]]",
       "Wie weit er unter dem Kaufpreis liegt, schätzen die Quellen unterschiedlich ein: Fischer & Geserich nennt meist 10 bis 20 % unter dem Kaufpreis,[[4]] Finanztip meist 20 bis 30 % unter dem aktuellen Wert.[[5]]",
@@ -26,6 +37,13 @@
     ],
     "abschnitte": [
       {
+        "h2": "LTV (Loan to Value) und Finanzierungsquote",
+        "absaetze": [
+          "Der Loan-to-Value, kurz LTV, setzt das Darlehen ins Verhältnis zum Wert der Immobilie. 350.000 € Darlehen bei 500.000 € Marktwert sind 70 %. Rechnet die Bank mit einem <a href=\"/lexikon/beleihungswert/\">Beleihungswert</a> von 450.000 €, sind es 77,8 %. Fällt der Marktwert, steigt der LTV. Der Begriff kommt aus dem Englischen und bedeutet Loan-to-Value: Darlehen im Verhältnis zu einem Objektwert. Fragen Sie nach, welcher Wert gemeint ist, also Marktwert, Kaufpreis oder Beleihungswert.",
+          "Die Finanzierungsquote setzt die Darlehenssumme meist ins Verhältnis zum Kaufpreis oder zur Gesamtinvestition. Bei 360.000 € Darlehen und 400.000 € Kaufpreis sind es 90 %. Kommen 40.000 € <a href=\"/lexikon/kaufnebenkosten/\">Kaufnebenkosten</a> dazu, sind es 81,8 % der Gesamtinvestition."
+        ]
+      },
+      {
         "h2": "Was es für Käufer heißt",
         "absaetze": [
           "Fehlendes Eigenkapital wandert in den Kredit und Auslauf und Zins steigen spürbar. Werden die Kaufnebenkosten mitfinanziert, liegt der Auslauf schnell bei 110 %; mehr als 120 % finanziert kaum eine Bank.[[1]] Liegen Sie knapp über einer Stufe, kann wenig zusätzliches Eigenkapital einen günstigeren Zins bringen.[[5]]"
@@ -34,8 +52,28 @@
       {
         "h2": "Was es für Anleger heißt",
         "absaetze": [
-          "Ein hoher Auslauf bindet weniger eigenes Geld im Objekt, kostet aber mehr Zins und lässt mehr Restschuld für die Anschlussfinanzierung. Rechnen Sie beide Varianten mit Rate, Cashflow und Restschuld durch, bevor Sie sich für eine Finanzierungsquote entscheiden."
+          "Ein hoher Auslauf bindet weniger eigenes Geld im Objekt, kostet aber mehr Zins und lässt mehr Restschuld für die Anschlussfinanzierung. Rechnen Sie beide Varianten mit Rate, Cashflow und Restschuld durch, bevor Sie sich für eine Finanzierungsquote entscheiden. Eine Lücke kann ein <a href=\"/lexikon/nachrangdarlehen/\">Nachrangdarlehen</a> schließen, der Zins dafür ist meist höher."
         ]
+      },
+      {
+        "h2": "Wie viel Eigenkapital bis zur nächsten Stufe fehlt",
+        "absaetze": [
+          "Bei einem Beleihungswert von 270.000 € liegt die Stufe von 90 % bei 243.000 € Darlehen, die von 80 % bei 216.000 € und die von 60 % bei 162.000 €. Mit 240.000 € sind Sie knapp unter 90 %. Für die nächste Stufe bräuchten Sie 24.000 € mehr <a href=\"/lexikon/eigenkapital/\">Eigenkapital</a>. Fragen Sie die Bank, wie viel Zins das spart, bevor Sie Ihre Reserve dafür einsetzen."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist der Unterschied zwischen Beleihungsauslauf und LTV?",
+        "a": "Der Beleihungsauslauf rechnet mit dem Beleihungswert der Bank. Der Loan-to-Value (LTV) rechnet meist mit dem Marktwert. Weil der Beleihungswert niedriger ist, fällt der Beleihungsauslauf höher aus."
+      },
+      {
+        "q": "Woher kenne ich den Beleihungswert?",
+        "a": "Die Bank legt ihn fest. Fragen Sie danach, sobald ein Angebot vorliegt. Vorher können Sie nur mit einem Abschlag auf den Kaufpreis schätzen."
+      },
+      {
+        "q": "Sinkt der Beleihungsauslauf mit der Zeit?",
+        "a": "Ja, mit jeder Rate wird das Darlehen kleiner. Für die Anschlussfinanzierung zählt dann die Restschuld im Verhältnis zum aktuellen Wert."
       }
     ],
     "quellen": [

@@ -1,18 +1,142 @@
 {
   "term": "Gemeinschaftseigentum",
-  "definition": "Teile einer WEG, die allen Eigentümern gemeinsam gehören.",
-  "beschreibung": "Gemeinschaftseigentum gehört allen Wohnungseigentümern gemeinsam, etwa Dach und Fassade. Sanierungen laufen über die WEG, per Rücklage oder Sonderumlage.",
+  "definition": "Teile von Haus und Grundstück, die allen Eigentümern zusammen gehören.",
+  "beschreibung": "Zum Gemeinschaftseigentum gehören Grundstück, Dach, Fassade und meist auch Fenster und Wohnungstür. Wer entscheidet, wer zahlt und ein Beispiel.",
   "id": "gemeinschaftseigentum",
   "slug": "gemeinschaftseigentum",
   "url": "/lexikon/gemeinschaftseigentum/",
   "keywords": [
-    "gemeinschaftseigentum"
+    "gemeinschaftseigentum",
+    "gemeinschaftseigentum fenster",
+    "gemeinschaftseigentum balkon",
+    "gemeinschaftliches eigentum"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Teile einer WEG, die allen Eigentümern gemeinsam gehören. Gemeinschaftseigentum sind Gebäudeteile und Grundstücksbestandteile, die allen Wohnungseigentümern gemeinschaftlich gehören oder zwingend gemeinschaftlich sein müssen. Maßnahmen werden über die WEG entschieden und finanziert.",
-  "explanation": "Gemeinschaftseigentum sind Gebäudeteile und Grundstücksbestandteile, die allen Wohnungseigentümern gemeinschaftlich gehören oder zwingend gemeinschaftlich sein müssen. Maßnahmen werden über die WEG entschieden und finanziert.",
-  "practiceExample": "Dach und Fassade sind Gemeinschaftseigentum; eine notwendige Sanierung kann deshalb über Rücklage oder Sonderumlage alle Eigentümer treffen."
+  "assistantAnswer": "Gemeinschaftseigentum sind die Teile von Haus und Grundstück, die allen Eigentümern zusammen gehören. Dazu zählen Dach, Fassade, tragende Wände, Treppenhaus und meist auch Fenster und Wohnungstür.",
+  "explanation": "Gemeinschaftlich ist, was nicht Sondereigentum ist. Gemeinschaftlich bleiben Anlagen für den gemeinsamen Gebrauch und alle Teile, die für Bestand oder Sicherheit des Gebäudes nötig sind. Das gilt auch, wenn sie mitten in Ihrer Wohnung liegen, etwa eine tragende Säule.",
+  "practiceExample": "Die Gemeinschaft beschließt, alle Fenster im Haus für 90.000 € zu erneuern. Ihr Miteigentumsanteil beträgt 65 von 1.000, also 6,5 %. Auf Sie entfallen 5.850 €, egal wie viele Fenster Ihre Wohnung hat. Werden 40.000 € aus der Rücklage bezahlt, fehlen noch 50.000 €. Ihr Anteil an der Sonderumlage beträgt dann 3.250 €. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was gehört in einem Haus mit Eigentumswohnungen allen gemeinsam?",
+    "antwort": "Gemeinschaftseigentum sind die Teile von Haus und Grundstück, die allen Eigentümern zusammen gehören. Dazu zählen Dach, Fassade, tragende Wände, Treppenhaus und meist auch Fenster und Wohnungstür.",
+    "kurz": [
+      "Was für Bestand und Sicherheit des Hauses nötig ist, gehört allen.",
+      "Die Kosten verteilen sich in der Regel nach dem Miteigentumsanteil.",
+      "Im Beispiel kosten neue Fenster im ganzen Haus den Eigentümer einer Wohnung 5.850 €."
+    ],
+    "einordnung": [
+      "Gemeinschaftlich ist, was nicht <a href=\"/lexikon/sondereigentum/\">Sondereigentum</a> ist. Gemeinschaftlich bleiben Anlagen für den gemeinsamen Gebrauch und alle Teile, die für Bestand oder Sicherheit des Gebäudes nötig sind.[[1]] Das gilt auch, wenn sie mitten in Ihrer Wohnung liegen, etwa eine tragende Säule.",
+      "Jeder Eigentümer trägt die Kosten nach seinem Anteil. Die Gemeinschaft kann für einzelne Kosten eine andere Verteilung beschließen.[[2]] Zur ordnungsmäßigen Verwaltung gehört, das gemeinschaftliche Eigentum zu erhalten und dafür eine angemessene Rücklage anzusparen.[[3]]"
+    ],
+    "beispiel": [
+      "Die Gemeinschaft beschließt, alle Fenster im Haus für 90.000 € zu erneuern. Ihr <a href=\"/lexikon/miteigentumsanteil/\">Miteigentumsanteil</a> beträgt 65 von 1.000, also 6,5 %. Auf Sie entfallen 5.850 €, egal wie viele Fenster Ihre Wohnung hat.",
+      "Werden 40.000 € aus der Rücklage bezahlt, fehlen noch 50.000 €. Ihr Anteil an der <a href=\"/lexikon/sonderumlage/\">Sonderumlage</a> beträgt dann 3.250 €. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Fenster, Wohnungstür und Balkon",
+      "kopf": [
+        "Bauteil",
+        "Gehört in der Regel",
+        "Wer entscheidet",
+        "Wer zahlt"
+      ],
+      "zeilen": [
+        [
+          "Fenster",
+          "allen",
+          "die Gemeinschaft",
+          "alle nach Anteil"
+        ],
+        [
+          "Wohnungstür",
+          "allen",
+          "die Gemeinschaft",
+          "alle nach Anteil"
+        ],
+        [
+          "Balkonplatte, Abdichtung, Brüstung",
+          "allen",
+          "die Gemeinschaft",
+          "alle nach Anteil"
+        ],
+        [
+          "Belag auf dem Balkon",
+          "oft Ihnen",
+          "meist Sie",
+          "meist Sie"
+        ],
+        [
+          "Dach und Fassade",
+          "allen",
+          "die Gemeinschaft",
+          "alle nach Anteil"
+        ]
+      ]
+    },
+    "abschnitte": [
+      {
+        "h2": "Warum es Abweichungen gibt",
+        "absaetze": [
+          "Lesen Sie zuerst die <a href=\"/lexikon/teilungserklaerung/\">Teilungserklärung</a>. Dort oder in einem Beschluss kann stehen, dass jeder Eigentümer die Kosten seiner Fenster oder seines Balkons selbst trägt. Die Fenster gehören dann weiter allen. Nur die Rechnung landet bei Ihnen."
+        ]
+      },
+      {
+        "h2": "Reparatur und Umbau sind zwei verschiedene Dinge",
+        "absaetze": [
+          "Ist ein Fenster undicht, geht es um Erhaltung. Darüber entscheidet die Mehrheit der abgegebenen Stimmen.[[4]] Will die Gemeinschaft einen Aufzug einbauen, ist das eine bauliche Veränderung. Auch dafür reicht die Mehrheit, aber nicht in jedem Fall zahlen alle. Alle tragen die Kosten zum Beispiel, wenn mehr als zwei Drittel der abgegebenen Stimmen und die Hälfte aller Anteile dafür sind und die Kosten nicht unverhältnismäßig hoch sind.[[5]]"
+        ]
+      },
+      {
+        "h2": "Was es für Käufer und Vermieter heißt",
+        "absaetze": [
+          "Schauen Sie sich bei einer Besichtigung nicht nur die Wohnung an. Gehen Sie in den Keller und einmal um das Haus. Fragen Sie, was in den nächsten Jahren ansteht und wie viel Geld in der <a href=\"/lexikon/erhaltungsruecklage/\">Erhaltungsrücklage</a> liegt. Lesen Sie dazu die Protokolle der letzten drei Versammlungen.",
+          "Als Vermieter melden Sie Mängel sofort der Hausverwaltung. Bei der <a href=\"/ankaufsberatung\">Ankaufsberatung</a> schauen wir uns diese Unterlagen vor dem Kauf mit Ihnen an."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Sind Fenster Gemeinschaftseigentum?",
+        "a": "In der Regel ja, weil sie das Äußere des Hauses prägen. Tauschen Sie ein Fenster nicht ohne Beschluss aus. Sonst bleiben Sie womöglich auf den Kosten sitzen."
+      },
+      {
+        "q": "Ist der Balkon Gemeinschaftseigentum?",
+        "a": "Platte, Abdichtung und Brüstung gehören in der Regel allen. Der Belag kann Ihnen gehören. Genaues steht in der Teilungserklärung."
+      },
+      {
+        "q": "Kann man Gemeinschaftseigentum in Sondereigentum umwandeln?",
+        "a": "Nur wenn das Bauteil dafür geeignet ist. Dann müssen die Eigentümer mitwirken und die Änderung muss ins <a href=\"/lexikon/grundbuch/\">Grundbuch</a>. Lassen Sie sich notariell beraten."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 5 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__5.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 16 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__16.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 19 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__19.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 25 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__25.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 21 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__21.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Gemeinschaftseigentum: Was gehört dazu?"
 }

@@ -8,18 +8,13 @@
   "keywords": [
     "wohnfläche"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Immobilienkauf",
   "explanation": "Die Wohnfläche ist die Fläche einer Wohnung, die nach einem Regelwerk angerechnet wird. Nach der Wohnflächenverordnung (WoFlV) gehören dazu die Räume, die ausschließlich zur Wohnung gehören, außerdem Wintergärten, Balkone, Loggien, Dachgärten und Terrassen.",
   "practiceExample": "Eine Dachgeschosswohnung hat 40 m² mit mindestens 2 m Höhe, 10 m² unter der Schräge zwischen 1 und 2 m und einen Balkon mit 8 m². Angerechnet werden 40 + 5 + 2 = 47 m² Wohnfläche. Steht im Exposé eine Fläche von 50 m², fehlen 3 m². Bei 5.000 € je m² entspricht das 15.000 €.",
   "formula": "Wohnfläche = Flächen ab 2 m Höhe + ½ × Flächen von 1 bis unter 2 m Höhe + ¼ × Balkon, Loggia und Terrasse (Regelfall nach WoFlV)",
-  "sources": [
-    {
-      "label": "Wohnflächenverordnung",
-      "url": "https://www.gesetze-im-internet.de/woflv/"
-    }
-  ],
-  "assistantAnswer": "Nach einem Regelwerk ermittelte anrechenbare Fläche. Wohnfläche ist die nach dem anwendbaren Regelwerk anrechenbare Fläche einer Wohnung. Nach WoFlV zählen unter anderem Keller/Garagen grundsätzlich nicht; Balkone/Terrassen werden regelmäßig nur anteilig und Dachschrägen abhängig von der lichten Höhe berücksichtigt.",
+  "sources": [],
+  "assistantAnswer": "Zur Wohnfläche zählen alle Räume, die ausschließlich zur Wohnung gehören. Flächen unter Dachschrägen und Balkone zählen nur zum Teil, Keller und Garage gar nicht. So regelt es die Wohnflächenverordnung.",
   "ausbau": {
     "einordnung": [
       "Die Wohnfläche ist die Fläche einer Wohnung, die nach einem Regelwerk angerechnet wird. Nach der Wohnflächenverordnung (WoFlV) gehören dazu die Räume, die ausschließlich zur Wohnung gehören, außerdem Wintergärten, Balkone, Loggien, Dachgärten und Terrassen.[[1]]",
@@ -31,6 +26,19 @@
       "Steht im Exposé eine Fläche von 50 m², fehlen 3 m². Bei 5.000 € je m² entspricht das 15.000 €."
     ],
     "abschnitte": [
+      {
+        "h2": "Der Balkon macht oft den Unterschied",
+        "absaetze": [
+          "Die Verordnung lässt beim Balkon einen Spielraum: in der Regel ein Viertel, höchstens die Hälfte.[[2]] Bei 8 m² Balkon sind das 2 oder 4 m². Zum Preis von 5.000 € je m² stehen dadurch 10.000 € mehr oder weniger im Raum, obwohl die Wohnung dieselbe ist. Die <a href=\"/lexikon/bruttogrundflaeche/\">Bruttogrundfläche</a> ist größer, weil sie auch Wände und Nebenräume mitzählt.",
+          "Lassen Sie sich deshalb nicht nur die Gesamtzahl geben, sondern die Aufstellung nach Räumen. Dort sehen Sie, wie Balkon, Dachschrägen und Abstellräume angesetzt wurden."
+        ]
+      },
+      {
+        "h2": "Ausgebauter Keller und Dachboden",
+        "absaetze": [
+          "Ein Raum zählt nicht allein deshalb, weil er schön ausgebaut ist. Räume, die das Bauordnungsrecht des Landes für ihre Nutzung nicht erfüllen, gehören nicht zur Wohnfläche.[[1]] Das trifft häufig den Hobbyraum im Keller oder das Zimmer unter dem Dach. Fragen Sie nach der Genehmigung, bevor Sie für diese Fläche den vollen Quadratmeterpreis zahlen."
+        ]
+      },
       {
         "h2": "Was es für Käufer heißt",
         "absaetze": [
@@ -101,6 +109,27 @@
       {
         "zahl": "Beispiel 40 + 5 + 2 = 47 m²; 3 m² × 5.000 €/m² = 15.000 €",
         "fundstelle": "Rechnung; 5.000 €/m² gegen S04 (5.511 €/m²), Marktprüfung runde-1.md"
+      }
+    ],
+    "frage": "Was zählt zur Wohnfläche und wie wird sie berechnet?",
+    "antwort": "Zur Wohnfläche zählen alle Räume, die ausschließlich zur Wohnung gehören. Flächen unter Dachschrägen und Balkone zählen nur zum Teil, Keller und Garage gar nicht. So regelt es die Wohnflächenverordnung.",
+    "kurz": [
+      "Ab 2 m Raumhöhe zählt die Fläche voll, zwischen 1 und 2 m zur Hälfte, darunter nicht.",
+      "Balkon und Terrasse zählen in der Regel zu einem Viertel, höchstens zur Hälfte.",
+      "Drei Quadratmeter zu viel im Exposé sind bei 5.000 € je m² ein Unterschied von 15.000 €."
+    ],
+    "faq": [
+      {
+        "q": "Zählt der Balkon zur Wohnfläche?",
+        "a": "Ja, wenn er ausschließlich zu der Wohnung gehört.[[1]] Er wird in der Regel zu einem Viertel angerechnet, höchstens zur Hälfte.[[2]]"
+      },
+      {
+        "q": "Zählt der Keller zur Wohnfläche?",
+        "a": "Kellerräume, Waschküchen, Heizungsräume und Garagen zählen nicht zur Wohnfläche.[[1]] In der Beschreibung einer Immobilie stehen sie deshalb getrennt, etwa als Nutzfläche."
+      },
+      {
+        "q": "Was gilt, wenn im Mietvertrag eine falsche Fläche steht?",
+        "a": "Für eine Mieterhöhung bis zur ortsüblichen Vergleichsmiete zählt die tatsächliche Wohnfläche.[[5]] Lassen Sie im Zweifel neu messen, bevor Sie die Miete anpassen."
       }
     ]
   }

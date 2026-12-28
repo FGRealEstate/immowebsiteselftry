@@ -1,18 +1,125 @@
 {
+  "titel": "Kapitalisierungszins: Bedeutung, Formel und Beispiel",
   "term": "Kapitalisierungszins",
   "definition": "Zinssatz zur Umrechnung künftiger Erträge in einen heutigen Wert.",
-  "beschreibung": "Der Kapitalisierungszins rechnet künftige Erträge in einen heutigen Wert um. Beispiel: 10.000 € Jahresertrag ergeben bei 4 % 250.000 €, bei 5 % 200.000 €.",
+  "beschreibung": "Der Kapitalisierungszins rechnet künftige Erträge in einen heutigen Wert um. Beispiel: 12.000 € im Jahr sind bei 4 % dauerhaft 300.000 € wert.",
   "id": "kapitalisierungszins",
   "slug": "kapitalisierungszins",
   "url": "/lexikon/kapitalisierungszins/",
   "keywords": [
-    "kapitalisierungszins"
+    "kapitalisierungszins",
+    "kapitalisierungszinssatz",
+    "kapitalisierungszins formel"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Kapitalanlage",
-  "formula": null,
+  "formula": "Barwert bei dauerhaftem Ertrag = Jahresertrag / Kapitalisierungszins",
   "sources": [],
-  "assistantAnswer": "Zinssatz zur Umrechnung künftiger Erträge in einen heutigen Wert. Kapitalisierungszins ist der Zinssatz, mit dem zukünftige Erträge in einen Barwert überführt werden. Je höher der Zinssatz bei gleichen Erträgen, desto niedriger der Barwert.",
-  "explanation": "Kapitalisierungszins ist der Zinssatz, mit dem zukünftige Erträge in einen Barwert überführt werden. Je höher der Zinssatz bei gleichen Erträgen, desto niedriger der Barwert.",
-  "practiceExample": "10.000 € dauerhaft angenommener Jahresertrag entsprechen bei vereinfachter ewiger Rente 250.000 € bei 4 % beziehungsweise 200.000 € bei 5 % Kapitalisierungszins."
+  "assistantAnswer": "Der Kapitalisierungszins ist der Zinssatz zur Umrechnung künftiger Erträge in einen heutigen Wert. Je höher er ist, desto weniger sind dieselben Mieteinnahmen heute wert.",
+  "explanation": "Mit dem Kapitalisierungszins rechnen Sie künftige Erträge auf ihren heutigen Wert um, den Barwert. Bei Immobilien sind das die Reinerträge, also die Miete nach Abzug der Bewirtschaftungskosten.",
+  "practiceExample": "Eine vermietete Immobilie bringt nach allen Bewirtschaftungskosten 12.000 € Überschuss im Jahr. Rechnen Sie vereinfacht mit einem dauerhaften Ertrag, teilen Sie den Überschuss durch den Zins: 12.000 € geteilt durch 4 % ergibt 300.000 €. Ein Gebäude hält nicht ewig. Mit 40 Jahren Restnutzungsdauer beträgt der Kapitalisierungsfaktor bei 4 % rund 19,79. Der Überschuss ist dann rund 237.500 € wert. Dazu kommt der abgezinste Bodenwert. Restnutzungsdauer und Zinssätze sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist der Kapitalisierungszins bei Immobilien?",
+    "antwort": "Der Kapitalisierungszins ist der Zinssatz zur Umrechnung künftiger Erträge in einen heutigen Wert. Je höher er ist, desto weniger sind dieselben Mieteinnahmen heute wert.",
+    "kurz": [
+      "12.000 € Überschuss im Jahr sind bei 3 % dauerhaft gerechnet 400.000 € wert, bei 5 % nur 240.000 €.",
+      "Ein niedriger Zins steht für einen hohen Wert, ein hoher Zins für einen niedrigen.",
+      "In der Wertermittlung von Immobilien heißt er Liegenschaftszinssatz. Er ist kein Bauzins."
+    ],
+    "einordnung": [
+      "Mit dem Kapitalisierungszins rechnen Sie künftige Erträge auf ihren heutigen Wert um, den Barwert. Bei Immobilien sind das die Reinerträge, also die Miete nach Abzug der <a href=\"/lexikon/bewirtschaftungskosten/\">Bewirtschaftungskosten</a>.",
+      "Die Immobilienwertermittlungsverordnung nennt den <a href=\"/lexikon/liegenschaftszins/\">Liegenschaftszinssatz</a> ausdrücklich einen Kapitalisierungszinssatz. Er zeigt, wie Grundstücke einer Art im Durchschnitt marktüblich verzinst werden. Ermittelt wird er aus geeigneten Kaufpreisen und den passenden Reinerträgen.[[1]]"
+    ],
+    "beispiel": [
+      "Eine vermietete Immobilie bringt nach allen Bewirtschaftungskosten 12.000 € Überschuss im Jahr. Rechnen Sie vereinfacht mit einem dauerhaften Ertrag, teilen Sie den Überschuss durch den Zins: 12.000 € geteilt durch 4 % ergibt 300.000 €.",
+      "Ein Gebäude hält nicht ewig. Mit 40 Jahren Restnutzungsdauer beträgt der Kapitalisierungsfaktor bei 4 % rund 19,79. Der Überschuss ist dann rund 237.500 € wert. Dazu kommt der abgezinste Bodenwert.[[2]] Restnutzungsdauer und Zinssätze sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Wert von 12.000 € Jahresüberschuss",
+      "kopf": [
+        "Zins",
+        "Faktor bei dauerhaftem Ertrag",
+        "Wert bei dauerhaftem Ertrag",
+        "Wert bei 40 Jahren Restnutzungsdauer, ohne Boden"
+      ],
+      "zeilen": [
+        [
+          "3 %",
+          "33,33",
+          "400.000 €",
+          "277.400 €"
+        ],
+        [
+          "4 %",
+          "25,00",
+          "300.000 €",
+          "237.500 €"
+        ],
+        [
+          "5 %",
+          "20,00",
+          "240.000 €",
+          "205.900 €"
+        ]
+      ]
+    },
+    "abschnitte": [
+      {
+        "h2": "Wie der Zins in das Ertragswertverfahren eingeht",
+        "absaetze": [
+          "Im vereinfachten Ertragswertverfahren wird der jährliche Reinertrag über die Restnutzungsdauer kapitalisiert und der Bodenwert über dieselbe Zeit abgezinst, beides mit demselben Zinssatz.[[2]] Die Faktoren dafür ergeben sich aus Restnutzungsdauer und Zinssatz.[[3]]",
+          "Der Zins aus dem Marktbericht passt selten genau zum einzelnen Haus. Er wird deshalb geprüft und bei Abweichungen an das Objekt angepasst.[[4]] Wie der ganze Rechenweg aussieht, steht unter <a href=\"/lexikon/ertragswert/\">Ertragswert</a>."
+        ]
+      },
+      {
+        "h2": "Kapitalisierungszins und Kaufpreisfaktor",
+        "absaetze": [
+          "Teilen Sie 1 durch den Zins, erhalten Sie den Faktor: 4 % entsprechen dem 25-Fachen, 5 % dem 20-Fachen des Reinertrags. Der <a href=\"/lexikon/kaufpreisfaktor/\">Kaufpreisfaktor</a> im Exposé rechnet dagegen mit der Jahresnettokaltmiete, also vor den Kosten des Eigentümers. Beide Zahlen dürfen Sie nicht mischen, sonst wirkt eine Immobilie günstiger, als sie ist."
+        ]
+      },
+      {
+        "h2": "Was es beim Kauf und Verkauf heißt",
+        "absaetze": [
+          "Im Beispiel verschiebt der Schritt von 4 auf 5 % den Wert um 60.000 €. Fragen Sie bei jeder Bewertung, welcher Zins angesetzt wurde, woher er stammt und welche Restnutzungsdauer dahintersteht. Weicht der Zins vom Marktbericht des Gutachterausschusses ab, sollte die Begründung in der Bewertung stehen.",
+          "Wir bewerten Ihre Immobilie kostenlos, meist am selben Tag. Welche Angaben wir dafür brauchen, steht unter <a href=\"/immobilienbewertung/\">Immobilienbewertung</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist der Unterschied zwischen Kapitalisierungszins und Liegenschaftszins?",
+        "a": "Kapitalisierungszins ist der Oberbegriff für jeden Zins, der Erträge in einen heutigen Wert umrechnet. Der Liegenschaftszinssatz ist der Kapitalisierungszinssatz für Grundstücke und wird aus Kaufpreisen abgeleitet.[[1]]"
+      },
+      {
+        "q": "Warum sinkt der Wert, wenn der Kapitalisierungszins steigt?",
+        "a": "Weil künftige Erträge stärker abgezinst werden. 12.000 € dauerhafter Jahresertrag sind bei 4 % 300.000 € wert, bei 5 % nur noch 240.000 €."
+      },
+      {
+        "q": "Ist der Kapitalisierungszins dasselbe wie der Bauzins?",
+        "a": "Nein. Der Bauzins ist der Preis für Ihr Darlehen. Der Kapitalisierungszins beschreibt, welche Verzinsung am Grundstücksmarkt üblich ist. Steigende Bauzinsen können sich aber auf die Kaufpreise und damit später auch auf ihn auswirken."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 21 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__21.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 29 ImmoWertV",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__29.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 34 ImmoWertV",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__34.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 33 ImmoWertV",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__33.html",
+        "stand": "abgerufen 24.12.2026"
+      }
+    ]
+  }
 }

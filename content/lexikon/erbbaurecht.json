@@ -1,18 +1,145 @@
 {
   "term": "Erbbaurecht",
+  "titel": "Erbbaurecht: Bedeutung, Erbbauzins und Verkauf",
   "definition": "Zeitlich befristetes Recht, auf fremdem Grund ein Bauwerk zu haben.",
-  "beschreibung": "Das Erbbaurecht trennt Gebäude und Grundstück: Sie nutzen fremden Grund auf Zeit und zahlen Erbbauzins. Restlaufzeit und Klauseln prägen den Wert.",
+  "beschreibung": "Beim Erbbaurecht gehört Ihnen das Haus, aber nicht der Boden. Was Erbbauzins, Laufzeit und Heimfall bedeuten, mit einer Rechnung zum Vergleich.",
   "id": "erbbaurecht",
   "slug": "erbbaurecht",
   "url": "/lexikon/erbbaurecht/",
   "keywords": [
-    "erbbaurecht"
+    "erbbaurecht",
+    "erbbauzins",
+    "erbpacht",
+    "erbpachtzins",
+    "erbbaurechtsvertrag",
+    "erbbaurecht haus",
+    "heimfall"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
-  "formula": null,
+  "formula": "Erbbauzins im Jahr = Bodenwert × vereinbarter Zinssatz",
   "sources": [],
-  "assistantAnswer": "Zeitlich befristetes Recht, auf fremdem Grund ein Bauwerk zu haben. Beim Erbbaurecht werden Gebäude und Grundstückseigentum rechtlich getrennt: Der Erbbauberechtigte nutzt das Grundstück für eine bestimmte Laufzeit und zahlt typischerweise Erbbauzins. Restlaufzeit, Anpassungsklauseln und Heimfallregelungen beeinflussen Wert und Finanzierung.",
-  "explanation": "Beim Erbbaurecht werden Gebäude und Grundstückseigentum rechtlich getrennt: Der Erbbauberechtigte nutzt das Grundstück für eine bestimmte Laufzeit und zahlt typischerweise Erbbauzins. Restlaufzeit, Anpassungsklauseln und Heimfallregelungen beeinflussen Wert und Finanzierung.",
-  "practiceExample": "Eine Wohnung auf Erbbaurechtsgrund kann trotz niedrigeren Kaufpreises durch laufenden Erbbauzins und begrenzte Restlaufzeit wirtschaftlich anders zu bewerten sein als Volleigentum."
+  "assistantAnswer": "Ein Erbbaurecht ist das zeitlich befristete Recht, auf fremdem Grund ein Bauwerk zu haben. Das Haus gehört Ihnen, für den Boden zahlen Sie dem Eigentümer regelmäßig Erbbauzins.",
+  "explanation": "Das Erbbaurecht ist ein veräußerliches und vererbliches Recht, auf oder unter einem fremden Grundstück ein Bauwerk zu haben. Sie können es also verkaufen, vererben und beleihen. Im Alltag heißt es oft Erbpacht. Im Grundbuch des Grundstücks steht es an erster Rangstelle.",
+  "practiceExample": "Ein Haus kostet mit Grundstück 480.000 €. Der Boden macht davon 160.000 € aus. Als Erbbaurecht kostet das Haus 320.000 €. Dazu kommen 4 % Erbbauzins auf den Bodenwert, also 6.400 € im Jahr oder rund 533 € im Monat. Kaufen Sie den Boden mit einem Darlehen zu 4 % Zins und 2 % Tilgung, zahlen Sie 800 € im Monat. Davon sind anfangs 267 € Tilgung. Der Boden gehört Ihnen danach. Der Erbbauzins läuft dagegen bis zum Ende des Vertrags und kann steigen. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist ein Erbbaurecht und lohnt es sich?",
+    "antwort": "Ein Erbbaurecht ist das zeitlich befristete Recht, auf fremdem Grund ein Bauwerk zu haben. Das Haus gehört Ihnen, für den Boden zahlen Sie dem Eigentümer regelmäßig Erbbauzins.",
+    "kurz": [
+      "Sie sparen den Kaufpreis für den Boden und zahlen stattdessen laufend Erbbauzins.",
+      "Im Beispiel sind es 533 € Erbbauzins statt 800 € Darlehensrate im Monat.",
+      "Die Restlaufzeit und der Vertrag entscheiden mit über den Preis."
+    ],
+    "einordnung": [
+      "Das Erbbaurecht ist ein veräußerliches und vererbliches Recht, auf oder unter einem fremden Grundstück ein Bauwerk zu haben.[[1]] Sie können es also verkaufen, vererben und beleihen. Im Alltag heißt es oft Erbpacht. Im <a href=\"/lexikon/grundbuch/\">Grundbuch</a> des Grundstücks steht es an erster Rangstelle.[[2]]",
+      "Was gilt, steht im Erbbaurechtsvertrag. Er regelt zum Beispiel Instandhaltung, Versicherung, Lasten und den Heimfall.[[3]] Heimfall bedeutet, dass Sie das Erbbaurecht unter bestimmten Voraussetzungen vorzeitig auf den Eigentümer übertragen müssen. Dafür steht Ihnen eine angemessene Vergütung zu, wenn der Vertrag nichts anderes regelt.[[4]]"
+    ],
+    "beispiel": [
+      "Ein Haus kostet mit Grundstück 480.000 €. Der Boden macht davon 160.000 € aus. Als Erbbaurecht kostet das Haus 320.000 €. Dazu kommen 4 % Erbbauzins auf den Bodenwert, also 6.400 € im Jahr oder rund 533 € im Monat.",
+      "Kaufen Sie den Boden mit einem Darlehen zu 4 % Zins und 2 % Tilgung, zahlen Sie 800 € im Monat. Davon sind anfangs 267 € Tilgung. Der Boden gehört Ihnen danach. Der Erbbauzins läuft dagegen bis zum Ende des Vertrags und kann steigen. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Boden pachten oder kaufen, je Monat",
+      "kopf": [
+        "Posten",
+        "Erbbaurecht",
+        "Kauf mit Boden"
+      ],
+      "zeilen": [
+        [
+          "Kaufpreis",
+          "320.000 €",
+          "480.000 €"
+        ],
+        [
+          "Kosten für den Boden im Monat",
+          "533 €",
+          "800 €"
+        ],
+        [
+          "Davon Tilgung am Anfang",
+          "0 €",
+          "267 €"
+        ]
+      ]
+    },
+    "abschnitte": [
+      {
+        "h2": "Was der Erbbauzins ist und wann er steigt",
+        "absaetze": [
+          "Erbbauzins ist das regelmäßig zu zahlende Entgelt des Erbbauberechtigten an den Grundstückseigentümer. Höhe und Anpassung ergeben sich aus dem Vertrag. Bei einer vermieteten Immobilie senkt er den <a href=\"/lexikon/cashflow/\">Cashflow</a>. 250 € im Monat sind 3.000 € im Jahr, die nicht mehr für Rate und Reparaturen da sind.",
+          "Dient das Haus dem Wohnen, darf eine vereinbarte Erhöhung nicht unbillig sein. Sie ist frühestens drei Jahre nach Vertragsschluss und danach frühestens drei Jahre nach der letzten Erhöhung möglich.[[5]] Wer in Rückstand gerät, verliert das Erbbaurecht nicht sofort. Ein Heimfall wegen Zahlungsverzugs setzt einen Rückstand von mindestens zwei Jahresbeträgen voraus.[[6]]"
+        ]
+      },
+      {
+        "h2": "Was am Ende der Laufzeit passiert",
+        "absaetze": [
+          "Läuft das Erbbaurecht ab, muss der Eigentümer Sie für das Bauwerk entschädigen. Höhe und Zahlung kann der Vertrag regeln, er kann die Entschädigung auch ausschließen. Der Eigentümer kann die Zahlung abwenden, indem er eine Verlängerung anbietet.[[7]]"
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Sie verkaufen das Haus zusammen mit dem Erbbaurecht. Oft ist vereinbart, dass der Grundstückseigentümer dem Verkauf und einer neuen Grundschuld zustimmen muss.[[8]] Fragen Sie ihn früh und planen Sie Zeit dafür ein. Käufer schauen auf Restlaufzeit, Anpassung, Heimfall und Entschädigung. Auch die Bank achtet auf die Restlaufzeit, weil das Darlehen vorher getilgt sein soll.",
+          "Wir lesen den Erbbaurechtsvertrag vor der <a href=\"/immobilienbewertung/\">kostenlosen Bewertung</a>. Vom <a href=\"/lexikon/verkehrswert/\">Verkehrswert</a> eines Hauses mit eigenem Boden lässt sich der Preis nicht einfach ablesen. Käufern vergleichen wir über unsere <a href=\"/finanzierungsberatung\">Finanzierungsberatung</a> ⟦zb.banken⟧ Banken und fragen gezielt nach, wer ein Erbbaurecht mit dieser Restlaufzeit finanziert. Wenn Sie auf dem Grundstück neu bauen, planen Sie auch die <a href=\"/lexikon/baunebenkosten/\">Baunebenkosten</a> ein."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie lange läuft ein Erbbaurecht?",
+        "a": "Das steht im Vertrag. Schauen Sie auf die Jahre, die noch übrig sind, nicht auf die ursprüngliche Dauer. Je kürzer die Restlaufzeit, desto schwieriger werden Finanzierung und Verkauf."
+      },
+      {
+        "q": "Welche Nachteile hat ein Erbbaurecht?",
+        "a": "Der Boden gehört Ihnen nicht und der Erbbauzins kann steigen. Am Ende geht das Bauwerk an den Eigentümer. Für den Verkauf brauchen Sie oft eine Zustimmung. Dafür ist der Kaufpreis niedriger."
+      },
+      {
+        "q": "Kann ich das Grundstück später kaufen?",
+        "a": "Ja, wenn der Eigentümer verkaufen will oder der Vertrag ihn dazu verpflichtet. Eine solche Pflicht darf Teil des Erbbaurechts sein.[[3]] Fragen Sie danach, bevor Sie unterschreiben."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 1 Erbbaurechtsgesetz (ErbbauRG)",
+        "url": "https://www.gesetze-im-internet.de/erbbauv/__1.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 10 Erbbaurechtsgesetz (ErbbauRG)",
+        "url": "https://www.gesetze-im-internet.de/erbbauv/__10.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 2 Erbbaurechtsgesetz (ErbbauRG)",
+        "url": "https://www.gesetze-im-internet.de/erbbauv/__2.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 32 Erbbaurechtsgesetz (ErbbauRG)",
+        "url": "https://www.gesetze-im-internet.de/erbbauv/__32.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 9a Erbbaurechtsgesetz (ErbbauRG)",
+        "url": "https://www.gesetze-im-internet.de/erbbauv/__9a.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 9 Erbbaurechtsgesetz (ErbbauRG)",
+        "url": "https://www.gesetze-im-internet.de/erbbauv/__9.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 27 Erbbaurechtsgesetz (ErbbauRG)",
+        "url": "https://www.gesetze-im-internet.de/erbbauv/__27.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 5 Erbbaurechtsgesetz (ErbbauRG)",
+        "url": "https://www.gesetze-im-internet.de/erbbauv/__5.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

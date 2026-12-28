@@ -8,18 +8,13 @@
   "keywords": [
     "afa"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Steuern",
   "explanation": "Die AfA (Absetzung für Abnutzung) verteilt die Anschaffungskosten des Gebäudes über die Nutzungsdauer. Bei einer vermieteten Immobilie gehört sie zu den Werbungskosten. Abschreiben können Sie den Gebäudeanteil, nicht den Boden. Zur Grundlage zählt auch der Teil der Kaufnebenkosten, der auf das Gebäude entfällt.",
   "practiceExample": "Die Beispielwohnung im Berliner Umland, etwa in Bernau, Baujahr 1995, kostet 160.000 € plus 18.512 € Nebenkosten. Bei einem angenommenen Gebäudeanteil von 80 % beträgt die Grundlage 142.810 €. Mit 2 % sind das 2.856 € AfA im Jahr. Weist ein Gutachten eine Restnutzungsdauer von 40 Jahren nach, sind es 3.570 € im Jahr, also 714 € mehr. Bei einem Grenzsteuersatz von 42 % spart das rund 300 € Steuer im Jahr.",
   "formula": "AfA pro Jahr = Gebäudeanteil der Anschaffungskosten × AfA-Satz",
-  "sources": [
-    {
-      "label": "§ 7 EStG",
-      "url": "https://www.gesetze-im-internet.de/estg/__7.html"
-    }
-  ],
-  "assistantAnswer": "Absetzung für Abnutzung: steuerliche Verteilung des abschreibungsfähigen Gebäudewerts über die Nutzungsdauer. AfA verteilt die steuerlich abschreibungsfähigen Anschaffungs- oder Herstellungskosten eines Gebäudes über die Nutzungsdauer. Grund und Boden ist nicht abschreibbar. Bei Erwerb müssen Kaufpreis und zuordenbare Nebenkosten daher auf Gebäude und Boden aufgeteilt werden.",
+  "sources": [],
+  "assistantAnswer": "AfA steht für Absetzung für Abnutzung. Als Vermieter setzen Sie damit jedes Jahr einen Teil der Anschaffungskosten des Gebäudes von der Steuer ab. Je nach Baujahr sind es 2, 2,5 oder 3 % im Jahr.",
   "ausbau": {
     "einordnung": [
       "Die AfA (Absetzung für Abnutzung) verteilt die Anschaffungskosten des Gebäudes über die Nutzungsdauer. Bei einer vermieteten Immobilie gehört sie zu den Werbungskosten.[[1]] Abschreiben können Sie den Gebäudeanteil, nicht den Boden.[[2]] Zur Grundlage zählt auch der Teil der Kaufnebenkosten, der auf das Gebäude entfällt.[[3]]",
@@ -31,6 +26,12 @@
       "Weist ein Gutachten eine Restnutzungsdauer von 40 Jahren nach, sind es 3.570 € im Jahr, also 714 € mehr. Bei einem Grenzsteuersatz von 42 % spart das rund 300 € Steuer im Jahr."
     ],
     "abschnitte": [
+      {
+        "h2": "Im Jahr des Kaufs zählt jeder Monat",
+        "absaetze": [
+          "Im ersten Jahr gibt es die AfA nur anteilig.[[5]] Geht die Beispielwohnung am 1. Oktober auf Sie über, setzen Sie für drei Monate 714 € an, ab dem nächsten Jahr die vollen 2.856 €. Entscheidend ist, wann Besitz, Nutzen und Lasten übergehen. Der Termin beim Notar allein genügt nicht."
+        ]
+      },
       {
         "h2": "Restnutzungsdauer prüfen",
         "absaetze": [
@@ -136,6 +137,27 @@
       {
         "zahl": "178.512 × 80 % = 142.809,60 €; × 2 % = 2.856,19 €; / 40 = 3.570,24 €; Differenz 714,05 € × 42 % = 299,90 €",
         "fundstelle": "Rechnung, Marktprüfung runde-3.md"
+      }
+    ],
+    "frage": "Was ist die AfA bei Immobilien und wie hoch ist sie?",
+    "antwort": "AfA steht für Absetzung für Abnutzung. Als Vermieter setzen Sie damit jedes Jahr einen Teil der Anschaffungskosten des Gebäudes von der Steuer ab. Je nach Baujahr sind es 2, 2,5 oder 3 % im Jahr.",
+    "kurz": [
+      "142.810 € Gebäudeanteil zu 2 % ergeben 2.856 € AfA im Jahr.",
+      "Der Boden nutzt sich nicht ab und wird nicht abgeschrieben.",
+      "Bei 42 % Grenzsteuersatz senken 2.856 € AfA die Steuer um rund 1.200 € im Jahr."
+    ],
+    "faq": [
+      {
+        "q": "Kann ich die AfA auch für meine selbst bewohnte Wohnung nutzen?",
+        "a": "Nein. Die AfA gehört zu den <a href=\"/lexikon/werbungskosten/\">Werbungskosten</a> und setzt Einnahmen voraus, hier aus der Vermietung.[[1]]"
+      },
+      {
+        "q": "Wie teile ich den Kaufpreis auf Gebäude und Boden auf?",
+        "a": "Am einfachsten steht die Aufteilung schon im Kaufvertrag. Sie muss zu den tatsächlichen Werten passen. Einen Anhaltspunkt für den Boden gibt der <a href=\"/lexikon/bodenrichtwert/\">Bodenrichtwert</a>."
+      },
+      {
+        "q": "Wie lange kann ich abschreiben?",
+        "a": "Bei 2 % sind es 50 Jahre, bei 2,5 % 40 Jahre und bei 3 % gut 33 Jahre. Kaufen Sie eine ältere Immobilie, beginnt die AfA für Sie mit Ihren eigenen Anschaffungskosten neu."
       }
     ]
   }

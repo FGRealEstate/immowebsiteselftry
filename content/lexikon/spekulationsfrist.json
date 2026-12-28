@@ -8,7 +8,7 @@
   "keywords": [
     "spekulationsfrist"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Steuern",
   "formula": "Veräußerungsgewinn = Verkaufspreis − (Anschaffungskosten − AfA) − Werbungskosten",
   "sources": [
@@ -17,10 +17,17 @@
       "url": "https://www.gesetze-im-internet.de/estg/__23.html"
     }
   ],
-  "assistantAnswer": "Umgangssprachliche Bezeichnung für steuerlich relevante Haltefristen. Die sogenannte Spekulationsfrist bezeichnet im Privatvermögen die Zehnjahresfrist des § 23 EStG für private Grundstücksveräußerungsgeschäfte; für bestimmte Eigennutzungsfälle gelten Ausnahmen. Bei Betriebsvermögen oder gewerblichem Grundstückshandel greifen andere Regeln.",
+  "assistantAnswer": "Eine vermietete Immobilie aus dem Privatvermögen können Sie steuerfrei verkaufen, wenn zwischen Kauf und Verkauf mehr als zehn Jahre liegen. Es zählen die Tage, an denen die Verträge beim Notar unterschrieben wurden. Haben Sie selbst darin gewohnt, geht es oft auch früher.",
   "explanation": "Das Gesetz spricht von privaten Veräußerungsgeschäften. Verkaufen Sie eine Immobilie aus dem Privatvermögen innerhalb von zehn Jahren nach dem Kauf, ist der Gewinn steuerpflichtig. Für die Frist zählt das Datum der notariellen Kauf- und Verkaufsverträge.",
   "practiceExample": "Sie kaufen die Beispielwohnung im Berliner Umland, etwa in Bernau, für 160.000 € plus 18.512 € Nebenkosten und vermieten sie. Jedes Jahr ziehen Sie 2.856 € AfA ab. Nach acht vollen Jahren verkaufen Sie zum Kaufpreis von 160.000 €. Die Anschaffungskosten von 178.512 € mindern sich um 22.850 € AfA auf 155.662 €. Steuerpflichtig sind damit rund 4.338 €, abzüglich Ihrer Verkaufskosten, obwohl Sie den Kaufpreis bloß zurückbekommen. Verkaufen Sie nach mehr als zehn Jahren, bleibt der Gewinn steuerfrei.",
   "ausbau": {
+    "frage": "Wann kann ich meine Immobilie steuerfrei verkaufen?",
+    "antwort": "Eine vermietete Immobilie aus dem Privatvermögen können Sie steuerfrei verkaufen, wenn zwischen Kauf und Verkauf mehr als zehn Jahre liegen. Es zählen die Tage, an denen die Verträge beim Notar unterschrieben wurden. Haben Sie selbst darin gewohnt, geht es oft auch früher.",
+    "kurz": [
+      "Für die zehn Jahre zählt das Datum der Notarverträge und nicht die Übergabe.",
+      "Die AfA erhöht den steuerpflichtigen Gewinn bei einem frühen Verkauf.",
+      "Bei einer Erbschaft zählt der Kauf durch den Erblasser."
+    ],
     "einordnung": [
       "Das Gesetz spricht von privaten Veräußerungsgeschäften. Verkaufen Sie eine Immobilie aus dem Privatvermögen innerhalb von zehn Jahren nach dem Kauf, ist der Gewinn steuerpflichtig.[[1]] Für die Frist zählt das Datum der notariellen Kauf- und Verkaufsverträge.[[2]]",
       "Ausgenommen sind Immobilien, die Sie die ganze Zeit zwischen Kauf und Verkauf selbst bewohnt haben, oder im Jahr des Verkaufs und in den beiden Jahren davor.[[1]] Weil das keine vollen Kalenderjahre sein müssen, können ein Jahr und zwei Tage reichen. Bei einer geerbten Immobilie läuft die Frist ab dem Kauf durch den Erblasser.[[2]]",
@@ -40,8 +47,28 @@
       {
         "h2": "Was es für Anleger heißt",
         "absaetze": [
-          "F&G empfiehlt einen ganzheitlichen Ansatz, der Cashflow, Steuervorteile, Mieterhöhungen und Verkaufserlös über die ganze Haltedauer betrachtet.[[3]] Die zehn Jahre gehören in diese Rechnung, weil sie mitbestimmen, wie viel vom Verkaufserlös nach Steuern bleibt."
+          "F&G empfiehlt einen ganzheitlichen Ansatz, der Cashflow, Steuervorteile, Mieterhöhungen und Verkaufserlös über die ganze Haltedauer betrachtet.[[3]] Die zehn Jahre gehören in diese Rechnung, weil sie mitbestimmen, wie viel vom Verkaufserlös nach Steuern bleibt. Den geplanten Verkauf am Ende der Haltedauer nennen Anleger <a href=\"/lexikon/exit/\">Exit</a>."
         ]
+      },
+      {
+        "h2": "Eine einfache Rechnung vor dem Verkauf",
+        "absaetze": [
+          "Nehmen Sie den erwarteten Gewinn mal Ihren Steuersatz. Bei 40.000 € Gewinn und 40 % sind das 16.000 €. Verteilt auf sechs Monate Warten entspricht das rund 2.700 € im Monat."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Zählt der Tag der Übergabe oder des Notartermins?",
+        "a": "Der Notartermin. Haben Sie am 10. März 2017 gekauft, unterschreiben Sie den Verkauf frühestens am 11. März 2027."
+      },
+      {
+        "q": "Wird mein Gewinn nach zehn Jahren immer steuerfrei?",
+        "a": "Im Privatvermögen in der Regel ja. Verkaufen Sie mehrere Immobilien in wenigen Jahren, kann das Finanzamt einen gewerblichen Handel annehmen. Dann gilt die Frist nicht."
+      },
+      {
+        "q": "Kann ich vorher schon einen Käufer suchen?",
+        "a": "Ja. Sie dürfen inserieren und verhandeln. Vorsicht gilt bei bindenden Vorverträgen, sie können schon als Verkauf zählen."
       }
     ],
     "quellen": [

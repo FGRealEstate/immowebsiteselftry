@@ -110,7 +110,7 @@ const partner = {
   hausverwaltung,
   einfach,
   // Lexikonbegriffe und Artikel mit der Partnerzeile (Brief §3): Slug → Produkt
-  lexikon: { restnutzungsdauer: "restnutzungsdauer", verkehrswert: "verkehrswert" },
+  lexikon: { verkehrswert: "verkehrswert" },
   artikel: { "restnutzungsdauergutachten-erklaert": "restnutzungsdauer" }
 };
 

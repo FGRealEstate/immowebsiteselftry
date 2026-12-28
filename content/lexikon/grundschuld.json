@@ -1,18 +1,171 @@
 {
   "term": "Grundschuld",
-  "definition": "Grundpfandrecht zur Kreditsicherung.",
-  "beschreibung": "Die Grundschuld sichert ein Immobiliendarlehen im Grundbuch. Sie ist vom Darlehen getrennt und bleibt ohne Löschung auch nach der Tilgung stehen.",
+  "titel": "Grundschuld: Bedeutung, Kosten und Löschung",
+  "definition": "Sicherheit im Grundbuch, mit der Banken ein Immobiliendarlehen absichern.",
+  "beschreibung": "Die Grundschuld sichert das Darlehen Ihrer Bank im Grundbuch. Was Eintragung und Löschung kosten und was beim Verkauf mit ihr passiert.",
   "id": "grundschuld",
   "slug": "grundschuld",
   "url": "/lexikon/grundschuld/",
   "keywords": [
-    "grundschuld"
+    "grundschuld",
+    "grundschuld löschen",
+    "grundschuldbestellung",
+    "löschungsbewilligung",
+    "grundschuldbrief",
+    "buchgrundschuld"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Finanzierung",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Grundpfandrecht zur Kreditsicherung. Die Grundschuld ist ein dingliches Sicherungsrecht im Grundbuch, das Banken typischerweise zur Absicherung eines Immobiliendarlehens nutzen. Sie ist rechtlich vom Darlehen getrennt und bleibt ohne Löschung auch nach Tilgung im Grundbuch bestehen.",
-  "explanation": "Die Grundschuld ist ein dingliches Sicherungsrecht im Grundbuch, das Banken typischerweise zur Absicherung eines Immobiliendarlehens nutzen. Sie ist rechtlich vom Darlehen getrennt und bleibt ohne Löschung auch nach Tilgung im Grundbuch bestehen.",
-  "practiceExample": "Für 400.000 € Finanzierung kann eine Grundschuld in entsprechender Größenordnung bestellt werden; Zinsen/Nebenleistungen im Grundschuldbetrag sind nicht mit dem Darlehenszins gleichzusetzen."
+  "assistantAnswer": "Die Grundschuld ist eine Sicherheit im Grundbuch, mit der Banken ein Immobiliendarlehen absichern. Haben Sie alles zurückgezahlt, bleibt sie trotzdem stehen, bis Sie sie löschen lassen.",
+  "explanation": "Ein Grundstück kann so belastet werden, dass an den Berechtigten eine bestimmte Geldsumme aus dem Grundstück zu zahlen ist. Das nennt das Gesetz Grundschuld. Dazu können Zinsen und andere Nebenleistungen kommen. Anders als die Hypothek setzt sie keine Forderung voraus. Deshalb verschwindet sie nicht von selbst, wenn das Darlehen getilgt ist.",
+  "practiceExample": "Sie haben eine Wohnung gekauft und 300.000 € zu 4 % Zins und 2 % Tilgung geliehen. Im Grundbuch steht eine Grundschuld über 300.000 €. Nach zehn Jahren schulden Sie der Bank noch rund 226.375 €. Im Grundbuch stehen weiter 300.000 €. Jetzt verkaufen Sie für 350.000 €. Davon gehen 226.375 € direkt an die Bank. Ihnen bleiben 123.625 €, noch vor den Kosten des Verkaufs und einer möglichen Vorfälligkeitsentschädigung. Die Bank bewilligt danach die Löschung. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist eine Grundschuld und wann wird sie gelöscht?",
+    "antwort": "Die Grundschuld ist eine Sicherheit im Grundbuch, mit der Banken ein Immobiliendarlehen absichern. Haben Sie alles zurückgezahlt, bleibt sie trotzdem stehen, bis Sie sie löschen lassen.",
+    "kurz": [
+      "Die Grundschuld ist vom Darlehen getrennt und sinkt nicht mit Ihren Raten.",
+      "Für einen Verkauf muss sie vorher nicht gelöscht sein, die Ablösung läuft über den Kaufvertrag.",
+      "Die Löschung von 300.000 € kostet beim Grundbuchamt 317,50 €, der Notar kommt dazu."
+    ],
+    "einordnung": [
+      "Ein Grundstück kann so belastet werden, dass an den Berechtigten eine bestimmte Geldsumme aus dem Grundstück zu zahlen ist. Das nennt das Gesetz Grundschuld. Dazu können Zinsen und andere Nebenleistungen kommen.[[1]] Anders als die Hypothek setzt sie keine Forderung voraus.[[2]] Deshalb verschwindet sie nicht von selbst, wenn das Darlehen getilgt ist.",
+      "Was die Bank mit der Grundschuld darf, steht in der Sicherungsvereinbarung. Einwände daraus können Sie auch einem neuen Inhaber entgegenhalten.[[2]] Sichert die Grundschuld ein Darlehen, wird ihr Kapital erst nach einer Kündigung mit sechs Monaten Frist fällig.[[3]] Im <a href=\"/lexikon/grundbuch/\">Grundbuch</a> steht sie in Abteilung III.[[4]]"
+    ],
+    "beispiel": [
+      "Sie haben eine Wohnung gekauft und 300.000 € zu 4 % Zins und 2 % Tilgung geliehen. Im Grundbuch steht eine Grundschuld über 300.000 €. Nach zehn Jahren schulden Sie der Bank noch rund 226.375 €. Im Grundbuch stehen weiter 300.000 €.",
+      "Jetzt verkaufen Sie für 350.000 €. Davon gehen 226.375 € direkt an die Bank. Ihnen bleiben 123.625 €, noch vor den Kosten des Verkaufs und einer möglichen <a href=\"/lexikon/vorfaelligkeitsentschaedigung/\">Vorfälligkeitsentschädigung</a>. Die Bank bewilligt danach die Löschung. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Grundschuld beim Verkauf",
+      "kopf": [
+        "Posten",
+        "Betrag"
+      ],
+      "zeilen": [
+        [
+          "Kaufpreis",
+          "350.000 €"
+        ],
+        [
+          "Restschuld an die Bank",
+          "−226.375 €"
+        ],
+        [
+          "Es bleiben vor Kosten",
+          "123.625 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Was Eintragung und Löschung kosten",
+        "absaetze": [
+          "Das Grundbuchamt berechnet für die Eintragung eine volle Gebühr und für die Löschung eine halbe.[[5]] Maßgeblich ist der Betrag der Grundschuld, nicht die Restschuld.[[6]] Der Notar rechnet seine Arbeit zusätzlich ab. Steht schon eine andere Bank im Grundbuch, folgt die nächste im Rang dahinter, ihr Kredit ist dann ein <a href=\"/lexikon/nachrangdarlehen/\">Nachrangdarlehen</a>."
+        ],
+        "tabelle": {
+          "titel": "Gebühr beim Grundbuchamt, Grundschuld ohne Brief",
+          "kopf": [
+            "Grundschuld",
+            "Eintragung",
+            "Löschung"
+          ],
+          "zeilen": [
+            [
+              "200.000 €",
+              "435 €[[7]]",
+              "217,50 €"
+            ],
+            [
+              "300.000 €",
+              "635 €[[7]]",
+              "317,50 €"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Löschen oder stehen lassen",
+        "absaetze": [
+          "Zum Löschen brauchen Sie die Bewilligung der Bank[[8]] und die Zustimmung des Eigentümers.[[9]] Die Erklärungen müssen öffentlich beglaubigt sein.[[10]] Planen Sie eine Modernisierung oder einen weiteren Kauf, kann die alte Grundschuld wieder als Sicherheit dienen. Dann sparen Sie die neue Eintragung.",
+          "Bewahren Sie die Löschungsbewilligung gut auf, wenn Sie sich noch nicht entscheiden wollen."
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Fragen Sie früh bei der Bank nach der <a href=\"/lexikon/restschuld/\">Restschuld</a> zum geplanten Termin. Im Kaufvertrag steht dann, welcher Teil des Kaufpreises an die Bank geht und wann sie die Grundschuld freigibt. Der Käufer übernimmt sie normalerweise nicht. Seine eigene Bank lässt für ihn eine neue eintragen.",
+          "Reicht der Kaufpreis nicht für die Restschuld, brauchen Sie vor dem Notartermin eine Lösung mit der Bank. Wir stellen deshalb beim <a href=\"/verkaufen\">Verkauf</a> den erwarteten Preis und die offenen Darlehen früh nebeneinander. Die Finanzierung des Käufers prüfen wir, bevor der Kaufvertrag beim Notar beauftragt wird. Liegt der Preis unter den offenen Darlehen, entsteht eine <a href=\"/lexikon/unterdeckung/\">Unterdeckung</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist der Unterschied zwischen Grundschuld und Hypothek?",
+        "a": "Eine Hypothek hängt an einer bestimmten Forderung. Die Grundschuld setzt keine voraus[[2]] und bleibt in voller Höhe stehen. Deshalb lässt sie sich für ein neues Darlehen wieder verwenden."
+      },
+      {
+        "q": "Kann ich eine Grundschuld ohne Notar löschen?",
+        "a": "Ganz ohne geht es in der Regel nicht. Das Grundbuchamt verlangt die Erklärungen in öffentlicher oder öffentlich beglaubigter Form.[[10]] Üblich ist, dass der Notar auch den Antrag einreicht."
+      },
+      {
+        "q": "Warum stehen im Grundbuch so hohe Zinsen?",
+        "a": "Diese Zinsen zahlen Sie nicht jeden Monat. Sie erhöhen nur den Rahmen, bis zu dem die Bank im Ernstfall Geld aus der Immobilie bekommt. Ihre Rate richtet sich nach dem Darlehensvertrag."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 1191 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1191.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1192 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1192.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 1193 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__1193.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 11 Grundbuchverfügung (GBV)",
+        "url": "https://www.gesetze-im-internet.de/gbvfg/__11.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Gerichts- und Notarkostengesetz (GNotKG), Anlage 1, Kostenverzeichnis",
+        "url": "https://www.gesetze-im-internet.de/gnotkg/anlage_1.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 53 Gerichts- und Notarkostengesetz (GNotKG)",
+        "url": "https://www.gesetze-im-internet.de/gnotkg/__53.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Gerichts- und Notarkostengesetz (GNotKG), Anlage 2, Gebührentabelle",
+        "url": "https://www.gesetze-im-internet.de/gnotkg/anlage_2.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 19 Grundbuchordnung (GBO)",
+        "url": "https://www.gesetze-im-internet.de/gbo/__19.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 27 Grundbuchordnung (GBO)",
+        "url": "https://www.gesetze-im-internet.de/gbo/__27.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 29 Grundbuchordnung (GBO)",
+        "url": "https://www.gesetze-im-internet.de/gbo/__29.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

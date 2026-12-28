@@ -14,6 +14,7 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
+const LEX_WEG = new Set(require("./lexikon-weg.json").map((x) => x + ".json"));
 const list = (dir) => fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith(".json")).sort();
 
 // Schlagwörter der bisherigen Datei weiterverwenden, damit der Assistent gleich gut trifft.
@@ -46,7 +47,7 @@ const TARGET = {
   "5-afa-wann-ist-sie-moglich": "/lexikon/afa/",
   "afa-richtig-berechnen": "/lexikon/afa/",
   "annuitatendarlehen-erklart": "/lexikon/annuitaet/",
-  "anschlussfinanzierung-planen": "/lexikon/anschlussfinanzierung/",
+  "anschlussfinanzierung-planen": "/blog/anschlussfinanzierung-planen/",
   "bereitstellungszinsen": "/lexikon/bereitstellungszins/",
   "bodenrichtwert-richtig-lesen": "/lexikon/bodenrichtwert/",
   "brutto-vs-nettomietrendite": "/lexikon/nettomietrendite/",
@@ -59,40 +60,40 @@ const TARGET = {
   "eigenkapital-optimal-einsetzen": "/lexikon/eigenkapital/",
   "ertragswertverfahren-kompakt": "/lexikon/ertragswert/",
   "exit-kosten-berucksichtigen": "/lexikon/exit/",
-  "finanzierungsreserve-planen": "/lexikon/liquiditaetsreserve/",
+  "finanzierungsreserve-planen": "/blog/eigenkapital-optimal-einsetzen/",
   "gebaudeanteil-berechnen": "/lexikon/gebaeudeanteil/",
-  "immobilie-ohne-eigenkapital": "/lexikon/vollfinanzierung/",
+  "immobilie-ohne-eigenkapital": "/blog/immobilie-ohne-eigenkapital/",
   "indexmiete-kalkulieren": "/lexikon/indexmiete/",
   "instandhaltungsrucklage-pro-quadratmeter": "/lexikon/erhaltungsruecklage/",
-  "irr-bei-immobilien": "/lexikon/irr/",
-  "kapitalwert-verstehen": "/lexikon/kapitalwert/",
+  "irr-bei-immobilien": "/investment-lab",
+  "kapitalwert-verstehen": "/investment-lab",
   "kaufnebenkosten-vollstandig-erfassen": "/lexikon/kaufnebenkosten/",
   "kaufpreisfaktor-richtig-einordnen": "/lexikon/kaufpreisfaktor/",
   "leerstand-richtig-bewerten": "/lexikon/leerstand/",
-  "ltv-verstehen": "/lexikon/ltv/",
-  "mietausfall-kalkulieren": "/lexikon/mietausfall/",
+  "ltv-verstehen": "/lexikon/beleihungsauslauf/",
+  "mietausfall-kalkulieren": "/lexikon/ausfallwagnis/",
   "mietmultiplikator-und-faktor": "/lexikon/kaufpreisfaktor/",
   "mietspiegel-richtig-nutzen": "/lexikon/mietspiegel/",
   "modernisierungsumlage": "/lexikon/modernisierung/",
   "nicht-umlagefahiges-hausgeld": "/lexikon/hausgeld/",
-  "portfolio-risiko-messen": "/lexikon/portfolio/",
-  "restnutzungsgutachten-erklart": "/lexikon/restnutzungsdauer/",
+  "portfolio-risiko-messen": "/kapitalanlage",
+  "restnutzungsgutachten-erklart": "/blog/restnutzungsdauergutachten-erklaert/",
   "sachwertverfahren-kompakt": "/lexikon/sachwert/",
-  "sensitivitatsanalyse-nutzen": "/lexikon/stress-test/",
+  "sensitivitatsanalyse-nutzen": "/blog/zinsaenderungsstress-testen/",
   "sonderumlage-als-risiko": "/lexikon/sonderumlage/",
   "spekulationsfrist-im-uberblick": "/lexikon/spekulationsfrist/",
   "staffelmiete-kalkulieren": "/lexikon/staffelmiete/",
-  "steuerlicher-gewinn-und-echter-cashflow": "/lexikon/steuerlicher-ueberschuss/",
-  "tilgung-oder-sondertilgung": "/lexikon/sondertilgung/",
-  "umlagefahige-betriebskosten": "/lexikon/umlagefaehige-kosten/",
+  "steuerlicher-gewinn-und-echter-cashflow": "/blog/steuerlicher-gewinn-und-echter-cashflow/",
+  "tilgung-oder-sondertilgung": "/blog/tilgung-oder-sondertilgung/",
+  "umlagefahige-betriebskosten": "/lexikon/betriebskosten/",
   "vergleichswertverfahren-kompakt": "/lexikon/verkehrswert/",
   "wann-lohnt-sich-ein-mehrfamilienhaus": "/mehrfamilienhaus",
   "weg-rucklage-verstehen": "/lexikon/erhaltungsruecklage/",
   "wertsteigerung-als-szenario": "/lexikon/wertsteigerung/",
-  "wie-berechnet-man-die-eigenkapitalrendite": "/lexikon/eigenkapitalrendite/",
+  "wie-berechnet-man-die-eigenkapitalrendite": "/blog/wie-berechnet-man-die-eigenkapitalrendite/",
   "wohnflachenberechnung-prufen": "/lexikon/wohnflaeche/",
   "woran-orientiert-sich-der-bauzins": "/blog/zinsbindung-strategisch-waehlen/",
-  "zinsanderungsstress-testen": "/lexikon/stress-test/",
+  "zinsanderungsstress-testen": "/blog/zinsaenderungsstress-testen/",
 };
 // Sonst die Leistungsseite zum Thema.
 const BY_CATEGORY = {
@@ -104,11 +105,11 @@ const BY_CATEGORY = {
   Vermietung: "/vermieten",
 };
 
-const lexSlugs = new Set(list("content/lexikon").map((f) => f.replace(/\.json$/, "")));
-const blog = read("_data/blog.json");
+const lexSlugs = new Set(list("content/lexikon").filter((f) => !LEX_WEG.has(f)).map((f) => f.replace(/\.json$/, "")));
+const blog = require("../_data/blog.js"); // Update 118: blog.json gibt es seit Update 42 nicht mehr
 const blogUrls = new Set(blog.map((p) => p.url));
 const PAGES = new Set(["/finanzierungsberatung", "/ankaufsberatung", "/kapitalanlage", "/standorte/",
-  "/vermieten", "/mehrfamilienhaus", "/investitionsrechner"]);
+  "/vermieten", "/mehrfamilienhaus", "/investitionsrechner", "/investment-lab", "/maklerprovision/"]);
 function assertLive(url, from) {
   const lex = url.match(/^\/lexikon\/([a-z0-9-]+)\/$/);
   const ok = lex ? lexSlugs.has(lex[1]) : url.startsWith("/blog/") ? blogUrls.has(url) : PAGES.has(url);
@@ -131,7 +132,7 @@ for (const f of list("content/wissen")) {
     keywords: keywordsFor("article", a.slug, a.title, a.summary, a.body || ""),
   });
 }
-for (const f of list("content/lexikon")) {
+for (const f of list("content/lexikon").filter((f) => !LEX_WEG.has(f))) {
   const l = read(`content/lexikon/${f}`);
   out.push({
     kind: "lexicon", id: l.slug, title: l.term, category: l.category, summary: l.definition,

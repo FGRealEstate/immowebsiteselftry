@@ -1,21 +1,28 @@
 {
   "term": "Zinsbindung",
   "definition": "Zeitraum, für den der Sollzins fest vereinbart ist.",
-  "beschreibung": "Die Zinsbindung legt fest, wie lange Ihr Sollzins gleich bleibt, üblich sind 5, 10 oder 15 Jahre. Längere Bindungen sind meist etwas teurer.",
+  "beschreibung": "Die Zinsbindung legt fest, wie lange Ihr Sollzins gleich bleibt. Was 10 und 15 Jahre bei 300.000 € ausmachen und wann Sie früher kündigen dürfen.",
   "id": "zinsbindung",
   "slug": "zinsbindung",
   "url": "/lexikon/zinsbindung/",
   "keywords": [
     "zinsbindung"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Finanzierung",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Zeitraum, für den der Sollzins fest vereinbart ist. Die Zinsbindung ist der Zeitraum, in dem der vereinbarte Sollzins unverändert gilt. Eine längere Bindung erhöht Planungssicherheit, kann aber einen höheren Anfangszins bedeuten.",
+  "assistantAnswer": "Die Zinsbindung legt fest, wie lange Ihr Sollzins gleich bleibt. Lang passt, wenn Sie die Immobilie lange behalten und eine höhere Rate schlecht tragen könnten. Kurz passt, wenn Sie bald verkaufen oder einen großen Teil zurückzahlen wollen.",
   "explanation": "Die Zinsbindung legt fest, wie lange Ihr Sollzins unverändert bleibt. Üblich sind 5, 10 oder 15 Jahre, Zwischenzeiten wie sieben oder 14 Jahre sind ebenfalls möglich. Längere Bindungen sind meist teurer, weil die Bank das Zinsrisiko länger trägt. Zwischen zehn und 15 Jahren liegen meist 0,1 bis 0,2 Prozentpunkte. Das gilt nicht in jeder Marktlage: Anfang Oktober 2026 lagen die Zinsen für fünf Jahre teils über denen für zehn.",
   "practiceExample": "Sie finanzieren 300.000 € mit 1,5 % Tilgung. Kostet die längere Bindung 0,2 Prozentpunkte mehr, zahlen Sie anfangs rund 50 € mehr Zinsen im Monat. Dafür steht der Zins fünf Jahre länger fest. Bei einem Beispielzins von 4 % schulden Sie nach zehn Jahren noch rund 244.800 €. Liegt der Zins dann einen Prozentpunkt höher, kostet das auf diese Restschuld rund 2.450 € im ersten Jahr.",
   "ausbau": {
+    "frage": "Welche Zinsbindung ist die richtige?",
+    "antwort": "Die Zinsbindung legt fest, wie lange Ihr Sollzins gleich bleibt. Lang passt, wenn Sie die Immobilie lange behalten und eine höhere Rate schlecht tragen könnten. Kurz passt, wenn Sie bald verkaufen oder einen großen Teil zurückzahlen wollen.",
+    "kurz": [
+      "Üblich sind 5, 10 oder 15 Jahre.",
+      "Nach zehn Jahren dürfen Sie immer kündigen, auch bei einer längeren Bindung.",
+      "Bei 300.000 € kosten 0,2 Prozentpunkte mehr Zins anfangs rund 50 € im Monat."
+    ],
     "einordnung": [
       "Die Zinsbindung legt fest, wie lange Ihr Sollzins unverändert bleibt. Üblich sind 5, 10 oder 15 Jahre,[[1]] Zwischenzeiten wie sieben oder 14 Jahre sind ebenfalls möglich.[[2]] Längere Bindungen sind meist teurer, weil die Bank das Zinsrisiko länger trägt.[[1]] Zwischen zehn und 15 Jahren liegen meist 0,1 bis 0,2 Prozentpunkte.[[2]] Das gilt nicht in jeder Marktlage: Anfang Oktober 2026 lagen die Zinsen für fünf Jahre teils über denen für zehn.[[1]]",
       "Zehn Jahre nach der vollständigen Auszahlung dürfen Sie ein Darlehen mit festem Zins in jedem Fall kündigen, mit sechs Monaten Frist. Dieses Recht kann der Vertrag nicht ausschließen.[[3]] Eine Bindung über 15 oder 20 Jahre sichert den Zins also lange, ohne Sie mehr als zehneinhalb Jahre festzulegen; die Kündigung kostet dann keine Entschädigung.[[2]]",
@@ -29,7 +36,7 @@
       {
         "h2": "Was es für Käufer heißt",
         "absaetze": [
-          "Eine lange Bindung bringt Planungssicherheit. Eine kurze Bindung lässt Sie früher von gesunkenen Zinsen profitieren, trägt aber das Risiko gestiegener. Welche Länge passt, hängt von Restschuld, Einkommen, Rücklagen und davon ab, wie lange Sie die Immobilie halten wollen. Wer früher verkaufen könnte, bedenkt, dass während der Bindung eine Vorfälligkeitsentschädigung anfallen kann.[[5]]"
+          "Eine lange Bindung bringt Planungssicherheit. Eine kurze Bindung lässt Sie früher von gesunkenen Zinsen profitieren, trägt aber das Risiko gestiegener. Welche Länge passt, hängt von Restschuld, Einkommen, Rücklagen und davon ab, wie lange Sie die Immobilie halten wollen. Wer früher verkaufen könnte, bedenkt, dass während der Bindung eine Vorfälligkeitsentschädigung anfallen kann.[[5]] Bleiben Sie danach bei Ihrer Bank, heißt das <a href=\"/lexikon/prolongation/\">Prolongation</a>."
         ]
       },
       {
@@ -37,6 +44,26 @@
         "absaetze": [
           "Bieten Banken kurze Bindungen deutlich günstiger an als lange, kann es sich lohnen, kurz zu binden und den Anschlusszins später mit einem Forward-Darlehen zu sichern; dafür fällt ein Aufschlag an.[[1]]"
         ]
+      },
+      {
+        "h2": "Was am Ende der Bindung übrig ist",
+        "absaetze": [
+          "Bei 300.000 € zu 4 % Zins und 1,5 % Tilgung zahlen Sie 1.375 € im Monat. Nach zehn Jahren sind noch rund 244.800 € offen, nach 15 Jahren rund 207.700 €. Dieser Betrag braucht einen neuen Zins. Je kleiner er ist, umso weniger trifft Sie ein höherer Zins. Mehr <a href=\"/lexikon/tilgung/\">Tilgung</a> hilft Ihnen deshalb genauso wie eine längere Bindung."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was passiert nach dem Ende der Zinsbindung?",
+        "a": "Sie vereinbaren einen neuen Zins mit Ihrer Bank, wechseln zu einer anderen Bank oder zahlen die <a href=\"/lexikon/restschuld/\">Restschuld</a> zurück. Beginnen Sie den Vergleich etwa ein Jahr vorher."
+      },
+      {
+        "q": "Kann ich während der Zinsbindung aussteigen?",
+        "a": "Bei einem Verkauf ist das möglich, die Bank kann dann eine Entschädigung verlangen. Nach zehn Jahren kündigen Sie ohne Entschädigung.[[3]]"
+      },
+      {
+        "q": "Ist die Zinsbindung dasselbe wie die Laufzeit?",
+        "a": "Nein. Die Laufzeit endet, wenn das Darlehen zurückgezahlt ist. Das dauert oft 25 bis 35 Jahre und damit länger als die Zinsbindung."
       }
     ],
     "quellen": [

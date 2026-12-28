@@ -1,18 +1,144 @@
 {
   "term": "Miteigentumsanteil",
   "definition": "Rechnerischer Anteil am Gemeinschaftseigentum.",
-  "beschreibung": "Der Miteigentumsanteil ist Ihr Bruchteil am Gemeinschaftseigentum. 87/1.000 heißt nicht immer 8,7 % jeder Kosten, die Teilungserklärung kann abweichen.",
+  "beschreibung": "Der Miteigentumsanteil (MEA) ist Ihr Anteil am Gemeinschaftseigentum. Beispiel: Bei 87/1.000 zahlen Sie von 10.000 € Kosten 870 €.",
   "id": "miteigentumsanteil",
   "slug": "miteigentumsanteil",
   "url": "/lexikon/miteigentumsanteil/",
   "keywords": [
-    "miteigentumsanteil"
+    "miteigentumsanteil",
+    "mea",
+    "miteigentumsanteil berechnen",
+    "miteigentumsanteile",
+    "tausendstel"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
-  "formula": null,
+  "formula": "Ihr Kostenanteil = Gesamtkosten × Miteigentumsanteil",
   "sources": [],
-  "assistantAnswer": "Rechnerischer Anteil am Gemeinschaftseigentum. Der Miteigentumsanteil beschreibt den Bruchteil, mit dem ein Wohnungseigentümer am Gemeinschaftseigentum beteiligt ist. Er kann für Kosten- und Stimmrechtsfragen relevant sein, soweit Gemeinschaftsordnung oder Gesetz nichts anderes regeln.",
-  "explanation": "Der Miteigentumsanteil beschreibt den Bruchteil, mit dem ein Wohnungseigentümer am Gemeinschaftseigentum beteiligt ist. Er kann für Kosten- und Stimmrechtsfragen relevant sein, soweit Gemeinschaftsordnung oder Gesetz nichts anderes regeln.",
-  "practiceExample": "87/1.000 Miteigentumsanteile bedeuten nicht automatisch 8,7 % jeder Kostenposition; die Teilungserklärung kann abweichende Verteilungsschlüssel vorsehen."
+  "assistantAnswer": "Der Miteigentumsanteil, kurz MEA, ist Ihr rechnerischer Anteil am Gemeinschaftseigentum eines Hauses, zum Beispiel 87/1.000. Nach ihm richtet sich in der Regel, wie viel Sie von den gemeinsamen Kosten tragen.",
+  "explanation": "Wer eine Eigentumswohnung kauft, erwirbt zwei Dinge: das Sondereigentum an der Wohnung und einen Miteigentumsanteil am Gemeinschaftseigentum. Beides ist fest verbunden. Für jeden Miteigentumsanteil gibt es ein eigenes Grundbuchblatt.",
+  "practiceExample": "Die Gemeinschaft lässt für 10.000 € das Treppenhaus streichen. Verteilt wird nach Miteigentumsanteilen. Ihre Wohnung hat 87/1.000. Sie rechnen 10.000 € × 87 / 1.000 und zahlen 870 €. Bei Kosten von 48.000 € im Jahr wären es 4.176 €, also 348 € im Monat. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist der Miteigentumsanteil und was bestimmt er?",
+    "antwort": "Der Miteigentumsanteil, kurz MEA, ist Ihr rechnerischer Anteil am Gemeinschaftseigentum eines Hauses, zum Beispiel 87/1.000. Nach ihm richtet sich in der Regel, wie viel Sie von den gemeinsamen Kosten tragen.",
+    "kurz": [
+      "Von 10.000 € Kosten zahlen Sie mit 87/1.000 genau 870 €.",
+      "Die Eigentümer können für einzelne Kosten einen anderen Schlüssel beschließen.",
+      "Der Anteil muss nicht zur Wohnfläche passen. Prüfen Sie ihn vor dem Kauf."
+    ],
+    "einordnung": [
+      "Wer eine Eigentumswohnung kauft, erwirbt zwei Dinge: das <a href=\"/lexikon/sondereigentum/\">Sondereigentum</a> an der Wohnung und einen Miteigentumsanteil am <a href=\"/lexikon/gemeinschaftseigentum/\">Gemeinschaftseigentum</a>. Beides ist fest verbunden. Für jeden Miteigentumsanteil gibt es ein eigenes Grundbuchblatt.[[1]]",
+      "Die Kosten der Gemeinschaft trägt jeder Eigentümer nach dem Verhältnis seines Anteils. Für einzelne Kosten oder bestimmte Arten von Kosten können die Eigentümer eine andere Verteilung beschließen.[[2]]"
+    ],
+    "beispiel": [
+      "Die Gemeinschaft lässt für 10.000 € das Treppenhaus streichen. Verteilt wird nach Miteigentumsanteilen. Ihre Wohnung hat 87/1.000. Sie rechnen 10.000 € × 87 / 1.000 und zahlen 870 €.",
+      "Bei Kosten von 48.000 € im Jahr wären es 4.176 €, also 348 € im Monat. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "10.000 € nach Miteigentumsanteilen verteilt",
+      "kopf": [
+        "Eigentümer",
+        "Anteil",
+        "Kosten"
+      ],
+      "zeilen": [
+        [
+          "Ihre Wohnung",
+          "87/1.000",
+          "870 €"
+        ],
+        [
+          "Wohnung 2",
+          "120/1.000",
+          "1.200 €"
+        ],
+        [
+          "Wohnung 3",
+          "65/1.000",
+          "650 €"
+        ],
+        [
+          "Alle übrigen zusammen",
+          "728/1.000",
+          "7.280 €"
+        ],
+        [
+          "Summe",
+          "1.000/1.000",
+          "10.000 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Wer den Anteil festlegt",
+        "absaetze": [
+          "Teilt ein Eigentümer sein Haus in Wohnungen auf, legt er die Miteigentumsanteile in der <a href=\"/lexikon/teilungserklaerung/\">Teilungserklärung</a> gegenüber dem Grundbuchamt fest.[[3]] Häufig orientieren sie sich an der <a href=\"/lexikon/wohnflaeche/\">Wohnfläche</a>. Dann teilt man die Fläche der Wohnung durch die Fläche aller Wohnungen und nimmt das Ergebnis mal 1.000. Bei 65,25 m² von 750 m² sind das 87/1.000. Eine Pflicht dazu gibt es nicht. Zwei gleich große Wohnungen können deshalb unterschiedlich viel zahlen."
+        ]
+      },
+      {
+        "h2": "Stimmrecht und Haftung",
+        "absaetze": [
+          "In der Versammlung hat nach dem Gesetz jeder Eigentümer eine Stimme, unabhängig von der Größe seines Anteils.[[4]] Die Gemeinschaftsordnung kann stattdessen nach Anteilen oder nach Wohnungen zählen. Für Verbindlichkeiten der Gemeinschaft haften Sie gegenüber Gläubigern nach dem Verhältnis Ihres Anteils.[[5]]"
+        ]
+      },
+      {
+        "h2": "Der Anteil am Grundstück",
+        "absaetze": [
+          "Mit dem Anteil lässt sich auch der Bodenwert Ihrer Wohnung schätzen. Bei einem Grundstück von 1.200 m², einem angenommenen <a href=\"/lexikon/bodenrichtwert/\">Bodenrichtwert</a> von 350 €/m² und 87/1.000 sind das rechnerisch 36.540 €. Das ist nur ein grober Anhaltspunkt und kein Gutachten über den Wert Ihrer Wohnung."
+        ]
+      },
+      {
+        "h2": "Was es für Käufer heißt",
+        "absaetze": [
+          "Vergleichen Sie den Anteil im Grundbuch mit der Wohnfläche und mit der Abrechnung. Lesen Sie nach, welche Kosten nach Anteilen, nach Fläche oder nach Verbrauch verteilt werden. Erst dann wissen Sie, was eine geplante Sanierung für Sie bedeutet. Wirkt der Anteil im Vergleich zur Größe auffällig hoch, fragen Sie vor dem Notartermin bei der Hausverwaltung nach dem Grund.",
+          "Verkaufen Sie Ihre Wohnung mit uns, brauchen wir die Teilungserklärung mit dem Anteil von Anfang an. Welche Unterlagen noch dazugehören, sagen wir Ihnen beim <a href=\"/verkaufen\">Verkauf</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie berechnet man den Miteigentumsanteil?",
+        "a": "Er wird nicht jedes Mal neu berechnet, sondern steht fest. Für Ihre Kosten nehmen Sie den Gesamtbetrag mal Ihren Anteil und teilen durch 1.000."
+      },
+      {
+        "q": "Wo finde ich meinen Miteigentumsanteil?",
+        "a": "Im Wohnungsgrundbuch, in der Teilungserklärung und meist auch in der Jahresabrechnung. Er ist als Bruch angegeben, etwa 87/1.000 oder 870/10.000."
+      },
+      {
+        "q": "Kann man einen Miteigentumsanteil ohne die Wohnung verkaufen?",
+        "a": "Nein. Bei einer Eigentumswohnung sind Anteil und Wohnung fest verbunden. Sie verkaufen beides zusammen."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 7 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__7.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 16 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__16.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 8 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__8.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 25 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__25.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 9a Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__9a.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Miteigentumsanteil (MEA): Bedeutung und Berechnung"
 }

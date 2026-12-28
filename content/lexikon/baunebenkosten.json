@@ -1,18 +1,132 @@
 {
   "term": "Baunebenkosten",
-  "definition": "Planungs-, Genehmigungs- und sonstige Kosten zusätzlich zu Bauleistungen.",
-  "beschreibung": "Baunebenkosten sind Kosten für Planung, Genehmigung und Finanzierung zusätzlich zum Bau. Beispiel: 15 % auf 500.000 € Baukosten sind 75.000 € mehr.",
+  "definition": "Kosten eines Bauvorhabens neben den eigentlichen Bauleistungen.",
+  "beschreibung": "Baunebenkosten sind Kosten neben den eigentlichen Bauleistungen. Liste mit Planung, Anschlüssen und Gebühren und ein Beispiel mit 64.000 € beim Neubau.",
   "id": "baunebenkosten",
   "slug": "baunebenkosten",
   "url": "/lexikon/baunebenkosten/",
   "keywords": [
-    "baunebenkosten"
+    "baunebenkosten",
+    "baunebenkosten liste",
+    "baunebenkosten hausbau",
+    "nebenkosten hausbau"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
-  "formula": null,
+  "formula": "Budget ohne Grundstück = Baukosten + Baunebenkosten + Außenanlagen + Reserve",
   "sources": [],
-  "assistantAnswer": "Planungs-, Genehmigungs- und sonstige Kosten zusätzlich zu Bauleistungen. Baunebenkosten sind Kosten rund um Planung, Genehmigung, Finanzierung und Bauabwicklung, die zusätzlich zu den reinen Bauwerkskosten entstehen. Sie werden bei Neubau- und Sanierungsbudgets separat kalkuliert und können einen erheblichen Anteil der Gesamtinvestition ausmachen.",
-  "explanation": "Baunebenkosten sind Kosten rund um Planung, Genehmigung, Finanzierung und Bauabwicklung, die zusätzlich zu den reinen Bauwerkskosten entstehen. Sie werden bei Neubau- und Sanierungsbudgets separat kalkuliert und können einen erheblichen Anteil der Gesamtinvestition ausmachen.",
-  "practiceExample": "Bei 500.000 € reinen Baukosten und 15 % Baunebenkosten entstehen zusätzlich 75.000 €; das Projektbudget liegt bereits bei 575.000 € vor Grundstück und Finanzierung."
+  "assistantAnswer": "Baunebenkosten sind die Kosten eines Bauvorhabens neben den eigentlichen Bauleistungen, zum Beispiel für Architekt, Statik, Genehmigung, Vermessung und Hausanschlüsse. Als grobe Hilfe gelten 15 bis 20 % der Baukosten, bei 400.000 € also 60.000 bis 80.000 €.",
+  "explanation": "Für private Bauherren legt kein Gesetz fest, was zu den Baunebenkosten zählt. Bei der Wertermittlung gehören dazu vor allem Kosten für Planung, Baudurchführung, behördliche Prüfungen und Genehmigungen. In der Praxis meint jeder Anbieter etwas anderes. Lassen Sie sich deshalb eine Liste geben und nicht nur eine Prozentzahl.",
+  "practiceExample": "Sie bauen ein neues Haus auf Ihrem eigenen Grundstück. Das Haus kostet 400.000 €. Die Baunebenkosten ergeben zusammen 64.000 €, das sind 16 % der Baukosten. Für Garten, Zufahrt und Terrasse planen Sie 25.000 € und als Reserve 20.000 €. Ihr Budget beträgt damit 509.000 €. Haben Sie nur den Hauspreis finanziert, fehlen 109.000 €. Alle Beträge sind Annahmen.",
+  "ausbau": {
+    "frage": "Wie hoch sind Baunebenkosten und was gehört dazu?",
+    "antwort": "Baunebenkosten sind die Kosten eines Bauvorhabens neben den eigentlichen Bauleistungen, zum Beispiel für Architekt, Statik, Genehmigung, Vermessung und Hausanschlüsse. Als grobe Hilfe gelten 15 bis 20 % der Baukosten, bei 400.000 € also 60.000 bis 80.000 €.",
+    "kurz": [
+      "Der Prozentsatz ist eine grobe Hilfe. Verlässlich wird das Budget erst mit einzelnen Angeboten.",
+      "Im Beispiel kommen zu 400.000 € Baukosten 64.000 € Baunebenkosten dazu.",
+      "Klären Sie vor der Unterschrift, welche Leistungen der Hausanbieter nicht übernimmt."
+    ],
+    "einordnung": [
+      "Für private Bauherren legt kein Gesetz fest, was zu den Baunebenkosten zählt. Bei der Wertermittlung gehören dazu vor allem Kosten für Planung, Baudurchführung, behördliche Prüfungen und Genehmigungen.[[1]] In der Praxis meint jeder Anbieter etwas anderes. Lassen Sie sich deshalb eine Liste geben und nicht nur eine Prozentzahl.",
+      "Verbreitet ist die Faustregel von 15 bis 20 % der Baukosten.[[2]] Wie hoch der Betrag bei Ihnen wird, hängt vom Grundstück ab. Fehlen Leitungen, ist der Boden schwierig oder muss ein altes Haus weg, wird es teurer."
+    ],
+    "beispiel": [
+      "Sie bauen ein neues Haus auf Ihrem eigenen Grundstück. Das Haus kostet 400.000 €. Die Baunebenkosten ergeben zusammen 64.000 €, das sind 16 % der Baukosten.",
+      "Für Garten, Zufahrt und Terrasse planen Sie 25.000 € und als Reserve 20.000 €. Ihr Budget beträgt damit 509.000 €. Haben Sie nur den Hauspreis finanziert, fehlen 109.000 €. Alle Beträge sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Baunebenkosten für ein Haus auf eigenem Grundstück",
+      "kopf": [
+        "Posten",
+        "Betrag"
+      ],
+      "zeilen": [
+        [
+          "Architekt und Statik",
+          "28.000 €"
+        ],
+        [
+          "Baugrundgutachten",
+          "2.000 €"
+        ],
+        [
+          "Vermessung und Einmessung",
+          "4.000 €"
+        ],
+        [
+          "Bauantrag und Prüfgebühren",
+          "4.000 €"
+        ],
+        [
+          "Hausanschlüsse für Strom, Wasser und Abwasser",
+          "16.000 €"
+        ],
+        [
+          "Versicherungen in der Bauzeit",
+          "2.000 €"
+        ],
+        [
+          "Baustrom, Bauwasser und Einrichtung der Baustelle",
+          "3.000 €"
+        ],
+        [
+          "Grundschuld und Zinsen vor dem Einzug",
+          "5.000 €"
+        ],
+        [
+          "Baunebenkosten zusammen",
+          "64.000 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Baunebenkosten und Kaufnebenkosten",
+        "absaetze": [
+          "<a href=\"/lexikon/kaufnebenkosten/\">Kaufnebenkosten</a> entstehen beim Erwerb, also <a href=\"/lexikon/grunderwerbsteuer/\">Grunderwerbsteuer</a>, Notar und Grundbuch. Baunebenkosten entstehen beim Bauen. Gehört Ihnen das Grundstück schon, fallen nur die Baunebenkosten an. Müssen Sie es erst kaufen, rechnen Sie beides getrennt aus. Schreiben Sie zu jedem Posten dazu, ob er auf einem Angebot beruht oder nur geschätzt ist. So sehen Sie, wo die Rechnung noch unsicher ist. Die Baukosten selbst werden oft je Quadratmeter <a href=\"/lexikon/bruttogrundflaeche/\">Bruttogrundfläche</a> geschätzt."
+        ]
+      },
+      {
+        "h2": "Diese Posten werden oft vergessen",
+        "absaetze": [
+          "Bodengutachten, Abfuhr von Aushub, Baustrom, Zufahrt zur Baustelle und die Einmessung nach der Fertigstellung fehlen in vielen Kalkulationen. Auch Zeit kostet Geld. Während der Bauzeit zahlen Sie vielleicht noch Miete und schon Zinsen auf ausgezahlte Beträge. Ist ein Teil des Darlehens noch offen, können <a href=\"/lexikon/bereitstellungszins/\">Bereitstellungszinsen</a> dazukommen."
+        ]
+      },
+      {
+        "h2": "Was es für Bauherren heißt",
+        "absaetze": [
+          "Legen Sie eine Tabelle mit den Spalten Posten, Angebot, bezahlt und offen an. Geben Sie der Bank das ganze Budget und nicht nur den Hauspreis. Eine Nachfinanzierung kostet Zeit und oft auch mehr Zins. Halten Sie die Reserve bis zum Schluss zurück.",
+          "Für Ihre <a href=\"/finanzierungsberatung\">Baufinanzierung</a> vergleichen wir ⟦zb.banken⟧ Banken über Europace und Baufinex. Bei klassischen Darlehen bezahlt uns die Bank. Das Erstgespräch kostet nichts."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie viel Prozent Baunebenkosten sollte ich einplanen?",
+        "a": "Als Startwert 15 bis 20 % der Baukosten.[[2]] Ersetzen Sie den Prozentsatz Schritt für Schritt durch echte Angebote und Gebühren."
+      },
+      {
+        "q": "Wie hoch sind die Baunebenkosten beim Fertighaus?",
+        "a": "Auch dort fallen sie an. Planung und Statik können im Preis stecken. Bodenplatte, Anschlüsse, Vermessung und Außenanlagen sind je nach Vertrag nicht enthalten. Lesen Sie die Baubeschreibung."
+      },
+      {
+        "q": "Kann ich Baunebenkosten mitfinanzieren?",
+        "a": "Oft ja, zumindest einen Teil. Die Bank will dafür eine Aufstellung sehen. Rechnungen vor der ersten Auszahlung bezahlen Sie aus <a href=\"/lexikon/eigenkapital/\">Eigenkapital</a>."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "Anlage 4 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/anlage_4.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Schwäbisch Hall: Baunebenkosten",
+        "url": "https://www.schwaebisch-hall.de/ratgeber/neubau-und-anbau/baukosten/baunebenkosten.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Baunebenkosten: Liste und Beispiel"
 }

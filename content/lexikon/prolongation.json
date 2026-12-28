@@ -1,18 +1,127 @@
 {
+  "titel": "Prolongation: Bedeutung, Ablauf und Beispiel",
   "term": "Prolongation",
   "definition": "Verlängerung einer Finanzierung beim bisherigen Kreditgeber.",
-  "beschreibung": "Prolongation verlängert ein Darlehen bei derselben Bank nach der Zinsbindung. Beispiel: 250.000 € zu 4,5 % plus 2 % Tilgung, rund 1.354 € im Monat.",
+  "beschreibung": "Prolongation ist die Verlängerung eines Darlehens bei derselben Bank. Beispiel: 180.000 € Restschuld, 4 statt 1,5 % Zins, 900 statt 800 € Rate.",
   "id": "prolongation",
   "slug": "prolongation",
   "url": "/lexikon/prolongation/",
   "keywords": [
-    "prolongation"
+    "prolongation",
+    "prolongation darlehen",
+    "prolongation baufinanzierung",
+    "verlängerung darlehen"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Finanzierung",
-  "formula": null,
+  "formula": "Neue Monatsrate = Restschuld × (neuer Sollzins + neue Tilgung) / 12",
   "sources": [],
-  "assistantAnswer": "Verlängerung einer Finanzierung beim bisherigen Kreditgeber. Prolongation ist die Verlängerung beziehungsweise Anschlussvereinbarung eines bestehenden Darlehens bei derselben Bank, meist für die Restschuld nach Zinsbindungsende.",
-  "explanation": "Prolongation ist die Verlängerung beziehungsweise Anschlussvereinbarung eines bestehenden Darlehens bei derselben Bank, meist für die Restschuld nach Zinsbindungsende.",
-  "practiceExample": "250.000 € Restschuld werden bei der bisherigen Bank für zehn Jahre neu zu 4,5 % plus 2 % Tilgung prolongiert: Anfangsrate ca. 1.354 € monatlich."
+  "assistantAnswer": "Prolongation ist die Verlängerung einer Finanzierung beim bisherigen Kreditgeber, meist nach dem Ende der Zinsbindung. Neu vereinbart werden Zins, Zinsbindung und oft die Tilgung, die Grundschuld bleibt bestehen.",
+  "explanation": "Bei der Prolongation bleiben Sie mit Ihrer Restschuld bei derselben Bank und schließen eine neue Zinsvereinbarung ab. Sie ist einer der Wege der Anschlussfinanzierung. Der andere ist die Umschuldung zu einer neuen Bank.",
+  "practiceExample": "Ihre Zinsbindung endet, 180.000 € sind noch offen. Bisher zahlen Sie 1,5 % Zins und 800 € im Monat. Der neue Zins liegt bei 4 %. Behalten Sie die Rate von 800 €, fließen im ersten Monat nur noch 200 € in die Tilgung statt 575 €. Wollen Sie mit 2 % tilgen, steigt die Rate auf 900 €. Eine andere Bank bietet 3,7 %. Zahlen Sie dort ebenfalls 900 €, sind nach zehn Jahren noch 129.994 € offen statt 135.825 €, also 5.831 € weniger. Dagegen stehen etwa 0,1 bis 0,2 % des Grundschuldbetrags für die Abtretung, bei 240.000 € Grundschuld 240 bis 480 €. Alle Zinssätze sind Annahmen.",
+  "ausbau": {
+    "frage": "Was bedeutet Prolongation beim Baudarlehen?",
+    "antwort": "Prolongation ist die Verlängerung einer Finanzierung beim bisherigen Kreditgeber, meist nach dem Ende der Zinsbindung. Neu vereinbart werden Zins, Zinsbindung und oft die Tilgung, die Grundschuld bleibt bestehen.",
+    "kurz": [
+      "Bei 180.000 € Restschuld steigen die Zinsen im ersten Monat von 225 auf 600 €, wenn aus 1,5 % Zins 4 % werden.",
+      "Die Bank meldet sich spätestens drei Monate vor Ende der Zinsbindung. Vergleichen sollten Sie früher.",
+      "Ein um 0,3 Prozentpunkte niedrigerer Zins spart im Beispiel in zehn Jahren 5.831 €."
+    ],
+    "einordnung": [
+      "Bei der Prolongation bleiben Sie mit Ihrer Restschuld bei derselben Bank und schließen eine neue Zinsvereinbarung ab. Sie ist einer der Wege der Anschlussfinanzierung. Der andere ist die Umschuldung zu einer neuen Bank.[[1]]",
+      "Der Ablauf ist kurz: Bei einem Verbraucherdarlehen muss die Bank Ihnen spätestens drei Monate vor dem Ende der Zinsbindung sagen, ob sie einen neuen Zins anbietet und welchen.[[2]] Sie vergleichen, verhandeln und unterschreiben die neue Vereinbarung. Für einen Vergleich sind drei Monate knapp. Finanztip rät, sich spätestens ein Jahr vorher zu informieren.[[1]]"
+    ],
+    "beispiel": [
+      "Ihre Zinsbindung endet, 180.000 € sind noch offen. Bisher zahlen Sie 1,5 % Zins und 800 € im Monat. Der neue Zins liegt bei 4 %. Behalten Sie die Rate von 800 €, fließen im ersten Monat nur noch 200 € in die Tilgung statt 575 €. Wollen Sie mit 2 % tilgen, steigt die Rate auf 900 €.",
+      "Eine andere Bank bietet 3,7 %. Zahlen Sie dort ebenfalls 900 €, sind nach zehn Jahren noch 129.994 € offen statt 135.825 €, also 5.831 € weniger. Dagegen stehen etwa 0,1 bis 0,2 % des Grundschuldbetrags für die Abtretung,[[1]] bei 240.000 € Grundschuld 240 bis 480 €. Alle Zinssätze sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Alter und neuer Zins bei 180.000 € Restschuld",
+      "kopf": [
+        "",
+        "Alter Zins 1,5 %",
+        "Neuer Zins 4 %, gleiche Rate",
+        "Neuer Zins 4 %, 2 % Tilgung"
+      ],
+      "zeilen": [
+        [
+          "Monatsrate",
+          "800 €",
+          "800 €",
+          "900 €"
+        ],
+        [
+          "Zinsen im ersten Monat",
+          "225 €",
+          "600 €",
+          "600 €"
+        ],
+        [
+          "Tilgung im ersten Monat",
+          "575 €",
+          "200 €",
+          "300 €"
+        ],
+        [
+          "Restschuld nach zehn Jahren",
+          "105.606 €",
+          "150.550 €",
+          "135.825 €"
+        ]
+      ]
+    },
+    "abschnitte": [
+      {
+        "h2": "Prolongation oder Umschuldung?",
+        "absaetze": [
+          "Für die Prolongation spricht der geringe Aufwand: Die Bank kennt Sie und fragt meistens keine weiteren Unterlagen ab. Eine neue Bank prüft Einkommen und Immobilie dagegen von vorn.[[1]]",
+          "Für den Wechsel kann der Preis sprechen. Finanztip geht davon aus, dass ein Vergleich Unterschiede von mindestens etwa 0,3 Prozentpunkten ergibt.[[1]] Auch wenn Sie bleiben möchten, lohnt sich ein zweites Angebot: Es zeigt Ihnen, wo der Zins Ihrer Bank im Vergleich liegt."
+        ]
+      },
+      {
+        "h2": "Worauf Sie vor der Unterschrift achten",
+        "absaetze": [
+          "Zum Ende der Zinsbindung können Sie auch <a href=\"/lexikon/tilgung/\">Tilgung</a>, Sondertilgung und Dauer der neuen <a href=\"/lexikon/zinsbindung/\">Zinsbindung</a> neu verhandeln. Haben Sie Geld übrig, können Sie die Restschuld jetzt ohne Vorfälligkeitsentschädigung verringern.[[1]]",
+          "Wer sich den Zins schon früher sichern will, kann ein <a href=\"/lexikon/forward-darlehen/\">Forward-Darlehen</a> abschließen. Den Zeitplan über fünf Jahre zeigt der Ratgeber <a href=\"/blog/anschlussfinanzierung-planen/\">Anschlussfinanzierung planen</a>."
+        ]
+      },
+      {
+        "h2": "Was es für Sie heißt",
+        "absaetze": [
+          "Bei einer vermieteten Immobilie gehört die neue Rate neben die Miete, bevor Sie zusagen. Wir vergleichen das Angebot Ihrer Bank mit den Konditionen von ⟦zb.banken⟧ Banken und rechnen die Kosten eines Wechsels mit ein. Das Erstgespräch ist kostenlos, bei klassischen Darlehen bezahlt uns die Bank. Mehr dazu steht unter <a href=\"/finanzierungsberatung\">Finanzierungsberatung</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wann bekomme ich das Angebot zur Prolongation?",
+        "a": "Bei einem Verbraucherdarlehen spätestens drei Monate vor dem Ende der Zinsbindung. Ist die Bank zu einem neuen Zins bereit, nennt sie ihn in diesem Schreiben.[[2]]"
+      },
+      {
+        "q": "Was passiert, wenn ich das Angebot nicht annehme?",
+        "a": "Ohne neue Zinsvereinbarung können Sie das Darlehen zum Ende der Zinsbindung mit einem Monat Frist kündigen[[3]] und zu einer anderen Bank wechseln. Die neue Finanzierung sollte dann stehen."
+      },
+      {
+        "q": "Was kostet eine Prolongation?",
+        "a": "Kosten für die Abtretung der Grundschuld wie bei einem Bankwechsel fallen nicht an, weil sie bei Ihrer Bank bleibt. Teuer wird eine Prolongation, wenn der angebotene Zins über dem anderer Banken liegt."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "Finanztip: Anschlussfinanzierung",
+        "url": "https://www.finanztip.de/baufinanzierung/anschlussfinanzierung/",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 493 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__493.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 489 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__489.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

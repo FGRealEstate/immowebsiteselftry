@@ -49,7 +49,6 @@ https://comforting-tapioca-3d640d.netlify.app/* https://fg-realestate.de/:splat 
 # Peer 06.11.2026: die 22 Blogartikel ab 02.11. sind offline. Ihre /wissen/-Adressen gehen wieder
 # wie vorher: wie-berechnet-… aufs Lexikon (Stand Update 25), alle übrigen über /wissen/* auf /blog/ (302).
 # Die auskommentierten Zeilen beim Wiederveröffentlichen zurücknehmen.
-# /wissen/wie-berechnet-man-die-eigenkapitalrendite /lexikon/eigenkapitalrendite/ 301
 # Update 38 v2 §2 (06.11.2026): Nr. 22 wieder live
 /wissen/wie-berechnet-man-die-eigenkapitalrendite /blog/wie-berechnet-man-die-eigenkapitalrendite/ 301
 # Update 29 §1 (02.11.2026): Due Diligence und Spekulationsfrist ist live
@@ -110,15 +109,15 @@ https://comforting-tapioca-3d640d.netlify.app/* https://fg-realestate.de/:splat 
 /wissen/kaufpreisfaktor-richtig-einordnen /lexikon/kaufpreisfaktor/ 301
 /wissen/mietmultiplikator-und-faktor /lexikon/kaufpreisfaktor/ 301
 /wissen/leerstand-richtig-bewerten /lexikon/leerstand/ 301
-/wissen/mietausfall-kalkulieren /lexikon/mietausfall/ 301
+/wissen/mietausfall-kalkulieren /lexikon/ausfallwagnis/ 301
 /wissen/mietsteigerungen-realistisch-modellieren /lexikon/kappungsgrenze/ 301
-/wissen/mietvertrag-und-ertragssicherheit /lexikon/mietausfall/ 301
+/wissen/mietvertrag-und-ertragssicherheit /lexikon/ausfallwagnis/ 301
 /wissen/mikrolage-vor-stadtname /immobilienbewertung/ 301
 /wissen/modernisierungsumlage /lexikon/modernisierung/ 301
 /wissen/nicht-umlagefahiges-hausgeld /lexikon/hausgeld/ 301
 /wissen/sachwertverfahren-kompakt /lexikon/sachwert/ 301
 /wissen/sonderumlage-als-risiko /lexikon/sonderumlage/ 301
-/wissen/umlagefahige-betriebskosten /lexikon/umlagefaehige-kosten/ 301
+/wissen/umlagefahige-betriebskosten /lexikon/betriebskosten/ 301
 /wissen/wann-lohnt-sich-ein-mehrfamilienhaus /mehrfamilienhaus 301
 /wissen/weg-rucklage-verstehen /lexikon/erhaltungsruecklage/ 301
 /wissen/wertsteigerung-als-szenario /lexikon/wertsteigerung/ 301
@@ -126,13 +125,13 @@ https://comforting-tapioca-3d640d.netlify.app/* https://fg-realestate.de/:splat 
 /wissen/bereitstellungszinsen /lexikon/bereitstellungszins/ 301
 /wissen/bruttogeschossflache-vs-wohnflache /lexikon/bruttogrundflaeche/ 301
 /wissen/indexmiete-kalkulieren /lexikon/indexmiete/ 301
-/wissen/irr-bei-immobilien /lexikon/irr/ 301
-/wissen/kapitalwert-verstehen /lexikon/kapitalwert/ 301
+/wissen/irr-bei-immobilien /investment-lab 301
+/wissen/kapitalwert-verstehen /investment-lab 301
 /wissen/kaufnebenkosten-vollstandig-erfassen /lexikon/kaufnebenkosten/ 301
-/wissen/ltv-verstehen /lexikon/ltv/ 301
+/wissen/ltv-verstehen /lexikon/beleihungsauslauf/ 301
 /wissen/mietspiegel-richtig-nutzen /lexikon/mietspiegel/ 301
-/wissen/portfolio-risiko-messen /lexikon/portfolio/ 301
-/wissen/sensitivitatsanalyse-nutzen /lexikon/stress-test/ 301
+/wissen/portfolio-risiko-messen /kapitalanlage 301
+# /wissen/sensitivitatsanalyse-nutzen /blog/zinsaenderungsstress-testen/ 301
 /wissen/staffelmiete-kalkulieren /lexikon/staffelmiete/ 301
 /wissen/vergleichswertverfahren-kompakt /lexikon/verkehrswert/ 301
 # Update 40 §1.6 (06.11.2026): „Immobilien vergleichen“ ist aus der finalen Liste entfallen; kein Lexikoneintrag zum
@@ -162,8 +161,8 @@ https://www.fg-realestate.de/* https://fg-realestate.de/:splat 301!
 # Update 57 §7 (15.11.2026): Umlaute in Adressen ausgeschrieben (ä → ae, ö → oe, ü → ue, ß → ss), alte Adressen 301
 /standorte/konigs-wusterhausen /standorte/koenigs-wusterhausen/ 301
 /standorte/konigs-wusterhausen/ /standorte/koenigs-wusterhausen/ 301
-/lexikon/ankaufsprufung /lexikon/ankaufspruefung/ 301
-/lexikon/ankaufsprufung/ /lexikon/ankaufspruefung/ 301
+/lexikon/ankaufsprufung /lexikon/due-diligence/ 301
+/lexikon/ankaufsprufung/ /lexikon/due-diligence/ 301
 /lexikon/annuitat /lexikon/annuitaet/ 301
 /lexikon/annuitat/ /lexikon/annuitaet/ 301
 /lexikon/bonitat /lexikon/bonitaet/ 301
@@ -176,33 +175,99 @@ https://www.fg-realestate.de/* https://fg-realestate.de/:splat 301!
 /lexikon/flurstuck/ /lexikon/flurstueck/ 301
 /lexikon/gebaudeanteil /lexikon/gebaeudeanteil/ 301
 /lexikon/gebaudeanteil/ /lexikon/gebaeudeanteil/ 301
-/lexikon/kreditwurdigkeitsprufung /lexikon/kreditwuerdigkeitspruefung/ 301
-/lexikon/kreditwurdigkeitsprufung/ /lexikon/kreditwuerdigkeitspruefung/ 301
-/lexikon/liquiditatsreserve /lexikon/liquiditaetsreserve/ 301
-/lexikon/liquiditatsreserve/ /lexikon/liquiditaetsreserve/ 301
-/lexikon/mietuberschuss /lexikon/mietueberschuss/ 301
-/lexikon/mietuberschuss/ /lexikon/mietueberschuss/ 301
-/lexikon/nettovermogen /lexikon/nettovermoegen/ 301
-/lexikon/nettovermogen/ /lexikon/nettovermoegen/ 301
+/lexikon/kreditwurdigkeitsprufung /lexikon/bonitaet/ 301
+/lexikon/kreditwurdigkeitsprufung/ /lexikon/bonitaet/ 301
+/lexikon/liquiditatsreserve /blog/eigenkapital-optimal-einsetzen/ 301
+/lexikon/liquiditatsreserve/ /blog/eigenkapital-optimal-einsetzen/ 301
+/lexikon/mietuberschuss /lexikon/cashflow/ 301
+/lexikon/mietuberschuss/ /lexikon/cashflow/ 301
 /lexikon/niebrauch /lexikon/niessbrauch/ 301
 /lexikon/niebrauch/ /lexikon/niessbrauch/ 301
-/lexikon/opportunitatskosten /lexikon/opportunitaetskosten/ 301
-/lexikon/opportunitatskosten/ /lexikon/opportunitaetskosten/ 301
-/lexikon/preis-miet-verhaltnis /lexikon/preis-miet-verhaeltnis/ 301
-/lexikon/preis-miet-verhaltnis/ /lexikon/preis-miet-verhaeltnis/ 301
-/lexikon/rucklage /lexikon/ruecklage/ 301
-/lexikon/rucklage/ /lexikon/ruecklage/ 301
-/lexikon/steuerlicher-uberschuss /lexikon/steuerlicher-ueberschuss/ 301
-/lexikon/steuerlicher-uberschuss/ /lexikon/steuerlicher-ueberschuss/ 301
+/lexikon/preis-miet-verhaltnis /lexikon/kaufpreisfaktor/ 301
+/lexikon/preis-miet-verhaltnis/ /lexikon/kaufpreisfaktor/ 301
+/lexikon/rucklage /lexikon/erhaltungsruecklage/ 301
+/lexikon/rucklage/ /lexikon/erhaltungsruecklage/ 301
+/lexikon/steuerlicher-uberschuss /blog/steuerlicher-gewinn-und-echter-cashflow/ 301
+/lexikon/steuerlicher-uberschuss/ /blog/steuerlicher-gewinn-und-echter-cashflow/ 301
 /lexikon/teilungserklarung /lexikon/teilungserklaerung/ 301
 /lexikon/teilungserklarung/ /lexikon/teilungserklaerung/ 301
-/lexikon/umlagefahige-kosten /lexikon/umlagefaehige-kosten/ 301
-/lexikon/umlagefahige-kosten/ /lexikon/umlagefaehige-kosten/ 301
-/lexikon/vervielfaltiger /lexikon/vervielfaeltiger/ 301
-/lexikon/vervielfaltiger/ /lexikon/vervielfaeltiger/ 301
+/lexikon/umlagefahige-kosten /lexikon/betriebskosten/ 301
+/lexikon/umlagefahige-kosten/ /lexikon/betriebskosten/ 301
+/lexikon/vervielfaltiger /lexikon/kaufpreisfaktor/ 301
+/lexikon/vervielfaltiger/ /lexikon/kaufpreisfaktor/ 301
 /lexikon/vorfalligkeitsentschadigung /lexikon/vorfaelligkeitsentschaedigung/ 301
 /lexikon/vorfalligkeitsentschadigung/ /lexikon/vorfaelligkeitsentschaedigung/ 301
 /lexikon/wohnflache /lexikon/wohnflaeche/ 301
 /lexikon/wohnflache/ /lexikon/wohnflaeche/ 301
-/lexikon/zinsanderungsrisiko /lexikon/zinsaenderungsrisiko/ 301
-/lexikon/zinsanderungsrisiko/ /lexikon/zinsaenderungsrisiko/ 301
+/lexikon/zinsanderungsrisiko /blog/zinsaenderungsstress-testen/ 301
+/lexikon/zinsanderungsrisiko/ /blog/zinsaenderungsstress-testen/ 301
+
+# Update 118 §5 (24.12.2026): Lexikon-Eintrag geht im Ratgeber auf
+
+# Update 127 (26.12.2026): zusammengelegte Lexikoneinträge. Entfernte Einträge (410): netlify/functions/lexikon-entfernt.mjs
+/lexikon/angebotsmiete /lexikon/mietspiegel/ 301
+/lexikon/angebotsmiete/ /lexikon/mietspiegel/ 301
+/lexikon/ankaufspruefung /lexikon/due-diligence/ 301
+/lexikon/ankaufspruefung/ /lexikon/due-diligence/ 301
+/lexikon/anschlussfinanzierung /blog/anschlussfinanzierung-planen/ 301
+/lexikon/anschlussfinanzierung/ /blog/anschlussfinanzierung-planen/ 301
+/lexikon/bodenwert /lexikon/bodenrichtwert/ 301
+/lexikon/bodenwert/ /lexikon/bodenrichtwert/ 301
+/lexikon/courtage /maklerprovision/ 301
+/lexikon/courtage/ /maklerprovision/ 301
+/lexikon/eigenkapitalrendite /blog/wie-berechnet-man-die-eigenkapitalrendite/ 301
+/lexikon/eigenkapitalrendite/ /blog/wie-berechnet-man-die-eigenkapitalrendite/ 301
+/lexikon/erbbauzins /lexikon/erbbaurecht/ 301
+/lexikon/erbbauzins/ /lexikon/erbbaurecht/ 301
+/lexikon/exit-faktor /lexikon/kaufpreisfaktor/ 301
+/lexikon/exit-faktor/ /lexikon/kaufpreisfaktor/ 301
+/lexikon/finanzierungsquote /lexikon/beleihungsauslauf/ 301
+/lexikon/finanzierungsquote/ /lexikon/beleihungsauslauf/ 301
+/lexikon/gesamtinvestition /lexikon/kaufnebenkosten/ 301
+/lexikon/gesamtinvestition/ /lexikon/kaufnebenkosten/ 301
+/lexikon/hebelwirkung /lexikon/fremdkapitalhebel/ 301
+/lexikon/hebelwirkung/ /lexikon/fremdkapitalhebel/ 301
+/lexikon/kapitaldienst /lexikon/debt-service/ 301
+/lexikon/kapitaldienst/ /lexikon/debt-service/ 301
+/lexikon/kreditwuerdigkeitspruefung /lexikon/bonitaet/ 301
+/lexikon/kreditwuerdigkeitspruefung/ /lexikon/bonitaet/ 301
+/lexikon/liquiditaetsreserve /blog/eigenkapital-optimal-einsetzen/ 301
+/lexikon/liquiditaetsreserve/ /blog/eigenkapital-optimal-einsetzen/ 301
+/lexikon/ltv /lexikon/beleihungsauslauf/ 301
+/lexikon/ltv/ /lexikon/beleihungsauslauf/ 301
+/lexikon/maklerprovision /maklerprovision/ 301
+/lexikon/maklerprovision/ /maklerprovision/ 301
+/lexikon/mietausfall /lexikon/ausfallwagnis/ 301
+/lexikon/mietausfall/ /lexikon/ausfallwagnis/ 301
+/lexikon/mietueberschuss /lexikon/cashflow/ 301
+/lexikon/mietueberschuss/ /lexikon/cashflow/ 301
+/lexikon/nominalzins /lexikon/zins/ 301
+/lexikon/nominalzins/ /lexikon/zins/ 301
+/lexikon/objektrendite /lexikon/mietrendite/ 301
+/lexikon/objektrendite/ /lexikon/mietrendite/ 301
+/lexikon/operating-expenses /lexikon/bewirtschaftungskosten/ 301
+/lexikon/operating-expenses/ /lexikon/bewirtschaftungskosten/ 301
+/lexikon/preis-miet-verhaeltnis /lexikon/kaufpreisfaktor/ 301
+/lexikon/preis-miet-verhaeltnis/ /lexikon/kaufpreisfaktor/ 301
+/lexikon/restnutzungsdauer /blog/restnutzungsdauergutachten-erklaert/ 301
+/lexikon/restnutzungsdauer/ /blog/restnutzungsdauergutachten-erklaert/ 301
+/lexikon/ruecklage /lexikon/erhaltungsruecklage/ 301
+/lexikon/ruecklage/ /lexikon/erhaltungsruecklage/ 301
+/lexikon/sondertilgung /blog/tilgung-oder-sondertilgung/ 301
+/lexikon/sondertilgung/ /blog/tilgung-oder-sondertilgung/ 301
+/lexikon/steuerlicher-ueberschuss /blog/steuerlicher-gewinn-und-echter-cashflow/ 301
+/lexikon/steuerlicher-ueberschuss/ /blog/steuerlicher-gewinn-und-echter-cashflow/ 301
+/lexikon/stress-test /blog/zinsaenderungsstress-testen/ 301
+/lexikon/stress-test/ /blog/zinsaenderungsstress-testen/ 301
+/lexikon/tilgungssatz /lexikon/tilgung/ 301
+/lexikon/tilgungssatz/ /lexikon/tilgung/ 301
+/lexikon/transaktionskosten /lexikon/kaufnebenkosten/ 301
+/lexikon/transaktionskosten/ /lexikon/kaufnebenkosten/ 301
+/lexikon/umlagefaehige-kosten /lexikon/betriebskosten/ 301
+/lexikon/umlagefaehige-kosten/ /lexikon/betriebskosten/ 301
+/lexikon/vervielfaeltiger /lexikon/kaufpreisfaktor/ 301
+/lexikon/vervielfaeltiger/ /lexikon/kaufpreisfaktor/ 301
+/lexikon/vollfinanzierung /blog/immobilie-ohne-eigenkapital/ 301
+/lexikon/vollfinanzierung/ /blog/immobilie-ohne-eigenkapital/ 301
+/lexikon/zinsaenderungsrisiko /blog/zinsaenderungsstress-testen/ 301
+/lexikon/zinsaenderungsrisiko/ /blog/zinsaenderungsstress-testen/ 301

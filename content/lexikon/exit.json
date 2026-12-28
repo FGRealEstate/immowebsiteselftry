@@ -1,21 +1,28 @@
 {
   "term": "Exit",
   "definition": "Geplanter Verkauf oder anderweitiger Ausstieg aus dem Investment.",
-  "beschreibung": "Der Exit ist der geplante Ausstieg aus einer Immobilienanlage, etwa durch Verkauf. Er gehört von Anfang an in die Rechnung, samt Haltedauer und Restschuld.",
+  "beschreibung": "Exit heißt Ausstieg aus einer Immobilienanlage, meist durch Verkauf. Was nach Restschuld, Kosten und Steuer bleibt, zeigt eine Rechnung über zehn Jahre.",
   "id": "exit",
   "slug": "exit",
   "url": "/lexikon/exit/",
   "keywords": [
     "exit"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Kapitalanlage",
   "explanation": "Der Exit ist der Ausstieg aus einer Immobilienanlage, etwa durch einen Verkauf. Er gehört von Anfang an in die Rechnung: F&G legt zu Beginn Budget, Renditeziel, Risikoprofil und Haltedauer fest und macht in der Ankaufsprüfung Restschuld und Exit-Perspektive sichtbar. Der ganzheitliche Ansatz, den F&G empfiehlt, betrachtet Cashflow, Steuervorteile, Mieterhöhungen und Verkaufserlös über die gesamte Haltedauer.",
   "formula": "Verbleibender Erlös = Verkaufspreis − Restschuld − Verkaufskosten − gegebenenfalls Steuer",
   "sources": [],
-  "assistantAnswer": "Geplanter Verkauf oder anderweitiger Ausstieg aus dem Investment. Geplanter Verkauf oder anderweitiger Ausstieg aus dem Investment. Exit ist eine Investmentkennzahl bzw. Risikogröße. Für Vergleiche müssen Definition, Zeitraum und einbezogene Kosten identisch sein.",
+  "assistantAnswer": "Exit ist der Ausstieg aus einer Immobilienanlage, meist durch einen Verkauf. Entscheidend ist nicht der Verkaufspreis, sondern was nach Restschuld, Verkaufskosten und Steuer übrig bleibt. Der Zeitpunkt zählt dabei oft genauso viel wie der Preis.",
   "practiceExample": "Angenommen, Sie kaufen eine Wohnung in Bernau: 65 m², 9 €/m², 7.020 € Jahresmiete, Kaufpreis 160.000 € (Faktor 22,8), Darlehen 160.000 € zu 4 % Zins und 1,5 % Tilgung. Nach zehn Jahren, zum Ende der Zinsbindung, beträgt die Restschuld rund 130.550 €. Bei unveränderter Miete und Faktor 20 bis 25 bringt der Verkauf 140.400 bis 175.500 €, bei Faktor 22,8 160.056 €; nach Ablösung bleiben 9.850 bis 44.950 €, bei 22,8 rund 29.506 €, jeweils vor Verkaufskosten. Steigt die Miete auf 10 €/m², ergibt Faktor 22,8 einen Preis von 177.840 € und nach Ablösung 47.290 €. Liegt der Verkauf nach Ablauf der zehn Jahre, bleibt der Gewinn steuerfrei.",
   "ausbau": {
+    "frage": "Was bedeutet Exit bei einer Immobilie?",
+    "antwort": "Exit ist der Ausstieg aus einer Immobilienanlage, meist durch einen Verkauf. Entscheidend ist nicht der Verkaufspreis, sondern was nach Restschuld, Verkaufskosten und Steuer übrig bleibt. Der Zeitpunkt zählt dabei oft genauso viel wie der Preis.",
+    "kurz": [
+      "Nach zehn Jahren ist der Gewinn aus einer vermieteten Immobilie im Privatvermögen in der Regel steuerfrei.",
+      "Zum Ende der Zinsbindung können Sie ohne Vorfälligkeitsentschädigung ablösen.",
+      "Rechnen Sie mit mehreren Verkaufspreisen, nicht mit einem."
+    ],
     "einordnung": [
       "Der Exit ist der Ausstieg aus einer Immobilienanlage, etwa durch einen Verkauf. Er gehört von Anfang an in die Rechnung: F&G legt zu Beginn Budget, Renditeziel, Risikoprofil und Haltedauer fest und macht in der Ankaufsprüfung Restschuld und Exit-Perspektive sichtbar.[[1,2]] Der ganzheitliche Ansatz, den F&G empfiehlt, betrachtet Cashflow, Steuervorteile, Mieterhöhungen und Verkaufserlös über die gesamte Haltedauer.[[1]]",
       "Was bleibt, hängt vom Verkaufspreis, der Restschuld, den Verkaufskosten und der Steuer ab. Verkaufen Sie eine vermietete Immobilie innerhalb von zehn Jahren nach dem Kauf, ist der Gewinn steuerpflichtig; die genutzte AfA mindert dabei die Anschaffungskosten.[[3]] Lösen Sie das Darlehen für einen Verkauf während der Zinsbindung ab, kann die Bank eine Vorfälligkeitsentschädigung verlangen; zum Ende der Zinsbindung können Sie ohne sie kündigen.[[4,5,8]]"
@@ -36,6 +43,26 @@
         "absaetze": [
           "Ein Exit muss kein Verkauf sein. Sie können die Immobilie weiter halten und das Darlehen anschließend neu finanzieren; dabei lässt sich die Restschuld ohne Vorfälligkeitsentschädigung verringern.[[8]] Welche Variante passt, hängt von Zins, Steuer und Ihren Zielen ab."
         ]
+      },
+      {
+        "h2": "Was der Exit-Faktor sagt",
+        "absaetze": [
+          "Der Exit-Faktor ist der Verkaufspreis geteilt durch die Jahresmiete zum Zeitpunkt des Verkaufs. Er ist die Annahme, die das Ergebnis am stärksten bewegt. Im Beispiel verändert ein Faktor mehr oder weniger den Preis um 7.020 €. Setzen Sie ihn deshalb nicht höher an als den Faktor beim Kauf, wenn Sie dafür keinen Grund haben."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wann ist der richtige Zeitpunkt für den Exit?",
+        "a": "Zwei Termine sind günstig: das Ende der <a href=\"/lexikon/spekulationsfrist/\">Spekulationsfrist</a> und das Ende der Zinsbindung. Fallen beide zusammen, sparen Sie Steuer und Vorfälligkeitsentschädigung."
+      },
+      {
+        "q": "Welche Kosten fallen beim Verkauf an?",
+        "a": "Möglich sind Maklerprovision, Vorfälligkeitsentschädigung, Kosten für die Löschung der Grundschuld und Unterlagen wie der Energieausweis. Planen Sie sie von Anfang an ein."
+      },
+      {
+        "q": "Verkaufe ich besser vermietet oder leer?",
+        "a": "Das hängt vom Objekt ab. Vermietet sprechen Sie vor allem Anleger an, leer auch Menschen, die selbst einziehen wollen. Eine Vermietung nur für den Verkauf zu beenden, ist rechtlich eng begrenzt."
       }
     ],
     "quellen": [

@@ -1,18 +1,185 @@
 {
+  "titel": "Instandsetzung oder Instandhaltung? Der Unterschied",
   "term": "Instandsetzung",
   "definition": "Wiederherstellung eines ordnungsgemäßen Zustands.",
-  "beschreibung": "Instandsetzung stellt einen beeinträchtigten Zustand wieder her, etwa durch gleichwertigen Ersatz eines defekten Fensters. Modernisierung geht weiter.",
+  "beschreibung": "Instandsetzung stellt den ordnungsgemäßen Zustand wieder her, Instandhaltung beugt vor. Eine Tabelle zeigt, wer in der Mietwohnung was zahlt.",
   "id": "instandsetzung",
   "slug": "instandsetzung",
   "url": "/lexikon/instandsetzung/",
   "keywords": [
-    "instandsetzung"
+    "instandsetzung",
+    "instandsetzung instandhaltung unterschied",
+    "reparatur mietwohnung"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Wiederherstellung eines ordnungsgemäßen Zustands. Instandsetzung stellt einen bereits beeinträchtigten ordnungsgemäßen Zustand wieder her. Sie unterscheidet sich von vorbeugender Instandhaltung und von wert-/gebrauchserhöhender Modernisierung.",
-  "explanation": "Instandsetzung stellt einen bereits beeinträchtigten ordnungsgemäßen Zustand wieder her. Sie unterscheidet sich von vorbeugender Instandhaltung und von wert-/gebrauchserhöhender Modernisierung.",
-  "practiceExample": "Der Austausch eines defekten Fensters durch gleichwertigen Ersatz ist primär Instandsetzung; ein energetisch deutlich verbessertes System kann zusätzlich Modernisierungseffekte haben."
+  "assistantAnswer": "Instandsetzung ist die Wiederherstellung eines ordnungsgemäßen Zustands, etwa wenn ein Dach undicht oder ein Fenster defekt ist. Instandhaltung setzt früher an und beugt solchen Schäden durch Wartung und Pflege vor.",
+  "explanation": "Eine Instandsetzung behebt Mängel, die durch Abnutzung, Alterung, Witterung oder Schäden entstanden sind. Das Wohnungseigentumsgesetz fasst Instandhaltung und Instandsetzung unter dem Wort Erhaltung zusammen, das Mietrecht spricht von Erhaltungsmaßnahmen.",
+  "practiceExample": "Angenommen, Sie vermieten ein Haus und fünf Fenster sind undicht. Der gleichwertige Ersatz kostet 4.000 €. Das ist eine Instandsetzung, die Miete bleibt gleich. Sie entscheiden sich für besser gedämmte Fenster zu 6.000 €. Die 4.000 € für den gleichwertigen Ersatz ziehen Sie ab. Von den übrigen 2.000 € dürfen Sie 8 % im Jahr auf die Miete umlegen, also 160 € im Jahr oder 13,33 € im Monat.",
+  "ausbau": {
+    "frage": "Was ist Instandsetzung und was unterscheidet sie von Instandhaltung?",
+    "antwort": "Instandsetzung ist die Wiederherstellung eines ordnungsgemäßen Zustands, etwa wenn ein Dach undicht oder ein Fenster defekt ist. Instandhaltung setzt früher an und beugt solchen Schäden durch Wartung und Pflege vor.",
+    "kurz": [
+      "Instandhaltung beugt vor, Instandsetzung repariert, Modernisierung verbessert.",
+      "Bei einer Mietwohnung zahlt der Vermieter die Instandsetzung. In die Nebenkosten gehört sie nicht.",
+      "Wird beim Reparieren zugleich modernisiert, zählt für die Mieterhöhung nur der Teil, der über die Reparatur hinausgeht."
+    ],
+    "einordnung": [
+      "Eine Instandsetzung behebt Mängel, die durch Abnutzung, Alterung, Witterung oder Schäden entstanden sind. Das Wohnungseigentumsgesetz fasst Instandhaltung und Instandsetzung unter dem Wort Erhaltung zusammen,[[1]] das Mietrecht spricht von Erhaltungsmaßnahmen.[[2]]",
+      "Als Vermieter müssen Sie die Wohnung während der Mietzeit in vertragsgemäßem Zustand erhalten.[[3]] Mindert ein Mangel den Gebrauch, darf der Mieter weniger zahlen, bis er behoben ist. Unerhebliche Mängel zählen nicht.[[4]]"
+    ],
+    "beispiel": [
+      "Angenommen, Sie vermieten ein Haus und fünf Fenster sind undicht. Der gleichwertige Ersatz kostet 4.000 €. Das ist eine Instandsetzung, die Miete bleibt gleich.",
+      "Sie entscheiden sich für besser gedämmte Fenster zu 6.000 €. Die 4.000 € für den gleichwertigen Ersatz ziehen Sie ab. Von den übrigen 2.000 € dürfen Sie 8 % im Jahr auf die Miete umlegen, also 160 € im Jahr oder 13,33 € im Monat.[[5]]"
+    ],
+    "beispielTabelle": {
+      "titel": "Wer zahlt was in der Mietwohnung?",
+      "kopf": [
+        "Arbeit",
+        "Was es ist",
+        "Wer zahlt"
+      ],
+      "zeilen": [
+        [
+          "Heizung prüfen und warten",
+          "laufende Wartung",
+          "Mieter über die Nebenkosten, wenn vereinbart[[6,7]]"
+        ],
+        [
+          "Defekte Heizungspumpe ersetzen",
+          "Instandsetzung",
+          "Vermieter[[3]]"
+        ],
+        [
+          "Fünf undichte Fenster gleichwertig ersetzen, 4.000 €",
+          "Instandsetzung",
+          "Vermieter[[3]]"
+        ],
+        [
+          "Aufpreis für besser gedämmte Fenster, 2.000 €",
+          "Modernisierung",
+          "Vermieter, bis zu 13,33 € im Monat über die Miete[[5]]"
+        ],
+        [
+          "Normale Abnutzung beim Wohnen",
+          "kein Schaden des Mieters",
+          "Vermieter[[8]]"
+        ],
+        [
+          "Schaden, den der Mieter verschuldet hat",
+          "Schadensersatz",
+          "Mieter[[9]]"
+        ]
+      ]
+    },
+    "abschnitte": [
+      {
+        "h2": "Wenn Reparatur und Modernisierung zusammenfallen",
+        "absaetze": [
+          "Oft fällt eine Reparatur mit einer Verbesserung zusammen. Halten Sie deshalb im Angebot getrennt fest, was die reine Reparatur gekostet hätte. Ohne diese Zahl müssen Sie den Anteil schätzen. Dabei zählt auch, wie abgenutzt das alte Bauteil war.[[5]] Mehr zur <a href=\"/lexikon/modernisierung/\">Modernisierung</a> und zur <a href=\"/lexikon/instandhaltung/\">Instandhaltung</a>."
+        ]
+      },
+      {
+        "h2": "Instandsetzung und Steuer",
+        "absaetze": [
+          "Bei vermieteten Wohngebäuden können Sie größere Erhaltungsaufwendungen auf zwei bis fünf Jahre verteilen.[[10]] In den ersten drei Jahren nach dem Kauf gilt eine Grenze: Kosten Instandsetzung und Modernisierung zusammen mehr als 15 % der Anschaffungskosten des Gebäudes ohne Umsatzsteuer, werden sie über die Jahre abgeschrieben.[[11]] Bei 200.000 € für das Gebäude sind das 30.000 €."
+        ]
+      },
+      {
+        "h2": "Was es beim Kauf und Verkauf heißt",
+        "absaetze": [
+          "Aufgeschobene Instandsetzungen heißen <a href=\"/lexikon/instandhaltungsstau/\">Instandhaltungsstau</a>. Käufer sollten sie vor der Unterschrift beziffern. Verkäufer belegen bekannte Mängel am besten mit einem Angebot. Bei einer Eigentumswohnung beschließt die Gemeinschaft über die Erhaltung des Gemeinschaftseigentums,[[12]] um Ihr Sondereigentum kümmern Sie sich selbst.",
+          "Wir sehen uns in der <a href=\"/ankaufsberatung\">Ankaufsberatung</a> Zustand, Unterlagen und den absehbaren Investitionsbedarf an, bevor Sie zusagen."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wer zahlt die Instandsetzung einer Mietwohnung?",
+        "a": "Der Vermieter. Er muss die Wohnung in vertragsgemäßem Zustand erhalten.[[3]] Instandsetzungskosten sind keine Betriebskosten und dürfen nicht in die Nebenkostenabrechnung.[[13]]"
+      },
+      {
+        "q": "Muss der Mieter eine Instandsetzung dulden?",
+        "a": "Ja, wenn sie erforderlich ist. Der Vermieter kündigt sie rechtzeitig an, außer sie ist sofort zwingend nötig oder stört kaum.[[2]]"
+      },
+      {
+        "q": "Ist ein neues Fenster Instandsetzung oder Modernisierung?",
+        "a": "Ein gleichwertiger Ersatz für ein defektes Fenster ist Instandsetzung. Spart das neue Fenster dauerhaft Energie, ist der Mehrpreis gegenüber dem gleichwertigen Ersatz Modernisierung.[[5,14]]"
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 13 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__13.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 555a BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__555a.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 535 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__535.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 536 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__536.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 559 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__559.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 2 Betriebskostenverordnung (BetrKV)",
+        "url": "https://www.gesetze-im-internet.de/betrkv/__2.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 556 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__556.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 538 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__538.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 280 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__280.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 82b Einkommensteuer-Durchführungsverordnung (EStDV)",
+        "url": "https://www.gesetze-im-internet.de/estdv_1955/__82b.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 6 EStG",
+        "url": "https://www.gesetze-im-internet.de/estg/__6.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 19 Wohnungseigentumsgesetz (WEG)",
+        "url": "https://www.gesetze-im-internet.de/woeigg/__19.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 1 Betriebskostenverordnung (BetrKV)",
+        "url": "https://www.gesetze-im-internet.de/betrkv/__1.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 555b BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__555b.html",
+        "stand": "abgerufen 24.12.2026"
+      }
+    ]
+  }
 }

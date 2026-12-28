@@ -1,23 +1,148 @@
 {
   "term": "Indexmiete",
-  "definition": "Miete mit vertraglicher Kopplung an den Verbraucherpreisindex.",
-  "beschreibung": "Die Indexmiete koppelt die Miete an den Verbraucherpreisindex. Sie ändert sich nur per Erklärung und muss grundsätzlich mindestens ein Jahr gleich bleiben.",
+  "definition": "Miete, die vertraglich an den Verbraucherpreisindex gebunden ist.",
+  "beschreibung": "Bei der Indexmiete folgt die Miete den Verbraucherpreisen. Beispiel mit echten Indexwerten, geltende Regeln und was der Bundestag für 2027 beschlossen hat.",
   "id": "indexmiete",
   "slug": "indexmiete",
   "url": "/lexikon/indexmiete/",
   "keywords": [
-    "indexmiete"
+    "indexmiete",
+    "indexmiete berechnen",
+    "indexmieterhöhung",
+    "indexmietvertrag",
+    "indexmiete 2027"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Vermietung",
-  "explanation": "Bei der Indexmiete wird die Mietentwicklung an den vom Statistischen Bundesamt ermittelten Verbraucherpreisindex gekoppelt. Die Miete ändert sich nicht automatisch; die gesetzlich vorgeschriebene Erklärung ist erforderlich. Während der Geltung muss die Miete grundsätzlich mindestens ein Jahr unverändert bleiben.",
-  "practiceExample": "Ausgangsmiete 1.000 €, Ausgangsindex 118,0, neuer Index 123,9: rechnerisch 1.000 × 123,9 / 118,0 ≈ 1.050 €. Die tatsächliche Erhöhung setzt eine wirksame Indexmietvereinbarung und formgerechte Geltendmachung voraus.",
-  "formula": "Neue Miete = Ausgangsmiete × neuer Index / Ausgangsindex",
+  "explanation": "Vermieter und Mieter vereinbaren schriftlich, dass die Miete dem Preisindex folgt, den das Statistische Bundesamt für die Lebenshaltung aller privaten Haushalte ermittelt. Die Miete muss jeweils mindestens ein Jahr unverändert bleiben. Eine Erhöhung bis zur Vergleichsmiete ist daneben ausgeschlossen.",
+  "practiceExample": "Die Kaltmiete beträgt 1.000 €. Bei der letzten Anpassung im November 2025 stand der Index bei 122,7. Im November 2026 steht er bei 125,9. Sie rechnen 1.000 € × 125,9 / 122,7 und kommen auf 1.026,08 €. Der Mieter zahlt also 26,08 € mehr im Monat und rund 313 € mehr im Jahr. Die Miete ist eine Annahme, die Indexwerte sind die veröffentlichten Zahlen mit dem Basisjahr 2020.",
+  "formula": "Neue Miete = bisherige Miete × neuer Index / Index bei der letzten Anpassung",
   "sources": [
     {
       "label": "§ 557b BGB",
       "url": "https://www.gesetze-im-internet.de/bgb/__557b.html"
     }
   ],
-  "assistantAnswer": "Miete mit vertraglicher Kopplung an den Verbraucherpreisindex. Bei der Indexmiete wird die Mietentwicklung an den vom Statistischen Bundesamt ermittelten Verbraucherpreisindex gekoppelt. Die Miete ändert sich nicht automatisch; die gesetzlich vorgeschriebene Erklärung ist erforderlich. Während der Geltung muss die Miete grundsätzlich mindestens ein Jahr unverändert bleiben."
+  "assistantAnswer": "Die Indexmiete ist eine Miete, die vertraglich an den Verbraucherpreisindex gebunden ist. Steigt der Index, kann der Vermieter die Miete im selben Verhältnis erhöhen, höchstens einmal im Jahr und nur mit einer Erklärung in Textform.",
+  "ausbau": {
+    "frage": "Wie berechne ich eine Erhöhung bei der Indexmiete?",
+    "antwort": "Die Indexmiete ist eine Miete, die vertraglich an den Verbraucherpreisindex gebunden ist. Steigt der Index, kann der Vermieter die Miete im selben Verhältnis erhöhen, höchstens einmal im Jahr und nur mit einer Erklärung in Textform.",
+    "kurz": [
+      "Im Beispiel steigt die Miete von 1.000 € auf 1.026,08 €.",
+      "Die Miete steigt nicht von allein. Ohne Schreiben bleibt sie gleich.",
+      "Eine neue Grenze ab 3 % Preisanstieg ist beschlossen, aber noch nicht in Kraft."
+    ],
+    "einordnung": [
+      "Vermieter und Mieter vereinbaren schriftlich, dass die Miete dem Preisindex folgt, den das Statistische Bundesamt für die Lebenshaltung aller privaten Haushalte ermittelt. Die Miete muss jeweils mindestens ein Jahr unverändert bleiben. Eine Erhöhung bis zur Vergleichsmiete ist daneben ausgeschlossen.[[1]]",
+      "Im Schreiben nennen Sie die Änderung des Index und die neue Miete oder die Erhöhung als Betrag. Die neue Miete gilt ab dem übernächsten Monat nach Zugang.[[1]] Kommt Ihr Schreiben im März an, zahlt der Mieter ab Mai mehr. Eine Zustimmung des Mieters brauchen Sie nicht."
+    ],
+    "beispiel": [
+      "Die Kaltmiete beträgt 1.000 €. Bei der letzten Anpassung im November 2025 stand der Index bei 122,7. Im November 2026 steht er bei 125,9.[[2]] Sie rechnen 1.000 € × 125,9 / 122,7 und kommen auf 1.026,08 €.",
+      "Der Mieter zahlt also 26,08 € mehr im Monat und rund 313 € mehr im Jahr. Die Miete ist eine Annahme, die Indexwerte sind die veröffentlichten Zahlen mit dem Basisjahr 2020."
+    ],
+    "beispielTabelle": {
+      "titel": "Eine Erhöhung Schritt für Schritt",
+      "kopf": [
+        "Rechenschritt",
+        "Wert"
+      ],
+      "zeilen": [
+        [
+          "Index November 2025",
+          "122,7"
+        ],
+        [
+          "Index November 2026",
+          "125,9"
+        ],
+        [
+          "Anstieg des Index",
+          "2,6 %"
+        ],
+        [
+          "Bisherige Kaltmiete",
+          "1.000,00 €"
+        ],
+        [
+          "Erhöhung im Monat",
+          "26,08 €"
+        ],
+        [
+          "Neue Kaltmiete",
+          "1.026,08 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Was sich 2027 ändern kann",
+        "absaetze": [
+          "Der Bundestag hat am 17. Dezember 2026 eine Änderung des Mietrechts beschlossen.[[3]] Steigt der Index in einem Jahr um mehr als 3 %, soll die Hälfte des Teils darüber nicht mehr zählen. Das soll in Gebieten gelten, für die das Land die niedrigere <a href=\"/lexikon/kappungsgrenze/\">Kappungsgrenze</a> bestimmt hat.[[4]] In Berlin ist das die ganze Stadt.[[5]]",
+          "Ein Beispiel: Bei 5 % Anstieg würden 4 % zählen. Aus 1.000 € würden 1.040 € statt 1.050 €. Der Bundesrat hat noch nicht entschieden. Bis das Gesetz in Kraft tritt, gilt die heutige Rechnung. Stand 26. Dezember 2026."
+        ]
+      },
+      {
+        "h2": "Punkte und Prozent nicht verwechseln",
+        "absaetze": [
+          "Von 122,7 auf 125,9 sind es 3,2 Punkte, aber nur 2,6 %. Wer die Punkte als Prozent nimmt, verlangt 32 € statt 26,08 €. Nehmen Sie außerdem beide Werte aus derselben Tabelle, denn das Basisjahr des Index wird von Zeit zu Zeit umgestellt."
+        ]
+      },
+      {
+        "h2": "Mietpreisbremse und Modernisierung",
+        "absaetze": [
+          "Die <a href=\"/lexikon/mietpreisbremse/\">Mietpreisbremse</a> gilt für die Miete am Anfang des Vertrags, nicht für spätere Anpassungen an den Index. Nach einer Modernisierung können Sie die Kosten nur in Ausnahmefällen umlegen, vor allem wenn Sie die Maßnahme nicht zu vertreten haben.[[1]] Höhere <a href=\"/lexikon/betriebskosten/\">Betriebskosten</a> rechnen Sie unabhängig davon ab."
+        ]
+      },
+      {
+        "h2": "Was es für Vermieter und Käufer heißt",
+        "absaetze": [
+          "Tragen Sie sich den Tag ein, an dem das Jahr vorbei ist. Als Käufer einer vermieteten Wohnung lassen Sie sich den Vertrag und das letzte Schreiben geben. Rechnen Sie den Kauf mit der heutigen Miete.",
+          "Bei der <a href=\"/vermieten\">Vermietung</a> prüfen wir die Anfangsmiete nach <a href=\"/lexikon/mietspiegel/\">Mietspiegel</a> und Mietpreisbremse, bevor die Anzeige online geht. Den Vertrag selbst lassen Sie im Zweifel rechtlich prüfen."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie oft darf man die Indexmiete erhöhen?",
+        "a": "Die Miete muss mindestens ein Jahr gleich bleiben.[[1]] Danach ist die nächste Anpassung möglich. Rückwirkend geht das nicht."
+      },
+      {
+        "q": "Wie viel darf die Indexmiete erhöht werden?",
+        "a": "Nach heutigem Recht so viel, wie der Index gestiegen ist. Die Kappungsgrenze gilt hier nicht. Fällt der Index, kann auch die Miete sinken."
+      },
+      {
+        "q": "Was ist besser, Indexmiete oder Staffelmiete?",
+        "a": "Bei der <a href=\"/lexikon/staffelmiete/\">Staffelmiete</a> kennen beide Seiten die Beträge vorher. Die Indexmiete folgt den Preisen und ist deshalb schwerer zu planen."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 557b BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__557b.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Statistisches Bundesamt: Verbraucherpreisindex, Monatswerte, Stand 10. Dezember 2026",
+        "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/Tabellen/Verbraucherpreise-12Kategorien.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Deutscher Bundestag: Bericht zur Abstimmung am 17. Dezember 2026",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-mietrecht-1245302",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Deutscher Bundestag, Drucksache 21/9936, Beschlussempfehlung",
+        "url": "https://dserver.bundestag.de/btd/21/099/2109936.pdf",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Berlin: Kappungsgrenzenverordnung vom 14. März 2023 (GVBl. Nr. 9/2023)",
+        "url": "https://pardok.parlament-berlin.de/starweb/adis/citat/VT/19/gvbl/g23090112.pdf",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Indexmiete: Berechnung, Beispiel und Regeln 2027"
 }

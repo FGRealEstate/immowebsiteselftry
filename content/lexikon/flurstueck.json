@@ -1,18 +1,171 @@
 {
   "term": "Flurstück",
+  "titel": "Flurstück und Flurstücksnummer: So finden Sie sie",
   "definition": "Amtlich vermessener Teil der Erdoberfläche.",
-  "beschreibung": "Ein Flurstück ist die kleinste im Liegenschaftskataster geführte Einheit. Ein Grundstück im Grundbuch kann aus einem oder mehreren Flurstücken bestehen.",
+  "beschreibung": "Die Flurstücksnummer steht im Grundbuchauszug und in der amtlichen Karte. So finden Sie sie in Berlin und Brandenburg kostenlos, mit Beispiel.",
   "id": "flurstueck",
   "slug": "flurstueck",
   "url": "/lexikon/flurstueck/",
   "keywords": [
-    "flurstück"
+    "flurstück",
+    "flurstücksnummer",
+    "flurstücksnummer finden",
+    "flurkarte",
+    "gemarkung",
+    "flur",
+    "liegenschaftskataster",
+    "parzelle"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Amtlich vermessener Teil der Erdoberfläche. Ein Flurstück ist die kleinste im Liegenschaftskataster geführte Buchungseinheit eines Grundstücks. Ein Grundstück im Grundbuch kann aus einem oder mehreren Flurstücken bestehen.",
-  "explanation": "Ein Flurstück ist die kleinste im Liegenschaftskataster geführte Buchungseinheit eines Grundstücks. Ein Grundstück im Grundbuch kann aus einem oder mehreren Flurstücken bestehen.",
-  "practiceExample": "Ein Kaufvertrag kann mehrere Flurstücke umfassen, etwa Wohnhaus, Zufahrt und separate Gartenfläche; alle müssen eindeutig bezeichnet sein."
+  "assistantAnswer": "Ein Flurstück ist ein amtlich vermessener Teil der Erdoberfläche mit einer eigenen Nummer. Sie finden die Flurstücksnummer im Grundbuchauszug und kostenlos in der amtlichen Karte im Internet.",
+  "explanation": "Flurstücke und Gebäude werden im Liegenschaftskataster beschrieben. In Berlin führen es die Vermessungsstellen der Bezirke. Es ist auch das amtliche Verzeichnis, nach dem Grundstücke im Grundbuch benannt werden.",
+  "practiceExample": "Eine Familie verkauft ihr Haus mit Garten. Im Grundbuch stehen zwei Flurstücke. Auf Flurstück 214 mit 480 m² steht das Haus. Flurstück 215 mit 120 m² ist der hintere Garten. Zusammen sind es 600 m². Im Entwurf des Kaufvertrags steht nur Flurstück 214. Bei 300 € je Quadratmeter fehlen dem Käufer damit Flächen für 36.000 €. Ein Blick in Grundbuch und Karte zeigt den Fehler vor dem Notartermin. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist ein Flurstück und wo finde ich die Flurstücksnummer?",
+    "antwort": "Ein Flurstück ist ein amtlich vermessener Teil der Erdoberfläche mit einer eigenen Nummer. Sie finden die Flurstücksnummer im Grundbuchauszug und kostenlos in der amtlichen Karte im Internet.",
+    "kurz": [
+      "Gemarkung, Flur und Flurstück zusammen bezeichnen die Fläche eindeutig.",
+      "Ein Grundstück im Grundbuch kann aus mehreren Flurstücken bestehen.",
+      "Vergleichen Sie vor dem Verkauf alle Nummern mit der Karte."
+    ],
+    "einordnung": [
+      "Flurstücke und Gebäude werden im Liegenschaftskataster beschrieben. In Berlin führen es die Vermessungsstellen der Bezirke. Es ist auch das amtliche Verzeichnis, nach dem Grundstücke im Grundbuch benannt werden.[[1,2]]",
+      "Flurstück und Grundstück sind nicht dasselbe. Das Flurstück ist eine Fläche in der Karte. Das Grundstück ist die Einheit im <a href=\"/lexikon/grundbuch/\">Grundbuch</a>. Zu einem Grundstück können mehrere Flurstücke gehören.[[3]]"
+    ],
+    "beispiel": [
+      "Eine Familie verkauft ihr Haus mit Garten. Im Grundbuch stehen zwei Flurstücke. Auf Flurstück 214 mit 480 m² steht das Haus. Flurstück 215 mit 120 m² ist der hintere Garten. Zusammen sind es 600 m².",
+      "Im Entwurf des Kaufvertrags steht nur Flurstück 214. Bei 300 € je Quadratmeter fehlen dem Käufer damit Flächen für 36.000 €. Ein Blick in Grundbuch und Karte zeigt den Fehler vor dem Notartermin. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Bestandsverzeichnis im Beispiel",
+      "kopf": [
+        "Flur",
+        "Flurstück",
+        "Nutzung",
+        "Fläche"
+      ],
+      "zeilen": [
+        [
+          "3",
+          "214",
+          "Wohnhaus",
+          "480 m²"
+        ],
+        [
+          "3",
+          "215",
+          "Garten",
+          "120 m²"
+        ],
+        [
+          "",
+          "Zusammen",
+          "",
+          "600 m²"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Wo die Flurstücksnummer steht",
+        "absaetze": [
+          "Am schnellsten geht es mit dem Grundbuchauszug. Im Bestandsverzeichnis stehen Gemarkung, Karte und Nummer.[[4]] Haben Sie keinen Auszug, hilft die amtliche Karte."
+        ],
+        "tabelle": {
+          "titel": "Flurstücksnummer finden",
+          "kopf": [
+            "Weg",
+            "Berlin",
+            "Brandenburg"
+          ],
+          "zeilen": [
+            [
+              "Unterlagen zu Hause",
+              "Grundbuchauszug[[3]]",
+              "Grundbuchauszug"
+            ],
+            [
+              "Karte im Internet",
+              "Geoportal, Karte ALKIS Berlin[[3]]",
+              "Brandenburgviewer[[5]]"
+            ],
+            [
+              "Amtlicher Auszug",
+              "Vermessungsstelle im Bezirk[[1]]",
+              "Katasterbehörde von Landkreis oder Stadt[[6]]"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "So gehen Sie in der Karte vor",
+        "absaetze": [
+          "In Berlin öffnen Sie das <a href=\"https://gdi.berlin.de/viewer/main/\">Geoportal</a> und wählen bei den Fachkarten zum Kataster die Karte ALKIS Berlin. Geben Sie die Adresse ein und klicken Sie auf die Fläche.[[3]] Eine Anmeldung brauchen Sie nicht.[[1]]",
+          "In Brandenburg suchen Sie die Adresse im Brandenburgviewer. Die Grenzen dort dienen nur der groben Orientierung.[[5]] Für einen Bauantrag oder einen Streit um die Grenze bestellen Sie einen amtlichen Auszug. Fragen Sie dort gleich nach Dauer und Gebühr."
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Prüfen Sie, ob alle Flurstücke im Kaufvertrag stehen. Leicht vergessen werden Zufahrt, Garage und ein schmaler Streifen am Weg. Vergleichen Sie auch die Fläche im Grundbuch mit der im Exposé. Mit der Nummer fragen Sie außerdem den <a href=\"/lexikon/bodenrichtwert/\">Bodenrichtwert</a> und eine mögliche <a href=\"/lexikon/baulast/\">Baulast</a> ab.",
+          "Wir gleichen beim <a href=\"/verkaufen\">Verkauf</a> Grundbuch, Flurkarte und Exposé miteinander ab. Fehlt Ihnen die Flurkarte, besorgen wir sie. Was sonst noch gebraucht wird, steht in der Liste der <a href=\"/verkaufen#unterlagen\">Unterlagen für den Hausverkauf</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wer vergibt Flurstücksnummern?",
+        "a": "Die Behörden, die das Liegenschaftskataster führen. In Berlin sind das die Vermessungsstellen der Bezirke.[[3]] In Brandenburg wenden Sie sich an die Katasterbehörde des Landkreises oder der kreisfreien Stadt.[[6]]"
+      },
+      {
+        "q": "Wie ist eine Flurstücksnummer aufgebaut?",
+        "a": "Sie besteht aus einer Zahl oder aus zwei Zahlen mit Schrägstrich, zum Beispiel 2/48. Die erste Zahl heißt Zähler, die zweite Nenner. Einen Nenner gibt es nicht bei jedem Flurstück.[[7]]"
+      },
+      {
+        "q": "Reicht die Adresse nicht aus?",
+        "a": "Nein. Eine Adresse kann mehrere Flurstücke umfassen und ein Garten hat oft gar keine. Im Grundbuch zählt die Bezeichnung nach dem Kataster.[[2]]"
+      }
+    ],
+    "quellen": [
+      {
+        "name": "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin: Liegenschaftskataster",
+        "url": "https://www.berlin.de/sen/stadt/stadtdaten/geoinformation/liegenschaftskataster/",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 2 Grundbuchordnung (GBO)",
+        "url": "https://www.gesetze-im-internet.de/gbo/__2.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Senatsverwaltung für Finanzen Berlin: Anleitung zur Ermittlung der Flurstücksnummer",
+        "url": "https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/faq-steuern/anleitung_zur_ermittlung_der_flurst_cknummer_und_grundst_cksgr__e.pdf",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 6 Grundbuchverfügung (GBV)",
+        "url": "https://www.gesetze-im-internet.de/gbvfg/__6.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Landesvermessung Brandenburg: Brandenburgviewer",
+        "url": "https://geobasis-bb.de/lgb/de/geodaten/portale-anwendungen/brandenburgviewer/",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Landesvermessung Brandenburg: Liegenschaftskataster",
+        "url": "https://geobasis-bb.de/lgb/de/geodaten/liegenschaftskataster/",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Schleswig-Holstein, Finanzministerium: Angaben zur Lage des Grundstücks",
+        "url": "https://www.schleswig-holstein.de/DE/landesregierung/themen/finanzen/grundsteuerreform/_functions/akkordeon_lage",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

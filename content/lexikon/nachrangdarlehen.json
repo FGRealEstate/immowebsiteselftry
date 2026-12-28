@@ -1,18 +1,131 @@
 {
+  "titel": "Nachrangdarlehen: Bedeutung, Kosten und Beispiel",
   "term": "Nachrangdarlehen",
   "definition": "Darlehen, dessen Gläubiger im Rang hinter andere Gläubiger tritt.",
-  "beschreibung": "Ein Nachrangdarlehen steht im Rang hinter vorrangigen Gläubigern. Wegen des höheren Verlustrisikos ist es häufig teurer als das erstrangige Darlehen.",
+  "beschreibung": "Ein Nachrangdarlehen steht im Rang hinter anderen Gläubigern und kostet meist mehr Zins. Beispiel: 400.000 € von der Bank, 40.000 € nachrangig.",
   "id": "nachrangdarlehen",
   "slug": "nachrangdarlehen",
   "url": "/lexikon/nachrangdarlehen/",
   "keywords": [
-    "nachrangdarlehen"
+    "nachrangdarlehen",
+    "zweitdarlehen",
+    "rangrücktritt",
+    "nachrangdarlehen immobilie"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Finanzierung",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Darlehen, dessen Gläubiger im Rang hinter andere Gläubiger tritt. Ein Nachrangdarlehen wird im Rang hinter vorrangigen Gläubigern bedient beziehungsweise besichert. Wegen des höheren Verlustrisikos ist es häufig teurer und wird von Banken bei der Gesamtfinanzierung gesondert bewertet.",
-  "explanation": "Ein Nachrangdarlehen wird im Rang hinter vorrangigen Gläubigern bedient beziehungsweise besichert. Wegen des höheren Verlustrisikos ist es häufig teurer und wird von Banken bei der Gesamtfinanzierung gesondert bewertet.",
-  "practiceExample": "400.000 € erstrangiges Bankdarlehen plus 40.000 € nachrangige Finanzierung können die Eigenkapitallücke schließen, erhöhen aber Kapitaldienst und Gesamtrisiko."
+  "assistantAnswer": "Ein Nachrangdarlehen ist ein Darlehen, dessen Gläubiger im Rang hinter andere Gläubiger tritt. Reicht der Erlös aus einem Verkauf oder einer Versteigerung nicht für alle, wird zuerst das vorrangige Darlehen bezahlt, deshalb ist der Zins meist höher.",
+  "explanation": "Bei einer Immobilie ergibt sich der Rang meist aus dem Grundbuch. Stehen mehrere Grundschulden in derselben Abteilung, zählt die Reihenfolge der Eintragungen. Eine andere Reihenfolge ist möglich, muss aber selbst eingetragen werden.",
+  "practiceExample": "Sie kaufen ein Haus für 480.000 €. Die Bank gibt 400.000 €, ein zweiter Geber 40.000 € im Nachrang. Die restlichen 40.000 € und die Kaufnebenkosten zahlen Sie selbst. Der Zins über beide Darlehen liegt im ersten Jahr bei rund 4,2 %. Muss das Haus später verkauft werden und bleiben nach Kosten 420.000 €, bekommt die Bank zuerst ihre 400.000 €. Für den zweiten Geber bleiben 20.000 €, also die Hälfte. Tilgungen sind hier zur Vereinfachung nicht abgezogen. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist ein Nachrangdarlehen?",
+    "antwort": "Ein Nachrangdarlehen ist ein Darlehen, dessen Gläubiger im Rang hinter andere Gläubiger tritt. Reicht der Erlös aus einem Verkauf oder einer Versteigerung nicht für alle, wird zuerst das vorrangige Darlehen bezahlt, deshalb ist der Zins meist höher.",
+    "kurz": [
+      "Beim Hauskauf füllt es die Lücke zwischen dem Bankdarlehen und Ihrem Eigenkapital.",
+      "Im Beispiel kosten 40.000 € zu 6,5 % zusätzlich 283,33 € im Monat.",
+      "Der Rang zeigt sich erst, wenn das Geld nicht für alle Gläubiger reicht."
+    ],
+    "einordnung": [
+      "Bei einer Immobilie ergibt sich der Rang meist aus dem Grundbuch. Stehen mehrere <a href=\"/lexikon/grundschuld/\">Grundschulden</a> in derselben Abteilung, zählt die Reihenfolge der Eintragungen. Eine andere Reihenfolge ist möglich, muss aber selbst eingetragen werden.[[1]]",
+      "Daneben gibt es den vertraglichen Nachrang. Hier vereinbaren Geber und Schuldner, dass die Forderung in einer Insolvenz hinter den übrigen Forderungen steht. Solche Forderungen kommen im Zweifel erst nach allen anderen an die Reihe.[[2]] Ein Nachrang im Grundbuch und ein Nachrang im Vertrag sind also zwei verschiedene Dinge."
+    ],
+    "beispiel": [
+      "Sie kaufen ein Haus für 480.000 €. Die Bank gibt 400.000 €, ein zweiter Geber 40.000 € im Nachrang. Die restlichen 40.000 € und die Kaufnebenkosten zahlen Sie selbst. Der Zins über beide Darlehen liegt im ersten Jahr bei rund 4,2 %.",
+      "Muss das Haus später verkauft werden und bleiben nach Kosten 420.000 €, bekommt die Bank zuerst ihre 400.000 €. Für den zweiten Geber bleiben 20.000 €, also die Hälfte. Tilgungen sind hier zur Vereinfachung nicht abgezogen. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Bankdarlehen und zweites Darlehen",
+      "kopf": [
+        "",
+        "Betrag",
+        "Zins und Tilgung",
+        "Rate im Monat"
+      ],
+      "zeilen": [
+        [
+          "Bank, erster Rang",
+          "400.000 €",
+          "4 % + 2 %",
+          "2.000,00 €"
+        ],
+        [
+          "Zweiter Geber, Nachrang",
+          "40.000 €",
+          "6,5 % + 2 %",
+          "283,33 €"
+        ],
+        [
+          "Zusammen",
+          "440.000 €",
+          "",
+          "2.283,33 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Wann es bei Immobilien vorkommt",
+        "absaetze": [
+          "Typisch ist der Fall, dass die Bank nur einen Teil des Kaufpreises finanziert und das <a href=\"/lexikon/eigenkapital/\">Eigenkapital</a> für den Rest nicht reicht. Der zweite Geber kann eine Bank, eine Förderbank, ein Verkäufer oder jemand aus der Familie sein. Die erste Bank muss davon wissen, denn die zusätzliche Rate gehört in ihre Haushaltsrechnung."
+        ]
+      },
+      {
+        "h2": "Nachrangdarlehen als Geldanlage",
+        "absaetze": [
+          "Unter demselben Namen werden auch Geldanlagen angeboten, zum Beispiel für Bauprojekte. Hier sind Sie der Geber, nicht der Schuldner. Das Gesetz zählt Nachrangdarlehen zu den Vermögensanlagen.[[3]] Das vorgeschriebene Informationsblatt muss darauf hinweisen, dass der Erwerb zum vollständigen Verlust des eingesetzten Vermögens führen kann.[[4]]"
+        ]
+      },
+      {
+        "h2": "Was es für Käufer heißt",
+        "absaetze": [
+          "Rechnen Sie die Raten beider Darlehen zusammen und prüfen Sie, ob sie auch nach der Zinsbindung tragbar bleiben. Vergleichen Sie das mit einem günstigeren Objekt, mehr Eigenkapital oder einem höheren Darlehen aus einer Hand. Ein etwas höherer <a href=\"/lexikon/beleihungsauslauf/\">Beleihungsauslauf</a> bei einer Bank kann günstiger sein als ein kleiner, teurer Zusatzkredit.",
+          "Wir vergleichen dafür die Konditionen von ⟦zb.banken⟧ Banken. Das Erstgespräch ist kostenlos, mehr unter <a href=\"/finanzierungsberatung\">Finanzierungsberatung</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ist ein Nachrangdarlehen Eigenkapital?",
+        "a": "Rechtlich nein, Sie müssen es zurückzahlen. Manche Banken bewerten es bei der Prüfung ähnlich wie Eigenkapital, wenn der Geber im Rang klar hinter ihnen steht. Fragen Sie Ihre Bank, bevor Sie damit planen."
+      },
+      {
+        "q": "Was kostet ein Nachrangdarlehen?",
+        "a": "Meist mehr als das Bankdarlehen, weil der Geber im Ernstfall zuletzt bezahlt wird. Im Beispiel sind es 6,5 statt 4 % Zins, auf 40.000 € also 1.000 € mehr im ersten Jahr."
+      },
+      {
+        "q": "Was bedeutet qualifizierter Rangrücktritt?",
+        "a": "Der Geber verspricht dann, sein Geld schon vor einer Insolvenz nicht zu verlangen, wenn die Zahlung den Schuldner in die Insolvenz bringen würde.[[5]] Für den Geber ist das Risiko dadurch höher als bei einem einfachen Nachrang."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 879 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__879.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 39 Insolvenzordnung (InsO)",
+        "url": "https://www.gesetze-im-internet.de/inso/__39.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 1 Vermögensanlagengesetz (VermAnlG)",
+        "url": "https://www.gesetze-im-internet.de/vermanlg/__1.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 13 Vermögensanlagengesetz (VermAnlG)",
+        "url": "https://www.gesetze-im-internet.de/vermanlg/__13.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "BaFin: Merkblatt Einlagengeschäft",
+        "url": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Merkblatt/mb_140311_tatbestand_einlagengeschaeft.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

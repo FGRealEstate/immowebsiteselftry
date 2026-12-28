@@ -1,18 +1,124 @@
 {
+  "titel": "Was sind Verwaltungskosten bei Immobilien?",
   "term": "Verwaltungskosten",
   "definition": "Kosten der kaufmännischen und technischen Verwaltung.",
-  "beschreibung": "Verwaltungskosten entstehen für kaufmännische und technische Verwaltung und sind bei Wohnraum nicht umlagefähig. Beispiel: 30 € im Monat, 360 € im Jahr.",
+  "beschreibung": "Verwaltungskosten sind Kosten der kaufmännischen und technischen Verwaltung. Beispiel für eine vermietete Eigentumswohnung: 65 € im Monat, 780 € im Jahr.",
   "id": "verwaltungskosten",
   "slug": "verwaltungskosten",
   "url": "/lexikon/verwaltungskosten/",
   "keywords": [
-    "verwaltungskosten"
+    "verwaltungskosten",
+    "hausverwaltung kosten",
+    "verwaltergebühr",
+    "verwaltungskosten eigentumswohnung"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Vermietung",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Kosten der kaufmännischen und technischen Verwaltung. Verwaltungskosten entstehen für kaufmännische und technische Verwaltung. Bei Wohnraummiete sind sie grundsätzlich nicht als Betriebskosten auf den Mieter umlagefähig und verbleiben daher in der Eigentümerrechnung.",
-  "explanation": "Verwaltungskosten entstehen für kaufmännische und technische Verwaltung. Bei Wohnraummiete sind sie grundsätzlich nicht als Betriebskosten auf den Mieter umlagefähig und verbleiben daher in der Eigentümerrechnung.",
-  "practiceExample": "30 € Verwaltungskosten pro Wohnung und Monat entsprechen 360 € p.a.; bei zehn Einheiten sind das 3.600 € jährliche Eigentümerkosten."
+  "assistantAnswer": "Verwaltungskosten sind die Kosten der kaufmännischen und technischen Verwaltung einer Immobilie, etwa für die Hausverwaltung. Bei einer Mietwohnung zahlt sie der Vermieter, in die Nebenkostenabrechnung gehören sie nicht.",
+  "explanation": "Zu den Verwaltungskosten zählen die Kosten für Arbeitskräfte und Einrichtungen, die eine Immobilie für ihre Verwaltung braucht, außerdem Aufsicht und Geschäftsführung. Auch der Gegenwert der Arbeit, die Sie als Eigentümer selbst leisten, gehört dazu.",
+  "practiceExample": "Sie vermieten eine Eigentumswohnung für 585 € Nettokaltmiete im Monat, also 7.020 € im Jahr. Für die Verwaltung des Hauses zahlen Sie anteilig 35 € im Monat, für die Verwaltung Ihrer Wohnung weitere 30 €. Das sind zusammen 780 € im Jahr oder rund 11 % der Kaltmiete. Alle Beträge sind Annahmen. Zum Vergleich: Finanztip rechnet bei einer Eigentumswohnung mit mindestens etwa 30 bis 40 € im Monat. Für die Wertermittlung nennt der Gutachterausschuss Barnim für 2026 einen fortgeschriebenen Modellwert von 439 € im Jahr je Eigentumswohnung.",
+  "ausbau": {
+    "frage": "Was sind Verwaltungskosten und wer zahlt sie bei einer Mietwohnung?",
+    "antwort": "Verwaltungskosten sind die Kosten der kaufmännischen und technischen Verwaltung einer Immobilie, etwa für die Hausverwaltung. Bei einer Mietwohnung zahlt sie der Vermieter, in die Nebenkostenabrechnung gehören sie nicht.",
+    "kurz": [
+      "Eine vermietete Eigentumswohnung kostet im Beispiel 65 € Verwaltung im Monat, also 780 € im Jahr.",
+      "Verwaltungskosten sind keine Betriebskosten.",
+      "Auch wer selbst verwaltet, sollte sie in der Rechnung ansetzen."
+    ],
+    "einordnung": [
+      "Zu den Verwaltungskosten zählen die Kosten für Arbeitskräfte und Einrichtungen, die eine Immobilie für ihre Verwaltung braucht, außerdem Aufsicht und Geschäftsführung. Auch der Gegenwert der Arbeit, die Sie als Eigentümer selbst leisten, gehört dazu.[[1]]",
+      "Die Betriebskostenverordnung nimmt Verwaltungskosten ausdrücklich von den Betriebskosten aus.[[2]] Deshalb bleiben sie bei vermietetem Wohnraum beim Eigentümer und senken seine Rendite."
+    ],
+    "beispiel": [
+      "Sie vermieten eine Eigentumswohnung für 585 € Nettokaltmiete im Monat, also 7.020 € im Jahr. Für die Verwaltung des Hauses zahlen Sie anteilig 35 € im Monat, für die Verwaltung Ihrer Wohnung weitere 30 €. Das sind zusammen 780 € im Jahr oder rund 11 % der Kaltmiete. Alle Beträge sind Annahmen.",
+      "Zum Vergleich: Finanztip rechnet bei einer Eigentumswohnung mit mindestens etwa 30 bis 40 € im Monat.[[3]] Für die Wertermittlung nennt der Gutachterausschuss Barnim für 2026 einen fortgeschriebenen Modellwert von 439 € im Jahr je Eigentumswohnung.[[4]]"
+    ],
+    "beispielTabelle": {
+      "titel": "Verwaltungskosten einer vermieteten Eigentumswohnung",
+      "kopf": [
+        "Posten",
+        "Im Monat",
+        "Im Jahr"
+      ],
+      "zeilen": [
+        [
+          "Verwaltung der Eigentümergemeinschaft, Ihr Anteil",
+          "35 €",
+          "420 €"
+        ],
+        [
+          "Verwaltung Ihrer Wohnung (Sondereigentum)",
+          "30 €",
+          "360 €"
+        ],
+        [
+          "Summe",
+          "65 €",
+          "780 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "WEG-Verwaltung und Mietverwaltung",
+        "absaetze": [
+          "Bei einer Eigentumswohnung gibt es zwei Arten von Verwaltung. Die WEG-Verwaltung kümmert sich um das gemeinschaftliche Eigentum: Versammlung, Wirtschaftsplan, Abrechnung. Ihre Vergütung zahlen Sie anteilig über das <a href=\"/lexikon/hausgeld/\">Hausgeld</a>.",
+          "Die Verwaltung Ihrer eigenen Wohnung kommt dazu, wenn Sie sie abgeben: Mieterkontakt, Mieteingang, Nebenkostenabrechnung. Das übernimmt eine <a href=\"/lexikon/sondereigentumsverwaltung/\">Sondereigentumsverwaltung</a> gegen eine eigene Vergütung. Wer beides beauftragt, rechnet auch mit beiden Beträgen."
+        ]
+      },
+      {
+        "h2": "Warum Selbstverwalter sie trotzdem ansetzen",
+        "absaetze": [
+          "Ihre eigene Zeit kostet kein Geld, hat aber einen Wert. Lassen Sie die Verwaltung in der Rechnung weg, sieht die Rendite besser aus, als sie für einen Käufer oder für Sie in zehn Jahren ist. Setzen Sie deshalb den Betrag an, den eine Verwaltung verlangen würde.",
+          "Im Beispiel macht das viel aus: Ohne Verwaltung blieben nach 650 € Instandhaltung und 140 € Mietausfall noch 6.230 € im Jahr übrig. Mit 780 € Verwaltung sind es 5.450 €. Bei 178.512 € Gesamtinvestition sinkt die <a href=\"/lexikon/nettomietrendite/\">Nettomietrendite</a> dadurch von 3,49 auf 3,05 %."
+        ]
+      },
+      {
+        "h2": "Was es für Sie heißt",
+        "absaetze": [
+          "Käufer finden die Vergütung der WEG-Verwaltung im Wirtschaftsplan oder in der Jahresabrechnung. Vermieter prüfen vor der Nebenkostenabrechnung, ob sie herausgerechnet ist, denn im Hausgeld steckt sie mit drin. Fragen Sie bei Angeboten auch, was extra kostet, etwa Mahnungen, Handwerkertermine oder ein Mieterwechsel.",
+          "Wir verwalten nicht selbst. Auf Wunsch vermitteln wir Sie kostenlos an Hausverwaltungen und Sondereigentumsverwaltungen, mehr unter <a href=\"/betreuung-nach-dem-kauf/\">Betreuung nach dem Kauf</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Darf der Vermieter Verwaltungskosten auf den Mieter umlegen?",
+        "a": "Bei Wohnraum nicht über die Betriebskosten: Verwaltungskosten gehören laut Betriebskostenverordnung nicht dazu.[[2]] Das gilt auch für die Vergütung der WEG-Verwaltung."
+      },
+      {
+        "q": "Wie hoch sind Verwaltungskosten bei einer Eigentumswohnung?",
+        "a": "Finanztip nennt mindestens etwa 30 bis 40 € im Monat.[[3]] Was Sie tatsächlich zahlen, steht im Verwaltervertrag und im Wirtschaftsplan. Fragen Sie, ob der Preis im Angebot die Umsatzsteuer enthält."
+      },
+      {
+        "q": "Was ist der Unterschied zwischen Verwaltungskosten und Bewirtschaftungskosten?",
+        "a": "Verwaltungskosten sind ein Teil der <a href=\"/lexikon/bewirtschaftungskosten/\">Bewirtschaftungskosten</a>. Zu denen zählen außerdem Instandhaltung, Mietausfallwagnis und Betriebskosten, soweit sie nicht umgelegt werden.[[1]]"
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 32 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__32.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 1 Betriebskostenverordnung (BetrKV)",
+        "url": "https://www.gesetze-im-internet.de/betrkv/__1.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "Finanztip: Mietrendite berechnen",
+        "url": "https://www.finanztip.de/baufinanzierung/mietrendite-berechnen/",
+        "stand": "Stand 01.04.2026"
+      },
+      {
+        "name": "Gutachterausschuss Barnim: Grundstücksmarktbericht 2025",
+        "url": "https://gutachterausschuss.brandenburg.de/sixcms/media.php/9/GMB_BAR.pdf",
+        "stand": "Berichtsjahr 2025, abgerufen 27.10.2026"
+      }
+    ]
+  }
 }

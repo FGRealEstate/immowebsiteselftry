@@ -1,18 +1,117 @@
 {
   "term": "Bereitstellungszins",
-  "definition": "Zins auf noch nicht abgerufene Darlehensteile nach einer Freiphase.",
-  "beschreibung": "Der Bereitstellungszins fällt nach einer Freiphase auf noch nicht abgerufene Darlehensteile an. Beispiel: 0,25 % im Monat auf 200.000 € sind 500 €.",
+  "definition": "Kosten für ein zugesagtes, aber noch nicht abgerufenes Darlehen.",
+  "beschreibung": "Bereitstellungszinsen zahlen Sie für zugesagtes, noch nicht abgerufenes Geld. Bei 100.000 € und 0,25 % im Monat sind das 250 € je Monat.",
   "id": "bereitstellungszins",
   "slug": "bereitstellungszins",
   "url": "/lexikon/bereitstellungszins/",
   "keywords": [
-    "bereitstellungszins"
+    "bereitstellungszins",
+    "bereitstellungszinsen",
+    "bereitstellungszinsen berechnen",
+    "bereitstellungszinsfreie zeit"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Finanzierung",
-  "formula": null,
+  "formula": "Bereitstellungszins pro Monat = nicht abgerufener Betrag × Satz pro Monat",
   "sources": [],
-  "assistantAnswer": "Zins auf noch nicht abgerufene Darlehensteile nach einer Freiphase. Bereitstellungszinsen sind Entgelte auf noch nicht abgerufene Darlehensteile nach Ablauf der bereitstellungszinsfreien Zeit. Sie sind besonders bei Neubau, Bauträgerzahlung und längeren Sanierungsphasen relevant.",
-  "explanation": "Bereitstellungszinsen sind Entgelte auf noch nicht abgerufene Darlehensteile nach Ablauf der bereitstellungszinsfreien Zeit. Sie sind besonders bei Neubau, Bauträgerzahlung und längeren Sanierungsphasen relevant.",
-  "practiceExample": "200.000 € noch nicht abgerufen und 0,25 % Bereitstellungszins pro Monat entsprechen 500 € monatlich zusätzlicher Kosten."
+  "assistantAnswer": "Bereitstellungszinsen sind Kosten für ein zugesagtes, aber noch nicht abgerufenes Darlehen. Sie fallen erst nach einer zinsfreien Zeit an, die im Vertrag steht und häufig drei bis zwölf Monate dauert.",
+  "explanation": "Mit dem Darlehensvertrag muss die Bank Ihnen den vereinbarten Betrag zur Verfügung stellen. Sie zahlen dafür den vereinbarten Zins und später das Geld zurück. Der normale Zins fällt auf das an, was Sie schon bekommen haben. Für den Rest hält die Bank Geld bereit. Dafür verlangt sie den Bereitstellungszins.",
+  "practiceExample": "Sie bauen ein Haus. Die zinsfreie Zeit ist vorbei und 100.000 € des Darlehens sind noch nicht abgerufen. Bei 0,25 % im Monat zahlen Sie 100.000 € × 0,25 % = 250 €. Verzögert sich der letzte Abruf um drei Monate, sind es 750 €. Dazu kommt der normale Zins auf den Teil, der schon ausgezahlt ist. Bei 300.000 € und 4 % sind das 1.000 € im Monat. Die Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Wann muss ich Bereitstellungszinsen zahlen?",
+    "antwort": "Bereitstellungszinsen sind Kosten für ein zugesagtes, aber noch nicht abgerufenes Darlehen. Sie fallen erst nach einer zinsfreien Zeit an, die im Vertrag steht und häufig drei bis zwölf Monate dauert.",
+    "kurz": [
+      "Berechnet wird nur der Teil des Darlehens, der noch nicht ausgezahlt ist.",
+      "Im Beispiel kosten 100.000 € offenes Darlehen 250 € im Monat.",
+      "Verhandeln Sie über die zinsfreie Zeit, bevor Sie unterschreiben."
+    ],
+    "einordnung": [
+      "Mit dem Darlehensvertrag muss die Bank Ihnen den vereinbarten Betrag zur Verfügung stellen. Sie zahlen dafür den vereinbarten Zins und später das Geld zurück.[[1]] Der normale Zins fällt auf das an, was Sie schon bekommen haben. Für den Rest hält die Bank Geld bereit. Dafür verlangt sie den Bereitstellungszins.",
+      "Eine gesetzliche Höhe gibt es nicht. Bei den meisten Banken sind es nach Finanztip 0,25 % im Monat, also 3 % im Jahr. Die freie Zeit liegt üblicherweise zwischen drei und zwölf Monaten.[[2]] Verbindlich ist, was in Ihrem Vertrag steht."
+    ],
+    "beispiel": [
+      "Sie bauen ein Haus. Die zinsfreie Zeit ist vorbei und 100.000 € des Darlehens sind noch nicht abgerufen. Bei 0,25 % im Monat zahlen Sie 100.000 € × 0,25 % = 250 €.",
+      "Verzögert sich der letzte Abruf um drei Monate, sind es 750 €. Dazu kommt der normale Zins auf den Teil, der schon ausgezahlt ist. Bei 300.000 € und 4 % sind das 1.000 € im Monat. Die Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "100.000 € offen bei 0,25 % im Monat",
+      "kopf": [
+        "Monat nach der freien Zeit",
+        "Offener Betrag",
+        "Bereitstellungszins"
+      ],
+      "zeilen": [
+        [
+          "1. Monat",
+          "100.000 €",
+          "250 €"
+        ],
+        [
+          "2. Monat",
+          "100.000 €",
+          "250 €"
+        ],
+        [
+          "3. Monat",
+          "100.000 €",
+          "250 €"
+        ],
+        [
+          "Zusammen",
+          "",
+          "750 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Bei wem die Zinsen anfallen",
+        "absaetze": [
+          "Kaufen Sie eine fertige Wohnung, wird das Darlehen meist auf einmal ausgezahlt. Dann spielt der Bereitstellungszins kaum eine Rolle. Beim Neubau fließt das Geld nach Baufortschritt. Auch bei einer großen Sanierung rufen Sie das Geld in Teilen ab. Vergleichen Sie in beiden Fällen nicht nur den Zinssatz, sondern auch die freie Zeit. Was beim Bauen sonst noch anfällt, steht unter <a href=\"/lexikon/baunebenkosten/\">Baunebenkosten</a>."
+        ]
+      },
+      {
+        "h2": "So vermeiden oder senken Sie die Kosten",
+        "absaetze": [
+          "Machen Sie vor der Unterschrift einen Zeitplan mit allen Zahlungen. Legen Sie zwei bis drei Monate Verzug dazu. Fragen Sie dann jede Bank nach einer längeren freien Zeit. Manche Banken nehmen dafür einen etwas höheren Zins. Rechnen Sie aus, was günstiger ist. Bei 400.000 € und zehn Jahren <a href=\"/lexikon/zinsbindung/\">Zinsbindung</a> kosten 0,05 Prozentpunkte mehr im ersten Jahr rund 200 €.",
+          "Rufen Sie das Geld ab, sobald eine Rechnung fällig ist. Warten Sie nicht bis zum Ende des Baus. Jeder Abruf macht den offenen Betrag kleiner."
+        ]
+      },
+      {
+        "h2": "Was es für Bauherren und Käufer heißt",
+        "absaetze": [
+          "Planen Sie die Zinsen als eigenen Posten bei den <a href=\"/lexikon/baunebenkosten/\">Baunebenkosten</a> ein. Kommt der Bau ins Stocken, sprechen Sie früh mit der Bank. Wir vergleichen in der <a href=\"/finanzierungsberatung\">Finanzierungsberatung</a> die Angebote von ⟦zb.banken⟧ Banken und schauen dabei auch auf die freie Zeit. Das Erstgespräch ist kostenlos."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie lange muss ich Bereitstellungszinsen zahlen?",
+        "a": "Vom Ende der freien Zeit bis zum letzten Abruf. Mit jeder Auszahlung sinkt der Betrag, auf den sie berechnet werden."
+      },
+      {
+        "q": "Sind Bereitstellungszinsen steuerlich absetzbar?",
+        "a": "Bei einer vermieteten Immobilie können sie zu den <a href=\"/lexikon/werbungskosten/\">Werbungskosten</a> gehören.[[2]] Bei einem selbst bewohnten Haus geht das in der Regel nicht. Fragen Sie Ihre Steuerberatung."
+      },
+      {
+        "q": "Was passiert, wenn ich weniger Geld brauche als gedacht?",
+        "a": "Rufen Sie einen Teil nicht ab, kann die Bank eine Entschädigung verlangen. Fragen Sie vor der Unterschrift, welcher Betrag ohne Kosten offen bleiben darf."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 488 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__488.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Finanztip: Bereitstellungszinsen",
+        "url": "https://www.finanztip.de/baufinanzierung/bereitstellungszinsen/",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Bereitstellungszinsen: Höhe, Beispiel und Vermeidung"
 }

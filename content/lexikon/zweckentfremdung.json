@@ -1,18 +1,125 @@
 {
   "term": "Zweckentfremdung",
-  "definition": "Nutzung von Wohnraum zu anderen als Wohnzwecken unter rechtlichen Einschränkungen.",
-  "beschreibung": "Zweckentfremdung ist die Nutzung von Wohnraum zu anderen Zwecken, etwa als Ferienwohnung, wo lokale Regeln das beschränken oder genehmigen lassen.",
+  "titel": "Zweckentfremdung in Berlin: Was Eigentümer wissen müssen",
+  "definition": "Nutzung von Wohnraum zu anderen Zwecken als zum Wohnen.",
+  "beschreibung": "Wohnraum anders zu nutzen, braucht in Berlin meist eine Genehmigung. Was für Ferienwohnung, Büro, Umbau und Leerstand gilt, Stand Dezember 2026.",
   "id": "zweckentfremdung",
   "slug": "zweckentfremdung",
   "url": "/lexikon/zweckentfremdung/",
   "keywords": [
-    "zweckentfremdung"
+    "zweckentfremdung",
+    "zweckentfremdung berlin",
+    "zweckentfremdungsverbot",
+    "ferienwohnung berlin genehmigung",
+    "leerstand wohnung berlin",
+    "registrierungsnummer ferienwohnung"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Vermietung",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Nutzung von Wohnraum zu anderen als Wohnzwecken unter rechtlichen Einschränkungen. Zweckentfremdung bezeichnet die Nutzung von Wohnraum zu anderen Zwecken, etwa gewerblicher Kurzzeitvermietung, wenn lokale Vorschriften dies beschränken oder genehmigungspflichtig machen. Regelungen sind kommunal beziehungsweise landesrechtlich unterschiedlich.",
-  "explanation": "Zweckentfremdung bezeichnet die Nutzung von Wohnraum zu anderen Zwecken, etwa gewerblicher Kurzzeitvermietung, wenn lokale Vorschriften dies beschränken oder genehmigungspflichtig machen. Regelungen sind kommunal beziehungsweise landesrechtlich unterschiedlich.",
-  "practiceExample": "Eine Wohnung, die als Ferienwohnung kalkuliert wird, kann wirtschaftlich völlig anders zu bewerten sein, wenn die erforderliche Zweckentfremdungsgenehmigung fehlt."
+  "assistantAnswer": "Zweckentfremdung ist die Nutzung von Wohnraum zu anderen Zwecken als zum Wohnen. In Berlin brauchen Sie dafür vorher eine Genehmigung des Bezirksamts und auch längerer Leerstand kann darunter fallen.",
+  "explanation": "Berlin schützt Wohnungen mit einem eigenen Gesetz vor Leerstand, Abriss und der Umnutzung zu Gewerbe oder Ferienwohnungen. Die letzte Änderung ist am 17. Juni 2026 in Kraft getreten. Andere Städte und Länder haben eigene Vorschriften oder gar keine.",
+  "practiceExample": "Sie wohnen in einer Wohnung mit 80 m² und möchten ein Zimmer zeitweise an Gäste vermieten. Die Grenze ohne Genehmigung liegt bei 49 % der Fläche, hier also bei 39,2 m². Das Zimmer hat 30 m². Das sind 37,5 %. Eine Genehmigung brauchen Sie dafür nicht, eine Registrierungsnummer aber schon. Vermieten Sie dagegen im Urlaub die ganze Wohnung an Gäste, brauchen Sie beides. Die Flächen sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist Zweckentfremdung und was ist in Berlin erlaubt?",
+    "antwort": "Zweckentfremdung ist die Nutzung von Wohnraum zu anderen Zwecken als zum Wohnen. In Berlin brauchen Sie dafür vorher eine Genehmigung des Bezirksamts und auch längerer Leerstand kann darunter fallen.",
+    "kurz": [
+      "Die Regeln gelten in allen Berliner Bezirken.",
+      "Für jedes Angebot zur Kurzzeitvermietung ist eine Registrierungsnummer nötig.",
+      "Steht eine Wohnung länger als drei Monate leer, müssen Sie das dem Bezirksamt melden."
+    ],
+    "einordnung": [
+      "Berlin schützt Wohnungen mit einem eigenen Gesetz vor Leerstand, Abriss und der Umnutzung zu Gewerbe oder Ferienwohnungen. Die letzte Änderung ist am 17. Juni 2026 in Kraft getreten.[[1]] Andere Städte und Länder haben eigene Vorschriften oder gar keine.",
+      "Eine Genehmigung für die eigene Hauptwohnung kommt in Frage, wenn sie Ihr Lebensmittelpunkt bleibt. Eine selbst genutzte Nebenwohnung dürfen Sie mit Genehmigung an höchstens 90 Tagen im Jahr an Gäste vermieten.[[1]]"
+    ],
+    "beispiel": [
+      "Sie wohnen in einer Wohnung mit 80 m² und möchten ein Zimmer zeitweise an Gäste vermieten. Die Grenze ohne Genehmigung liegt bei 49 % der Fläche, hier also bei 39,2 m². Das Zimmer hat 30 m². Das sind 37,5 %.",
+      "Eine Genehmigung brauchen Sie dafür nicht, eine Registrierungsnummer aber schon. Vermieten Sie dagegen im Urlaub die ganze Wohnung an Gäste, brauchen Sie beides. Die Flächen sind Annahmen."
+    ],
+    "abschnitte": [
+      {
+        "h2": "Wann eine Genehmigung nötig ist",
+        "absaetze": [
+          "Die Tabelle fasst den Stand vom 26. Dezember 2026 zusammen. Im Zweifel fragt man vorher beim Bezirksamt nach."
+        ],
+        "tabelle": {
+          "titel": "Genehmigung für Wohnraum in Berlin",
+          "kopf": [
+            "Nutzung",
+            "Genehmigung nötig?"
+          ],
+          "zeilen": [
+            [
+              "Dauerhafte Vermietung zum Wohnen",
+              "Nein"
+            ],
+            [
+              "Ganze Wohnung zeitweise an Gäste",
+              "Ja, dazu eine Registrierungsnummer[[1]]"
+            ],
+            [
+              "Bis zu 49 % der eigenen Hauptwohnung an Gäste",
+              "Nein, aber eine Registrierungsnummer[[1]]"
+            ],
+            [
+              "Umbau zu Büro, Praxis oder Laden",
+              "Ja[[2]]"
+            ],
+            [
+              "Leerstand bis drei Monate nach dem Auszug",
+              "Nein[[2]]"
+            ],
+            [
+              "Leerstand über drei Monate",
+              "Ja, außer bei zügiger Modernisierung bis zwölf Monate[[2]]"
+            ],
+            [
+              "Abriss",
+              "Ja[[2]]"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Leerstand und Modernisierung",
+        "absaetze": [
+          "Nach dem Auszug sind drei Monate <a href=\"/lexikon/leerstand/\">Leerstand</a> noch keine Zweckentfremdung. Dauert er länger, zeigen Sie ihn dem Bezirksamt unverzüglich an und nennen die Gründe. Bei einer <a href=\"/lexikon/modernisierung/\">Modernisierung</a> verlangt das Amt dann aussagekräftige Unterlagen, etwa einen Zeitplan des Architekten. Brauchen die Arbeiten länger als zwölf Monate, holen Sie die Genehmigung vorher ein.[[2]]"
+        ]
+      },
+      {
+        "h2": "Was es für Sie heißt",
+        "absaetze": [
+          "Steht eine Wohnung vor dem Verkauf leer, behalten Sie das Datum des Auszugs im Blick. Kaufen Sie eine Wohnung, die bisher an Gäste vermietet wurde, lassen Sie sich den Bescheid zeigen. Eine Genehmigung ist in der Regel an Person, Raum und Zweck gebunden.[[2]] Rechnen Sie den Kauf deshalb mit der normalen Miete durch.",
+          "Wir vermieten Wohnungen dauerhaft zum Wohnen. Dabei richten wir die Miete nach <a href=\"/lexikon/mietspiegel/\">Mietspiegel</a> und <a href=\"/lexikon/mietpreisbremse/\">Mietpreisbremse</a>. Wer schnell wieder <a href=\"/vermieten\">vermieten</a> möchte, vermeidet langen Leerstand. Beim Verkauf einer leeren Wohnung sprechen wir die Frist von Anfang an an."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wo beantrage ich die Genehmigung?",
+        "a": "Beim Bezirksamt, in dessen Gebiet die Wohnung liegt.[[2]] Die Genehmigung muss vorliegen, bevor Sie mit der anderen Nutzung beginnen."
+      },
+      {
+        "q": "Ist eine möblierte Vermietung auf Zeit erlaubt?",
+        "a": "Nach den Berliner Vorschriften ist ein befristeter Mietvertrag keine Zweckentfremdung, wenn jemand seinen Lebensmittelpunkt für eine gewisse Mindestdauer nach Berlin verlegt.[[2]] Tageweise oder wochenweise Vermietung fällt nicht darunter. Mietrechtliche Regeln gelten zusätzlich."
+      },
+      {
+        "q": "Gilt das auch in Brandenburg?",
+        "a": "Das Berliner Gesetz gilt nur in Berlin. Fragen Sie für eine Wohnung im Umland bei der Stadt oder Gemeinde nach, ob es dort eigene Regeln gibt."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin: Zweckentfremdungsverbot",
+        "url": "https://www.berlin.de/sen/wohnen/rechtliches/zweckentfremdungsverbot/",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Berlin: Ausführungsvorschriften über das Verbot der Zweckentfremdung von Wohnraum",
+        "url": "https://www.berlin.de/sen/wohnen/_assets/rechtliches/ausfuehrungsvorschriften-ueber-das-verbot-der-zweckentfremdung-von-wohnraum-amtsblatt-fuer-berlin-nr-54-vom-20-dezember-2024.pdf",
+        "stand": "Amtsblatt Nr. 54 vom 20.12.2024, abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

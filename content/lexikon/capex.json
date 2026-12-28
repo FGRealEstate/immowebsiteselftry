@@ -8,12 +8,12 @@
   "keywords": [
     "capex"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Kapitalanlage",
   "explanation": "Capex steht für Capital Expenditure, also Investitionen in die Immobilie: neue Fenster, eine Heizung, ein Bad, Dach oder Fassade. Anders als laufende Kosten fallen sie unregelmäßig und in größeren Beträgen an. Beim Mehrfamilienhaus bezieht F&G Sanierung, Energie, Instandhaltung und Sonderthemen in die Investmentlogik ein. Beim Ankauf kann Capex eine hohe Bruttorendite schnell relativieren.",
   "formula": "15-%-Grenze = Anschaffungskosten des Gebäudes × 15 % (ohne Umsatzsteuer, erste drei Jahre)",
   "sources": [],
-  "assistantAnswer": "Größere, wert- oder nutzungsdauerrelevante Investitionen. Größere, wert- oder nutzungsdauerrelevante Investitionen. Capex ist eine Investmentkennzahl bzw. Risikogröße. Für Vergleiche müssen Definition, Zeitraum und einbezogene Kosten identisch sein.",
+  "assistantAnswer": "Capex steht für Capital Expenditure und meint größere Investitionen in die Immobilie, etwa in Dach, Fenster, Heizung oder Bad. Sie fallen selten an, kosten dann aber viel. In einer Renditerechnung müssen sie deshalb eigens stehen.",
   "practiceExample": "Die Beispielwohnung im Berliner Umland, etwa in Bernau, kostet 160.000 € plus 18.512 € Nebenkosten. Bei einem angenommenen Gebäudeanteil von 80 % entfallen 142.810 € auf das Gebäude. Die 15-%-Grenze liegt damit bei rund 21.420 € ohne Umsatzsteuer in den ersten drei Jahren. Eine Renovierung für 12.000 € netto beim Mieterwechsel liegt darunter; ist sie Erhaltung, ziehen Sie sie sofort oder verteilt ab. Kostet sie 25.000 €, wird der ganze Betrag zu Herstellungskosten und ergibt bei 2 % AfA 500 € im Jahr.",
   "ausbau": {
     "einordnung": [
@@ -26,6 +26,13 @@
       "Eine Renovierung für 12.000 € netto beim Mieterwechsel liegt darunter; ist sie Erhaltung, ziehen Sie sie sofort oder verteilt ab. Kostet sie 25.000 €, wird der ganze Betrag zu Herstellungskosten und ergibt bei 2 % AfA 500 € im Jahr."
     ],
     "abschnitte": [
+      {
+        "h2": "Capex oder laufende Kosten?",
+        "absaetze": [
+          "Laufende Kosten heißen im Englischen Opex: Verwaltung, Versicherung, Wartung, kleine Reparaturen. Sie kommen jedes Jahr wieder. Capex dagegen fällt alle paar Jahre oder Jahrzehnte an. Wer im Exposé nur die laufenden Kosten sieht, rechnet zu gut.",
+          "Ein Beispiel: Die Wohnung bringt 7.020 € Kaltmiete im Jahr. Stehen in den nächsten zehn Jahren 25.000 € für Bad, Fenster und Ihren Anteil an der Heizung an, sind das im Schnitt 2.500 € im Jahr oder rund 36 % der Miete. Rechnen Sie das vor dem Kauf ein, nicht danach."
+        ]
+      },
       {
         "h2": "Was es für Käufer heißt",
         "absaetze": [
@@ -99,6 +106,27 @@
       {
         "zahl": "(160.000 + 18.512) × 80 % = 142.809,60 €; × 15 % = 21.421,44 €; 25.000 × 2 % = 500 €",
         "fundstelle": "Rechnung, Marktprüfung runde-3.md"
+      }
+    ],
+    "frage": "Was bedeutet Capex bei Immobilien?",
+    "antwort": "Capex steht für Capital Expenditure und meint größere Investitionen in die Immobilie, etwa in Dach, Fenster, Heizung oder Bad. Sie fallen selten an, kosten dann aber viel. In einer Renditerechnung müssen sie deshalb eigens stehen.",
+    "kurz": [
+      "Capex sind einzelne große Ausgaben, laufende Kosten wie Verwaltung und Wartung gehören nicht dazu.",
+      "25.000 € Capex, verteilt auf zehn Jahre, sind bei der Beispielwohnung gut ein Drittel der Kaltmiete.",
+      "In den ersten drei Jahren nach dem Kauf entscheidet die 15-%-Grenze über die Steuer."
+    ],
+    "faq": [
+      {
+        "q": "Was ist der Unterschied zwischen Capex und Instandhaltung?",
+        "a": "<a href=\"/lexikon/instandhaltung/\">Instandhaltung</a> hält den Zustand mit laufenden, eher kleinen Beträgen. Capex sind größere Einzelausgaben, die eine Immobilie verbessern oder wichtige Bauteile erneuern. Steuerlich zählt nicht das Wort, sondern was gemacht wurde."
+      },
+      {
+        "q": "Kann ich Capex sofort von der Steuer absetzen?",
+        "a": "Nur, soweit es Erhaltungsaufwand ist.[[4]] Hebt die Maßnahme den Standard deutlich oder überschreitet sie in den ersten drei Jahren die 15-%-Grenze, schreiben Sie die Kosten über die Jahre ab.[[4,5]]"
+      },
+      {
+        "q": "Wie plane ich Capex beim Kauf ein?",
+        "a": "Listen Sie Dach, Fassade, Fenster, Heizung, Leitungen und Bäder mit Alter und Zustand auf und schätzen Sie, was in den nächsten zehn Jahren fällig wird. Bei einer Eigentumswohnung zeigen die Protokolle der Versammlungen, was geplant ist."
       }
     ]
   }

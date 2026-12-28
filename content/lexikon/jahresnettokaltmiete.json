@@ -1,18 +1,135 @@
 {
-  "term": "Jahresnettokaltmiete",
+  "titel": "Jahresnettokaltmiete (JNKM): Bedeutung und Berechnung",
+  "term": "Jahresnettokaltmiete (JNKM)",
   "definition": "Summe der Nettokaltmieten eines Jahres.",
-  "beschreibung": "Die Jahresnettokaltmiete ist die Summe der Nettokaltmieten eines Jahres ohne Betriebskosten. Beispiel: 1.400 € im Monat ergeben 16.800 € im Jahr.",
+  "beschreibung": "Die Jahresnettokaltmiete (JNKM) ist die Summe der Nettokaltmieten eines Jahres. Beispiel: sechs Wohnungen mit 3.550 € im Monat, 42.600 € im Jahr.",
   "id": "jahresnettokaltmiete",
   "slug": "jahresnettokaltmiete",
   "url": "/lexikon/jahresnettokaltmiete/",
   "keywords": [
-    "jahresnettokaltmiete"
+    "jahresnettokaltmiete",
+    "jnkm",
+    "jahreskaltmiete",
+    "jahresnettokaltmiete berechnen",
+    "nettokaltmiete im jahr"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Vermietung",
-  "formula": null,
+  "formula": "Jahresnettokaltmiete = monatliche Nettokaltmiete × 12",
   "sources": [],
-  "assistantAnswer": "Summe der Nettokaltmieten eines Jahres. Jahresnettokaltmiete (JNKM) ist die Summe der vertraglichen Nettokaltmieten eines Jahres ohne umlagefähige Betriebskosten. Sie ist zentrale Basis für Faktor- und Bruttorenditerechnungen.",
-  "explanation": "Jahresnettokaltmiete (JNKM) ist die Summe der vertraglichen Nettokaltmieten eines Jahres ohne umlagefähige Betriebskosten. Sie ist zentrale Basis für Faktor- und Bruttorenditerechnungen.",
-  "practiceExample": "1.400 € monatliche Nettokaltmiete ergeben 16.800 € JNKM bei vollständiger Zahlung über zwölf Monate."
+  "assistantAnswer": "Die Jahresnettokaltmiete, kurz JNKM, ist die Summe der Nettokaltmieten eines Jahres ohne Betriebskosten und Heizkosten. Mit ihr rechnen Sie den Kaufpreisfaktor und die Bruttomietrendite einer vermieteten Immobilie aus.",
+  "explanation": "Die Nettokaltmiete ist das, was der Mieter allein für die Überlassung der Wohnung zahlt. Die JNKM zählt sie für zwölf Monate zusammen. Vorauszahlungen oder eine Pauschale für Betriebskosten kommen obendrauf und gehören nicht zur JNKM.",
+  "practiceExample": "Ein Haus hat sechs vermietete Wohnungen. Zusammen bringen sie 3.550 € Nettokaltmiete im Monat. Die JNKM beträgt 3.550 × 12 = 42.600 €. Dazu kommen 900 € Vorauszahlungen für Betriebs- und Heizkosten im Monat. Sie bleiben außen vor, denn sie decken Kosten. Kostet das Haus 852.000 €, beträgt der Kaufpreisfaktor 852.000 / 42.600 = 20. Umgekehrt sind 42.600 / 852.000 = 5 % Bruttomietrendite. Mit der Warmmiete von 53.400 € stünde dort ein Faktor von rund 16. Das Haus wirkte viel günstiger, als es ist. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist die Jahresnettokaltmiete (JNKM)?",
+    "antwort": "Die Jahresnettokaltmiete, kurz JNKM, ist die Summe der Nettokaltmieten eines Jahres ohne Betriebskosten und Heizkosten. Mit ihr rechnen Sie den Kaufpreisfaktor und die Bruttomietrendite einer vermieteten Immobilie aus.",
+    "kurz": [
+      "Sechs Wohnungen mit zusammen 3.550 € im Monat ergeben 42.600 € JNKM.",
+      "Bei 852.000 € Kaufpreis ist das ein Faktor von 20 und eine Bruttomietrendite von 5 %.",
+      "Prüfen Sie, ob die JNKM im Exposé wirklich gezahlt wird oder nur erwartet ist."
+    ],
+    "einordnung": [
+      "Die Nettokaltmiete ist das, was der Mieter allein für die Überlassung der Wohnung zahlt. Die JNKM zählt sie für zwölf Monate zusammen. Vorauszahlungen oder eine Pauschale für <a href=\"/lexikon/betriebskosten/\">Betriebskosten</a>[[1]] kommen obendrauf und gehören nicht zur JNKM.",
+      "In der Wertermittlung heißt die Größe dahinter Rohertrag. Gemeint sind die Erträge, die bei ordnungsgemäßer Bewirtschaftung marktüblich zu erzielen sind. Die tatsächliche Miete zählt, wenn sie marktüblich ist.[[2]]"
+    ],
+    "beispiel": [
+      "Ein Haus hat sechs vermietete Wohnungen. Zusammen bringen sie 3.550 € Nettokaltmiete im Monat. Die JNKM beträgt 3.550 × 12 = 42.600 €. Dazu kommen 900 € Vorauszahlungen für Betriebs- und Heizkosten im Monat. Sie bleiben außen vor, denn sie decken Kosten.",
+      "Kostet das Haus 852.000 €, beträgt der <a href=\"/lexikon/kaufpreisfaktor/\">Kaufpreisfaktor</a> 852.000 / 42.600 = 20. Umgekehrt sind 42.600 / 852.000 = 5 % <a href=\"/lexikon/bruttomietrendite/\">Bruttomietrendite</a>. Mit der Warmmiete von 53.400 € stünde dort ein Faktor von rund 16. Das Haus wirkte viel günstiger, als es ist. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "JNKM eines Hauses mit sechs Wohnungen",
+      "kopf": [
+        "Wohnung",
+        "Nettokaltmiete im Monat",
+        "Nettokaltmiete im Jahr"
+      ],
+      "zeilen": [
+        [
+          "Wohnung 1",
+          "480 €",
+          "5.760 €"
+        ],
+        [
+          "Wohnung 2",
+          "520 €",
+          "6.240 €"
+        ],
+        [
+          "Wohnung 3",
+          "610 €",
+          "7.320 €"
+        ],
+        [
+          "Wohnung 4",
+          "590 €",
+          "7.080 €"
+        ],
+        [
+          "Wohnung 5",
+          "700 €",
+          "8.400 €"
+        ],
+        [
+          "Wohnung 6",
+          "650 €",
+          "7.800 €"
+        ],
+        [
+          "Summe",
+          "3.550 €",
+          "42.600 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Ist-Miete und Soll-Miete",
+        "absaetze": [
+          "Die Ist-Miete ist die Miete, die heute vertraglich gezahlt wird. Die Soll-Miete ist eine Annahme, zum Beispiel für leere Wohnungen oder nach einer Mieterhöhung. In einem Exposé stehen manchmal beide, manchmal nur die höhere.",
+          "Steht im Beispiel die Wohnung zu 700 € leer, kommen tatsächlich nur 34.200 € im Jahr herein. Beim 20-Fachen liegen zwischen beiden Zahlen 168.000 € Kaufpreis."
+        ]
+      },
+      {
+        "h2": "Was in die JNKM gehört und was nicht",
+        "absaetze": [
+          "Die Miete für einen Stellplatz oder eine Garage können Sie einrechnen, wenn er mitverkauft wird. Weisen Sie sie getrennt aus, damit der Mietpreis je Quadratmeter stimmt. Betriebskosten, Heizkosten und Nachzahlungen gehören nicht hinein.",
+          "Von der JNKM gehen noch die <a href=\"/lexikon/bewirtschaftungskosten/\">Bewirtschaftungskosten</a> des Eigentümers ab. Was dann bleibt, heißt Reinertrag.[[2]] Die JNKM ist also nicht das, was Sie verdienen."
+        ]
+      },
+      {
+        "h2": "Was es beim Kauf und Verkauf heißt",
+        "absaetze": [
+          "Käufer lassen sich Mietverträge, letzte Mieterhöhungen und Zahlungseingänge zeigen und bilden die JNKM selbst. Verkäufer legen eine Mietaufstellung bereit, in der Fläche, Nettokaltmiete, Betriebskosten und Mietbeginn je Wohnung stehen.",
+          "Wir betrachten beim <a href=\"/mehrfamilienhaus\">Mehrfamilienhaus</a> Ist-Miete und Soll-Miete getrennt und bereiten Mietliste, Kosten und Leerstand für das Exposé auf."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie berechne ich die Jahresnettokaltmiete?",
+        "a": "Nehmen Sie die Nettokaltmiete eines Monats mal zwölf. Ändert sich die Miete im Laufe des Jahres, zählen Sie die zwölf Monatsmieten einzeln zusammen."
+      },
+      {
+        "q": "Was heißt JNKM?",
+        "a": "JNKM ist die Abkürzung für Jahresnettokaltmiete. Sie steht oft in Exposés und Mietaufstellungen, meist neben dem Kaufpreisfaktor."
+      },
+      {
+        "q": "Was ist der Unterschied zwischen Kaltmiete und Nettokaltmiete?",
+        "a": "Die Nettokaltmiete enthält gar keine Betriebskosten. Mit Kaltmiete ist oft dasselbe gemeint, manchmal aber eine Miete ohne Heizung, in der andere Betriebskosten stecken. Schauen Sie deshalb im Mietvertrag nach, was enthalten ist."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 556 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__556.html",
+        "stand": "abgerufen 24.12.2026"
+      },
+      {
+        "name": "§ 31 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__31.html",
+        "stand": "abgerufen 24.12.2026"
+      }
+    ]
+  }
 }

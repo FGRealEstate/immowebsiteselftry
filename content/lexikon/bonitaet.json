@@ -1,21 +1,31 @@
 {
   "term": "Bonität",
   "definition": "Einschätzung der Fähigkeit und Bereitschaft, Verpflichtungen zu erfüllen.",
-  "beschreibung": "Bonität beschreibt, wie wahrscheinlich Sie ein Darlehen vertragsgemäß bedienen. Ein Autokredit über 400 € im Monat kann rund 87.000 € Darlehen kosten.",
+  "beschreibung": "Bonität beschreibt, wie sicher Sie ein Darlehen zurückzahlen können. Beispiel: 400 € Autokredit im Monat senken Ihr mögliches Darlehen um rund 87.000 €.",
   "id": "bonitaet",
   "slug": "bonitaet",
   "url": "/lexikon/bonitaet/",
   "keywords": [
-    "bonität"
+    "bonität",
+    "bonitaet",
+    "kreditwürdigkeit",
+    "kreditwürdigkeitsprüfung"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-26",
   "category": "Finanzierung",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Einschätzung der Fähigkeit und Bereitschaft, Verpflichtungen zu erfüllen. Bonität beschreibt die Fähigkeit und Bereitschaft eines Schuldners, finanzielle Verpflichtungen vertragsgemäß zu erfüllen. Banken beurteilen dafür Einkommen, Vermögen, Verpflichtungen, Zahlungsverhalten und weitere Risikomerkmale.",
+  "assistantAnswer": "Die Bank rechnet aus, was von Ihrem Einkommen nach allen Ausgaben übrig bleibt. Dazu schaut sie auf laufende Kredite, Ihren Beruf, Ihr Eigenkapital und Ihre Daten bei der Schufa. Von dem Ergebnis hängt ab, ob Sie ein Darlehen bekommen und wie hoch der Zins ist.",
   "explanation": "Bonität beschreibt, wie wahrscheinlich es ist, dass Sie ein Darlehen vertragsgemäß bedienen. Vor jedem Verbraucherdarlehen muss die Bank Ihre Kreditwürdigkeit prüfen. Bei einer Immobilienfinanzierung muss die Prüfung ergeben, dass Sie Ihre Pflichten aus dem Vertrag wahrscheinlich erfüllen werden; sonst darf die Bank nicht abschließen.",
   "practiceExample": "Zwei Käufer verdienen gleich viel. Einer zahlt 400 € im Monat für einen Autokredit. Rechnet die Bank mit einem Beispielzins von 4 % und 1,5 % Tilgung, kann er rund 87.000 € weniger Darlehen bedienen als der andere.",
   "ausbau": {
+    "frage": "Wie prüft die Bank meine Bonität?",
+    "antwort": "Die Bank rechnet aus, was von Ihrem Einkommen nach allen Ausgaben übrig bleibt. Dazu schaut sie auf laufende Kredite, Ihren Beruf, Ihr Eigenkapital und Ihre Daten bei der Schufa. Von dem Ergebnis hängt ab, ob Sie ein Darlehen bekommen und wie hoch der Zins ist.",
+    "kurz": [
+      "Ein kleiner Kredit kann Ihr mögliches Darlehen stark verringern.",
+      "Der Schufa-Wert allein entscheidet nicht über den Vertrag.",
+      "Eine Anfrage nach Konditionen verschlechtert Ihre Daten nicht."
+    ],
     "einordnung": [
       "Bonität beschreibt, wie wahrscheinlich es ist, dass Sie ein Darlehen vertragsgemäß bedienen. Vor jedem Verbraucherdarlehen muss die Bank Ihre Kreditwürdigkeit prüfen. Bei einer Immobilienfinanzierung muss die Prüfung ergeben, dass Sie Ihre Pflichten aus dem Vertrag wahrscheinlich erfüllen werden; sonst darf die Bank nicht abschließen.[[1]]",
       "Grundlage sind Einkommen, Ausgaben und weitere finanzielle Umstände. Die Prüfung darf sich nicht hauptsächlich darauf stützen, dass die Immobilie mehr wert ist als das Darlehen oder im Wert steigen wird. Die Bank prüft Ihre Angaben, wenn nötig anhand von Unterlagen.[[2]] Banken rechnen dabei unter anderem mit dem Haushaltsüberschuss.[[3]]",
@@ -25,6 +35,12 @@
       "Zwei Käufer verdienen gleich viel. Einer zahlt 400 € im Monat für einen Autokredit. Rechnet die Bank mit einem Beispielzins von 4 % und 1,5 % Tilgung, kann er rund 87.000 € weniger Darlehen bedienen als der andere."
     ],
     "abschnitte": [
+      {
+        "h2": "Was die Kreditwürdigkeitsprüfung umfasst",
+        "absaetze": [
+          "Die Kreditwürdigkeitsprüfung beurteilt, ob der Kreditnehmer die Verpflichtungen aus dem Darlehen voraussichtlich erfüllen kann. Geprüft werden Einkommen, Vermögen, Verpflichtungen und Zahlungsverhalten. Dazu kommt die Bewertung der Immobilie. Ein rechnerisch tragbares Objekt kann dennoch abgelehnt werden, wenn das Einkommen befristet, die Bonität schwach oder der bankinterne <a href=\"/lexikon/beleihungswert/\">Beleihungswert</a> zu niedrig ist."
+        ]
+      },
       {
         "h2": "Was es für Käufer heißt",
         "absaetze": [
@@ -36,6 +52,27 @@
         "absaetze": [
           "Beim Verkauf zählt die Bonität des Käufers. Fischer & Geserich denkt Finanzierung und Bonität der Interessenten früh mit.[[6]] Fragen Sie Interessenten deshalb früh nach dem Stand ihrer Finanzierung."
         ]
+      },
+      {
+        "h2": "So verbessern Sie Ihre Ausgangslage",
+        "absaetze": [
+          "Lösen Sie kleine Kredite ab, bevor Sie eine Finanzierung anfragen. Kündigen Sie Kreditkarten und Rahmenkredite, die Sie nicht nutzen. Fordern Sie Ihre Daten bei der Schufa an und lassen Sie falsche Einträge berichtigen. Warten Sie mit einem Autokauf auf Raten bis nach der Auszahlung. Sammeln Sie die letzten drei Gehaltsabrechnungen, den Steuerbescheid und Nachweise über Ihr Eigenkapital.",
+          "Rechnen Sie zum Schluss selbst nach, was nach Miete, Raten und Lebenshaltung übrig bleibt. Kommen Sie auf 1.800 € im Monat, ist eine Rate von 1.700 € zu knapp, auch wenn die Bank sie genehmigt."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bekomme ich als Selbstständiger ein Darlehen?",
+        "a": "Ja, die Prüfung ist aber genauer. Banken wollen meist die Zahlen der letzten zwei oder drei Jahre sehen."
+      },
+      {
+        "q": "Zählt das Einkommen meines Partners mit?",
+        "a": "Ja, wenn beide den Vertrag unterschreiben. Dann haften auch beide für den ganzen Betrag."
+      },
+      {
+        "q": "Was kann ich tun, wenn die Bank ablehnt?",
+        "a": "Fragen Sie nach dem Grund. Andere Banken rechnen anders. Manchmal hilft ein kleinerer Kaufpreis oder mehr <a href=\"/lexikon/eigenkapital/\">Eigenkapital</a>."
       }
     ],
     "quellen": [

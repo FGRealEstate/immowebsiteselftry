@@ -1,18 +1,139 @@
 {
-  "term": "Ausfallwagnis",
+  "titel": "Mietausfall und Ausfallwagnis: Bedeutung und Berechnung",
+  "term": "Mietausfall und Ausfallwagnis",
   "definition": "Kalkulatorischer Abschlag für Leerstand und Zahlungsausfälle.",
-  "beschreibung": "Das Ausfallwagnis ist ein Abschlag für Leerstand und Zahlungsausfälle. Beispiel: 2 % auf 100.000 € Sollmiete ergeben 2.000 € Ertragsminderung.",
+  "beschreibung": "Ausfallwagnis ist der kalkulierte Abschlag für Leerstand und Zahlungsausfälle. Beispiel: Zwei Monate Mietausfall kosten 1.493,70 €, 2 % sind 140,40 €.",
   "id": "ausfallwagnis",
   "slug": "ausfallwagnis",
   "url": "/lexikon/ausfallwagnis/",
   "keywords": [
-    "ausfallwagnis"
+    "ausfallwagnis",
+    "mietausfall",
+    "mietausfallwagnis",
+    "mietausfallwagnis berechnen",
+    "mietausfall berechnen"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Vermietung",
-  "formula": null,
+  "formula": "Ausfallwagnis = marktübliche Jahreskaltmiete × 2 % (Modellwert für Wohnungen)",
   "sources": [],
-  "assistantAnswer": "Kalkulatorischer Abschlag für Leerstand und Zahlungsausfälle. Ausfallwagnis ist die erwartete Belastung aus nicht eingehenden Forderungen oder Erträgen. In Bewertungs- und Investmentmodellen wird es als Risikoabschlag beziehungsweise Kostenkomponente berücksichtigt.",
-  "explanation": "Ausfallwagnis ist die erwartete Belastung aus nicht eingehenden Forderungen oder Erträgen. In Bewertungs- und Investmentmodellen wird es als Risikoabschlag beziehungsweise Kostenkomponente berücksichtigt.",
-  "practiceExample": "Bei 100.000 € Sollmiete und 2 % pauschalem Ausfallwagnis werden 2.000 € Ertragsminderung angesetzt; bei konkreten Rückständen ist eine individuelle Betrachtung besser."
+  "assistantAnswer": "Das Ausfallwagnis ist ein kalkulatorischer Abschlag für Leerstand und Zahlungsausfälle, der Mietausfall ist die Miete, die tatsächlich ausbleibt. Für Wohnungen nennt das amtliche Modell 2 % der marktüblichen Miete im Jahr.",
+  "explanation": "Mietausfall heißt, dass Miete ausbleibt, weil die Wohnung leer steht oder ein Mieter nicht zahlt. Die Wertermittlung setzt dafür das Mietausfallwagnis an. Es umfasst uneinbringliche Rückstände und vorübergehenden Leerstand. Dazu zählen auch die Kosten, die der Eigentümer in dieser Zeit zusätzlich trägt. Uneinbringliche Kosten der Rechtsverfolgung gehören ebenfalls dazu. Es gehört zu den Bewirtschaftungskosten.",
+  "practiceExample": "Sie besitzen eine vermietete Wohnung mit 585 € Kaltmiete im Monat, also 7.020 € im Jahr. Zwei Monate lang kommt keine Miete. Dann fehlen 1.170 € Kaltmiete und 323,70 € Vorauszahlung für Betriebskosten, die Sie über das Hausgeld weiter an die Gemeinschaft zahlen. Der Abschlag von 2 % beträgt 140,40 € im Jahr. Allein die fehlende Kaltmiete entspricht gut acht Jahren davon. Alle Beträge sind Annahmen.",
+  "ausbau": {
+    "frage": "Was sind Mietausfall und Ausfallwagnis und wie viel setze ich an?",
+    "antwort": "Das Ausfallwagnis ist ein kalkulatorischer Abschlag für Leerstand und Zahlungsausfälle, der Mietausfall ist die Miete, die tatsächlich ausbleibt. Für Wohnungen nennt das amtliche Modell 2 % der marktüblichen Miete im Jahr.",
+    "kurz": [
+      "2 % sind rund ein Viertel einer Monatsmiete im Jahr. Für Gewerbe nennt das Modell 4 %.",
+      "Zwei Monate ohne Miete kosten im Beispiel 1.493,70 €, der Abschlag beträgt nur 140,40 € im Jahr.",
+      "Bei wenigen Wohnungen brauchen Sie zusätzlich eine Reserve."
+    ],
+    "einordnung": [
+      "Mietausfall heißt, dass Miete ausbleibt, weil die Wohnung leer steht oder ein Mieter nicht zahlt. Die Wertermittlung setzt dafür das Mietausfallwagnis an. Es umfasst uneinbringliche Rückstände und vorübergehenden <a href=\"/lexikon/leerstand/\">Leerstand</a>. Dazu zählen auch die Kosten, die der Eigentümer in dieser Zeit zusätzlich trägt. Uneinbringliche Kosten der Rechtsverfolgung gehören ebenfalls dazu.[[1]] Es gehört zu den <a href=\"/lexikon/bewirtschaftungskosten/\">Bewirtschaftungskosten</a>.",
+      "Der Modellwert beträgt 2 % des marktüblich erzielbaren Rohertrags bei Wohnnutzung und 4 % bei gewerblicher Nutzung.[[2]] Finanztip rechnet bei Wohnungen ebenfalls mit 2 % der Jahresmiete.[[3]] Das ist ein Durchschnitt über viele Objekte und Jahre."
+    ],
+    "beispiel": [
+      "Sie besitzen eine vermietete Wohnung mit 585 € Kaltmiete im Monat, also 7.020 € im Jahr. Zwei Monate lang kommt keine Miete. Dann fehlen 1.170 € Kaltmiete und 323,70 € Vorauszahlung für Betriebskosten, die Sie über das Hausgeld weiter an die Gemeinschaft zahlen.",
+      "Der Abschlag von 2 % beträgt 140,40 € im Jahr. Allein die fehlende Kaltmiete entspricht gut acht Jahren davon. Alle Beträge sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Zwei Monate Mietausfall",
+      "kopf": [
+        "Posten",
+        "Im Monat",
+        "Für zwei Monate"
+      ],
+      "zeilen": [
+        [
+          "Fehlende Kaltmiete",
+          "585,00 €",
+          "1.170,00 €"
+        ],
+        [
+          "Fehlende Vorauszahlung für Betriebskosten",
+          "161,85 €",
+          "323,70 €"
+        ],
+        [
+          "Summe",
+          "746,85 €",
+          "1.493,70 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Warum eine einzelne Wohnung anders ist",
+        "absaetze": [
+          "Ein Haus mit zwölf gleichen Wohnungen und 100.000 € Jahresmiete rechnet mit 2.000 € Ausfall. Steht eine Wohnung drei Monate leer, fehlen rund 2.083 €, der Ansatz ist verbraucht. Bei nur einer Wohnung verteilt sich das Risiko nicht. Halten Sie deshalb zusätzlich zwei bis drei Monatsmieten zurück. Gibt es schon Rückstände oder Leerstand, setzen Sie diese Beträge einzeln an."
+        ]
+      },
+      {
+        "h2": "Wenn die Miete nicht kommt",
+        "absaetze": [
+          "Der Vermieter kann fristlos kündigen, wenn der Mieter an zwei aufeinander folgenden Terminen mit einem nicht unerheblichen Teil der Miete in Verzug ist. Bei Wohnungen muss dieser Teil höher sein als eine Monatsmiete. Es reicht auch, wenn über mehr als zwei Termine zwei Monatsmieten zusammenkommen.[[4,5]] Zahlt der Mieter oder eine öffentliche Stelle den Rückstand spätestens zwei Monate nach Rechtshängigkeit der Räumungsklage, wird die fristlose Kündigung unwirksam. Das gilt nicht, wenn es in den zwei Jahren davor schon einmal so war.[[5]]",
+          "Der Bundestag hat am 17. Dezember 2026 beschlossen, dass eine solche Nachzahlung künftig auch gegen eine ordentliche Kündigung wirken kann. Der Bundesrat muss noch zustimmen (Stand 26. Dezember 2026).[[6]]"
+        ]
+      },
+      {
+        "h2": "Was es für Vermieter und Käufer heißt",
+        "absaetze": [
+          "Käufer prüfen, ob ein Angebot den Ausfall überhaupt abzieht. Sie vergleichen außerdem die Mietverträge mit den Eingängen auf dem Konto. Leerstand darf nicht zweimal abgezogen werden, einmal als Prozentsatz und einmal als niedrigere Miete.",
+          "Bei der <a href=\"/vermieten\">Vermietung</a> prüfen wir Selbstauskunft, Einkommensnachweise und Bonitätsauskunft und legen Ihnen passende Interessenten vor. Wer die Wohnung bekommt, entscheiden Sie."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie berechne ich das Mietausfallwagnis?",
+        "a": "Nehmen Sie die marktübliche Kaltmiete eines Jahres mal 2 %. Bei 7.020 € sind das 140,40 € im Jahr. Bei Gewerbe rechnet das Modell mit 4 %.[[2]]"
+      },
+      {
+        "q": "Kann ich das Ausfallwagnis auf den Mieter umlegen?",
+        "a": "Bei Wohnungen in der Regel nicht. Es ist kein Teil der <a href=\"/lexikon/betriebskosten/\">Betriebskosten</a>."
+      },
+      {
+        "q": "Hilft die Kaution gegen Mietausfall?",
+        "a": "Zum Teil. Sie beträgt höchstens drei Kaltmieten, im Beispiel 1.755 €. Der Mieter darf sie in drei Raten zahlen und Sie legen sie getrennt von Ihrem Vermögen an.[[7]] Sie muss am Ende auch für Schäden oder Nachzahlungen reichen."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 32 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__32.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Anlage 3 ImmoWertV (Modellansätze für Bewirtschaftungskosten)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/anlage_3.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Finanztip: Mietrendite berechnen",
+        "url": "https://www.finanztip.de/baufinanzierung/mietrendite-berechnen/",
+        "stand": "Stand 01.04.2026"
+      },
+      {
+        "name": "§ 543 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__543.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 569 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__569.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Haufe: Das ändert sich mit der Mietrechtsreform 2026",
+        "url": "https://www.haufe.de/recht/weitere-rechtsgebiete/miet-immobilienrecht/mietrechtsreform-2026_214_706060.html",
+        "stand": "Stand 21.12.2026"
+      },
+      {
+        "name": "§ 551 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__551.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

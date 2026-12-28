@@ -1,18 +1,146 @@
 {
   "term": "Sachwert",
-  "definition": "Aus Herstellungskosten und Bodenwert abgeleiteter Wert.",
-  "beschreibung": "Der Sachwert wird aus Bodenwert und Gebäudewert mit Marktanpassung abgeleitet. Er ist vor allem bei Objekten wichtig, die eher selbst genutzt werden.",
+  "titel": "Sachwert einer Immobilie: Berechnung und Beispiel",
+  "definition": "Wert aus Herstellungskosten, Alter und Boden mit Marktanpassung.",
+  "beschreibung": "Der Sachwert setzt sich aus Baukosten, Alter und Bodenwert zusammen. Das Beispiel rechnet ein Einfamilienhaus Schritt für Schritt durch.",
   "id": "sachwert",
   "slug": "sachwert",
   "url": "/lexikon/sachwert/",
   "keywords": [
-    "sachwert"
+    "sachwert",
+    "sachwertverfahren",
+    "sachwert immobilie",
+    "sachwertfaktor",
+    "sachwertverfahren berechnung",
+    "herstellungskosten"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
-  "formula": null,
+  "formula": "Sachwert = (Herstellungskosten × Regionalfaktor × Alterswertminderungsfaktor + Außenanlagen + Bodenwert) × Sachwertfaktor",
   "sources": [],
-  "assistantAnswer": "Aus Herstellungskosten und Bodenwert abgeleiteter Wert. Sachwert ist ein im Sachwertverfahren abgeleiteter Immobilienwert aus Bodenwert und wertmäßigem Gebäude-/Anlagenbestand unter Marktanpassung. Er ist besonders bei eigennutzungsgeprägten Objekten relevant.",
-  "explanation": "Sachwert ist ein im Sachwertverfahren abgeleiteter Immobilienwert aus Bodenwert und wertmäßigem Gebäude-/Anlagenbestand unter Marktanpassung. Er ist besonders bei eigennutzungsgeprägten Objekten relevant.",
-  "practiceExample": "Hohe Herstellungskosten führen nicht automatisch zu identischem Marktwert; Marktanpassung und objektspezifische Merkmale können den Sachwert verändern."
+  "assistantAnswer": "Der Sachwert ist der Wert aus Herstellungskosten, Alter und Boden mit Marktanpassung. Er passt vor allem zu Ein- und Zweifamilienhäusern, die selbst bewohnt werden.",
+  "explanation": "Der Sachwert ist eines der Verfahren der Wertermittlung. Er setzt sich zusammen aus dem Wert der baulichen Anlagen, dem Wert der Außenanlagen und dem Bodenwert. Danach folgt die Anpassung an den Markt. Besondere Merkmale, etwa ein Schaden am Dach, kommen zum Schluss.",
+  "practiceExample": "Ein vergleichbares neues Einfamilienhaus würde 450.000 € kosten. Das Haus ist 30 Jahre alt und hat noch 50 von 80 Jahren. Der Faktor für das Alter ist also 0,625. Zum Haus gehören 500 m² Boden zu 300 € je Quadratmeter. Der vorläufige Sachwert beträgt 446.250 €. Liegt der Sachwertfaktor bei 1,1, sind es 490.875 €. Bei 0,9 sind es 401.625 €. Das sind fast 90.000 € Unterschied für dasselbe Haus. Der Regionalfaktor ist mit 1,0 angesetzt, alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Wie wird der Sachwert eines Hauses berechnet?",
+    "antwort": "Der Sachwert ist der Wert aus Herstellungskosten, Alter und Boden mit Marktanpassung. Er passt vor allem zu Ein- und Zweifamilienhäusern, die selbst bewohnt werden.",
+    "kurz": [
+      "Der Sachwert zählt Gebäude, Außenanlagen und Boden zusammen.",
+      "Im Beispiel sind es vor der Marktanpassung 446.250 €.",
+      "Der Sachwertfaktor kann das Ergebnis deutlich nach oben oder unten verschieben."
+    ],
+    "einordnung": [
+      "Der Sachwert ist eines der Verfahren der Wertermittlung. Er setzt sich zusammen aus dem Wert der baulichen Anlagen, dem Wert der Außenanlagen und dem Bodenwert. Danach folgt die Anpassung an den Markt. Besondere Merkmale, etwa ein Schaden am Dach, kommen zum Schluss.[[1]]",
+      "Die Herstellungskosten sind nicht die Rechnungen von damals. Gemeint ist, was ein vergleichbarer Neubau heute durchschnittlich kosten würde.[[2]] Gerechnet wird mit Kosten je Quadratmeter <a href=\"/lexikon/bruttogrundflaeche/\">Bruttogrundfläche</a>.[[3]] Für das Alter wird die Restnutzungsdauer durch die Gesamtnutzungsdauer geteilt.[[4]]"
+    ],
+    "beispiel": [
+      "Ein vergleichbares neues Einfamilienhaus würde 450.000 € kosten. Das Haus ist 30 Jahre alt und hat noch 50 von 80 Jahren. Der Faktor für das Alter ist also 0,625. Zum Haus gehören 500 m² Boden zu 300 € je Quadratmeter.",
+      "Der vorläufige Sachwert beträgt 446.250 €. Liegt der Sachwertfaktor bei 1,1, sind es 490.875 €. Bei 0,9 sind es 401.625 €. Das sind fast 90.000 € Unterschied für dasselbe Haus. Der Regionalfaktor ist mit 1,0 angesetzt, alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Sachwert für ein Einfamilienhaus",
+      "kopf": [
+        "Posten",
+        "Rechnung",
+        "Betrag"
+      ],
+      "zeilen": [
+        [
+          "Herstellungskosten",
+          "Vergleichbarer Neubau",
+          "450.000 €"
+        ],
+        [
+          "Wert des Gebäudes nach Alter",
+          "450.000 € × 0,625",
+          "281.250 €"
+        ],
+        [
+          "Außenanlagen",
+          "Annahme",
+          "15.000 €"
+        ],
+        [
+          "Bodenwert",
+          "500 m² × 300 €",
+          "150.000 €"
+        ],
+        [
+          "Vorläufiger Sachwert",
+          "281.250 € + 15.000 € + 150.000 €",
+          "446.250 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Woher der Sachwertfaktor kommt",
+        "absaetze": [
+          "Gutachterausschüsse vergleichen Kaufpreise mit den berechneten Sachwerten. Daraus entsteht der Faktor für eine Gegend und eine Art von Häusern.[[5]] Liegt er unter 1, zahlen Käufer dort weniger als den rechnerischen Wert. Ausgangsgröße für die Herstellungskosten ist meist die <a href=\"/lexikon/bruttogrundflaeche/\">Bruttogrundfläche</a>.",
+          "In Berlin entsprach der Kaufpreis von Ein- und Zweifamilienhäusern im Durchschnitt genau dem Sachwert, das Verhältnis lag bei 1,00. Die Spanne ist aber groß. 90 % der ausgewerteten Fälle lagen zwischen 0,614 und 1,503.[[6]] Ein Durchschnitt reicht für Ihr Haus deshalb nicht aus."
+        ]
+      },
+      {
+        "h2": "Wann ein anderes Verfahren besser passt",
+        "absaetze": [
+          "Bei einem vermieteten Mehrfamilienhaus interessiert den Käufer die Miete. Dort passt der <a href=\"/lexikon/ertragswert/\">Ertragswert</a>. Bei Eigentumswohnungen gibt es meist genug Verkäufe zum Vergleichen. Der Sachwert ist stark, wenn jedes Haus anders ist und kaum jemand kauft, um zu vermieten. Oft wird ein zweites Verfahren gerechnet, um das Ergebnis zu prüfen."
+        ]
+      },
+      {
+        "h2": "Was es beim Verkauf heißt",
+        "absaetze": [
+          "Sammeln Sie Baupläne, Flächen und Rechnungen für Modernisierungen. Eine Modernisierung kann die <a href=\"/blog/restnutzungsdauergutachten-erklaert/\">Restnutzungsdauer</a> verlängern und erhöht dann den Wert. Was Sie selbst in das Haus gesteckt haben, zählt dagegen nicht eins zu eins.",
+          "Prüfen Sie den <a href=\"/lexikon/bodenrichtwert/\">Bodenrichtwert</a> zuerst, denn der Boden altert nicht. Bei einem alten Haus macht er oft einen großen Teil des Werts aus.",
+          "Wir nehmen den Sachwert bei der <a href=\"/immobilienbewertung/\">kostenlosen Bewertung</a> nicht allein, sondern vergleichen ihn mit Verkäufen ähnlicher Häuser in der Nähe. Sie bekommen das Ergebnis meist noch am selben Tag."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie funktioniert das Sachwertverfahren?",
+        "a": "Sie ermitteln die heutigen Baukosten, ziehen das Alter ab und zählen Außenanlagen und Boden dazu. Das Ergebnis passt der Sachwertfaktor an den Markt an.[[1]]"
+      },
+      {
+        "q": "Was ist besser, Sachwert oder Ertragswert?",
+        "a": "Das hängt von der Immobilie ab. Für ein selbst bewohntes Haus passt meist der Sachwert, für ein vermietetes Haus der Ertragswert."
+      },
+      {
+        "q": "Ist der Sachwert der Verkaufspreis?",
+        "a": "Nein. Er ist eine Rechnung zu einem Stichtag. Was Käufer tatsächlich zahlen, zeigt sich erst im Verkauf."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 35 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__35.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 36 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__36.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Immobilienwertermittlungsverordnung (ImmoWertV), Anlage 4",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/anlage_4.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 38 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__38.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 21 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__21.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Gutachterausschuss Berlin: Sachwertfaktoren 2026",
+        "url": "https://www.berlin.de/gutachterausschuss/_assets/amarktinformationen/adaten-zur-wertermittlung/05-03-010-2600.pdf",
+        "stand": "Stichtag 31.12.2025, abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

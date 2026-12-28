@@ -1,18 +1,131 @@
 {
   "term": "Kappungsgrenze",
-  "definition": "Grenze für Mieterhöhungen innerhalb eines Zeitraums.",
-  "beschreibung": "Die Kappungsgrenze deckelt Mieterhöhungen nach § 558 BGB für drei Jahre, auch wenn die Vergleichsmiete höher liegt. Gebietsweise ist sie abgesenkt.",
+  "definition": "Obergrenze für Mieterhöhungen innerhalb von drei Jahren.",
+  "beschreibung": "In Berlin darf die Miete im laufenden Vertrag in drei Jahren höchstens um 15 % steigen. Beispiel: Aus 600 € werden höchstens 690 €.",
   "id": "kappungsgrenze",
   "slug": "kappungsgrenze",
   "url": "/lexikon/kappungsgrenze/",
   "keywords": [
-    "kappungsgrenze"
+    "kappungsgrenze",
+    "kappungsgrenze berlin",
+    "kappungsgrenze 15 prozent",
+    "mieterhöhung berlin"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Vermietung",
-  "formula": null,
+  "formula": "Höchstmiete = kleinerer Wert aus Kaltmiete vor drei Jahren × 1,15 (oder 1,20) und ortsüblicher Vergleichsmiete",
   "sources": [],
-  "assistantAnswer": "Grenze für Mieterhöhungen innerhalb eines Zeitraums. Die Kappungsgrenze begrenzt bei Mieterhöhungen nach § 558 BGB die Erhöhung innerhalb von drei Jahren zusätzlich zur ortsüblichen Vergleichsmiete. In bestimmten Gebieten kann die Grenze abgesenkt sein.",
-  "explanation": "Die Kappungsgrenze begrenzt bei Mieterhöhungen nach § 558 BGB die Erhöhung innerhalb von drei Jahren zusätzlich zur ortsüblichen Vergleichsmiete. In bestimmten Gebieten kann die Grenze abgesenkt sein.",
-  "practiceExample": "Selbst wenn die ortsübliche Vergleichsmiete deutlich höher liegt, kann die Kappungsgrenze eine sofortige vollständige Anhebung verhindern."
+  "assistantAnswer": "Die Kappungsgrenze ist die Obergrenze für Mieterhöhungen innerhalb von drei Jahren, wenn der Vermieter die Miete an die ortsübliche Vergleichsmiete anpasst. In Berlin liegt sie bei 15 % statt der sonst üblichen 20 %.",
+  "explanation": "Sie können die Zustimmung zu einer höheren Miete verlangen, wenn die Miete seit 15 Monaten unverändert ist. Das Schreiben darf frühestens ein Jahr nach der letzten Erhöhung kommen. Innerhalb von drei Jahren sind höchstens 20 % erlaubt und 15 % in Gebieten, die das Land bestimmt hat. Über die ortsübliche Vergleichsmiete geht es auf diesem Weg nicht hinaus.",
+  "practiceExample": "Eine Wohnung in Berlin kostet seit vier Jahren 600 € kalt. Die ortsübliche Vergleichsmiete liegt bei 780 €. Erlaubt sind 600 € × 1,15, also 690 €. Ohne die Berliner Regel wären es 720 €. Liegt die Vergleichsmiete nur bei 660 €, ist dort Schluss. Haben Sie die Miete vor zwei Jahren schon von 580 € auf 600 € erhöht, zählen 580 €. Dann sind höchstens 667 € möglich. Alle Mieten sind Annahmen.",
+  "ausbau": {
+    "frage": "Wie stark darf die Miete in drei Jahren steigen?",
+    "antwort": "Die Kappungsgrenze ist die Obergrenze für Mieterhöhungen innerhalb von drei Jahren, wenn der Vermieter die Miete an die ortsübliche Vergleichsmiete anpasst. In Berlin liegt sie bei 15 % statt der sonst üblichen 20 %.",
+    "kurz": [
+      "Es gelten zwei Grenzen und die niedrigere entscheidet.",
+      "Gerechnet wird ab der Kaltmiete, die vor drei Jahren galt.",
+      "Der Mieter muss der Erhöhung zustimmen."
+    ],
+    "einordnung": [
+      "Sie können die Zustimmung zu einer höheren Miete verlangen, wenn die Miete seit 15 Monaten unverändert ist. Das Schreiben darf frühestens ein Jahr nach der letzten Erhöhung kommen. Innerhalb von drei Jahren sind höchstens 20 % erlaubt und 15 % in Gebieten, die das Land bestimmt hat. Über die ortsübliche Vergleichsmiete geht es auf diesem Weg nicht hinaus.[[1]]",
+      "Berlin hat die ganze Stadt bestimmt. Die Verordnung trat am 11. Mai 2023 in Kraft und gilt bis zum 10. Mai 2028.[[2]] In Brandenburg gilt die niedrigere Grenze nur in bestimmten Städten und Gemeinden. Sehen Sie für eine Wohnung im Umland in der Liste der Landesverordnung nach.[[3]]"
+    ],
+    "beispiel": [
+      "Eine Wohnung in Berlin kostet seit vier Jahren 600 € kalt. Die ortsübliche Vergleichsmiete liegt bei 780 €. Erlaubt sind 600 € × 1,15, also 690 €. Ohne die Berliner Regel wären es 720 €.",
+      "Liegt die Vergleichsmiete nur bei 660 €, ist dort Schluss. Haben Sie die Miete vor zwei Jahren schon von 580 € auf 600 € erhöht, zählen 580 €. Dann sind höchstens 667 € möglich. Alle Mieten sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Eine Mieterhöhung in Berlin",
+      "kopf": [
+        "Rechenschritt",
+        "Betrag"
+      ],
+      "zeilen": [
+        [
+          "Kaltmiete vor drei Jahren",
+          "600 €"
+        ],
+        [
+          "15 % davon",
+          "90 €"
+        ],
+        [
+          "Grenze 1: Kappungsgrenze",
+          "690 €"
+        ],
+        [
+          "Grenze 2: ortsübliche Vergleichsmiete",
+          "780 €"
+        ],
+        [
+          "Höchste erlaubte Miete",
+          "690 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Für welche Erhöhungen die Grenze nicht gilt",
+        "absaetze": [
+          "Eine Umlage nach einer <a href=\"/lexikon/modernisierung/\">Modernisierung</a> und höhere <a href=\"/lexikon/betriebskosten/\">Betriebskosten</a> werden nicht mitgezählt.[[1]] Für die Umlage nach einer Modernisierung gibt es eigene Grenzen. Bei einer <a href=\"/lexikon/staffelmiete/\">Staffelmiete</a> steht die Entwicklung im Vertrag. Dort können Sie die Miete nicht zusätzlich auf die Vergleichsmiete erhöhen."
+        ]
+      },
+      {
+        "h2": "So gehen Sie als Vermieter vor",
+        "absaetze": [
+          "Schreiben Sie zuerst auf, welche Kaltmiete vor drei Jahren galt. Suchen Sie dann im <a href=\"/lexikon/mietspiegel/\">Mietspiegel</a> das Feld für Ihre Wohnung. Rechnen Sie beide Grenzen aus und nehmen Sie den kleineren Wert. Begründen Sie das Schreiben zum Beispiel mit dem Mietspiegel oder mit drei vergleichbaren Wohnungen.[[4]] Der Mieter hat danach Zeit bis zum Ende des übernächsten Monats, um zuzustimmen.[[5]]"
+        ]
+      },
+      {
+        "h2": "Was es für Käufer und Vermieter heißt",
+        "absaetze": [
+          "Bei einer vermieteten Wohnung mit niedriger Miete klingt das Potenzial oft groß. Rechnen Sie nach. Von 600 € auf 780 € kommen Sie in Berlin nur in zwei Schritten und der zweite ist frühestens drei Jahre nach dem ersten möglich. Kaufen Sie deshalb auf Grundlage der heutigen Miete.",
+          "Notieren Sie beim Kauf das Datum der letzten Erhöhung. Möchten Sie eine vermietete Wohnung verkaufen, sagen wir Ihnen in der kostenlosen <a href=\"/immobilienbewertung/\">Immobilienbewertung</a>, was sie mit der heutigen Miete wert ist. Eine leere Wohnung <a href=\"/vermieten\">vermieten wir</a> und prüfen vorher, welche Miete erlaubt ist."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie hoch ist die Kappungsgrenze in Berlin 2026?",
+        "a": "In der ganzen Stadt sind es 15 % in drei Jahren. Die Verordnung läuft bis zum 10. Mai 2028.[[2]]"
+      },
+      {
+        "q": "Gilt die Kappungsgrenze in Berlin bei einer Neuvermietung?",
+        "a": "Nein. Sie gilt nur im laufenden Vertrag. Bei einem neuen Mieter kommt es auf die <a href=\"/lexikon/mietpreisbremse/\">Mietpreisbremse</a> an."
+      },
+      {
+        "q": "Gilt die Kappungsgrenze bei einer Indexmiete?",
+        "a": "Nein. Bei der <a href=\"/lexikon/indexmiete/\">Indexmiete</a> richtet sich die Erhöhung nach den Verbraucherpreisen. Eine Erhöhung auf die Vergleichsmiete ist dort ausgeschlossen."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 558 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__558.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Berlin: Kappungsgrenzenverordnung vom 14. März 2023 (GVBl. Nr. 9/2023)",
+        "url": "https://pardok.parlament-berlin.de/starweb/adis/citat/VT/19/gvbl/g23090112.pdf",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "Brandenburg: Kappungsgrenzenverordnung",
+        "url": "https://bravors.brandenburg.de/verordnungen/kappgrenzv_2025",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 558a BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__558a.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 558b BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__558b.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Kappungsgrenze in Berlin: Bedeutung und Beispiel"
 }

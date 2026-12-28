@@ -1,14 +1,14 @@
 {
   "term": "Gebäudeanteil",
   "definition": "Anteil des Kaufpreises, der dem Gebäude statt Grund und Boden zugeordnet wird.",
-  "beschreibung": "Der Gebäudeanteil ist der Teil des Kaufpreises, der auf das Gebäude entfällt. Nur er wird abgeschrieben: Je höher der Gebäudeanteil, desto höher die AfA.",
+  "beschreibung": "Der Gebäudeanteil bestimmt, wie viel Sie abschreiben können. Beispiel: 80 % statt 50 % ergeben bei einer Wohnung 2.856 € statt 1.785 € AfA im Jahr.",
   "id": "gebaeudeanteil",
   "slug": "gebaeudeanteil",
   "url": "/lexikon/gebaeudeanteil/",
   "keywords": [
     "gebäudeanteil"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Steuern",
   "explanation": "Beim Kauf einer bebauten Immobilie zahlen Sie für Gebäude und Boden zusammen. Für die Steuer muss der Kaufpreis aufgeteilt werden, denn der Boden nutzt sich nicht ab und wird nicht abgeschrieben. Je höher der Gebäudeanteil, desto höher die AfA.",
   "practiceExample": "Im Fall des Bundesfinanzhofs kostete eine vermietete Eigentumswohnung in einer Großstadt 110.000 €. Laut Vertrag entfielen 20.000 € auf das Grundstück, also rund 82 % auf das Gebäude. Das Finanzamt kam mit der Arbeitshilfe auf rund 31 %. Für die Beispielwohnung im Berliner Umland, etwa in Bernau (160.000 € plus 18.512 € Nebenkosten, Baujahr 1995), heißt das: Bei 80 % Gebäudeanteil beträgt die AfA 2.856 € im Jahr, bei angenommenen 50 % noch 1.785 €. Bei 42 % Grenzsteuersatz macht der Unterschied rund 450 € Steuer im Jahr aus.",
@@ -19,8 +19,15 @@
       "url": "https://www.gesetze-im-internet.de/estg/__7.html"
     }
   ],
-  "assistantAnswer": "Anteil des Kaufpreises, der dem Gebäude statt Grund und Boden zugeordnet wird. Gebäudeanteil bezeichnet den Teil des Gesamtwerts beziehungsweise der Anschaffungskosten, der wirtschaftlich auf das Gebäude entfällt. Für die Gebäude-AfA ist die Abgrenzung zum nicht abschreibbaren Grund und Boden zentral.",
+  "assistantAnswer": "Ermitteln Sie zuerst den Wert des Bodens und den Wert des Gebäudes. Teilen Sie den Kaufpreis dann im selben Verhältnis auf. Den Bodenwert schätzen Sie mit dem Bodenrichtwert und Ihrer Grundstücksfläche. Nur den Teil für das Gebäude können Sie als Vermieter abschreiben.",
   "ausbau": {
+    "frage": "Wie berechne ich den Gebäudeanteil am Kaufpreis?",
+    "antwort": "Ermitteln Sie zuerst den Wert des Bodens und den Wert des Gebäudes. Teilen Sie den Kaufpreis dann im selben Verhältnis auf. Den Bodenwert schätzen Sie mit dem Bodenrichtwert und Ihrer Grundstücksfläche. Nur den Teil für das Gebäude können Sie als Vermieter abschreiben.",
+    "kurz": [
+      "Boden nutzt sich nicht ab und wird deshalb nicht abgeschrieben.",
+      "Im Beispiel macht die Aufteilung rund 450 € Steuer im Jahr aus.",
+      "Schreiben Sie eine begründete Aufteilung in den Kaufvertrag."
+    ],
     "einordnung": [
       "Beim Kauf einer bebauten Immobilie zahlen Sie für Gebäude und Boden zusammen. Für die Steuer muss der Kaufpreis aufgeteilt werden, denn der Boden nutzt sich nicht ab und wird nicht abgeschrieben.[[1]] Je höher der Gebäudeanteil, desto höher die AfA.",
       "Finanztip rät, die Anteile schon im notariellen Kaufvertrag auszuweisen.[[1]] Die Finanzverwaltung stellt eine Arbeitshilfe bereit, mit der Sie selbst aufteilen oder eine Aufteilung auf Plausibilität prüfen können. Sie gilt als anerkannte Schätzung, von der Sie und das Finanzamt abweichen dürfen.[[2]]",
@@ -40,8 +47,23 @@
       {
         "h2": "Was es für Anleger heißt",
         "absaetze": [
-          "Weicht das Finanzamt deutlich von Ihrer Aufteilung ab, kann ein Gutachten eines öffentlich bestellten und vereidigten Sachverständigen die Werte klären.[[3]] F&G vermittelt auf Wunsch Gutachter; die Vermittlung ist kostenfrei.[[5]]"
+          "Weicht das Finanzamt deutlich von Ihrer Aufteilung ab, kann ein Gutachten eines öffentlich bestellten und vereidigten Sachverständigen die Werte klären.[[3]] F&G vermittelt auf Wunsch Gutachter; die Vermittlung ist kostenfrei.[[5]]",
+          "Speichern Sie die Karte mit dem Bodenrichtwert zum Kaufdatum ab. Später ist sie der einfachste Nachweis."
         ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kann ich den Gebäudeanteil frei festlegen?",
+        "a": "Nein. Er muss zu den tatsächlichen Werten passen. Weicht er stark davon ab, rechnet das Finanzamt nach."
+      },
+      {
+        "q": "Gehören Kaufnebenkosten dazu?",
+        "a": "Ja, die Kosten für den Kauf selbst, etwa Grunderwerbsteuer und Notar. Sie werden im selben Verhältnis auf Boden und Gebäude verteilt."
+      },
+      {
+        "q": "Ist der Anteil bei Eigentumswohnungen höher?",
+        "a": "Oft ja, weil sich viele Wohnungen ein Grundstück teilen. In sehr teuren Lagen kann der Boden trotzdem mehr als die Hälfte ausmachen."
       }
     ],
     "quellen": [

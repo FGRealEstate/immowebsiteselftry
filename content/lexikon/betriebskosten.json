@@ -1,14 +1,18 @@
 {
   "term": "Betriebskosten",
-  "definition": "Laufende Kosten des bestimmungsgemäßen Gebrauchs.",
-  "beschreibung": "Betriebskosten sind laufende Kosten eines Gebäudes. Grundsteuer oder Gebäudereinigung sind bei wirksamer Vereinbarung umlagefähig, Verwaltungskosten nicht.",
+  "definition": "Laufende Kosten aus dem Eigentum und dem Gebrauch eines Gebäudes.",
+  "beschreibung": "Umlagefähig sind laufende Kosten wie Grundsteuer, Wasser, Heizung und Müll. Verwaltung und Reparaturen zahlt der Vermieter. Mit Liste und Beispiel.",
   "id": "betriebskosten",
   "slug": "betriebskosten",
   "url": "/lexikon/betriebskosten/",
   "keywords": [
-    "betriebskosten"
+    "betriebskosten",
+    "umlagefähige kosten",
+    "umlagefähige betriebskosten",
+    "nebenkosten umlagefähig",
+    "betriebskostenverordnung"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Vermietung",
   "formula": null,
   "sources": [
@@ -17,7 +21,137 @@
       "url": "https://www.gesetze-im-internet.de/betrkv/"
     }
   ],
-  "assistantAnswer": "Laufende Kosten des bestimmungsgemäßen Gebrauchs. Betriebskosten sind laufende Kosten des bestimmungsgemäßen Gebrauchs eines Gebäudes/Grundstücks. Welche Positionen auf Wohnraummieter umgelegt werden können, richtet sich nach Betriebskostenverordnung und wirksamer mietvertraglicher Vereinbarung.",
-  "explanation": "Betriebskosten sind laufende Kosten des bestimmungsgemäßen Gebrauchs eines Gebäudes/Grundstücks. Welche Positionen auf Wohnraummieter umgelegt werden können, richtet sich nach Betriebskostenverordnung und wirksamer mietvertraglicher Vereinbarung.",
-  "practiceExample": "Grundsteuer oder Gebäudereinigung können bei wirksamer Vereinbarung umlagefähig sein; Verwaltungskosten und Instandhaltung sind grundsätzlich keine Betriebskosten im Sinne der BetrKV."
+  "assistantAnswer": "Betriebskosten sind die laufenden Kosten aus dem Eigentum und dem Gebrauch eines Gebäudes. Umlagefähig sind die Kosten aus der Betriebskostenverordnung, wenn der Mietvertrag das vorsieht, Verwaltung und Reparaturen gehören nicht dazu.",
+  "explanation": "Betriebskosten entstehen dem Eigentümer laufend durch das Eigentum am Grundstück oder durch den bestimmungsmäßigen Gebrauch des Gebäudes. Verwaltungskosten sowie Instandhaltung und Instandsetzung nimmt die Verordnung ausdrücklich aus. Eine Liste mit 17 Punkten zeigt, was dazugehört.",
+  "practiceExample": "Für eine Wohnung mit 65 m² fallen 2,50 € je Quadratmeter und Monat an. Das sind 162,50 € im Monat und 1.950 € im Jahr. Zahlt der Mieter 160 € voraus, hat er am Jahresende 1.920 € gezahlt. Er zahlt 30 € nach. Steht die Wohnung zwei Monate leer, tragen Sie 325 € selbst. Dazu kommen Verwaltung und Reparaturen, die Sie nicht umlegen können. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Welche Betriebskosten darf ich auf den Mieter umlegen?",
+    "antwort": "Betriebskosten sind die laufenden Kosten aus dem Eigentum und dem Gebrauch eines Gebäudes. Umlagefähig sind die Kosten aus der Betriebskostenverordnung, wenn der Mietvertrag das vorsieht, Verwaltung und Reparaturen gehören nicht dazu.",
+    "kurz": [
+      "Ohne Vereinbarung im Mietvertrag trägt der Vermieter die Betriebskosten selbst.",
+      "Verwaltung und Instandhaltung sind keine Betriebskosten.",
+      "Steht die Wohnung leer, zahlt der Eigentümer ihren Anteil."
+    ],
+    "einordnung": [
+      "Betriebskosten entstehen dem Eigentümer laufend durch das Eigentum am Grundstück oder durch den bestimmungsmäßigen Gebrauch des Gebäudes. Verwaltungskosten sowie Instandhaltung und Instandsetzung nimmt die Verordnung ausdrücklich aus.[[1]] Eine Liste mit 17 Punkten zeigt, was dazugehört.[[2]]",
+      "Umlagefähige Kosten sind Betriebskosten, die nach Gesetz und Mietvertrag auf den Mieter verteilt werden dürfen. Das müssen Sie vereinbaren. Üblich ist eine monatliche Vorauszahlung mit jährlicher Abrechnung, möglich ist auch eine Pauschale.[[3]] Bei der Pauschale rechnen Sie nicht ab."
+    ],
+    "beispiel": [
+      "Für eine Wohnung mit 65 m² fallen 2,50 € je Quadratmeter und Monat an. Das sind 162,50 € im Monat und 1.950 € im Jahr. Zahlt der Mieter 160 € voraus, hat er am Jahresende 1.920 € gezahlt. Er zahlt 30 € nach.",
+      "Steht die Wohnung zwei Monate leer, tragen Sie 325 € selbst. Dazu kommen Verwaltung und Reparaturen, die Sie nicht umlegen können. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Was umlagefähig ist und was nicht",
+      "kopf": [
+        "Kosten",
+        "Umlagefähig",
+        "Hinweis"
+      ],
+      "zeilen": [
+        [
+          "Grundsteuer",
+          "ja",
+          "kommt direkt von der Gemeinde"
+        ],
+        [
+          "Wasser und Abwasser",
+          "ja",
+          "auch Kosten der Wasserzähler"
+        ],
+        [
+          "Heizung und Warmwasser",
+          "ja",
+          "Verteilung zum Teil nach Verbrauch"
+        ],
+        [
+          "Müll und Straßenreinigung",
+          "ja",
+          "laufende Gebühren"
+        ],
+        [
+          "Hausreinigung und Gartenpflege",
+          "ja",
+          "auch eigene Arbeit, ohne Umsatzsteuer"
+        ],
+        [
+          "Aufzug und Beleuchtung im Haus",
+          "ja",
+          "Betrieb, nicht die Reparatur"
+        ],
+        [
+          "Versicherung des Gebäudes",
+          "ja",
+          "Sach- und Haftpflichtversicherung"
+        ],
+        [
+          "Hausmeister",
+          "zum Teil",
+          "ohne Reparaturen und Verwaltung"
+        ],
+        [
+          "Verwaltung",
+          "nein",
+          "trägt der Eigentümer"
+        ],
+        [
+          "Reparaturen und Rücklage",
+          "nein",
+          "trägt der Eigentümer"
+        ]
+      ]
+    },
+    "abschnitte": [
+      {
+        "h2": "Was oft falsch abgerechnet wird",
+        "absaetze": [
+          "Beim Hausmeister ziehen Sie Reparaturen und Verwaltung ab. Bei der Heizung ist die Wartung umlegbar, der Austausch eines defekten Teils nicht. Monatliche Grundgebühren für einen Kabelanschluss durften Sie nur bis zum 30. Juni 2024 umlegen.[[2]] Prüfen Sie deshalb ältere Vorlagen, bevor Sie sie weiter benutzen."
+        ]
+      },
+      {
+        "h2": "Betriebskosten und Hausgeld",
+        "absaetze": [
+          "Vermieten Sie eine Eigentumswohnung, zahlen Sie <a href=\"/lexikon/hausgeld/\">Hausgeld</a> an die Gemeinschaft. Darin stecken Betriebskosten, aber auch Verwaltung und Rücklage. Geben Sie das Hausgeld deshalb nicht eins zu eins weiter. Die Grundsteuer steht nicht darin und wird leicht vergessen."
+        ]
+      },
+      {
+        "h2": "Was es für Vermieter und Käufer heißt",
+        "absaetze": [
+          "Verweisen Sie im Mietvertrag auf die Betriebskostenverordnung und nennen Sie sonstige Kosten einzeln, zum Beispiel die Wartung der Rauchmelder. Setzen Sie die Vorauszahlung realistisch an. Als Käufer fragen Sie, welche Kosten der laufende Vertrag umlegt. Alles andere mindert Ihren <a href=\"/lexikon/cashflow/\">Cashflow</a>.",
+          "Die Abrechnung machen wir nicht selbst. Wir vermitteln Ihnen kostenlos eine Hausverwaltung oder Sondereigentumsverwaltung. Bei der <a href=\"/vermieten\">Vermietung</a> selbst übernehmen wir die Suche nach dem Mieter und prüfen Einkommen und Bonität."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Welche Betriebskosten sind nicht umlagefähig?",
+        "a": "Verwaltung, Instandhaltung und Instandsetzung.[[1]] Auch Bankgebühren und die Zuführung zur <a href=\"/lexikon/erhaltungsruecklage/\">Erhaltungsrücklage</a> bleiben beim Eigentümer."
+      },
+      {
+        "q": "Kann ich eigene Arbeit abrechnen?",
+        "a": "Ja. Für Treppenreinigung oder Gartenpflege dürfen Sie ansetzen, was eine Firma für dieselbe Arbeit verlangt, aber ohne Umsatzsteuer.[[1]]"
+      },
+      {
+        "q": "Bis wann muss ich abrechnen?",
+        "a": "Spätestens zwölf Monate nach Ende des Abrechnungszeitraums muss die <a href=\"/lexikon/nebenkostenabrechnung/\">Nebenkostenabrechnung</a> beim Mieter sein.[[3]]"
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 1 Betriebskostenverordnung (BetrKV)",
+        "url": "https://www.gesetze-im-internet.de/betrkv/__1.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 2 Betriebskostenverordnung (BetrKV)",
+        "url": "https://www.gesetze-im-internet.de/betrkv/__2.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 556 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__556.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Betriebskosten: Welche sind umlagefähig?"
 }

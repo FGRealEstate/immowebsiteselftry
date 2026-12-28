@@ -1,18 +1,121 @@
 {
   "term": "Beleihungswert",
-  "definition": "Vorsichtig ermittelter, langfristig erzielbarer Objektwert der Bank.",
-  "beschreibung": "Der Beleihungswert ist der vorsichtige, langfristig erzielbare Wert, den die Bank ansetzt. Er kann vom Kaufpreis abweichen, etwa 450.000 € bei 500.000 €.",
+  "definition": "Vorsichtig angesetzter Wert einer Immobilie für die Kreditentscheidung.",
+  "beschreibung": "Der Beleihungswert ist der vorsichtige Wert, mit dem die Bank rechnet. Beispiel: 360.000 € statt 400.000 € Kaufpreis und was das für Ihr Darlehen heißt.",
   "id": "beleihungswert",
   "slug": "beleihungswert",
   "url": "/lexikon/beleihungswert/",
   "keywords": [
-    "beleihungswert"
+    "beleihungswert",
+    "beleihungswert berechnen",
+    "beleihungsgrenze",
+    "beleihungswertermittlung"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Finanzierung",
-  "formula": null,
+  "formula": "Beleihungsauslauf = Darlehen / Beleihungswert × 100",
   "sources": [],
-  "assistantAnswer": "Vorsichtig ermittelter, langfristig erzielbarer Objektwert der Bank. Der Beleihungswert ist ein von der Bank vorsichtig und nachhaltig ermittelter Sicherheitenwert, der vom Kaufpreis oder aktuellen Marktwert abweichen kann. Er bildet die Basis für den Beleihungsauslauf.",
-  "explanation": "Der Beleihungswert ist ein von der Bank vorsichtig und nachhaltig ermittelter Sicherheitenwert, der vom Kaufpreis oder aktuellen Marktwert abweichen kann. Er bildet die Basis für den Beleihungsauslauf.",
-  "practiceExample": "500.000 € Kaufpreis, 450.000 € Beleihungswert und 360.000 € Darlehen ergeben 80 % Beleihungsauslauf trotz nur 72 % Darlehen/Kaufpreis."
+  "assistantAnswer": "Der Beleihungswert ist der vorsichtig angesetzte Wert einer Immobilie, mit dem die Bank über Ihren Kredit entscheidet. Er liegt oft unter dem Kaufpreis und bestimmt mit, wie viel Sie leihen können und zu welchem Zins.",
+  "explanation": "Eine genaue Regel gibt es für Banken, die Pfandbriefe ausgeben. Dort bewertet ein Gutachter, der mit der Kreditentscheidung nichts zu tun hat. Der Wert soll langfristig haltbar sein und darf keine Spekulation enthalten. Über dem Marktwert darf er nicht liegen.",
+  "practiceExample": "Sie kaufen eine Wohnung für 400.000 € und möchten 320.000 € leihen. Gemessen am Kaufpreis sind das 80 %. Die Bank setzt aber nur 360.000 € als Beleihungswert an, also 10 % weniger. Der Beleihungsauslauf beträgt dann 88,9 %. Für einen Auslauf von 80 % dürften Sie nur 288.000 € leihen. Es fehlen 32.000 €. Entweder bringen Sie mehr Eigenkapital mit oder Sie zahlen meist einen höheren Zins. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was ist der Beleihungswert einer Immobilie?",
+    "antwort": "Der Beleihungswert ist der vorsichtig angesetzte Wert einer Immobilie, mit dem die Bank über Ihren Kredit entscheidet. Er liegt oft unter dem Kaufpreis und bestimmt mit, wie viel Sie leihen können und zu welchem Zins.",
+    "kurz": [
+      "Der Beleihungswert darf nicht über dem Marktwert liegen.",
+      "Im Beispiel wird aus 80 % des Kaufpreises ein Beleihungsauslauf von 88,9 %.",
+      "Fragen Sie nach dem angesetzten Wert, bevor Sie den Kaufvertrag unterschreiben."
+    ],
+    "einordnung": [
+      "Eine genaue Regel gibt es für Banken, die Pfandbriefe ausgeben. Dort bewertet ein Gutachter, der mit der Kreditentscheidung nichts zu tun hat. Der Wert soll langfristig haltbar sein und darf keine Spekulation enthalten. Über dem Marktwert darf er nicht liegen.[[1]]",
+      "Kurzfristige Schwankungen am Markt sollen dabei keine Rolle spielen. Gefragt ist, was eine Immobilie während der ganzen Laufzeit des Kredits voraussichtlich bringt.[[2]] Andere Banken können eigene Regeln anwenden. Deshalb kann der Wert für dieselbe Wohnung je nach Bank verschieden sein."
+    ],
+    "beispiel": [
+      "Sie kaufen eine Wohnung für 400.000 € und möchten 320.000 € leihen. Gemessen am Kaufpreis sind das 80 %. Die Bank setzt aber nur 360.000 € als Beleihungswert an, also 10 % weniger. Der Beleihungsauslauf beträgt dann 88,9 %.",
+      "Für einen Auslauf von 80 % dürften Sie nur 288.000 € leihen. Es fehlen 32.000 €. Entweder bringen Sie mehr Eigenkapital mit oder Sie zahlen meist einen höheren Zins. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Dasselbe Darlehen, zwei Maßstäbe",
+      "kopf": [
+        "Rechnung",
+        "Kaufpreis 400.000 €",
+        "Beleihungswert 360.000 €"
+      ],
+      "zeilen": [
+        [
+          "320.000 € Darlehen sind",
+          "80,0 %",
+          "88,9 %"
+        ],
+        [
+          "80 % davon sind",
+          "320.000 €",
+          "288.000 €"
+        ],
+        [
+          "60 % davon sind",
+          "240.000 €",
+          "216.000 €"
+        ]
+      ]
+    },
+    "abschnitte": [
+      {
+        "h2": "Beleihungswert, Verkehrswert und Kaufpreis",
+        "absaetze": [
+          "Der Kaufpreis ist das, worauf Sie sich mit dem Verkäufer einigen. Der <a href=\"/lexikon/verkehrswert/\">Verkehrswert</a> ist der geschätzte Marktpreis an einem bestimmten Tag. Der Beleihungswert schaut weiter nach vorn und lässt Übertreibungen weg. Zahlen Sie einen hohen Liebhaberpreis, ändert das am Beleihungswert nichts."
+        ]
+      },
+      {
+        "h2": "Wie die Bank den Wert ermittelt",
+        "absaetze": [
+          "Bei Pfandbriefbanken steht der <a href=\"/lexikon/ertragswert/\">Ertragswert</a> im Vordergrund, also die Miete, die sich auf Dauer erzielen lässt. Bei Häusern mit einer oder zwei Wohnungen und bei Eigentumswohnungen darf der Wert auch über Sachwert oder Vergleichspreise bestimmt werden, wenn sie sich für Eigennutzer eignen. Sichtbarer <a href=\"/lexikon/instandhaltungsstau/\">Instandhaltungsstau</a> wird abgezogen.[[3]] Auch ein <a href=\"/lexikon/wohnrecht/\">Wohnrecht</a> oder ein <a href=\"/lexikon/erbbaurecht/\">Erbbaurecht</a> kann den Wert senken."
+        ]
+      },
+      {
+        "h2": "Was es für Käufer und Verkäufer heißt",
+        "absaetze": [
+          "Klären Sie vor dem Notartermin, mit welchem Wert die Bank rechnet. Fragen Sie auch, ab welchem <a href=\"/lexikon/beleihungsauslauf/\">Beleihungsauslauf</a> der Zins steigt. Manchmal reicht etwas mehr <a href=\"/lexikon/eigenkapital/\">Eigenkapital</a>, um unter eine Grenze zu kommen. Geben Sie der Bank Unterlagen zu Modernisierungen mit.",
+          "In der <a href=\"/finanzierungsberatung\">Finanzierungsberatung</a> vergleichen wir ⟦zb.banken⟧ Banken über Europace und Baufinex. Das Erstgespräch kostet nichts. Verkaufen Sie mit uns, prüfen wir die Finanzierung der Käufer, bevor wir den Kaufvertrag beim Notar beauftragen."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist der Unterschied zwischen Beleihungswert und Marktwert?",
+        "a": "Der Marktwert gilt für einen bestimmten Tag. Der Beleihungswert soll über die ganze Laufzeit des Darlehens halten und lässt vorübergehende Preisspitzen weg.[[2]]"
+      },
+      {
+        "q": "Was ist der Unterschied zwischen Beleihungswert und Beleihungsgrenze?",
+        "a": "Der Beleihungswert ist ein Betrag in Euro. Die Beleihungsgrenze sagt, wie viel Prozent davon belastet werden. Bei Darlehen, die einen Pfandbrief absichern, zählen nur die ersten 60 % des Beleihungswerts.[[4]] Höhere Darlehen sind trotzdem möglich."
+      },
+      {
+        "q": "Wie viel Prozent vom Kaufpreis sind der Beleihungswert?",
+        "a": "Eine feste Zahl gibt es nicht. Im Beispiel sind es 90 %. Fragen Sie Ihre Bank nach dem Wert und vergleichen Sie bei knapper Finanzierung zwei Angebote."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 16 Pfandbriefgesetz (PfandBG)",
+        "url": "https://www.gesetze-im-internet.de/pfandbg/__16.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 3 Beleihungswertermittlungsverordnung (BelWertV)",
+        "url": "https://www.gesetze-im-internet.de/belwertv/__3.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 4 Beleihungswertermittlungsverordnung (BelWertV)",
+        "url": "https://www.gesetze-im-internet.de/belwertv/__4.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 14 Pfandbriefgesetz (PfandBG)",
+        "url": "https://www.gesetze-im-internet.de/pfandbg/__14.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "titel": "Beleihungswert: Unterschied zum Kaufpreis"
 }

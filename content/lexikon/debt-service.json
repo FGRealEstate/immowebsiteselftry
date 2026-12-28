@@ -1,18 +1,114 @@
 {
-  "term": "Debt Service",
-  "definition": "Summe aus Zins und Tilgung.",
-  "beschreibung": "Debt Service ist der Kapitaldienst aus Zins und Tilgung. Beispiel: 1.200 € Monatsrate ergeben 14.400 € im Jahr, die Grundlage der DSCR-Rechnung.",
+  "titel": "Kapitaldienst (Debt Service): Bedeutung und Berechnung",
+  "term": "Kapitaldienst (Debt Service)",
+  "definition": "Summe aus Zins und Tilgung in einem Zeitraum.",
+  "beschreibung": "Kapitaldienst, auf Englisch Debt Service, ist die Summe aus Zins und Tilgung. Beispiel: 180.000 € zu 4 + 2 % ergeben 10.800 € im Jahr.",
   "id": "debt-service",
   "slug": "debt-service",
   "url": "/lexikon/debt-service/",
   "keywords": [
-    "debt service"
+    "debt service",
+    "kapitaldienst",
+    "kapitaldienst berechnen",
+    "kapitaldienstfähigkeit",
+    "kapitaldienstgrenze",
+    "zins und tilgung"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Finanzierung",
-  "formula": null,
+  "formula": "Kapitaldienst im Jahr = Zinsen + Tilgung = Monatsrate × 12; DSCR = Mietüberschuss / Kapitaldienst",
   "sources": [],
-  "assistantAnswer": "Summe aus Zins und Tilgung. Debt Service beziehungsweise Kapitaldienst umfasst die periodischen Zahlungen an Fremdkapitalgeber, typischerweise Zins und Tilgung. Bei endfälligen oder variabel strukturierten Darlehen kann der Zahlungsstrom abweichen.",
-  "explanation": "Debt Service beziehungsweise Kapitaldienst umfasst die periodischen Zahlungen an Fremdkapitalgeber, typischerweise Zins und Tilgung. Bei endfälligen oder variabel strukturierten Darlehen kann der Zahlungsstrom abweichen.",
-  "practiceExample": "1.200 € Monatsrate entsprechen 14.400 € jährlichem Debt Service. Für DSCR-Rechnungen wird dieser Betrag dem definierten verfügbaren Ertrag gegenübergestellt."
+  "assistantAnswer": "Kapitaldienst, auf Englisch Debt Service, ist die Summe aus Zins und Tilgung in einem Zeitraum, meist in einem Jahr. Bei 180.000 € Darlehen mit 4 % Zins und 2 % Tilgung sind das 10.800 € im Jahr oder 900 € im Monat.",
+  "explanation": "Der Kapitaldienst zeigt, wie viel Geld ein Darlehen laufend bindet. Banken stellen ihn bei Mehrfamilienhäusern und Gewerbe dem Ertrag des Objekts gegenüber. Dafür steht der DSCR, kurz für Debt Service Coverage Ratio, also die Deckung des Kapitaldienstes.",
+  "practiceExample": "Sie leihen 180.000 € zu 4 % Zins und 2 % Tilgung. Der Kapitaldienst beträgt 10.800 € im Jahr. Weil die Schuld mit jeder Rate sinkt, sind davon im ersten Jahr genau gerechnet rund 7.133 € Zinsen und 3.667 € Tilgung. Bringt die Immobilie nach allen laufenden Kosten 13.500 €, liegt der DSCR bei 13.500 geteilt durch 10.800, also 1,25. Es bleiben 2.700 € im Jahr als Abstand. Sinkt der Überschuss auf 10.260 €, liegt der DSCR bei 0,95 und Sie zahlen 540 € im Jahr dazu. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Was bedeutet Kapitaldienst und wie berechne ich ihn?",
+    "antwort": "Kapitaldienst, auf Englisch Debt Service, ist die Summe aus Zins und Tilgung in einem Zeitraum, meist in einem Jahr. Bei 180.000 € Darlehen mit 4 % Zins und 2 % Tilgung sind das 10.800 € im Jahr oder 900 € im Monat.",
+    "kurz": [
+      "Der Kapitaldienst im Jahr ist die Monatsrate mal zwölf, dazu kommen vereinbarte Sondertilgungen.",
+      "Der Mietüberschuss geteilt durch den Kapitaldienst ergibt den DSCR.",
+      "Liegt der DSCR unter 1, zahlen Sie dazu."
+    ],
+    "einordnung": [
+      "Der Kapitaldienst zeigt, wie viel Geld ein Darlehen laufend bindet. Banken stellen ihn bei Mehrfamilienhäusern und Gewerbe dem Ertrag des Objekts gegenüber. Dafür steht der <a href=\"/lexikon/dscr/\">DSCR</a>, kurz für Debt Service Coverage Ratio, also die Deckung des Kapitaldienstes.",
+      "Beim Annuitätendarlehen bleibt die Rate während der <a href=\"/lexikon/zinsbindung/\">Zinsbindung</a> gleich. Der Zinsanteil wird kleiner, die Tilgung größer, der Kapitaldienst ändert sich nicht. Bei einem endfälligen Darlehen zahlen Sie erst nur Zinsen und am Ende die ganze Schuld auf einmal. In diesem Jahr ist der Kapitaldienst sehr hoch."
+    ],
+    "beispiel": [
+      "Sie leihen 180.000 € zu 4 % Zins und 2 % Tilgung. Der Kapitaldienst beträgt 10.800 € im Jahr. Weil die Schuld mit jeder Rate sinkt, sind davon im ersten Jahr genau gerechnet rund 7.133 € Zinsen und 3.667 € Tilgung.",
+      "Bringt die Immobilie nach allen laufenden Kosten 13.500 €, liegt der DSCR bei 13.500 geteilt durch 10.800, also 1,25. Es bleiben 2.700 € im Jahr als Abstand. Sinkt der Überschuss auf 10.260 €, liegt der DSCR bei 0,95 und Sie zahlen 540 € im Jahr dazu. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Kapitaldienst bei 180.000 € Darlehen",
+      "kopf": [
+        "Posten",
+        "Im Jahr",
+        "Im Monat"
+      ],
+      "zeilen": [
+        [
+          "Zins, 4 %",
+          "7.200 €",
+          "600 €"
+        ],
+        [
+          "Tilgung, 2 %",
+          "3.600 €",
+          "300 €"
+        ],
+        [
+          "Kapitaldienst",
+          "10.800 €",
+          "900 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Was Banken daraus lesen",
+        "absaetze": [
+          "Ein DSCR von 1,0 heißt, dass der Überschuss gerade so reicht. Wie groß der Abstand sein muss, legt jede Bank selbst fest. Fragen Sie auch, welchen Ertrag sie ansetzt. Zieht sie pauschal mehr Kosten ab, als Sie tatsächlich haben, fällt der DSCR dort niedriger aus als in Ihrer Rechnung. Nur auf die Zinsen schaut der <a href=\"/lexikon/zinsdeckungsgrad/\">Zinsdeckungsgrad</a>."
+        ]
+      },
+      {
+        "h2": "Zins und Tilgung nicht verwechseln",
+        "absaetze": [
+          "Der Kapitaldienst zeigt, was vom Konto abgeht. Er zeigt nicht, was das Darlehen kostet. Kosten sind die Zinsen. Die <a href=\"/lexikon/tilgung/\">Tilgung</a> senkt Ihre Schuld. Das ist auch bei der Steuer wichtig: Schuldzinsen sind bei Vermietung <a href=\"/lexikon/werbungskosten/\">Werbungskosten</a>,[[1]] die Tilgung nicht."
+        ]
+      },
+      {
+        "h2": "Was es für Sie heißt",
+        "absaetze": [
+          "Rechnen Sie den Kapitaldienst zweimal, einmal mit dem heutigen Zins und einmal für die Zeit nach der Zinsbindung. Eine niedrigere Tilgung senkt ihn sofort, lässt aber mehr <a href=\"/lexikon/restschuld/\">Restschuld</a> übrig.",
+          "Wir klären beim Kauf früh, ob die Finanzierung realistisch ist. Dafür vergleichen wir die Konditionen von ⟦zb.banken⟧ Banken. Das Erstgespräch ist kostenlos, mehr unter <a href=\"/finanzierungsberatung\">Finanzierungsberatung</a>."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was bedeutet Kapitaldienstfähigkeit?",
+        "a": "Kapitaldienstfähigkeit heißt, dass Zins und Tilgung dauerhaft bezahlt werden können. Bei Verbraucherdarlehen prüft die Bank dafür unter anderem Einkommen und Ausgaben.[[2]] Bei einem Mietshaus schaut sie zusätzlich auf den Ertrag des Objekts."
+      },
+      {
+        "q": "Wie berechne ich meine Kapitaldienstgrenze?",
+        "a": "Ziehen Sie von Ihrem monatlichen Einkommen alle Ausgaben und einen Puffer ab. Was übrig bleibt, können Sie höchstens für Zins und Tilgung einsetzen. Bei 1.200 € im Monat wären das 14.400 € im Jahr. Jede Bank rechnet mit eigenen Pauschalen."
+      },
+      {
+        "q": "Was ist der Unterschied zum Zinsdeckungsgrad?",
+        "a": "Der <a href=\"/lexikon/zinsdeckungsgrad/\">Zinsdeckungsgrad</a> vergleicht den Überschuss nur mit den Zinsen. Der DSCR nimmt die Tilgung dazu und ist deshalb strenger."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 9 Einkommensteuergesetz (EStG)",
+        "url": "https://www.gesetze-im-internet.de/estg/__9.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 505b BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__505b.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

@@ -8,13 +8,13 @@
   "keywords": [
     "dscr"
   ],
-  "updated": "2026-10-27",
+  "updated": "2026-12-24",
   "category": "Finanzierung",
   "explanation": "Der DSCR (Debt Service Coverage Ratio), auf Deutsch Schuldendienst- oder Kapitaldienstdeckungsgrad, stellt Einnahmen den Zinsen und der Tilgung gegenüber. Bei einer vermieteten Immobilie bietet sich als Einnahme der Reinertrag an: die Jahresmiete abzüglich der Bewirtschaftungskosten, die nicht umgelegt werden. Der Schuldendienst ist die Summe aus Zins und Tilgung eines Jahres.",
   "practiceExample": "Angenommen, Sie kaufen eine vermietete Wohnung im Berliner Umland, etwa in Bernau: 65 m², Baujahr 1995, 9 € Kaltmiete je m², also 585 € im Monat und 7.020 € im Jahr, für 160.000 €. Nach 1.210 € für Verwaltung, Instandhaltung und Mietausfall bleibt ein Reinertrag von 5.810 €. Das Darlehen über 160.000 € kostet bei einem Beispielzins von 4 % und 1,5 % Tilgung 8.800 € im Jahr. Der DSCR liegt bei 0,66. Mit 2 % Tilgung sinkt er auf 0,61. Leihen Sie sich 100.000 € und bringen mehr Eigenkapital ein, steigt er auf 1,06.",
   "formula": "DSCR = Reinertrag / Kapitaldienst (Zins + Tilgung)",
   "sources": [],
-  "assistantAnswer": "Verhältnis des zur Verfügung stehenden Überschusses zum Schuldendienst. Der Debt Service Coverage Ratio misst, wie oft ein definierter verfügbarer Ertrag den Kapitaldienst aus Zins und Tilgung deckt. Die Aussage hängt stark davon ab, welche Ergebnisgröße im Zähler verwendet wird.",
+  "assistantAnswer": "Der DSCR zeigt, ob die Einnahmen einer Immobilie für Zins und Tilgung reichen. Sie teilen den jährlichen Reinertrag durch die Jahresrate des Darlehens. Bei 1 deckt die Miete die Rate genau, darunter zahlen Sie zu.",
   "ausbau": {
     "einordnung": [
       "Der DSCR (Debt Service Coverage Ratio), auf Deutsch Schuldendienst- oder Kapitaldienstdeckungsgrad, stellt Einnahmen den Zinsen und der Tilgung gegenüber.[[1]] Bei einer vermieteten Immobilie bietet sich als Einnahme der Reinertrag an: die Jahresmiete abzüglich der Bewirtschaftungskosten, die nicht umgelegt werden.[[2,3]] Der Schuldendienst ist die Summe aus Zins und Tilgung eines Jahres.[[4]]",
@@ -26,6 +26,12 @@
       "Mit 2 % Tilgung sinkt er auf 0,61. Leihen Sie sich 100.000 € und bringen mehr Eigenkapital ein, steigt er auf 1,06."
     ],
     "abschnitte": [
+      {
+        "h2": "Vom DSCR zum möglichen Darlehen",
+        "absaetze": [
+          "Sie können die Formel umdrehen. Bei 4 % Zins und 1,5 % Tilgung kostet jeder geliehene Euro 5,5 Cent im Jahr. Mit 5.810 € Reinertrag trägt die Wohnung also höchstens rund 105.600 € Darlehen. Soll der DSCR bei 1,2 liegen, sind es rund 88.000 €. Den Rest der 178.512 € Gesamtkosten bringen Sie als Eigenkapital ein. Der <a href=\"/lexikon/zinsdeckungsgrad/\">Zinsdeckungsgrad</a> zählt dagegen nur die Zinsen und lässt die Tilgung weg."
+        ]
+      },
       {
         "h2": "Wie Sie den Wert lesen",
         "absaetze": [
@@ -99,6 +105,27 @@
       {
         "zahl": "5.809,60 / 8.800 = 0,66; / 9.600 = 0,61; / 5.500 = 1,06",
         "fundstelle": "Rechnung, Marktprüfung runde-3.md"
+      }
+    ],
+    "frage": "Was ist der DSCR und wie berechne ich ihn?",
+    "antwort": "Der DSCR zeigt, ob die Einnahmen einer Immobilie für Zins und Tilgung reichen. Sie teilen den jährlichen Reinertrag durch die Jahresrate des Darlehens. Bei 1 deckt die Miete die Rate genau, darunter zahlen Sie zu.",
+    "kurz": [
+      "5.810 € Reinertrag bei 8.800 € Rate ergeben einen DSCR von 0,66.",
+      "Mit 100.000 € statt 160.000 € Darlehen steigt er im Beispiel auf 1,06.",
+      "Rechnen Sie mit dem Reinertrag. Mit der Kaltmiete sieht der Wert zu gut aus."
+    ],
+    "faq": [
+      {
+        "q": "Welcher DSCR ist gut?",
+        "a": "Ab 1 trägt sich die Immobilie, darüber entsteht ein Puffer. Bei Projektfinanzierungen gilt 1,2 als Minimum.[[1]] Welchen Wert eine Bank bei Ihnen sehen will, legt sie selbst fest."
+      },
+      {
+        "q": "Was ist der Unterschied zwischen DSCR und Zinsdeckungsgrad?",
+        "a": "Der <a href=\"/lexikon/zinsdeckungsgrad/\">Zinsdeckungsgrad</a> vergleicht den Ertrag nur mit den Zinsen. Der DSCR nimmt die Tilgung dazu und ist deshalb immer der strengere Wert, sobald Sie tilgen."
+      },
+      {
+        "q": "Wofür steht die Abkürzung DSCR?",
+        "a": "Für Debt Service Coverage Ratio. Auf Deutsch heißt die Kennzahl Kapitaldienstdeckungsgrad oder Schuldendienstdeckungsgrad.[[1]]"
       }
     ]
   }

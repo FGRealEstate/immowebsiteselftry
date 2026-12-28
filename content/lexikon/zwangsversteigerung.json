@@ -1,18 +1,181 @@
 {
   "term": "Zwangsversteigerung",
+  "titel": "Zwangsversteigerung: Ablauf und wie Sie sie vermeiden",
   "definition": "Gerichtliches Verfahren zur Verwertung einer Immobilie.",
-  "beschreibung": "Die Zwangsversteigerung ist ein gerichtliches Verwertungsverfahren. Bieter prüfen Gutachten, Grundbuch, bleibende Rechte und Sicherheitsleistung genau.",
+  "beschreibung": "Wie eine Zwangsversteigerung abläuft und wie ein freier Verkauf vorher noch möglich ist. Mit Rechnung, Fristen und Grenzen von 50 und 70 Prozent.",
   "id": "zwangsversteigerung",
   "slug": "zwangsversteigerung",
   "url": "/lexikon/zwangsversteigerung/",
   "keywords": [
-    "zwangsversteigerung"
+    "zwangsversteigerung",
+    "zwangsversteigerung vermeiden",
+    "zwangsversteigerung ablauf",
+    "freihändiger verkauf",
+    "verkehrswert zwangsversteigerung",
+    "teilungsversteigerung"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Immobilienkauf",
   "formula": null,
   "sources": [],
-  "assistantAnswer": "Gerichtliches Verfahren zur Verwertung einer Immobilie. Zwangsversteigerung ist ein gerichtliches Verwertungsverfahren. Erwerber müssen Gutachten, Grundbuch, bestehenbleibende Rechte, Sicherheitsleistung und eingeschränkte Gewährleistung besonders sorgfältig prüfen.",
-  "explanation": "Zwangsversteigerung ist ein gerichtliches Verwertungsverfahren. Erwerber müssen Gutachten, Grundbuch, bestehenbleibende Rechte, Sicherheitsleistung und eingeschränkte Gewährleistung besonders sorgfältig prüfen.",
-  "practiceExample": "Ein Zuschlag unter vermeintlichem Marktwert kann wirtschaftlich unattraktiv werden, wenn erheblicher Sanierungsbedarf oder bestehenbleibende Rechte nicht eingepreist wurden."
+  "assistantAnswer": "Die Zwangsversteigerung ist ein gerichtliches Verfahren zur Verwertung einer Immobilie. Solange der Zuschlag nicht erteilt ist, kann ein freier Verkauf sie noch vermeiden, wenn die Gläubiger mitmachen.",
+  "explanation": "Das Gericht ordnet die Versteigerung auf Antrag an. Meist stellt ihn die Bank, wenn das Darlehen nicht mehr bezahlt wird. Danach lässt das Gericht den Verkehrswert feststellen, nötigenfalls durch einen Sachverständigen.",
+  "practiceExample": "Ein Haus hat einen Verkehrswert von 400.000 €. Mit Zinsen und Kosten sind 320.000 € offen. Findet sich vor dem Termin ein Käufer für 390.000 €, sind alle Schulden bezahlt und es bleiben 70.000 €. Kommt es zur Versteigerung und geht das Haus für 280.000 € weg, also für sieben Zehntel des Werts, fehlen 40.000 €. Diese Schulden bleiben. Der Unterschied beträgt 110.000 €. Eine Versteigerung kann auch mehr bringen. Alle Werte sind Annahmen, die Kosten des Verkaufs kommen dazu.",
+  "ausbau": {
+    "frage": "Wie läuft eine Zwangsversteigerung ab?",
+    "antwort": "Die Zwangsversteigerung ist ein gerichtliches Verfahren zur Verwertung einer Immobilie. Solange der Zuschlag nicht erteilt ist, kann ein freier Verkauf sie noch vermeiden, wenn die Gläubiger mitmachen.",
+    "kurz": [
+      "Sprechen Sie mit der Bank, sobald Sie eine Rate nicht zahlen können.",
+      "Für den Antrag auf einen Aufschub haben Sie nur zwei Wochen Zeit.",
+      "Im ersten Termin scheitert ein Gebot unter der Hälfte des Verkehrswerts."
+    ],
+    "einordnung": [
+      "Das Gericht ordnet die Versteigerung auf Antrag an.[[1]] Meist stellt ihn die Bank, wenn das Darlehen nicht mehr bezahlt wird. Danach lässt das Gericht den <a href=\"/lexikon/verkehrswert/\">Verkehrswert</a> feststellen, nötigenfalls durch einen Sachverständigen.[[2]]",
+      "Im Termin werden dieser Wert, die Ansprüche der Gläubiger und das geringste Gebot bekannt gegeben. Erst danach können Interessenten bieten.[[3]] Mit dem Zuschlag wird der Bieter Eigentümer,[[4]] ein Notarvertrag ist nicht nötig."
+    ],
+    "beispiel": [
+      "Ein Haus hat einen Verkehrswert von 400.000 €. Mit Zinsen und Kosten sind 320.000 € offen. Findet sich vor dem Termin ein Käufer für 390.000 €, sind alle Schulden bezahlt und es bleiben 70.000 €.",
+      "Kommt es zur Versteigerung und geht das Haus für 280.000 € weg, also für sieben Zehntel des Werts, fehlen 40.000 €. Diese Schulden bleiben. Der Unterschied beträgt 110.000 €. Eine Versteigerung kann auch mehr bringen. Alle Werte sind Annahmen, die Kosten des Verkaufs kommen dazu."
+    ],
+    "beispielTabelle": {
+      "titel": "Freier Verkauf und Versteigerung im Vergleich",
+      "kopf": [
+        "Posten",
+        "Freier Verkauf",
+        "Versteigerung"
+      ],
+      "zeilen": [
+        [
+          "Erlös",
+          "390.000 €",
+          "280.000 €"
+        ],
+        [
+          "Offene Schulden",
+          "−320.000 €",
+          "−320.000 €"
+        ],
+        [
+          "Ergebnis",
+          "70.000 €",
+          "−40.000 €"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "So können Sie die Versteigerung vermeiden",
+        "absaetze": [
+          "Reden Sie früh mit der Bank. Vielleicht genügt eine kleinere Rate oder eine Pause. Reicht das nicht, ist ein freier Verkauf ein möglicher Weg. Er braucht die Zustimmung der Gläubiger, weil ihre Rechte im Grundbuch stehen.",
+          "Läuft das Verfahren schon, gibt es drei Wege. Der Gläubiger kann den Antrag zurücknehmen, dann wird das Verfahren aufgehoben.[[5]] Er kann eine Einstellung bewilligen.[[6]] Oder Sie beantragen selbst einen Aufschub von höchstens sechs Monaten. Dafür muss Aussicht bestehen, dass die Versteigerung so vermieden wird.[[7]] Diesen Antrag müssen Sie binnen zwei Wochen stellen, nachdem Ihnen der Hinweis des Gerichts zugestellt wurde.[[8]]"
+        ]
+      },
+      {
+        "h2": "Die Grenzen von 50 und 70 Prozent",
+        "absaetze": [
+          "Erreicht das höchste Gebot nicht die Hälfte des Verkehrswerts, muss das Gericht den Zuschlag versagen.[[9]] Im Beispiel sind das 200.000 €. Liegt es unter sieben Zehnteln, kann ein Gläubiger das beantragen, der sonst leer ausginge.[[2]] In einem neuen Termin nach einer solchen Versagung gelten beide Grenzen nicht mehr.[[9]]"
+        ]
+      },
+      {
+        "h2": "Was Käufer wissen müssen",
+        "absaetze": [
+          "Lesen Sie Gutachten und <a href=\"/lexikon/grundbuch/\">Grundbuch</a> beim Gericht. Einen Anspruch auf Gewährleistung gibt es nicht.[[10]] Manche Rechte bleiben nach dem Zuschlag bestehen.[[11]] Bieter müssen auf Verlangen ein Zehntel des Verkehrswerts als Sicherheit leisten.[[12]]"
+        ]
+      },
+      {
+        "h2": "Was es für Eigentümer heißt",
+        "absaetze": [
+          "Öffnen Sie jeden Brief vom Gericht und notieren Sie das Datum der Zustellung. Holen Sie sich rechtlichen Rat und fragen Sie bei einer Schuldnerberatung nach. Beides ist auch sinnvoll, wenn Sie verkaufen möchten.",
+          "Wir nennen Ihnen in der <a href=\"/immobilienbewertung/\">kostenlosen Bewertung</a> meist noch am selben Tag einen Wert, mit dem Sie zur Bank gehen können. Beim <a href=\"/verkaufen\">Verkauf</a> stimmen wir den Ablauf mit den Gläubigern ab und prüfen die Finanzierung der Käufer vor dem Notartermin. Ob die Zeit reicht, sagen wir Ihnen ehrlich."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kann ich nach Beginn der Versteigerung noch verkaufen?",
+        "a": "Ja, bis zum Zuschlag ist das möglich, wenn die Gläubiger zustimmen und das Verfahren beenden. Je näher der Termin rückt, desto enger wird es."
+      },
+      {
+        "q": "Was passiert, wenn der Erlös nicht reicht?",
+        "a": "Dann bleiben die restlichen Schulden bestehen. Sprechen Sie mit der Bank und einer Schuldnerberatung über die nächsten Schritte."
+      },
+      {
+        "q": "Muss ein Mieter nach der Versteigerung ausziehen?",
+        "a": "Nicht automatisch. Der neue Eigentümer hat ein besonderes Kündigungsrecht mit gesetzlicher Frist, nur zum ersten möglichen Termin.[[13]] Bei einer Wohnung braucht er trotzdem einen berechtigten Grund.[[14]]"
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 15 Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__15.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 74a Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__74a.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 66 Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__66.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 90 Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__90.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 29 Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__29.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 30 Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__30.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 30a Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__30a.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 30b Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__30b.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 85a Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__85a.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 56 Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__56.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 52 Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__52.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 68 Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__68.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 57a Zwangsversteigerungsgesetz (ZVG)",
+        "url": "https://www.gesetze-im-internet.de/zvg/__57a.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 573 BGB",
+        "url": "https://www.gesetze-im-internet.de/bgb/__573.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

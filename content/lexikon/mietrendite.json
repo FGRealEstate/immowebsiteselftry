@@ -1,17 +1,132 @@
 {
   "term": "Mietrendite",
   "definition": "Mietertrag im Verhältnis zu einer Wert- oder Kostenbasis.",
-  "beschreibung": "Die Mietrendite setzt den Mietertrag ins Verhältnis zu einer Wert- oder Kostenbasis. Für Vergleiche müssen Definition, Zeitraum und Kosten gleich sein.",
+  "beschreibung": "Die Mietrendite setzt die Jahresmiete ins Verhältnis zum Preis. Beispiel: 4,39 % brutto und 3,25 % netto für dieselbe Wohnung, mit Rechenweg.",
   "id": "mietrendite",
   "slug": "mietrendite",
   "url": "/lexikon/mietrendite/",
   "keywords": [
-    "mietrendite"
+    "mietrendite",
+    "mietrendite berechnen",
+    "objektrendite",
+    "rendite immobilie berechnen"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Kapitalanlage",
-  "explanation": "Mietertrag im Verhältnis zu einer Wert- oder Kostenbasis. Mietrendite ist eine Investmentkennzahl bzw. Risikogröße. Für Vergleiche müssen Definition, Zeitraum und einbezogene Kosten identisch sein.",
-  "formula": null,
+  "explanation": "Die Mietrendite zeigt, was eine Immobilie im Jahr bringt, bevor Kredit und Steuern berücksichtigt werden. Die Rendite nach Kosten heißt auch Objektrendite. Eine gesetzliche Formel gibt es für beide Begriffe nicht. Fragen Sie deshalb bei jeder Zahl nach, wie sie berechnet wurde und welche Kosten darin stecken.",
+  "formula": "Nettomietrendite = (Jahreskaltmiete − laufende Kosten) / (Kaufpreis + Kaufnebenkosten) × 100",
   "sources": [],
-  "assistantAnswer": "Mietertrag im Verhältnis zu einer Wert- oder Kostenbasis. Mietertrag im Verhältnis zu einer Wert- oder Kostenbasis. Mietrendite ist eine Investmentkennzahl bzw. Risikogröße. Für Vergleiche müssen Definition, Zeitraum und einbezogene Kosten identisch sein."
+  "assistantAnswer": "Die Mietrendite ist der Mietertrag im Verhältnis zu einer Wert- oder Kostenbasis, meist zum Kaufpreis. Brutto teilen Sie die Jahreskaltmiete durch den Kaufpreis, netto ziehen Sie vorher die laufenden Kosten ab und zählen die Kaufnebenkosten zum Preis dazu.",
+  "titel": "Mietrendite berechnen: brutto, netto und Beispiel",
+  "practiceExample": "Eine vermietete Wohnung in Bernau hat 65 m² und kostet 160.000 €. Sie bringt 585 € Kaltmiete im Monat, also 7.020 € im Jahr. Brutto sind das 7.020 € geteilt durch 160.000 €, also 4,39 %. Mit 18.512 € Kaufnebenkosten zahlen Sie insgesamt 178.512 €. Von der Miete gehen 1.210 € für Verwaltung, Instandhaltung und Mietausfall ab. Es bleiben 5.810 €. Netto sind das 3,25 %. Alle Werte sind Annahmen.",
+  "ausbau": {
+    "frage": "Wie berechne ich die Mietrendite?",
+    "antwort": "Die Mietrendite ist der Mietertrag im Verhältnis zu einer Wert- oder Kostenbasis, meist zum Kaufpreis. Brutto teilen Sie die Jahreskaltmiete durch den Kaufpreis, netto ziehen Sie vorher die laufenden Kosten ab und zählen die Kaufnebenkosten zum Preis dazu.",
+    "kurz": [
+      "Im Beispiel sind es 4,39 % brutto und 3,25 % netto für dieselbe Wohnung.",
+      "Vergleichen Sie zwei Objekte nur mit derselben Formel.",
+      "Kredit und Steuern stecken in der Mietrendite nicht drin."
+    ],
+    "einordnung": [
+      "Die Mietrendite zeigt, was eine Immobilie im Jahr bringt, bevor Kredit und Steuern berücksichtigt werden. Die Rendite nach Kosten heißt auch Objektrendite. Eine gesetzliche Formel gibt es für beide Begriffe nicht. Fragen Sie deshalb bei jeder Zahl nach, wie sie berechnet wurde und welche Kosten darin stecken.",
+      "Ein ähnlicher Gedanke steht in der Wertermittlung. Dort ist der Reinertrag der jährliche Rohertrag abzüglich der <a href=\"/lexikon/bewirtschaftungskosten/\">Bewirtschaftungskosten</a>.[[1]] Dazu zählen Verwaltung, Instandhaltung, das Risiko von Mietausfall und Betriebskosten, die nicht umgelegt werden.[[2]]"
+    ],
+    "beispiel": [
+      "Eine vermietete Wohnung in Bernau hat 65 m² und kostet 160.000 €. Sie bringt 585 € Kaltmiete im Monat, also 7.020 € im Jahr. Brutto sind das 7.020 € geteilt durch 160.000 €, also 4,39 %.",
+      "Mit 18.512 € Kaufnebenkosten zahlen Sie insgesamt 178.512 €. Von der Miete gehen 1.210 € für Verwaltung, Instandhaltung und Mietausfall ab. Es bleiben 5.810 €. Netto sind das 3,25 %. Alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Brutto und netto für dieselbe Wohnung",
+      "kopf": [
+        "Rechenschritt",
+        "Brutto",
+        "Netto"
+      ],
+      "zeilen": [
+        [
+          "Jahreskaltmiete",
+          "7.020 €",
+          "7.020 €"
+        ],
+        [
+          "Laufende Kosten",
+          "nicht abgezogen",
+          "1.210 €"
+        ],
+        [
+          "Ertrag",
+          "7.020 €",
+          "5.810 €"
+        ],
+        [
+          "Kaufpreis",
+          "160.000 €",
+          "160.000 €"
+        ],
+        [
+          "Kaufnebenkosten",
+          "nicht enthalten",
+          "18.512 €"
+        ],
+        [
+          "Mietrendite",
+          "4,39 %",
+          "3,25 %"
+        ]
+      ],
+      "summe": true
+    },
+    "abschnitte": [
+      {
+        "h2": "Bruttomietrendite und Nettomietrendite",
+        "absaetze": [
+          "Die <a href=\"/lexikon/bruttomietrendite/\">Bruttomietrendite</a> ist schnell gerechnet und eignet sich für einen ersten Vergleich. Die <a href=\"/lexikon/nettomietrendite/\">Nettomietrendite</a> ist näher an dem, was Ihnen bleibt. Rechnen Sie bei jedem Objekt, das in die engere Wahl kommt, auch netto."
+        ]
+      },
+      {
+        "h2": "Drei Fehler, die das Ergebnis schönen",
+        "absaetze": [
+          "Der erste Fehler ist die Warmmiete. Vorauszahlungen für Betriebskosten sind kein Ertrag. Der zweite Fehler ist eine Miete, die noch niemand zahlt. Rechnen Sie mit der <a href=\"/lexikon/jahresnettokaltmiete/\">Jahresnettokaltmiete</a> aus dem Vertrag. Der dritte Fehler sind fehlende Kosten für Instandhaltung, weil im letzten Jahr nichts kaputtging."
+        ]
+      },
+      {
+        "h2": "Mietrendite und Kredit",
+        "absaetze": [
+          "Vergleichen Sie die Nettomietrendite mit dem Zins Ihres Darlehens. Liegt der Zins darüber, senkt jeder geliehene Euro die Rendite auf Ihr eigenes Geld. Wie das wirkt, lesen Sie beim <a href=\"/lexikon/fremdkapitalhebel/\">Hebeleffekt</a>. Was jeden Monat auf dem Konto bleibt, zeigt erst der <a href=\"/lexikon/cashflow/\">Cashflow</a>."
+        ]
+      },
+      {
+        "h2": "Was es für Anleger heißt",
+        "absaetze": [
+          "Unser kostenloser <a href=\"/investitionsrechner\">Investitionsrechner</a> rechnet Ihr Objekt über 10 bis 40 Jahre durch, mit Cashflow vor und nach Steuern, Zins, Tilgung und Restschuld. Ihre Eingaben werden nicht übertragen. Suchen Sie noch ein Objekt, helfen wir bei der <a href=\"/kapitalanlage\">Kapitalanlage</a>. Prüfen Sie jede Zahl trotzdem an Mietvertrag, Hausgeldabrechnung und Protokollen."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie lautet die Formel für die Mietrendite?",
+        "a": "Brutto rechnen Sie Jahreskaltmiete geteilt durch Kaufpreis mal 100. Netto ziehen Sie zuerst die laufenden Kosten ab und teilen durch Kaufpreis plus Kaufnebenkosten."
+      },
+      {
+        "q": "Wie berechne ich die Mietrendite mit Kredit?",
+        "a": "Die Mietrendite selbst bleibt gleich. Mit Kredit rechnen Sie die Rendite auf Ihr eigenes Geld aus. Dafür ziehen Sie die Zinsen vom Ertrag ab und teilen durch Ihr Eigenkapital."
+      },
+      {
+        "q": "Was ist eine gute Mietrendite?",
+        "a": "Das hängt von Lage, Zustand und Zins ab. Eine hohe Zahl kann auch auf Leerstand oder anstehende Reparaturen hinweisen. Vergleichen Sie ähnliche Objekte in derselben Gegend."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 31 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__31.html",
+        "stand": "abgerufen 26.12.2026"
+      },
+      {
+        "name": "§ 32 Immobilienwertermittlungsverordnung (ImmoWertV)",
+        "url": "https://www.gesetze-im-internet.de/immowertv_2022/__32.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  }
 }

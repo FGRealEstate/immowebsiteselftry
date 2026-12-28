@@ -1,17 +1,122 @@
 {
-  "term": "Fremdkapitalhebel",
-  "definition": "Veränderung der Eigenkapitalrendite durch Einsatz von Fremdkapital.",
-  "beschreibung": "Der Fremdkapitalhebel beschreibt, wie Fremdkapital die Eigenkapitalrendite verändert. Für Vergleiche müssen Definition, Zeitraum und Kosten identisch sein.",
+  "term": "Hebeleffekt",
+  "definition": "Wirkung von Krediten auf die Rendite des Eigenkapitals.",
+  "beschreibung": "Der Hebeleffekt zeigt, wie ein Kredit die Rendite Ihres Eigenkapitals verändert. Beispiel: dieselbe Wohnung mit 20 und 40 % eigenem Geld.",
   "id": "fremdkapitalhebel",
   "slug": "fremdkapitalhebel",
   "url": "/lexikon/fremdkapitalhebel/",
   "keywords": [
-    "fremdkapitalhebel"
+    "fremdkapitalhebel",
+    "hebeleffekt",
+    "hebelwirkung",
+    "leverage-effekt",
+    "leverage"
   ],
-  "updated": "2026-08-26",
+  "updated": "2026-12-26",
   "category": "Kapitalanlage",
-  "explanation": "Veränderung der Eigenkapitalrendite durch Einsatz von Fremdkapital. Fremdkapitalhebel ist eine Investmentkennzahl bzw. Risikogröße. Für Vergleiche müssen Definition, Zeitraum und einbezogene Kosten identisch sein.",
-  "formula": null,
+  "explanation": "Der Hebeleffekt heißt auch Hebelwirkung, Fremdkapitalhebel oder Leverage-Effekt. Sie kaufen mit wenig eigenem Geld ein großes Objekt und bekommen den Ertrag des ganzen Objekts. Dafür zahlen Sie der Bank Zinsen, egal wie gut die Vermietung läuft.",
+  "formula": "Eigenkapitalrendite = Objektrendite + (Objektrendite − Zinssatz) × Fremdkapital / Eigenkapital",
   "sources": [],
-  "assistantAnswer": "Veränderung der Eigenkapitalrendite durch Einsatz von Fremdkapital. Veränderung der Eigenkapitalrendite durch Einsatz von Fremdkapital. Fremdkapitalhebel ist eine Investmentkennzahl bzw. Risikogröße. Für Vergleiche müssen Definition, Zeitraum und einbezogene Kosten identisch sein."
+  "assistantAnswer": "Der Hebeleffekt ist die Wirkung von Krediten auf die Rendite des Eigenkapitals. Bringt die Immobilie mehr Rendite, als der Kredit an Zinsen kostet, steigt die Rendite auf Ihr eigenes Geld, sonst sinkt sie.",
+  "ausbau": {
+    "frage": "Wie funktioniert der Fremdkapitalhebel bei Immobilien?",
+    "antwort": "Der Hebeleffekt ist die Wirkung von Krediten auf die Rendite des Eigenkapitals. Bringt die Immobilie mehr Rendite, als der Kredit an Zinsen kostet, steigt die Rendite auf Ihr eigenes Geld, sonst sinkt sie.",
+    "kurz": [
+      "Vergleichen Sie den Zins mit der Rendite nach Kosten und nicht mit der Bruttorendite.",
+      "Weniger Eigenkapital verstärkt den Effekt in beide Richtungen.",
+      "Im Beispiel bringen 20 % Eigenkapital 9 % Rendite bei 4 % Zins und nur 1 % bei 6 % Zins."
+    ],
+    "einordnung": [
+      "Der Hebeleffekt heißt auch Hebelwirkung, Fremdkapitalhebel oder Leverage-Effekt. Sie kaufen mit wenig eigenem Geld ein großes Objekt und bekommen den Ertrag des ganzen Objekts. Dafür zahlen Sie der Bank Zinsen, egal wie gut die Vermietung läuft.",
+      "Schuldzinsen sind bei einer vermieteten Immobilie Werbungskosten.[[1]] Das ändert die Rechnung nach Steuern. Der Grundsatz bleibt gleich. Verdient das Objekt weniger, als der Kredit kostet, hilft auch der Steuerabzug nur teilweise."
+    ],
+    "beispiel": [
+      "Eine Wohnung kostet mit Nebenkosten 300.000 € und bringt nach allen Kosten 15.000 € im Jahr. Das sind 5 %. Mit 20 % Eigenkapital bringen Sie 60.000 € mit und leihen 240.000 €. Mit 40 % sind es 120.000 € und 180.000 €.",
+      "Bei 4 % Zins bleiben nach Zinsen 5.400 € oder 7.800 €. Das sind 9,0 % auf 60.000 € und 6,5 % auf 120.000 €. Bei 6 % Zins bleiben nur 600 € oder 4.200 €, also 1,0 % und 3,5 %. Tilgung und Steuern sind nicht eingerechnet, alle Werte sind Annahmen."
+    ],
+    "beispielTabelle": {
+      "titel": "Dieselbe Wohnung mit 20 und 40 % Eigenkapital",
+      "kopf": [
+        "Rechnung",
+        "20 % Eigenkapital",
+        "40 % Eigenkapital"
+      ],
+      "zeilen": [
+        [
+          "Eigenes Geld",
+          "60.000 €",
+          "120.000 €"
+        ],
+        [
+          "Darlehen",
+          "240.000 €",
+          "180.000 €"
+        ],
+        [
+          "Rest nach 4 % Zins",
+          "5.400 €",
+          "7.800 €"
+        ],
+        [
+          "Rendite bei 4 % Zins",
+          "9,0 %",
+          "6,5 %"
+        ],
+        [
+          "Rest nach 6 % Zins",
+          "600 €",
+          "4.200 €"
+        ],
+        [
+          "Rendite bei 6 % Zins",
+          "1,0 %",
+          "3,5 %"
+        ]
+      ]
+    },
+    "abschnitte": [
+      {
+        "h2": "Warum der Hebel im Alltag kleiner ausfällt",
+        "absaetze": [
+          "In der Formel fehlt die <a href=\"/lexikon/tilgung/\">Tilgung</a>. Sie zählt nicht als Kosten, geht aber jeden Monat vom Konto ab. Ein Objekt kann deshalb eine gute Eigenkapitalrendite haben und trotzdem Geld von Ihnen verlangen. Schauen Sie zusätzlich auf den <a href=\"/lexikon/cashflow/\">Cashflow</a>. Mit jeder Rate wächst außerdem Ihr Eigenkapital im Objekt und der Hebel wird schwächer."
+        ]
+      },
+      {
+        "h2": "Wo das Risiko liegt",
+        "absaetze": [
+          "Der Hebel wirkt auch beim Wert. Fällt der Wert der Wohnung um 10 %, sind 30.000 € weg. Bei 60.000 € Eigenkapital ist das die Hälfte Ihres Geldes, bei 120.000 € ein Viertel. Dieselbe Rechnung gilt nach oben. Verlassen Sie sich darauf aber nicht, denn ein steigender Preis lässt sich nicht planen."
+        ]
+      },
+      {
+        "h2": "Was es für Anleger heißt",
+        "absaetze": [
+          "Prüfen Sie zuerst, ob die <a href=\"/lexikon/mietrendite/\">Mietrendite</a> nach Kosten über dem Zins liegt. Ist sie niedriger, wird die Rechnung mit mehr Kredit schlechter. Rechnen Sie danach mit dem Zins, den Sie nach der <a href=\"/lexikon/zinsbindung/\">Zinsbindung</a> verkraften könnten. Halten Sie Geld für Reparaturen und Leerstand zurück.",
+          "Mit unserem kostenlosen <a href=\"/investitionsrechner\">Investitionsrechner</a> vergleichen Sie zwei Finanzierungen für dasselbe Objekt. Die passenden Darlehen suchen wir in der <a href=\"/finanzierungsberatung\">Finanzierungsberatung</a> bei ⟦zb.banken⟧ Banken. Das Erstgespräch kostet nichts."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was ist der Hebeleffekt bei Immobilien einfach erklärt?",
+        "a": "Sie verdienen auch mit dem Geld der Bank. Das lohnt sich, solange die Immobilie im Jahr mehr abwirft, als der Kredit an Zinsen kostet."
+      },
+      {
+        "q": "Wann ist der Hebeleffekt negativ?",
+        "a": "Sobald der Zins über der Rendite des Objekts liegt. Im Beispiel bringt die Wohnung 5 %. Bei 6 % Zins verdienen Sie mit 20 % Eigenkapital weniger als ohne Kredit."
+      },
+      {
+        "q": "Welche Rendite setze ich in die Formel ein?",
+        "a": "Den Ertrag nach allen laufenden Kosten, geteilt durch Kaufpreis und Nebenkosten. Mit der <a href=\"/lexikon/bruttomietrendite/\">Bruttomietrendite</a> wird das Ergebnis zu gut."
+      }
+    ],
+    "quellen": [
+      {
+        "name": "§ 9 Einkommensteuergesetz (EStG)",
+        "url": "https://www.gesetze-im-internet.de/estg/__9.html",
+        "stand": "abgerufen 26.12.2026"
+      }
+    ]
+  },
+  "practiceExample": "Eine Wohnung kostet mit Nebenkosten 300.000 € und bringt nach allen Kosten 15.000 € im Jahr. Das sind 5 %. Mit 20 % Eigenkapital bringen Sie 60.000 € mit und leihen 240.000 €. Mit 40 % sind es 120.000 € und 180.000 €. Bei 4 % Zins bleiben nach Zinsen 5.400 € oder 7.800 €. Das sind 9,0 % auf 60.000 € und 6,5 % auf 120.000 €. Bei 6 % Zins bleiben nur 600 € oder 4.200 €, also 1,0 % und 3,5 %. Tilgung und Steuern sind nicht eingerechnet, alle Werte sind Annahmen.",
+  "titel": "Hebeleffekt bei Immobilien: Chance und Risiko"
 }
