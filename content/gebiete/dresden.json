@@ -56,12 +56,12 @@
       "stichtag": "Kaufverträge 2025"
     },
     {
-      "wert": "7,07 €/m²",
-      "label": "Basismiete für 60 m² im Dresdner Mietspiegel 2025",
-      "detail": "Nettokalt, vor Zu- und Abschlägen für Baualter, Wohnlage und Ausstattung. Der Mietspiegel beruht auf 4.051 Datensätzen zum Stichtag 01.04.2024 und gilt bis 31.12.2026.",
-      "quelle": "Dresdner Mietspiegel 2025",
-      "url": "https://www.dresden.de/media/pdf/sozialamt/Mietspiegel_Dresden_2025.pdf",
-      "stichtag": "Stichtag 01.04.2024"
+      "wert": "7,42 €/m²",
+      "label": "Basismiete für 60 m² im Dresdner Mietspiegel 2027",
+      "detail": "Nettokalt, vor Zu- und Abschlägen für Baualter, Wohnlage und Ausstattung. Die Stadt hat die Werte von 2025 an die Entwicklung der Verbraucherpreise angepasst. Der Mietspiegel gilt vom 01.01.2027 bis 31.12.2028.",
+      "quelle": "Dresdner Mietspiegel 2027",
+      "url": "https://www.dresden.de/media/pdf/sozialamt/Mietspiegel_Dresden_2027.pdf",
+      "stichtag": "gültig ab 01.01.2027"
     }
   ],
   "abschnitte": [
@@ -181,8 +181,8 @@
       "herkunft": "Google-Autocomplete „bodenrichtwert dresden 2026“ und „bodenrichtwert dresden themenstadtplan“ (27.10.2026)"
     },
     {
-      "frage": "Welcher Mietspiegel gilt 2026 in Dresden?",
-      "antwort": "Der Dresdner Mietspiegel 2025, ein qualifizierter Mietspiegel. Er gilt vom 01.01.2025 bis 31.12.2026; ab 2027 erscheint ein neuer.[[8]] Zu- oder Abschläge je Stadtteil gibt es nicht: Die Wohnlage wird adressgenau als einfach, mittel oder gut eingestuft und mit 0,98, 1,00 oder 1,03 gewichtet.[[7]] Ihre Adresse prüfen Sie im Online-Mietspiegel der Stadt.[[8]]",
+      "frage": "Welcher Mietspiegel gilt 2027 in Dresden?",
+      "antwort": "Der Dresdner Mietspiegel 2027, ein qualifizierter Mietspiegel. Er gilt vom 01.01.2027 bis 31.12.2028 und löst den Mietspiegel 2025 ab.[[8]] Zu- oder Abschläge je Stadtteil gibt es nicht: Die Wohnlage wird adressgenau als einfach, mittel oder gut eingestuft und mit 0,98, 1,00 oder 1,03 gewichtet.[[7]] Ihre Adresse prüfen Sie im Online-Mietspiegel der Stadt.[[8]]",
       "herkunft": "Google-Autocomplete „mietspiegel dresden 2026“ und „mietspiegel dresden stadtteile“ (27.10.2026)"
     },
     {
@@ -233,9 +233,9 @@
       "stand": "Werte 2024"
     },
     {
-      "name": "Landeshauptstadt Dresden, Dresdner Mietspiegel 2025",
-      "url": "https://www.dresden.de/media/pdf/sozialamt/Mietspiegel_Dresden_2025.pdf",
-      "stand": "gültig 01.01.2025 bis 31.12.2026"
+      "name": "Landeshauptstadt Dresden, Dresdner Mietspiegel 2027",
+      "url": "https://www.dresden.de/media/pdf/sozialamt/Mietspiegel_Dresden_2027.pdf",
+      "stand": "gültig 01.01.2027 bis 31.12.2028, abgerufen 28.12.2026"
     },
     {
       "name": "Landeshauptstadt Dresden, Mietspiegel (Online-Mietspiegel und Wohnlagekarte)",
@@ -325,7 +325,7 @@
       "fundstelle": "D26, D27; STK 2024"
     },
     {
-      "zahl": "Mietspiegel 2025 qualifiziert, 01.01.2025–31.12.2026, ab 2027 neu; 4.051 Datensätze, Stichtag 01.04.2024; Basismiete 60 m² 7,07; Wohnlage 0,98/1,00/1,03; Zu-/Abschläge Baualter, Lage, Ausstattung, energetische Ausstattung",
+      "zahl": "Mietspiegel 2027 qualifiziert, 01.01.2027–31.12.2028, Werte 2025 mit Verbraucherpreisindex fortgeschrieben; Basismiete 60 m² 7,42 (Tabelle 1); Wohnlage 0,98/1,00/1,03; Zu-/Abschläge Baualter, Lage, Ausstattung, energetische Ausstattung",
       "fundstelle": "D49–D52; st/mietspiegel.txt Z. 11, 18, 65; ms2025.txt Z. 278–281, 343–345"
     },
     {
