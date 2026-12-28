@@ -1053,9 +1053,9 @@
 
   /* Update 103 §6 (24.12.2026): Fragen, bei denen die Stichwortsuche danebenlag (20 Testfragen). Sie werden vor allen Abläufen
      beantwortet. Keine Preisschätzung, keine Rechts- oder Steuerberatung, keine Namen anderer Makler. */
-  function rueckrufHtml(art, ort=''){
+  function rueckrufHtml(art, ort='', formular=''){
     const wer=art==='Finanzierung'?'Timon Fischer':'Lennart Geserich oder Timon Fischer';
-    const ziel=`/kontakt?thema=${encodeURIComponent(art)}${ort?`&ort=${encodeURIComponent(ort)}`:''}#kontaktformular`;
+    const ziel=formular||`/kontakt?thema=${encodeURIComponent(art)}${ort?`&ort=${encodeURIComponent(ort)}`:''}#kontaktformular`;
     return `<p>Möchten Sie, dass sich ${wer} bei Ihnen meldet?</p><div class="fg-ai-actions"><a class="fg-ai-action is-light" href="${escapeHtml(ziel)}"><i class="fas fa-phone"></i>Ja, bitte melden</a></div>`;
   }
   /* Update 124 §4 (24.12.2026): Wer nach Timon, Lennart oder einem Telefonat fragt, bekommt die richtige Person mit Nummer und E-Mail
@@ -1179,7 +1179,9 @@
     const f=leistung?null:besteFrage([t],text,[...FUELLWOERTER],.8);
     const a=f&&!f.haupt?{q:f.q,a:f.a}:{q:t.titel,a:t.antwort};
     const art={verkaufen:'Verkauf',kaufen:'Kauf',finanzierung:'Finanzierung'}[t.bereich];
-    addMessage('assistant',`<span class="fg-ai-kicker">${CAT_META[t.bereich]?.[1]||'Immobilienwissen'}</span><p><strong>${escapeHtml(a.q)}</strong></p><p>${escapeHtml(a.a)}</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="${escapeHtml(t.url)}">Zur Seite</a></div>${art?rueckrufHtml(art,t.url==='/gewerbeimmobilien/'?'':extractLocation(text)):''}`);
+    // Gewerbe hat ein eigenes Formular auf seiner Seite
+    const gewerbe=t.url==='/gewerbeimmobilien/';
+    addMessage('assistant',`<span class="fg-ai-kicker">${gewerbe?'Gewerbeimmobilien':CAT_META[t.bereich]?.[1]||'Immobilienwissen'}</span><p><strong>${escapeHtml(a.q)}</strong></p><p>${escapeHtml(a.a)}</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="${escapeHtml(t.url)}">Zur Seite</a></div>${art?rueckrufHtml(art,gewerbe?'':extractLocation(text),gewerbe?'/gewerbeimmobilien/#anfrage':''):''}`);
     return true;
   }
 
