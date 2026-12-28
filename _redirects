@@ -140,6 +140,7 @@ https://comforting-tapioca-3d640d.netlify.app/* https://fg-realestate.de/:splat 
 /wissen/immobilien-vergleichen /immobilienbewertung/ 301
 /wissen/ /blog/ 301
 # Update 74 §2 (01.12.2026): 301 statt 302; alte Artikel ohne erschienenes Gegenstück gehen dauerhaft auf die Blog-Übersicht
+/wissen/maklerprovision /maklerprovision/ 301
 /wissen/* /blog/ 301
 # Alte Standortseiten, die in einer Landkreisseite aufgegangen sind (Brief Gebietsseiten §5).
 # Die Gebietsseite nennt sie unter "ersetzt"; dann baut Eleventy die alte Seite nicht mehr.
