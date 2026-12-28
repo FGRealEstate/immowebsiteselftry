@@ -1,9 +1,10 @@
-const { sendInternalNotification, escapeHtml, clean } = require("./_shared/mailer");
+const { sendInternalNotification, clean } = require("./_shared/mailer");
 const logsafe = require("./_shared/logsafe");
 const cockpit = require("./_shared/cockpit");
 const ansprechpartner = require("./_shared/ansprechpartner");
 const bestaetigung = require("./_shared/bestaetigung");
 const nachlauf = require("./_shared/nachlauf");
+const fragen = require("./_shared/fragen");
 const alarm = require("./_shared/alarm");
 
 exports.handler = async function (event) {
@@ -33,47 +34,23 @@ exports.handler = async function (event) {
       return json(400, { success: false, error: "Eingabe ist zu lang." });
     }
 
-    const text = [
-      "Neue Frage über fg-realestate.de",
-      "",
-      `Name: ${name}`,
-      `E-Mail: ${email}`,
-      `Telefon: ${phone || "-"}`,
-      `Quelle: ${sourceUrl || "-"}`,
-      `Zeitpunkt: ${new Date().toISOString()}`,
-      "",
-      "Frage:",
-      question,
-    ].join("\n");
+    // Update 125 §2.4: Erst die Kopie, dann übernimmt der Hintergrund die E-Mail (_shared/fragen.js). Klappt eins von beiden
+    // nicht, geht die E-Mail wie bisher vor der Antwort raus.
+    const requestId = logsafe.requestId(event);
+    const frage = { name, email, phone, question, sourceUrl, zeit: new Date().toISOString() };
+    const auftrag = { formular: "website-question", requestId, daten: data, frage };
+    const gesichert = await fragen.sichern(event, requestId, frage);
 
-    const html = `
-      <div style="font-family:Arial,sans-serif;color:#08082F;line-height:1.55">
-        <h2 style="margin:0 0 16px">Neue Website-Frage</h2>
-        <p><strong>Name:</strong> ${escapeHtml(name)}<br>
-        <strong>E-Mail:</strong> ${escapeHtml(email)}<br>
-        <strong>Telefon:</strong> ${escapeHtml(phone || "-")}<br>
-        <strong>Quelle:</strong> ${escapeHtml(sourceUrl || "-")}</p>
-        <div style="margin-top:20px;padding:18px;border-left:4px solid #D1B464;background:#f7f5ef">
-          ${escapeHtml(question).replace(/\n/g, "<br>")}
-        </div>
-      </div>`;
-
-    const mail = await sendInternalNotification({
-      subject: `Neue Website-Frage von ${name}`,
-      replyTo: email,
-      text,
-      html,
-      to: process.env.WEBSITE_QUESTION_EMAIL || "info@fg-realestate.de",
-    });
-
-    if (!mail.sent) {
-      // Antwort an den Browser: nur success und message
-      return json(500, { success: false, error: "Die Frage konnte derzeit nicht per E-Mail versendet werden." });
+    if (!gesichert || !(await nachlauf.uebergeben(auftrag))) {
+      const mail = await fragen.senden(frage);
+      if (gesichert) await fragen.loeschen(event, requestId);
+      if (!mail.sent) {
+        // Antwort an den Browser: nur success und message
+        return json(500, { success: false, error: "Die Frage konnte derzeit nicht per E-Mail versendet werden." });
+      }
+      const rest = { ...auftrag, imPostfach: true };
+      if (gesichert || !(await nachlauf.uebergeben(rest))) await verarbeiten({ ...rest, event });
     }
-
-    // Update 125: Die Frage liegt jetzt im Postfach. Cockpit und Bestätigungsmail laufen im Hintergrund weiter, sonst vor der Antwort.
-    const auftrag = { formular: "website-question", requestId: logsafe.requestId(event), daten: data };
-    if (!(await nachlauf.uebergeben(auftrag))) await verarbeiten({ ...auftrag, event });
 
     return json(200, { success: true, message: "Vielen Dank. Ihre Frage wurde direkt an uns gesendet." });
   } catch (error) {
@@ -82,10 +59,18 @@ exports.handler = async function (event) {
   }
 };
 
-/** Alles nach der Mail an das Postfach. */
-async function verarbeiten({ requestId, daten: data, event }) {
-  // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach dem Postfach, blockiert nichts, ohne Variablen übersprungen)
-  await cockpit.melden("website-question", data, { requestId, weiterleitung: { postfach: "Mail" } });
+/** Die E-Mail ins Postfach (außer sie ist schon raus), danach Cockpit und Bestätigung. */
+async function verarbeiten({ requestId, daten: data, frage, imPostfach, event, imHintergrund }) {
+  if (!imPostfach) {
+    // Ohne Erfolg bleibt die Kopie liegen, und die Uptime-Prüfung schickt sie, bis sie ankommt.
+    const zugestellt = await nachlauf.mitWiederholung(() => fragen.senden(frage), imHintergrund);
+    if (zugestellt.sent) await fragen.loeschen(event, requestId);
+    else console.error("FRAGE NOCH NICHT IM POSTFACH:", { requestId });
+    imPostfach = zugestellt.sent;
+  }
+
+  // Update 72 §3.1: zusätzlich ins F&G Cockpit (nach der E-Mail, blockiert nichts, ohne Variablen übersprungen)
+  await cockpit.melden("website-question", data, { requestId, weiterleitung: { postfach: imPostfach ? "Mail" : "fehlt" } });
 
   // Update 118 §3: Bestätigung an den Absender (nur mit BESTAETIGUNG_FORMULARE=1); „Thema: …“ setzt das Kontaktformular davor
   const mail = await bestaetigung.senden(sendInternalNotification, clean(data.email), {
@@ -95,7 +80,7 @@ async function verarbeiten({ requestId, daten: data, event }) {
     nachricht: clean(data.question).replace(/^Thema: [^\n]*\n?/, ""),
   });
   const alarmiert = !mail.sent && !mail.skipped;
-  if (alarmiert) await alarm.melden(event, { requestId, formular: "website-question (Frage)", was: ["Die Bestätigung an den Absender ging nicht raus. Die Frage liegt im Postfach."] });
+  if (alarmiert) await alarm.melden(event, { requestId, formular: "website-question (Frage)", was: ["Die Bestätigung an den Absender ging nicht raus. Die Frage selbst kommt mit einer eigenen E-Mail."] });
   return { angekommen: true, alarmiert };
 }
 

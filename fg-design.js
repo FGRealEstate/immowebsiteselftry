@@ -88,6 +88,17 @@
       if (erlaubt('marketing') && typeof window.fbq === 'function') window.fbq('trackCustom', eigenes, { content_name: art });
     }, { once: true });
   });
+  /* Update 125 §2.4: Beim langen Ausfüllen schließt der Browser die Verbindung und Netlify legt die Funktion schlafen, beides
+     kostete nach dem Absenden rund eine Sekunde. Das Häkchen beim Datenschutz ist der letzte Schritt vor dem Knopf: Dann wird
+     die Funktion mit einer leeren Anfrage geweckt (HEAD, ohne Angaben). Schlägt das fehl, ändert sich nichts. */
+  document.addEventListener('change', (event) => {
+    const feld = event.target;
+    const form = feld.form;
+    if (!form || !feld.checked || !/^privacy/.test(feld.name || '')) return;
+    const ziel = (form.getAttribute('action') || '').split('?')[0];
+    if (!/^\/(\.netlify\/functions|api\/test)\/[a-z-]+$/.test(ziel)) return;
+    fetch(ziel, { method: 'HEAD', cache: 'no-store' }).catch(() => {});
+  });
   const cookieWert = (name) => { const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; };
 
   /* ---------- Kopfhöhe für ältere Stylesheets (Sticky-Seitenleisten) ---------- */

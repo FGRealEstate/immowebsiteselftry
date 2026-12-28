@@ -19,6 +19,7 @@
  */
 const { sendInternalNotification } = require("./_shared/mailer");
 const alarm = require("./_shared/alarm");
+const fragen = require("./_shared/fragen");
 
 const BASIS = (process.env.UPTIME_BASIS || "https://fg-realestate.de").replace(/\/$/, "");
 const IMMER = "info@fg-realestate.de";
@@ -122,6 +123,12 @@ exports.handler = async function uptimePruefung(event) {
     await alarm.verschicken({ store: alarm.speicher(event) });
   } catch (e) {
     console.error("FORMULAR-ALARM NICHT GELESEN:", { art: e && e.name });
+  }
+  // Update 125 §2.4: Kurze Fragen, deren E-Mail noch nicht im Postfach liegt (_shared/fragen.js)
+  try {
+    await fragen.nachsenden({ store: fragen.speicher(event) });
+  } catch (e) {
+    console.error("WEBSITE-FRAGEN NICHT GELESEN:", { art: e && e.name });
   }
   return { statusCode: 200, body: "" };
 };

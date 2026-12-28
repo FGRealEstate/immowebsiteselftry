@@ -161,6 +161,8 @@ function redirect(location) {
 /** handlers: { "<name>": handler } – die Funktion selbst und, für die Weiterleitung, website-question. */
 function wrap(name, handler, handlers = {}) {
   return async function (event, context) {
+    // Update 125 §2.4: Aufwecken durch fg-design.js, sobald der Besucher der Verarbeitung zustimmt. Ohne Angaben, ohne Wirkung.
+    if (event.httpMethod === "HEAD") return { statusCode: 204, headers: { "Cache-Control": "no-store" }, body: "" };
     if (!isFormPost(event)) return handler(event, context);
     try {
       const raw = event.isBase64Encoded ? Buffer.from(event.body || "", "base64").toString("utf8") : event.body || "";

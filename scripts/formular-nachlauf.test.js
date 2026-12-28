@@ -11,7 +11,7 @@ const datei = (n) => require.resolve(path.join(FN, n));
 const NETLIFY = { "x-nf-site-id": "s", "x-nf-deploy-id": "d" };
 
 /** Baut die Umgebung auf. hintergrund: Status der Hintergrundfunktion; mail(m): Ergebnis je Mail; fehler(methode, pfad): Status. */
-async function umgebung({ hintergrund = 202, mail = () => ({ sent: true }), fehler = () => 0 } = {}, tun) {
+async function umgebung({ hintergrund = 202, mail = () => ({ sent: true }), fehler = () => 0, fragenKaputt = false } = {}, tun) {
   const w = { mails: [], aufrufe: [], auftraege: [], logs: [], blobs: new Map() };
   const speicher = new Map();
   let id = 100;
@@ -21,18 +21,21 @@ async function umgebung({ hintergrund = 202, mail = () => ({ sent: true }), fehl
   const nachlauf = require(datei("_shared/nachlauf.js"));
   nachlauf.PAUSEN = [1, 1];
   const alarm = require(datei("_shared/alarm.js"));
-  w.store = {
-    setJSON: async (k, v) => void w.blobs.set(k, JSON.parse(JSON.stringify(v))),
-    get: async (k) => w.blobs.get(k) || null,
-    delete: async (k) => void w.blobs.delete(k),
-    list: async () => ({ blobs: [...w.blobs.keys()].map((key) => ({ key })) }),
-  };
+  const ablage = (m, schreiben = () => {}) => ({
+    setJSON: async (k, v) => { schreiben(); m.set(k, JSON.parse(JSON.stringify(v))); },
+    get: async (k) => m.get(k) || null,
+    delete: async (k) => void m.delete(k),
+    list: async () => ({ blobs: [...m.keys()].map((key) => ({ key })) }),
+  });
+  w.fragen = new Map();
+  w.store = ablage(w.blobs);
+  w.fragenStore = ablage(w.fragen, () => { if (fragenKaputt) throw new Error("Blobs"); });
   const blobs = require("@netlify/blobs");
   const alt = { fetch: global.fetch, env: { ...process.env }, log: console.log, warn: console.warn, error: console.error, blobs: require.cache[require.resolve("@netlify/blobs")].exports };
   require.cache[require.resolve("@netlify/blobs")].exports = { ...blobs, 
     // Wie live: ohne Site-ID aus den Kopfzeilen kein Zugang. Jeder Aufruf setzt die Umgebung neu.
     connectLambda(e) { w.verbunden = Boolean(e.blobs && e.headers["x-nf-site-id"]); },
-    getStore: () => { if (!w.verbunden) throw Object.assign(new Error("Blobs"), { name: "MissingBlobsEnvironmentError" }); return w.store; } };
+    getStore: ({ name }) => { if (!w.verbunden) throw Object.assign(new Error("Blobs"), { name: "MissingBlobsEnvironmentError" }); return name === "website-fragen" ? w.fragenStore : w.store; } };
   Object.assign(process.env, { PROPSTACK_API_KEY: "test", NACHFRAGE_SECRET: "test", URL: "https://website.test" });
   for (const k of ["COCKPIT_EINGANG_URL", "META_CAPI_TOKEN", "FG_FINANZIERUNG_MAIL", "BESTAETIGUNG_FORMULARE", "UPTIME_EMPFAENGER"]) delete process.env[k];
   const merken = (...a) => void w.logs.push(JSON.stringify(a));
@@ -155,19 +158,67 @@ test("Unterlagen: alles vor der Bestätigung, nichts über den Hintergrund", () 
   assert.strictEqual(w.mails.length, 1);
 }));
 
-test("Kurze Frage: Bestätigung erst nach der Mail ins Postfach, ohne Mail keine Bestätigung", async () => {
-  const frage = { name: "Erika", email: "erika@example.org", question: "Test?", privacy_consent: true, consent: true };
-  await umgebung({}, async (w) => {
-    assert.strictEqual((await w.senden("website-question", frage)).statusCode, 200);
-    assert.strictEqual(w.mails.length, 1);
-    await w.hintergrund();
-    assert.strictEqual(w.mails.length, 1, "keine zweite Mail");
+const FRAGE = { name: "Erika", email: "erika@example.org", question: "Test?", privacy_consent: true };
+
+test("Kurze Frage: Bestätigung nach der Kopie, die Mail danach und nur einmal, dann ist die Kopie weg", () => umgebung({}, async (w) => {
+  assert.strictEqual((await w.senden("website-question", FRAGE)).statusCode, 200);
+  assert.strictEqual(w.mails.length, 0);
+  assert.strictEqual(w.fragen.size, 1);
+  await w.hintergrund();
+  assert.strictEqual(w.mails.length, 1);
+  assert.match(w.mails[0].subject, /^Neue Website-Frage von Erika/);
+  assert.match(w.mails[0].text, /erika@example\.org[\s\S]*Test\?/);
+  assert.strictEqual(w.fragen.size, 0);
+  assert.strictEqual(w.blobs.size, 0);
+}));
+
+for (const [was, opt] of Object.entries({
+  "Kopie nicht möglich": { fragenKaputt: true },
+  "Hintergrund nicht angenommen": { hintergrund: 404 },
+  "Hintergrund nicht erreichbar": { hintergrund: "netz" },
+})) {
+  test(`Kurze Frage: ${was} → die Mail geht vor der Bestätigung raus, ohne Mail keine Bestätigung`, async () => {
+    await umgebung(opt, async (w) => {
+      assert.strictEqual((await w.senden("website-question", FRAGE)).statusCode, 200);
+      assert.strictEqual(w.mails.length, 1);
+      if (opt.fragenKaputt) await w.hintergrund();
+      assert.strictEqual(w.mails.length, 1, "keine zweite Mail");
+      assert.strictEqual(w.fragen.size, 0);
+    });
+    await umgebung({ ...opt, mail: () => ({ sent: false }) }, async (w) => {
+      assert.strictEqual((await w.senden("website-question", FRAGE)).statusCode, 500);
+      assert.strictEqual(w.fragen.size, 0);
+    });
   });
-  await umgebung({ mail: () => ({ sent: false }) }, async (w) => {
-    assert.ok((await w.senden("website-question", frage)).statusCode >= 500);
-    assert.strictEqual(w.auftraege.length, 0);
+}
+
+test("Kurze Frage: Mailserver weg → Kopie bleibt, die Uptime-Prüfung stellt sie später zu und löscht sie", () => {
+  let kaputt = true;
+  return umgebung({ mail: () => ({ sent: !kaputt }) }, async (w) => {
+    const { nachsenden } = require(datei("_shared/fragen.js"));
+    const lauf = (min) => nachsenden({ store: w.fragenStore, jetzt: Date.now() + min * 60000, log: () => {} });
+    assert.strictEqual((await w.senden("website-question", FRAGE)).statusCode, 200);
+    await w.hintergrund();
+    assert.strictEqual(w.mails.length, 3);
+    assert.strictEqual(w.fragen.size, 1);
+    assert.strictEqual(await lauf(11), 0);
+    assert.strictEqual(w.fragen.size, 1, "bleibt, solange keine Mail geht");
+    kaputt = false;
+    assert.strictEqual(await lauf(5), 0, "vorher gehört sie dem Hintergrund");
+    assert.strictEqual(await lauf(11), 1);
+    assert.match(w.mails.at(-1).text, /Test\?/);
+    assert.strictEqual(w.fragen.size, 0);
+    assert.doesNotMatch(w.logs.join("\n"), /Erika|example\.org|Test\?/);
   });
 });
+
+test("Aufwecken (HEAD): 204, nichts wird gespeichert oder verschickt", () => umgebung({}, async (w) => {
+  for (const name of ["propstack-lead", "propstack-search-profile", "website-question"]) {
+    const r = await require(datei(`${name}.js`)).handler({ httpMethod: "HEAD", headers: {} }, {});
+    assert.strictEqual(r.statusCode, 204);
+  }
+  assert.deepStrictEqual([w.aufrufe.length, w.mails.length, w.fragen.size, w.logs.length], [0, 0, 0, 0]);
+}));
 
 test("Bricht der Nachlauf ab, meldet die Uptime-Prüfung ihn nach 20 Minuten, vorher nicht", () => umgebung({}, async (w) => {
   await require(datei("_shared/alarm.js")).offen({ headers: NETLIFY, blobs: "x" }, { requestId: "r1", formular: "propstack-lead", kontaktId: 5 });
