@@ -1,0 +1,49 @@
+---
+layout: base.njk
+fgDesign: true
+fgSystem: true
+fgsHero: false
+fgsMotion: false
+customSchema: true
+permalink: rechner/index.html
+canonicalPath: /rechner/
+title: "Immobilienrechner: Verkauf, Kauf und Finanzierung"
+description: "Verkaufserlös, Kaufnebenkosten, Monatsrate, Budget und Anschlussfinanzierung selbst berechnen. Ohne Anmeldung, das Ergebnis steht sofort da."
+---
+{#- Update 129: Startseite der Rechner. Bestehende Rechner bleiben an ihrer Adresse und stehen hier mit. -#}
+<section class="fgs-section fgs-rechnerliste" aria-labelledby="seitentitel">
+  <div class="fgs-wrap">
+    <p class="fgs-label">Ratgeber</p>
+    <h1 id="seitentitel">Immobilienrechner</h1>
+    <p class="fgs-lead">Was bleibt nach dem Verkauf übrig, was kostet der Kauf wirklich und welche Rate passt zu Ihnen? Diese Rechner zeigen das Ergebnis schon beim Tippen. Ihre Eingaben bleiben auf Ihrem Gerät.</p>
+    <h2 id="kurz">Das Wichtigste in Kürze</h2>
+    <ul class="fgs-brw-punkte">
+      <li>Vor einem Verkauf beginnen Sie am besten mit dem Verkaufserlös, vor einem Kauf mit dem Budget.</li>
+      <li>Grunderwerbsteuer und Nebenkosten sind für Berlin, Brandenburg und Sachsen hinterlegt.</li>
+      <li>Zins und Tilgung sind Beispielwerte, Sie können jede Zahl ändern.</li>
+    </ul>
+    {%- for gruppe in ["Verkaufen", "Kaufen", "Finanzieren", "Vermieten"] %}
+    <section class="fgs-re-gruppe" aria-labelledby="gruppe-{{ loop.index }}">
+      <h2 id="gruppe-{{ loop.index }}">{{ gruppe }}</h2>
+      <ul>
+        {%- for r in rechnerSeiten.liste %}{% if r.gruppe == gruppe %}
+        <li><a href="{{ r.url }}"><strong>{{ r.name }}</strong><span>{{ r.kurz }}</span>{% include "fgs-arrow.njk" %}</a></li>{% endif %}{% endfor %}
+        {%- for r in rechnerSeiten.andere %}{% if r.gruppe == gruppe %}
+        <li><a href="{{ r.href }}"><strong>{{ r.name }}</strong><span>{{ r.kurz }}</span>{% include "fgs-arrow.njk" %}</a></li>{% endif %}{% endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "CollectionPage", "@id": "https://fg-realestate.de/rechner/#seite", "name": "Immobilienrechner", "url": "https://fg-realestate.de/rechner/", "description": {{ description | dump | safe }}, "inLanguage": "de", "publisher": { "@id": "https://fg-realestate.de/#organization" } },
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://fg-realestate.de/" },
+      { "@type": "ListItem", "position": 2, "name": "Rechner" }
+    ] }
+  ]
+}
+</script>

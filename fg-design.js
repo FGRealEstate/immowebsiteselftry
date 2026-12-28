@@ -958,31 +958,6 @@
     });
   });
 
-  /* ---------- Kaufpreisrahmen-Rechner (Finanzierung) ----------
-     Gleiche Rechnung wie der bisherige Rechner in script.js: Darlehen = Rate × 12 / (Zins + Tilgung),
-     Kaufpreis = (Darlehen + Eigenkapital) / (1 + Nebenkosten). */
-  document.querySelectorAll('[data-fgd-afford]').forEach((root) => {
-    const form = root.querySelector('form');
-    const out = root.querySelector('[data-fgd-afford-result]');
-    if (!form || !out) return;
-    // Tausenderpunkt (Update 4, 27.10.2026): ohne Komma ist „2.450“ 2450; in Prozentfeldern (pct) bleibt der Punkt ein Dezimalpunkt.
-    const num = (v, pct) => { let s = String(v || '').replace(/\s|€|%/g, ''); if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); else if (!pct && /^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); return parseFloat(s) || 0; };
-    const eur = (v) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v);
-    const kpi = (label, value, note, main) => `<div class="fgd-calc-kpi${main ? ' fgd-calc-kpi--main' : ''}"><span>${label}</span><strong>${value}</strong>${note ? `<small>${note}</small>` : ''}</div>`;
-    const run = () => {
-      const fd = new FormData(form);
-      const rate = num(fd.get('rate')), eq = num(fd.get('equity'));
-      const i = num(fd.get('interest'), true) / 100, t = num(fd.get('repay'), true) / 100, c = num(fd.get('costs'), true) / 100;
-      if (i + t <= 0) { out.innerHTML = '<p class="fgd-calc-hint">Bitte geben Sie Sollzins und Tilgung ein.</p>'; return; }
-      const loan = rate * 12 / (i + t);
-      const price = (loan + eq) / (1 + c);
-      out.innerHTML = kpi('Möglicher Kaufpreis', eur(price), 'erste Orientierung', true)
-        + kpi('Darlehensrahmen', eur(loan)) + kpi('Gesamtbudget inkl. Nebenkosten', eur(price * (1 + c))) + kpi('Monatliche Rate', eur(rate));
-    };
-    form.addEventListener('submit', (event) => { event.preventDefault(); run(); window.fgdRechner('kaufpreisrahmen'); });
-    run();
-  });
-
   /* ---------- Widgets der Finanzierungsplattform (Update 5, Abschnitt 2) ----------
      Der Einbettungscode steht im Attribut data-fgd-widget-code (_includes/fgd-widget.njk). Er lädt nur
      mit Einwilligung in „Externe Medien“ und erst, wenn der Abschnitt in die Nähe des Bildschirms kommt.

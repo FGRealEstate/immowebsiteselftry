@@ -90,6 +90,7 @@ service:
     serviceType: "Immobilienfinanzierung"
     description: "Vermittlung von Immobiliardarlehen nach § 34i GewO für Eigennutzer, Kapitalanleger und Mehrfamilienhäuser: Bankvergleich über Europace, Baufinex und direkte Bankkontakte, Anschlussfinanzierung, Finanzierung für Steuerausländer, Begleitung bis zur Auszahlung."
     area: deutschland
+fgsRechner: true
 ---
 {#- Finanzierungsberatung nach Design-Pass 2 §4 (29.10.2026): Fotokapitel „Wie wir Banken vergleichen“, Ablauf als Reihe, die Kapitel
     Eigennutzer und Kapitalanleger, Mehrfamilienhäuser, Steuerausländer und Anschlussfinanzierung als Zeilen (Überschrift links, Leitsatz
@@ -107,26 +108,14 @@ service:
   <div class="fgs-wrap"><div class="fgs-head"><h2 id="rechner-titel">Baufinanzierungsrechner: Wie viel Immobilie kann ich mir leisten?</h2></div></div>
   <div class="fgs-wrap fgs-formblock fgs-formblock--nachkopf">
     <div class="fgs-formblock-text">
-      <p class="fgs-lead">Ermitteln Sie einen ersten Kaufpreisrahmen aus Rate, Eigenkapital, Sollzins, Tilgung und Kaufnebenkosten.</p>
-      <p class="fgs-note">Unverbindliche Orientierung. Banken rechnen zusätzlich mit Haushaltsüberschuss, Beleihungswert, Nebenkosten, Objektqualität und individuellen Sicherheitsabschlägen.</p>
-      {{ textlink("/investment-lab", "Alle Rechner im Investment Lab") }}
+      <p class="fgs-lead">Ihre Rate, Ihr eigenes Geld und das Bundesland reichen für einen ersten Kaufpreisrahmen.</p>
+      <p class="fgs-note">Gerechnet mit 4 Prozent Zins, 2 Prozent Tilgung und Maklerprovision. Banken prüfen zusätzlich Ihr Einkommen, laufende Kredite und den Wert der Immobilie.</p>
+      <div class="fgs-links">{{ textlink("/rechner/budget/", "Zins und Tilgung selbst einstellen") }}{{ textlink("/rechner/monatsrate/", "Monatsrate und Restschuld berechnen") }}{{ textlink("/rechner/anschlussfinanzierung/", "Anschlussfinanzierung berechnen") }}</div>
     </div>
-    <div class="fgs-formblock-form">
-    <div class="fgd-form-card fgd-calc" data-fgd-afford>
-      <form class="fgd-form" novalidate>
-        <div class="fgd-field-row">
-          <label>Verfügbare Monatsrate<span class="fgd-unit"><input name="rate" value="1800" inputmode="decimal"><b>€</b></span></label>
-          <label>Eigenkapital<span class="fgd-unit"><input name="equity" value="80000" inputmode="decimal"><b>€</b></span></label>
-        </div>
-        <div class="fgd-field-row fgd-field-row--3">
-          <label>Sollzins p.&nbsp;a.<span class="fgd-unit"><input name="interest" value="4,2" inputmode="decimal"><b>%</b></span></label>
-          <label>Tilgung p.&nbsp;a.<span class="fgd-unit"><input name="repay" value="2,0" inputmode="decimal"><b>%</b></span></label>
-          <label>Kaufnebenkosten<span class="fgd-unit"><input name="costs" value="10,0" inputmode="decimal"><b>%</b></span></label>
-        </div>
-        <button type="submit" class="fgd-btn fgd-btn-navy">Kaufpreisrahmen berechnen{{ icon("arrow") | safe }}</button>
-      </form>
-      <div class="fgd-calc-result" data-fgd-afford-result aria-live="polite"></div>
-    </div>
+    <div class="fgs-formblock-form fgs-re--schmal">
+      {#- Update 129 §2.4: Kurzfassung des Budgetrechners, ausführlich unter /rechner/budget/ -#}
+      {% set re = rechnerSeiten.nach.budget %}
+      {% set reId = "budget" %}{% set reKurz = ["rate", "eigenkapital", "land"] %}{% include "fgs-rechner.njk" %}
     </div>
   </div>
 </section>

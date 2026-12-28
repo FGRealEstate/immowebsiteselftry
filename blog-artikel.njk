@@ -70,6 +70,15 @@ eleventyComputed:
 
   <article class="fgd-blog-body">
     {{ a.bodyVor | safe }}
+    {#- Update 129: passender Rechner im Artikel -#}
+    {%- set reSlug = { "annuitaetendarlehen-erklaert": "monatsrate", "anschlussfinanzierung-planen": "anschlussfinanzierung" }[a.slug] %}
+    {%- for r in rechnerSeiten.liste %}{% if r.slug == reSlug %}{% set re = r %}{% set reId = "re" %}
+    <div class="fgs-re--schmal">
+      <p class="fgs-re-titel">{{ r.h1 }}</p>
+      {% include "fgs-rechner.njk" %}
+      <p><a href="{{ r.url }}">Zum Rechner mit Formel, Beispiel und Quellen</a></p>
+    </div>
+    <script src="/fg-rechner.js" defer></script>{% endif %}{% endfor %}
     {% set weiterThema = weiter.artikel[a.katId] %}{% include "fgs-weiter.njk" %}
     {{ a.bodyNach | safe }}
     {#- Update 62 §3: Partnerzeile Gutachten.org am Ende des Artikels Nr. 14 (restnutzungsdauergutachten-erklaert), sobald er

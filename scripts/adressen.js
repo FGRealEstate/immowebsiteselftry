@@ -117,6 +117,8 @@ function pruefe(dir, { plan, hinweise = [] } = {}) {
     const og = ogUrl(html);
     if (og && og !== loc) fehler.push(`og:url: ${loc} hat ${og}`);
     if (noindex(html)) fehler.push(`Sitemap: ${loc} ist noindex`);
+    // Update 129: ein Rechner ohne Namen bleibt im Browser leer (so geschehen auf /finanzierungsberatung im Test)
+    if (/data-rechner=""/.test(html)) fehler.push(`Rechner: ${loc} hat einen Rechner ohne Inhalt`);
     // Update 57 §6: eine Endung „ | Fischer & Geserich“, sonst Fehler; über 60 Zeichen und doppelte Titel nur als Hinweis,
     // weil Angebotstitel aus Propstack-Daten kommen und den täglichen Build (und damit den Blog) nicht anhalten sollen
     const titel = ((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "").trim()

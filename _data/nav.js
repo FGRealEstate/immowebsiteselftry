@@ -81,7 +81,8 @@ const menu = [
     items: [
       { label: "Ratgeber", note: "Artikel mit Rechnung", href: "/blog/" },
       { label: "Lexikon", note: "Begriffe erklärt", href: "/lexikon/" },
-      { label: "Investment Lab", note: "Rechner und Analysen", href: "/investment-lab" }
+      { label: "Rechner", note: "Verkauf, Kauf und Rate", href: "/rechner/" },
+      { label: "Investment Lab", note: "Analysen für Anleger", href: "/investment-lab" }
     ]
   },
   {

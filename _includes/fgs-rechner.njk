@@ -1,0 +1,21 @@
+{#- Update 129: ein Rechner aus _data/rechnerSeiten.js. Vorher setzen: `re` = Eintrag aus rechnerSeiten.liste, `reId` = eindeutiger Vorsatz,
+    optional `reKurz` = Liste der sichtbaren Felder (die übrigen laufen verdeckt mit ihrem Startwert mit). Startwerte stehen schon im HTML,
+    fg-rechner.js rechnet beim Tippen neu. Nichts wird gespeichert oder gesendet. -#}
+<div class="fgs-re" data-rechner="{{ re.slug }}" data-saetze="{{ rechnerSeiten.saetze | dump }}">
+  <form class="fgs-re-felder" novalidate autocomplete="off" aria-label="Rechner {{ re.name }}">
+    {%- for f in re.felder %}
+    {%- set fid = reId + "-" + f.name %}
+    {%- if reKurz and f.name not in reKurz %}
+    <input type="hidden" name="{{ f.name }}" value="{{ f.text }}"{% if f.art == "prozent" %} data-prozent{% elif f.art == "wahl" %} data-text{% endif %}>
+    {%- elif f.art == "wahl" %}
+    <fieldset class="fgs-re-wahl"><legend>{{ f.label }}</legend><div>
+      {%- for o in f.optionen %}<label><input type="radio" name="{{ f.name }}" value="{{ o[0] }}"{% if o[0] == f.wert %} checked{% endif %}><span>{{ o[1] }}</span></label>{% endfor %}</div></fieldset>
+    {%- else %}
+    <div class="fgs-re-feld"><label for="{{ fid }}">{{ f.label }}{% if f.hilfe %} <small>{{ f.hilfe }}</small>{% endif %}</label>
+      <span class="fgs-re-ein"><input id="{{ fid }}" name="{{ f.name }}" value="{{ f.text }}" inputmode="decimal" enterkeyhint="done"{% if f.art == "prozent" %} data-prozent{% endif %}><b aria-hidden="true">{{ "€" if f.art == "euro" else ("%" if f.art == "prozent" else "Jahre") }}</b></span></div>
+    {%- endif %}
+    {%- endfor %}
+  </form>
+  <p class="fgs-re-haupt" data-re-haupt aria-live="polite">{{ re.hauptHtml | safe }}</p>
+  <div class="fgs-re-ergebnis" data-re-ergebnis>{{ re.ergebnisHtml | safe }}</div>
+</div>

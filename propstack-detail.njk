@@ -125,6 +125,10 @@ eleventyComputed:
         </dl>
         <p class="fgs-note">Unverbindliche Beispielrechnung. Ihre persönlichen Konditionen rechnet Timon Fischer mit Ihnen durch.</p>
         <div class="fgs-btns"><a class="fgs-btn fgs-btn--primary" href="/finanzierungsberatung#anfrage" data-r-anfrage>Finanzierung mit Timon Fischer prüfen</a></div>
+        {#- Update 129 §3: Preis und Land im Anker, damit nichts an den Server geht. Nur wenn der Satz des Rechners zur Provision des Angebots passt. -#}
+        {%- if not property.provision_prozent or property.provision_prozent == rechnerSeiten.saetze.provision %}
+        <p><a href="/rechner/kaufnebenkosten/#preis={{ property.purchase_price_raw | round }}&amp;land={{ property.bundesland }}&amp;provision={{ "ja" if property.provision_prozent else "nein" }}">Kaufnebenkosten mit anderem Preis berechnen</a></p>
+        {%- endif %}
       </div>
     </section>
     {%- endif %}

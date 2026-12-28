@@ -579,6 +579,7 @@
         <ul>
           <li><a href="/blog/">Ratgeber</a></li>
           <li><a href="/lexikon/">Lexikon</a></li>
+          <li><a href="/rechner/">Rechner</a></li>
           <li><a href="/investment-lab">Investment Lab</a></li>
           <li><a href="/investitionsrechner">Investitionsrechner</a></li>
           <li><a href="/ueber-uns">Über uns</a></li>
@@ -694,7 +695,8 @@
 <script src="/script.js"></script>
 {% endif %}
 <script src="/fg-herkunft.js" defer></script>
-<script src="/fg-design.js" defer></script>
+<script src="/fg-design.js" defer></script>{% if fgsRechner or (entry and entry.slug == "mietrendite") %}
+<script src="/fg-rechner.js" defer></script>{% endif %}
 {% if fgSystem %}<script src="/fg-system.js" defer></script>{% endif %}
 {%- if fgsBewegung %}
 <script src="/vendor/gsap/gsap.min.js" defer></script>
