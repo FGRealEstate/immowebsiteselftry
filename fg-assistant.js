@@ -1109,13 +1109,87 @@
     return false;
   }
 
+  /* Update 120 D1: neue Seiten und Antworten in der Sprache der Besucher. Quelle ist /fg-seiten.js (scripts/assistent-seiten.js),
+     dort stehen nur Seiten, die es in diesem Stand gibt. Ohne die Datei bleibt alles wie vorher. */
+  const SEITEN=window.FG_SEITEN||{themen:[],sprachen:{}};
+  const THEMEN=SEITEN.themen.map(t=>({...t,wenn:new RegExp(t.wenn)}));
+  const FREMDE_WOERTER={
+    en:'the is are my your you we what how much many can could do does need to buy buying sell selling rent house apartment flat property where when which would like have please and with of there any mortgage loan i in a it for'.split(' '),
+    es:'el la los las un una es son mi su que como cuanto puedo puede necesito quiero comprar vender alquilar casa piso vivienda hipoteca donde cuando por para con de en hola gracias hay sin y'.split(' '),
+    fr:'le la les un une est sont mon ma votre que comment combien puis peut faut veux je acheter vendre louer maison appartement credit pret ou quand pour avec de en bonjour merci sans et des du'.split(' '),
+    uk:'як що чи де коли скільки можна можу мені потрібно купити продати квартиру будинок іпотека кредит я в на для з і'.split(' '),
+    ru:'как что ли где когда сколько можно могу мне нужно купить продать квартиру дом ипотека кредит я в на для с и'.split(' ')
+  };
+  const woerter=(s)=>String(s??'').toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}%]+/gu,' ').trim().split(' ').filter(Boolean);
+  const ohneAkzent=(s)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  // Gibt en, es, fr, uk oder ru zurück; im Zweifel null, dann antwortet der Assistent wie bisher auf Deutsch.
+  function fremdsprache(text){
+    if(/[а-яєіїґ]/i.test(text))return /[іїєґ]/i.test(text)?'uk':'ru';
+    if(istEnglisch(text))return 'en';
+    const w=woerter(text).map(ohneAkzent),de=new Set('ich sie der das ist sind wie und oder ein eine einen mein meine wir ihr kann mochte haus wohnung verkaufen kaufen mieten vermieten zu im den dem fur mit was wer wo viel kostet bei'.split(' '));
+    const d=w.filter(x=>de.has(x)).length;
+    const beste=['es','fr'].map(l=>[l,w.filter(x=>FREMDE_WOERTER[l].includes(x)).length]).sort((a,b)=>b[1]-a[1]);
+    return beste[0][1]>=2&&beste[0][1]>beste[1][1]&&beste[0][1]>d*2?beste[0][0]:null;
+  }
+  // Je Sprache: Hinweis ohne passende Antwort, Zeile zur Antwortsprache, Beschriftung des Links
+  const FREMD={
+    en:['I don’t have an answer to that here. Please write to us or call.','This is an automatic answer from our website, not personal advice. You can write to us in English. We will reply in English or German.','Read more'],
+    es:['Aquí solo puedo responder en alemán y en inglés. Escríbanos o llámenos.','Esta es una respuesta automática de nuestra página web, no un asesoramiento personal. Le responderemos en inglés o en alemán.','Leer más'],
+    fr:['Ici, je ne peux répondre qu’en allemand et en anglais. Écrivez-nous ou appelez-nous.','Ceci est une réponse automatique de notre site, pas un conseil personnel. Nous vous répondrons en anglais ou en allemand.','En savoir plus'],
+    uk:['Тут я можу відповідати лише німецькою та англійською. Напишіть нам або зателефонуйте.','Це автоматична відповідь із нашого сайту, а не особиста консультація. Ми відповімо вам англійською або німецькою.','Докладніше'],
+    ru:['Здесь я могу отвечать только на немецком и английском. Напишите нам или позвоните.','Это автоматический ответ с нашего сайта, а не личная консультация. Мы ответим вам на английском или немецком.','Подробнее']
+  };
+  // Seltene Wörter zählen mehr als häufige; die Überschrift der Seite zählt mit, die Frage selbst doppelt.
+  function besteFrage(seiten,text,leer=[],mindest=.5){
+    const fuell=new Set(leer), stamm=(w)=>w.length>5?w.slice(0,5):w.replace(/s$/,'');
+    const q=[...new Set(woerter(text).filter(w=>!fuell.has(w)&&!fuell.has(ohneAkzent(w))&&w.length>1).map(stamm))];
+    if(!q.length)return null;
+    const alle=seiten.flatMap(s=>[{seite:s,q:s.titel,a:s.antwort,haupt:1},...s.fragen.map(f=>({seite:s,q:f.q,a:f.a,haupt:0}))])
+      .map(e=>({...e,f:new Set(woerter(e.q).map(stamm)),t:new Set(woerter(e.seite.titel).map(stamm))}));
+    const wert=(w)=>Math.log(1+alle.length/(1+alle.filter(e=>e.f.has(w)).length));
+    const gesamt=q.reduce((n,w)=>n+wert(w),0);
+    const beste=alle.map(e=>({...e,p:q.reduce((n,w)=>n+(e.f.has(w)?wert(w):e.t.has(w)?wert(w)/2:0),0)/gesamt+(e.haupt?.02:0)})).sort((a,b)=>b.p-a.p)[0];
+    return beste&&beste.p>=mindest?beste:null;
+  }
+  // Fragen, deren Wörter in keiner Überschrift stehen. Einen Wert schätzt der Assistent auch auf Englisch nicht.
+  const ABSICHT={en:[
+    [/\bworth\b|\bvalue\b|valuation/,'/en/sell-or-let/','What is my property worth?','I can’t estimate a value here. Someone has to look at the location, the condition and the documents. Send us a few details and we will value your property.'],
+    [/\b(sell|selling)\b.*(abroad|overseas|\blive in\b)|(abroad|overseas|\blive in\b|\bliving in\b).*\b(sell|selling)\b/,'/en/guide/selling-from-abroad/'],
+    [/\b(rent|let|renting|letting) (it |my |our |the )?.*\bout\b|\blet (my|our)\b|\btenants?\b|\bsell (my|our)\b/,'/en/sell-or-let/'],
+    [/documents?\b.*(mortgage|loan|bank)|(mortgage|loan|bank).*documents?\b/,'/en/guide/mortgage-for-foreigners/','Which documents does the bank want to see?','Collect your passport, your residence permit (Aufenthaltstitel), your last three payslips, your work contract, your tax return and bank statements that show your savings.'],
+    [/notary (fee|cost)|buying costs|closing costs|transfer tax/,'/en/guide/cash-needed-berlin-apartment/'],
+    [/monthly (payment|rate|instal)|repayment|calculat/,'/en/mortgage-calculator/'],
+    [/\bprices?\b|per square/,'/en/guide/berlin-apartment-prices/']
+  ]};
+  function antwortInSprache(text,l){
+    const [leer,zeile,mehr]=FREMD[l], seiten=SEITEN.sprachen[l]||[];
+    const klein=String(text).toLowerCase(), ziel=(ABSICHT[l]||[]).find(([re,u])=>re.test(klein)&&seiten.some(s=>s.url===u));
+    const s=ziel&&seiten.find(x=>x.url===ziel[1]);
+    const t=s?{seite:s,q:ziel[2]||s.titel,a:ziel[3]||s.antwort}:seiten.length?besteFrage(seiten,text,FREMDE_WOERTER[l].filter(w=>!/^(buy|buying|sell|selling|rent|house|apartment|flat|property|mortgage|loan|comprar|vender|alquilar|casa|piso|vivienda|hipoteca|acheter|vendre|louer|maison|appartement|credit|pret|купити|продати|квартиру|будинок|іпотека|купить|продать|дом|ипотека|кредит)$/.test(w))):null;
+    if(l==='en'&&/^\W*(hello|hi|hey|good (morning|afternoon|evening))\W*$/i.test(text)){addMessage('assistant',`<div lang="en"><p>Hello. What would you like to know about buying, financing or selling property in Berlin?</p>${seiten.length?`<div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="/en/">Our pages in English</a></div>`:''}</div>`);return true;}
+    if(t)addMessage('assistant',`<div lang="${l}"><p><strong>${escapeHtml(t.q)}</strong></p><p>${escapeHtml(t.a)}</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="${escapeHtml(t.seite.url)}">${mehr}</a></div><p>${zeile}</p></div>${kontaktKnoepfe()}`);
+    // Gibt es schon Seiten in dieser Sprache, führt der Hinweis dorthin
+    else addMessage('assistant',`<div lang="${l}"><p>${leer}</p>${seiten.length?`<div class="fg-ai-actions"><a class="fg-ai-action is-light" href="/${l}/">${mehr}</a></div>`:''}<p>${zeile}</p></div>${kontaktKnoepfe()}`);
+    return true;
+  }
+  function seitenAntwort(text){
+    const n=normalize(text), t=THEMEN.find(x=>x.wenn.test(n)); if(!t)return false;
+    // „Vermieten Sie auch …?“ fragt nach unserer Leistung, dafür steht der erste Absatz; eine FAQ nur, wenn sie wirklich passt
+    const leistung=/^\w+ (sie|ihr)\b/.test(n)&&!/^(was|wie|wo|wer|wann)\b/.test(n);
+    const f=leistung?null:besteFrage([t],text,[...FUELLWOERTER],.8);
+    const a=f&&!f.haupt?{q:f.q,a:f.a}:{q:t.titel,a:t.antwort};
+    const art={verkaufen:'Verkauf',kaufen:'Kauf',finanzierung:'Finanzierung'}[t.bereich];
+    addMessage('assistant',`<span class="fg-ai-kicker">${CAT_META[t.bereich]?.[1]||'Immobilienwissen'}</span><p><strong>${escapeHtml(a.q)}</strong></p><p>${escapeHtml(a.a)}</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="${escapeHtml(t.url)}">Zur Seite</a></div>${art?rueckrufHtml(art,t.url==='/gewerbeimmobilien/'?'':extractLocation(text)):''}`);
+    return true;
+  }
+
   function answerQuery(query){
     const q=String(query||'').trim(); if(!q)return;
     addUser(q); input.value=''; autoResize();
     const typing=showTyping();
     window.setTimeout(()=>{
       typing.remove(); const nq=normalize(q);
-      if(istEnglisch(q)){addMessage('assistant',`<p lang="en">I can only answer in German here. Please write to us or call, we are happy to help in English.</p>${kontaktKnoepfe()}`);return;}
+      const sprache=fremdsprache(q); if(sprache){antwortInSprache(q,sprache);return;}
       if(/^(hallo|hi|hey|guten tag|moin|servus)\b/.test(nq)){dialogState={flow:null,stage:null,data:{}};addMessage('assistant',`<p>Guten Tag! Wobei darf ich helfen?</p>${categoryGridHtml()}${suggestionsHtml(['Ich möchte verkaufen','Ich möchte kaufen','Ich brauche eine Finanzierung','Ich suche eine Kapitalanlage'])}`);return;}
       if(/^(abbrechen|neu starten|zurucksetzen|reset|von vorne)$/i.test(nq)){dialogState={flow:null,stage:null,data:{}};addMessage('assistant',`<p>Alles klar. Wir starten neu. Worum geht es?</p>${suggestionsHtml(['Ich möchte verkaufen','Ich möchte kaufen','Ich möchte mieten','Ich möchte vermieten','Ich brauche eine Finanzierung','Ich suche eine Kapitalanlage'])}`);return;}
 
@@ -1124,6 +1198,7 @@
 
       if(personenAntwort(q))return;
       if(looksLikeQuestion(q)&&gezielteAntwort(q))return;
+      if((looksLikeQuestion(q)||(!dialogState.flow&&nq.split(' ').length<=4))&&seitenAntwort(q))return;
 
       // Ein neues klares Vorhaben darf einen bestehenden Prozess jederzeit überschreiben.
       if(handleDirectIntent(q))return;
@@ -1137,6 +1212,7 @@
       if(!best){
         const sharedHit=confidentShared(searchShared(q,4));
         if(sharedHit){const item=sharedHit.entry;addMessage('assistant',`<span class="fg-ai-kicker">${escapeHtml(item.category||'Immobilienwissen')}</span><p><strong>${escapeHtml(item.title)}</strong></p><p>${escapeHtml(item.answer)}</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="${escapeHtml(item.url)}"><i class="fas fa-book-open"></i>${sharedLinkLabel(item.url)}</a><a class="fg-ai-action is-light" href="mailto:info@fg-realestate.de?subject=${encodeURIComponent('Frage zu '+item.title)}"><i class="fas fa-envelope"></i>E-Mail schreiben</a></div>`);return;}
+        if(seitenAntwort(q))return;
         addMessage('assistant',`<p>Dazu habe ich hier keine passende Antwort. Schreiben Sie uns oder rufen Sie an, dann klären wir es persönlich.</p>${kontaktKnoepfe()}`);return;
       }
       const entry=best.entry;

@@ -186,6 +186,7 @@
     try {
       await Promise.all([loadCss('/fg-assistant.css'), loadCss('/vendor/fontawesome/css/all.min.css')]);
       await loadScript('/fg-knowledge.js');
+      await loadScript('/fg-seiten.js').catch(() => {});
       await loadScript('/fg-assistant.js');
       assistantRoot.hidden = false;
       assistantState = 'ready';

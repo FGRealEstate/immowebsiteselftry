@@ -271,6 +271,8 @@ module.exports = function(eleventyConfig) {
     const neu = teile.filter((_, i) => i % 3 !== 2).join("").replace(/\u0000(\d+)\u0000/g, (_, n) => absaetze[n].stuecke.join(""));
     return content.slice(0, von) + neu + content.slice(bis);
   });
+  // Update 120 D1: der Assistent lernt aus den fertigen Seiten, er kennt also nur, was es in diesem Stand gibt
+  eleventyConfig.on("eleventy.after", ({ dir }) => { require("./scripts/assistent-seiten").schreibe(dir.output); });
   eleventyConfig.on("eleventy.after", ({ dir }) => bilder.kopieren(dir.output));
   // Exposé-Texte aus Propstack kommen meist als reiner Text mit Leerzeilen und „- “-Listen.
   // Für die Objektseiten: Leerzeile = neuer Absatz, „- “/„• “-Zeilen = Liste. Text mit HTML-Absätzen bleibt, wie er ist.
