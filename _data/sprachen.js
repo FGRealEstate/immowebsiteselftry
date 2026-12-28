@@ -94,7 +94,7 @@ const alle = [
     name: "How much cash you need", thema: "Kauf", person: "timon", stand: "2026-12-29",
     title: "How Much Cash Do You Need to Buy in Berlin?", h1: "How much cash do I need to buy an apartment in Berlin?",
     description: "House buying costs in Germany with numbers: transfer tax, notary, land registry and commission for apartments at 250,000, 400,000 and 600,000 euros.",
-    antwort: "At least the buying costs, and those are higher than most people expect. For an apartment at 400,000 euros you pay about 46,000 euros on top: transfer tax, notary, land registry and commission. Banks usually want this from your savings, plus a part of the price.",
+    antwort: "At least the buying costs, and those are higher than most people expect. For an apartment at 400,000 euros bought through an agent, you pay about 46,000 euros on top: transfer tax, notary and land registry fees, and commission. Banks usually want this from your savings, plus a part of the price.",
     kurz: ["The buying costs in Berlin are about 11.6 percent of the price with an agent and about 8 percent without one.", "Banks usually expect you to pay them from your savings.", "The more of the price you pay yourself, the more banks you can choose from.", "“Cash” means money in your account. You can’t pay for property in banknotes."],
     faq: [
       { q: "Can I pay for a property in Germany in cash?", a: "No. Since April 2023 the price of a property may not be paid in cash, gold or cryptocurrency. You pay by bank transfer and show the notary proof of the payment." },
@@ -137,9 +137,9 @@ const alle = [
     title: "Mortgage Calculator Germany: Monthly Payment", h1: "Mortgage calculator for Germany",
     description: "Enter loan, interest and repayment and see the monthly payment of a German mortgage, plus the loan left when the fixed rate ends.",
     faq: [
-      { q: "How long is the interest rate fixed in Germany?", a: "Often for 10 or 15 years. Ten years after the loan was paid out in full, you can end it with six months’ notice, even if the fixed period is longer." },
+      { q: "How long is the interest rate fixed in Germany?", a: "Often for 10 or 15 years. Ten years after you received the full loan amount, you can end the loan with six months’ notice, even if the fixed period is longer." },
       { q: "What does Tilgung mean?", a: "Tilgung is the part of your payment that makes the loan smaller. The rest is interest. The minimum depends on the bank. Our example uses 2 percent in the first year." },
-      { q: "Which costs come on top of the price?", a: "In Berlin you pay 6 percent transfer tax and about 2 percent for the notary and the land register. If an agent is involved, 3.57 percent is common for each side." }
+      { q: "Which costs come on top of the price?", a: "In Berlin you pay 6 percent transfer tax and about 2 percent for notary and land registry fees. If an agent is involved, 3.57 percent is common for each side." }
     ],
     quellen: [q.zins, q.kuendigung, q.steuer, q.notar, q.provision]
   },
@@ -151,7 +151,7 @@ const alle = [
     faq: [
       { q: "Why do adverts show other prices?", a: "An advert shows what the seller asks for. The figures on this page show what buyers paid and what is written in the notary’s contract. The two can differ." },
       { q: "Are Leipzig and Dresden cheaper than Berlin?", a: "Existing apartments usually are. In 2025 they cost about 2,850 euros per square metre in renovated old buildings in Leipzig and about 2,705 euros in Dresden. New apartments cost far more, about 5,950 euros in Leipzig and 6,460 euros in Dresden. The Berlin average of about 5,000 euros mixes new and existing apartments, so compare with care." },
-      { q: "What do I pay on top of the price in Berlin?", a: "6 percent transfer tax, about 2 percent for the notary and the land register, and often 3.57 percent for the agent. Together that is about 11.6 percent." }
+      { q: "What do I pay on top of the price in Berlin?", a: "6 percent transfer tax, about 2 percent for notary and land registry fees, and often 3.57 percent for the agent. Together that is about 11.6 percent." }
     ],
     quellen: [
       { text: "Berlin property market report 2025/2026, committee of valuation experts (German)", url: preise[0].url, stand: "2026-12-29" },
@@ -169,9 +169,9 @@ const alle = [
     faq: [
       { q: "Can I also borrow the buying costs?", a: "Some banks do this, usually at a higher rate. Another way is a separate consumer loan at about 6 to 9 percent. Both make your monthly payment higher." },
       { q: "How much money should I have saved?", a: "At least the buying costs. In Berlin that is about 11.6 percent of the price when an agent is involved and about 8 percent without one." },
-      { q: "What income do I need for a 100 percent mortgage?", a: "As a rough guide, about 4,000 euros net a month, and more for a larger loan. The bank also looks at your job, your other loans and the apartment." }
+      { q: "What income do I need for a 100 percent mortgage?", a: "As a rough guide, about 4,000 euros net a month. For a loan of 400,000 euros you would normally need more. The bank also looks at your job, your other loans and the apartment." }
     ],
-    quellen: [q.steuer, q.notar, q.provision, { text: "Buying without savings, our German article with an example", url: "/blog/immobilie-ohne-eigenkapital/", stand: "2026-12-29" }]
+    quellen: [q.steuer, q.notar, q.provision, q.zins, { text: "Buying without savings, our German article with an example", url: "/blog/immobilie-ohne-eigenkapital/", stand: "2026-12-29" }]
   }
 ];
 

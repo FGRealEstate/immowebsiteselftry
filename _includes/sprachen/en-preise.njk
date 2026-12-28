@@ -15,9 +15,9 @@
       <tr><th scope="row">{{ z.name }}</th><td>€{{ z.preis | zahlIn("en") }}</td><td>€{{ z.neu | zahlIn("en") }}</td></tr>
       {%- endfor %}
     </tbody></table></div>
-    <p>These two cities count in a different way. Berlin puts new and existing apartments into one average, Leipzig and Dresden list them separately. The Leipzig figure for existing apartments covers renovated old buildings. You can compare the general level, but not the exact figures.</p>
+    <p>These two cities count in a different way. Berlin puts new and existing apartments into one average, while Leipzig and Dresden list them separately. The Leipzig figure for existing apartments covers renovated old buildings. You can compare the general level, but not the exact figures.</p>
     <h2 id="where-from">Where the numbers come from</h2>
     <p>In Germany a notary has to record every sale of an apartment. A public committee of valuation experts receives the contracts and publishes the averages. That is why these figures show what buyers paid and not what sellers asked for.</p>
     <h2 id="buying-costs">What you pay on top</h2>
-    <p>In Berlin you pay 6 percent transfer tax and about 2 percent for the notary and the land register. If an agent is involved, 3.57 percent is common for each side. For the 70 square metres in Steglitz that adds about {{ (p[1].preis * 70 * 0.1157 / 1000) | round | zahlIn("en") }},000 euros.</p>
+    <p>In Berlin you pay 6 percent transfer tax and about 2 percent for notary and land registry fees. If an agent is involved, 3.57 percent is common for each side. For the 70 square metres in Steglitz that adds about {{ (p[1].preis * 70 * 0.1157 / 1000) | round | zahlIn("en") }},000 euros.</p>
     <p>The <a href="/en/mortgage-calculator/">mortgage calculator</a> shows what a loan costs you each month.</p>
