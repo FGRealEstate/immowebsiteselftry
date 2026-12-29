@@ -85,7 +85,7 @@ eleventyComputed:
     {%- endfor %}
 
     {{ quelle([o.quelle], o.import_, not o.berlin and o.preise.length) }}
-    <div class="fgs-links">{{ textlink(o.gebietUrl, "Immobilienmakler in " + o.gebietName) }}{% for z in o.nahe %}{% for n in gebiete %}{% if n.slug == z %}{{ textlink(n.url, "Immobilienpreise " + n.inOrt) }}{% endif %}{% endfor %}{% endfor %}{% for s in bodenrichtwerte.seiten %}{% if s.slug != o.slug %}{{ textlink(s.url, "Bodenrichtwert " + s.name) }}{% endif %}{% endfor %}{{ textlink("/bodenrichtwert/", "Alle Orte") }}</div>
+    <div class="fgs-links">{{ textlink(o.gebietUrl, "Immobilienmakler in " + o.gebietName) }}{% if o.slug == "teltow" %}{{ textlink("/standorte/teltow/", "Immobilie in Teltow bewerten") }}{% endif %}{% for z in o.nahe %}{% for n in gebiete %}{% if n.slug == z %}{{ textlink(n.url, "Immobilienpreise " + n.inOrt) }}{% endif %}{% endfor %}{% endfor %}{% for s in bodenrichtwerte.seiten %}{% if s.slug != o.slug %}{{ textlink(s.url, "Bodenrichtwert " + s.name) }}{% endif %}{% endfor %}{{ textlink("/bodenrichtwert/", "Alle Orte") }}</div>
   </div>
 </article>
 <script type="application/ld+json">{{ o.schema | safe }}</script>

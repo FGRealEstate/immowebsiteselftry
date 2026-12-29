@@ -4349,3 +4349,8 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
 }
 .fgs-pflichten tbody th { white-space: normal; min-width: 180px; }
 .fgs-pflichten + p { margin-top: 24px; }
+
+/* Update 156 (30.12.2026): Textlink auf dem Fotoband, Hinweis unter den Kacheln, Einleitung über den Preisen */
+.fgs-band .fgs-band-content p a:not(.fgs-btn) { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.fgs-place-hinweis { max-width: 62ch; margin: 20px 0 40px; }
+.fgs-facts-einleitung { max-width: 68ch; margin: 20px 0 32px; }

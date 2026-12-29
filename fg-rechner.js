@@ -104,6 +104,12 @@
         zeilen: [['Bruttomietrendite', prozent(brutto)], ['Jahreskaltmiete', euro(jahr)], ['Nach laufenden Kosten', vz(bleibt)], ['Kaufpreis mit Nebenkosten', euro(gesamt)]],
         hinweise: bleibt < 0 ? ['Die laufenden Kosten sind höher als die Miete.'] : [] };
     },
+    // Update 156 §2, /immobilienbewertung/mehrfamilienhaus/: Berliner Durchschnitt 2025 (22,6) und Faktor 20 auf die Jahresnettokaltmiete
+    mietshauswert(w) {
+      const mittel = w.miete * 22.6, zwanzig = w.miete * 20;
+      return { haupt: ['Wert mit dem Berliner Durchschnitt, Faktor 22,6', euro(mittel)], wert: mittel, zwanzig,
+        zeilen: [['Wert mit Faktor 20', euro(zwanzig)]], hinweise: [] };
+    },
     // Update 131, /verkaufen/oder-vermieten/: beide Wege über zehn Jahre, am Ende steht auf beiden Seiten Geld nach einem Verkauf
     'verkaufen-vermieten'(w) {
       const J = 10, a = 1 + w.anlage / 100, wertplus = 1 + (w.wertplus - w.wertminus) / 100;

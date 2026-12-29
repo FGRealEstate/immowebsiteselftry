@@ -5,6 +5,8 @@
   <div class="fgs-wrap">
     {#- Update 23 B1: keine sichtbaren Brotkrumen mehr; die BreadcrumbList im JSON-LD unten bleibt. -#}
     <h2 id="zahlen-titel" class="fgs-place-facts-title">{{ (g.preise.h2 if g.preise and g.preise.h2) or 'Immobilienpreise ' + g.inOrt + ' 2026' }}</h2>
+    {%- if g.zahlenEinleitung %}
+    <p class="fgs-lead fgs-facts-einleitung">{{ g.zahlenEinleitung | nbsp | escape | fn | safe }}</p>{% endif %}
     <ul class="fgs-keyfacts" role="list">
       {%- for z in g.kernzahlen %}
       <li><span class="fgs-keyfact-value">{{ z.wert | factValue | safe }}</span><span class="fgs-keyfact-label">{{ z.label | nbsp }}{{ ("[[" + z.quelleNr + "]]") | fn | safe }}</span></li>

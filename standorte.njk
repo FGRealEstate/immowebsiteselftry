@@ -123,6 +123,7 @@ eleventyComputed:
     <div class="fgs-head">
       <h2 id="ansprechpartner-titel">Wer Sie in Ihrem Gebiet berät</h2>
       <p>{{ u.kurzantwortMehr | nbsp | escape | fn | safe }}</p>
+      <p>Auch direkt südlich von Berlin sind wir für Sie da, zum Beispiel als <a href="/standorte/teltow/">Immobilienmakler in Teltow</a>. Dort können Sie auch Ihre <a href="/standorte/teltow/#bewertung">Immobilie in Teltow bewerten</a> lassen.</p>
     </div>
     <ul class="fgs-cards2" role="list">
       {{ card({ href: kontakte.lennart.profile | navHref, bild: "/images/team/lennart-geserich-hell" | bild, alt: "Porträt von Lennart Geserich", label: "Süd- und West-Berlin · Südbrandenburg", titel: kontakte.lennart.name, zeile: kontakte.lennart.role }) }}

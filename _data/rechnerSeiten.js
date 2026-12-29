@@ -103,7 +103,7 @@ const liste = [
       { q: "Muss ich bei meiner Bank bleiben?", a: "Nein. Am Ende der Zinsbindung können Sie die Restschuld bei einer anderen Bank finanzieren. Die Grundschuld lässt sich in der Regel abtreten, dafür fallen Gebühren an." },
       { q: "Was kann ich tun, wenn die neue Rate zu hoch ist?", a: "Sie können die Tilgung senken oder zum Ende der Zinsbindung einen Teil der Schuld aus Erspartem zahlen. Mit weniger Tilgung dauert die Rückzahlung länger und kostet mehr Zinsen." }
     ],
-    weiter: { satz: "Was Sie wann tun sollten, steht im Artikel", label: "Anschlussfinanzierung planen", href: "/blog/anschlussfinanzierung-planen/" },
+    weiter: { satz: "Was Sie wann tun sollten, steht im Artikel", label: "Anschlussfinanzierung 2027 planen", href: "/blog/anschlussfinanzierung-planen/" },
     quellen: [zinsQuelle]
   }
 ];
@@ -125,4 +125,8 @@ daten.nach = Object.fromEntries(daten.liste.map((r) => [r.slug, r]));
 const mr = { slug: "mietrendite", name: "Mietrendite", felder: [euro("preis", "Kaufpreis", 160000), euro("miete", "Kaltmiete im Monat", 585), euro("nebenkosten", "Kaufnebenkosten", 18512, "Steuer, Notar und Provision"), euro("kosten", "Laufende Kosten im Jahr", 1210, "Verwaltung, Instandhaltung und Mietausfall")] };
 const mrE = start(mr);
 daten.mietrendite = { ...mr, felder: mr.felder.map((f) => ({ ...f, text: f.wert.toLocaleString("de-DE") })), hauptHtml: R.haupt(mrE), ergebnisHtml: R.html(mrE) };
+// Update 156 §2: Rechner auf /immobilienbewertung/mehrfamilienhaus/, ein Feld, keine eigene Seite unter /rechner/.
+const mh = { slug: "mietshauswert", name: "Mietshauswert", felder: [euro("miete", "Jahresmiete ohne Betriebskosten", 60480, "alle Nettokaltmieten eines Jahres")] };
+const mhE = start(mh);
+daten.mietshauswert = { ...mh, felder: mh.felder.map((f) => ({ ...f, text: f.wert.toLocaleString("de-DE") })), hauptHtml: R.haupt(mhE), ergebnisHtml: R.html(mhE) };
 module.exports = daten;

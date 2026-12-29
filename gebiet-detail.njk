@@ -111,13 +111,20 @@ eleventyComputed:
     </div>
 {%- endmacro %}
 {#- Update 140 §1: mit Preistabellen nach Ort (Pankow, Oberhavel) stehen die Preise direkt unter den Kacheln, vor Ansprechpartner und Leistungen -#}
-<section class="fgs-section fgs-place-contact fgs-place-contact--oben"{% if g.preise %} aria-labelledby="objektart-titel"{% else %} id="ansprechpartner" aria-labelledby="ansprechpartner-titel"{% endif %}>
+{%- set preiseOben = g.preise or g.zahlenOben %}
+<section class="fgs-section fgs-place-contact fgs-place-contact--oben"{% if preiseOben %} aria-labelledby="objektart-titel"{% else %} id="ansprechpartner" aria-labelledby="ansprechpartner-titel"{% endif %}>
   <div class="fgs-wrap">
     <p class="fgs-lead fgs-place-lede">Fischer &amp; Geserich ist Ihr Immobilienmakler {{ g.maklerOrt }}. Wir begleiten Verkauf, Kauf und Finanzierung, von der kostenlosen Immobilienbewertung bis zur Übergabe.</p>
     {% set kachelOrt = g.formularOrt %}{% include "fgs-kacheln.njk" %}
-    {%- if g.preise %}
+    {#- Update 156 §3: Hinweis direkt unter den Kacheln (Teltow-Fläming) -#}
+    {%- if g.hinweisUnterKacheln %}
+    <p class="fgs-place-hinweis">{{ g.hinweisUnterKacheln | nbsp | safe }}</p>{% endif %}
+    {%- if preiseOben %}
   </div>
 </section>
+{%- if g.zahlenOben and g.bewertung %}
+{% include "fgs-gebiet-bewertung.njk" %}
+{%- endif %}
 {% include "fgs-gebiet-zahlen.njk" %}
 <section class="fgs-section fgs-place-contact" id="ansprechpartner" aria-labelledby="ansprechpartner-titel">
   <div class="fgs-wrap">
@@ -161,6 +168,8 @@ eleventyComputed:
     </div>
   </div>
 </section>
+{#- Update 156 §4: die Preise direkt unter den Bodenrichtwerten -#}
+{% include "fgs-gebiet-zahlen.njk" %}
 {%- endif %}
 
 {# 7. Verkaufen, Kaufen, Finanzieren in drei Spalten (§5.7): H2, die ersten zwei Sätze, der bisherige Link; der Rest im Aufklapper
@@ -179,16 +188,8 @@ eleventyComputed:
     </article>
 {%- endmacro %}
 {#- Update 118 §1.1: eigener Abschnitt zur kostenlosen Bewertung (Steglitz-Zehlendorf) #}
-{%- if g.bewertung %}
-<section class="fgs-section" id="bewertung" aria-labelledby="bewertung-titel">
-  <div class="fgs-wrap fgs-cols fgs-cols--57">
-    <div class="fgs-cols-head"><h2 id="bewertung-titel">{{ g.bewertung.h2 }}</h2></div>
-    <div class="fgs-cols-body">
-      <p class="fgs-lead">{{ g.bewertung.text | nbsp }}</p>
-      {{ textlink(g.bewertung.link, g.bewertung.linkText) }}
-    </div>
-  </div>
-</section>
+{%- if g.bewertung and not g.zahlenOben %}
+{% include "fgs-gebiet-bewertung.njk" %}
 {%- endif %}
 <section class="fgs-section fgs-place-trio" aria-labelledby="trio-titel">
   <div class="fgs-wrap">
@@ -281,7 +282,7 @@ eleventyComputed:
 </section>
 {% endif %}
 
-{% if not g.preise %}{% include "fgs-gebiet-zahlen.njk" %}{% endif %}
+{% if not preiseOben and g.slug != "koenigs-wusterhausen" %}{% include "fgs-gebiet-zahlen.njk" %}{% endif %}
 
 {# 3. Einleitung (§5.3): nur der erste Satz, zentriert, Marcellus 30 px. Der Rest steht im Ansprechpartner-Block, der Stand in den Quellen. #}
 <section class="fgs-section fgs-place-opening" aria-label="Kurz gesagt">

@@ -1,6 +1,7 @@
 ---
 sticky: { label: "Haus bewerten lassen", href: "#anfrage", kontakt: lennart, ziel: bewertung }
 layout: fgs-service.njk
+fgsRechner: true
 title: "Mehrfamilienhaus kostenlos bewerten lassen in Berlin"
 description: "Mehrfamilienhaus oder Mietshaus in Berlin und Brandenburg kostenlos bewerten lassen: Ertragswert, Kaufpreisfaktor und Rechenbeispiel mit amtlichen Zahlen."
 permalink: immobilienbewertung/mehrfamilienhaus/index.html
@@ -12,7 +13,7 @@ service:
   parent: { label: "Kostenlose Bewertung", href: "/immobilienbewertung/" }
   crumb: "Mehrfamilienhaus bewerten"
   kicker: "Für Eigentümer von Mietshäusern"
-  h1: "Mehrfamilienhaus oder Mietshaus kostenlos bewerten lassen"
+  h1: "Mehrfamilienhaus in Berlin kostenlos bewerten lassen"
   intro: "Fischer & Geserich bewertet Ihr Mehrfamilienhaus in Berlin und Brandenburg kostenlos. Wir rechnen mit der Miete, die heute gezahlt wird, mit Leerstand, Zustand und Lage und mit dem, was eine Bank für das Haus finanziert."
   button: { label: "Haus bewerten lassen", href: "#anfrage" }
   hero: { name: "mfh-hero", alt: "Denkmalgeschütztes Eckhaus mit zwei Erkertürmen an der Malmöer Straße in Berlin-Prenzlauer Berg, daneben Bäume", widths: [960, 1600] }
@@ -51,6 +52,24 @@ service:
 ---
 {% from "fgs-macros.njk" import textlink with context %}
 {% from "fgs-belege.njk" import formBeleg with context %}
+
+{#- Update 156 §2 (30.12.2026): Rechner direkt unter der ersten Antwort, darunter der Faktor 2026. Texte wörtlich aus dem Brief. -#}
+<section class="fgs-section" id="rechner" aria-labelledby="rechner-titel">
+  <div class="fgs-wrap">
+    <h2 id="rechner-titel">Was ist mein Mietshaus ungefähr wert?</h2>
+    {% set re = rechnerSeiten.mietshauswert %}{% set reId = "mh" %}{% include "fgs-rechner.njk" %}
+    <p class="fgs-small fgs-re-hinweis">Die Spanne zeigt, warum der Durchschnitt allein nicht reicht. Lennart rechnet Ihr Haus mit Mietverträgen, Zustand und Lage aus.</p>
+  </div>
+</section>
+
+<section class="fgs-section" id="faktor" aria-labelledby="faktor-titel">
+  <div class="fgs-wrap fgs-cols">
+    <div class="fgs-cols-head"><h2 id="faktor-titel">Welcher Faktor ist 2026 in Berlin realistisch?</h2></div>
+    <div class="fgs-cols-body fgs-prose">
+      <p>2025 zahlten Käufer in Berlin im Durchschnitt das 22,6-Fache der Jahresnettokaltmiete für reine Mietwohnhäuser und das 21,9-Fache für Wohn- und Geschäftshäuser. 2024 lag der Wert für Mietwohnhäuser noch bei 23,5.<sup><a href="#quelle-mfh">1</a></sup> Wer heute verkauft, erzielt nach unserer Erfahrung meist weniger. Leerstand, Sanierungsbedarf und sehr niedrige Mieten verändern den Faktor am stärksten.</p>
+    </div>
+  </div>
+</section>
 
 <section class="fgs-section" id="berechnung" aria-labelledby="berechnung-titel">
   <div class="fgs-wrap fgs-cols">
