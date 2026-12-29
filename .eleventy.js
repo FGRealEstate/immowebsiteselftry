@@ -761,6 +761,8 @@ module.exports = function(eleventyConfig) {
   blog.forEach((post) => eleventyConfig.addPassthroughCopy(`blog/${post.slug}/*.jpg`));
   // Peers Review T6/T16 (24.11.2026): dazu die WebP-Größen aus scripts/blog-bilder.js
   blog.forEach((post) => eleventyConfig.addPassthroughCopy(`blog/${post.slug}/*.webp`));
+  // Peer 28.12.2026: die Jahresübersicht hat jetzt eigene Bilder wie jeder Artikel (Seite: aenderungen-immobilien.njk)
+  eleventyConfig.addPassthroughCopy("blog/aenderungen-immobilien/*.{jpg,webp}");
 
   // Update 42 §2.3: _redirects geht nicht mehr unverändert in den Build. Die Zeilen „/wissen/… /blog/<artikel>/ 301“
   // gelten, sobald der Artikel erscheint; vorher stehen sie mit Raute da und die Adresse geht über „/wissen/* /blog/ 302“.

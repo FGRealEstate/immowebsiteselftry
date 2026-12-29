@@ -1,0 +1,211 @@
+---
+sticky: { label: "Kostenlose Bewertung", href: "/immobilienbewertung/", kontakt: lennart, ziel: bewertung }
+layout: base.njk
+fgDesign: true
+fgSystem: true
+fgsHero: false
+fgsBlog: true
+fgsMotion: false
+customSchema: true
+bodyClass: fgd-blog-page
+ogType: article
+ogImage: "https://fg-realestate.de/blog/aenderungen-immobilien/og.jpg"
+ogImageAlt: "Altbau in Berlin neben drei Kalenderblättern für Januar, Februar und August 2027, Collage"
+preloadImage: "/blog/aenderungen-immobilien/lead.jpg"
+permalink: blog/aenderungen-immobilien/index.html
+canonicalPath: /blog/aenderungen-immobilien/
+title: "Änderungen 2027 für Eigentümer, Vermieter und Käufer"
+description: "Energieausweis, Heizungsförderung, Mietrecht und Zähler: was 2027 gilt, was noch nicht entschieden ist und was Sie jetzt tun sollten."
+---
+{#- Peer 28.12.2026: gleicher Aufbau wie die anderen Artikel (blog-artikel.njk): Kopf mit Bild, Inhalt links, Textspalte, Fragen und Quellen im Artikel. -#}
+{#- Update 130 §1: Titel, H1, erster Absatz und Tabelle aus dem Brief; Zahlen und Quellen in _data/aenderungen.js -#}
+{%- set d = aenderungen %}
+{%- set lennart = kontakte.lennart %}
+{%- set timon = kontakte.timon %}
+{%- set mietartikel = false %}{% for p in blogArtikel %}{% if p.url == "/blog/miete-neuvermietung-berlin/" %}{% set mietartikel = true %}{% endif %}{% endfor %}
+{% from "fgs-macros.njk" import closing, textlink with context %}
+{%- set toc = [["ueberblick", "Alles auf einen Blick"], ["verkaufen", "Verkaufen 2027: Was Sie vorher prüfen sollten"], ["vermieten", "Vermieten 2027"], ["finanzieren", "Kaufen und finanzieren 2027"], ["fragen", "Häufige Fragen"]] %}
+<header class="fgd-blog-hero">
+  <div class="fgs-wrap">
+    <div class="fgd-blog-hero-text">
+      <p class="fgs-label"><a href="/blog/">Ratgeber</a></p>
+      <h1 id="seitentitel">Was sich {{ d.jahr }} für Eigentümer, Vermieter und Käufer ändert</h1>
+      <p class="fgd-blog-dateline"><span class="fgd-blog-by">{% for k in [lennart, timon] %}<a class="fgd-blog-by-bild" href="{{ k.profile | navHref }}" tabindex="-1" aria-hidden="true"><img src="/images/team/{{ k.name | slugify }}-rund-112.webp" width="36" height="36" alt="" decoding="async"></a>{% endfor %}Von <a class="by-link" href="{{ lennart.profile | navHref }}">{{ lennart.name }}</a> und <a class="by-link" href="{{ timon.profile | navHref }}">{{ timon.name }}</a></span><span class="fgd-blog-datum">{% if d.aktualisiert %}Aktualisiert am <time datetime="{{ d.aktualisiert }}">{{ d.aktualisiert | deDatumLang }}</time>{% else %}Stand <time datetime="{{ d.geprueft }}">{{ d.geprueft | deDatumLang }}</time>{% endif %}</span><span>5 Min. Lesezeit</span></p>
+    </div>
+    <figure class="fgd-blog-lead">
+      <img src="/blog/aenderungen-immobilien/lead.jpg" alt="{{ ogImageAlt }}" width="1536" height="1024" fetchpriority="high" decoding="async">
+    </figure>
+  </div>
+</header>
+
+<div class="fgd-blog-cols fgs-wrap">
+  <nav class="fgd-blog-toc" aria-label="Inhalt">
+    <details open>
+      <summary>Inhalt</summary>
+      <ol>{% for t in toc %}<li><a href="#{{ t[0] }}">{{ t[1] }}</a></li>{% endfor %}</ol>
+    </details>
+  </nav>
+
+  <article class="fgd-blog-body fgs-aenderungen" aria-labelledby="seitentitel">
+    <p class="answer">2027 ändert sich für Eigentümer vor allem beim Energieausweis und bei der Heizungsförderung. Vermieter brauchen den Energieausweis künftig auch, wenn sie einen Mietvertrag verlängern. Die Mietrechtsreform hat der Bundestag am 17.&nbsp;Dezember 2026 beschlossen, der Bundesrat muss noch entscheiden.</p>
+
+    <div class="kurz" id="kurz"><p class="kurz-h">Das Wichtigste in Kürze</p><ul>
+      <li>Ab dem 1.&nbsp;Januar 2027 brauchen auch Baudenkmäler einen Energieausweis. Vermieter brauchen ihn außerdem, wenn sie einen Mietvertrag verlängern.</li>
+      <li>Der Bonus der KfW für den schnellen Heizungstausch sinkt am 1.&nbsp;Februar 2027 von 16 auf 12&nbsp;Prozent und am 1.&nbsp;August 2027 auf 8&nbsp;Prozent.</li>
+      <li>Heizkostenverteiler und Zähler für Warmwasser müssen bis zum 31.&nbsp;Dezember 2026 aus der Ferne ablesbar sein.</li>
+    </ul></div>
+
+    <h2 id="ueberblick">Alles auf einen Blick</h2>
+    <div class="fgs-tabelle fgs-termine"><table>
+      <caption class="fgs-sr">Änderungen {{ d.jahr }} mit Datum, Betroffenen und Stand</caption>
+      <thead><tr><th scope="col">Ab wann</th><th scope="col">Was</th><th scope="col">Für wen</th><th scope="col">Stand</th></tr></thead>
+      <tbody>{% for z in d.zeilen %}<tr><th scope="row">{{ z.ab }}</th><td>{{ z.was }}</td><td>{{ z.wer }}</td><td>{{ z.stand }} <a href="{{ z.url }}" rel="noopener">{{ z.quelle | replace("§ ", "§&nbsp;") | safe }}</a></td></tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="credit">GModG ist das Gebäudemodernisierungsgesetz. Es hat 2026 das Gebäudeenergiegesetz abgelöst, der Teil zum Energieausweis gilt ab dem 1.&nbsp;Januar 2027.</p>
+
+    <h2 id="verkaufen">Verkaufen 2027: Was Sie vorher prüfen sollten</h2>
+    <figure class="sec-img"><img src="/blog/aenderungen-immobilien/bild1.jpg" alt="Energieausweis mit den Klassen A+ bis H vor einem Berliner Altbau, Collage" width="1536" height="1024" loading="lazy" decoding="async"></figure>
+    <p>Den Energieausweis müssen Käufer spätestens bei der Besichtigung sehen. Das bleibt so. Neu ist, dass ab dem 1.&nbsp;Januar 2027 auch Baudenkmäler einen Ausweis brauchen. Bei Häusern mit Wohnungen und Gewerbe reicht der Verbrauch der letzten Jahre für einen neuen Ausweis nicht mehr, dort wird der Energiebedarf berechnet.</p>
+    <p>Eine Erleichterung gibt es für kleine, ältere Wohnhäuser. Bisher war dort meist der teurere Bedarfsausweis nötig, ab 2027 reicht auch ein Verbrauchsausweis mit den Werten aus zwei Jahren.</p>
+    <p>Ein vorhandener Ausweis bleibt zehn Jahre ab Ausstellung gültig. Suchen Sie ihn also zuerst heraus und sehen Sie auf das Datum. Fehlt er oder läuft er bald ab, bestellen Sie ihn, bevor die Anzeige erscheint. Beim <a href="/verkaufen">Verkauf mit uns</a> klären wir das am Anfang zusammen mit den übrigen Unterlagen.</p>
+    <p>Im Frühjahr kommen außerdem neue <a href="/lexikon/bodenrichtwert/">Bodenrichtwerte</a>. Sie zeigen, was Bauland in Ihrer Lage zum 1.&nbsp;Januar 2027 kostet. Für den Wert Ihres Hauses sind sie nur ein Teil der Rechnung, die ganze machen wir in der <a href="/immobilienbewertung/">kostenlosen Bewertung</a>.</p>
+
+    <h2 id="vermieten">Vermieten 2027</h2>
+    <p>Beim neuen Mietvertrag war der Energieausweis schon Pflicht. Ab 2027 gilt das auch, wenn Sie einen bestehenden Mietvertrag verlängern und noch kein gültiger Ausweis für das Gebäude vorliegt.</p>
+    <p>Heizkostenverteiler und Zähler für Warmwasser müssen bis zum 31.&nbsp;Dezember 2026 aus der Ferne ablesbar sein. Ausnahmen gibt es, wenn das technisch nicht geht oder der Aufwand unangemessen wäre. Fehlen fernablesbare Zähler, dürfen Mieter ihren Anteil an den Heizkosten <a href="{{ d.Q.heizkosten12 }}" rel="noopener">um 3&nbsp;Prozent kürzen</a>. Fragen Sie Ihre Hausverwaltung oder den Messdienst, ob in Ihrem Haus schon alles umgestellt ist.</p>
+    <p>Beim Mietrecht ist noch nichts in Kraft. Der <a href="{{ d.Q.bundestag }}" rel="noopener">Beschluss des Bundestags</a> sieht drei Änderungen vor, die viele Vermieter betreffen:</p>
+    <ul class="plain">
+      <li><strong>Indexmiete:</strong> In Gebieten mit angespanntem Wohnungsmarkt zählt der Teil einer Erhöhung über 3&nbsp;Prozent im Jahr nur noch zur Hälfte.</li>
+      <li><strong>Möblierte Wohnungen:</strong> Der Vermieter nennt den Zuschlag für die Möbel vor dem Vertrag von sich aus. Fehlt die Auskunft, gilt die Wohnung bei der Miethöhe als unmöbliert.</li>
+      <li><strong>Kurze Mietverträge:</strong> Sie sind bis zu sechs Monate vom Mieterschutz ausgenommen und lassen sich <a href="{{ d.Q.ausschuss }}" rel="noopener">auf höchstens zehn Monate verlängern</a>.</li>
+    </ul>
+    <p>Bis der Bundesrat entschieden hat und das Gesetz verkündet ist, gelten die bisherigen Regeln. {% if mietartikel %}Wie hoch die Miete bei einem neuen Vertrag heute sein darf, lesen Sie unter <a href="/blog/miete-neuvermietung-berlin/">Miete bei Neuvermietung in Berlin</a>.{% else %}Was heute bei der Miethöhe gilt, steht im Lexikon unter <a href="/lexikon/mietpreisbremse/">Mietpreisbremse</a>.{% endif %} Wenn Sie die Vermietung abgeben möchten, <a href="/vermieten">übernehmen wir sie</a>.</p>
+
+    <h2 id="finanzieren">Kaufen und finanzieren 2027</h2>
+    <p>Wer selbst im Haus wohnt und eine alte Heizung ersetzt, bekommt von der <a href="{{ d.Q.kfw }}" rel="noopener">KfW</a> zusätzlich zur Grundförderung von 30&nbsp;Prozent einen Bonus für den schnellen Tausch. Er sinkt am 1.&nbsp;Februar 2027 von 16 auf 12&nbsp;Prozent und am 1.&nbsp;August 2027 auf 8&nbsp;Prozent. Gleichzeitig sinkt die Grenze für die förderfähigen Kosten der ersten Wohnung jeweils um 750&nbsp;€.</p>
+    <div class="fgs-tabelle fgs-zuschuss"><table>
+      <caption class="fgs-sr">Zuschuss für ein Einfamilienhaus bei Kosten von mindestens 28.000 €</caption>
+      <thead><tr><th scope="col">Antrag</th><th scope="col">Höchstens förderfähig</th><th scope="col">Grundförderung und Bonus</th><th scope="col">Zuschuss</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">bis 31.01.2027</th><td>28.000&nbsp;€</td><td>46&nbsp;%</td><td>12.880&nbsp;€</td></tr>
+        <tr><th scope="row">ab 01.02.2027</th><td>27.250&nbsp;€</td><td>42&nbsp;%</td><td>11.445&nbsp;€</td></tr>
+        <tr><th scope="row">ab 01.08.2027</th><td>26.500&nbsp;€</td><td>38&nbsp;%</td><td>10.070&nbsp;€</td></tr>
+      </tbody>
+    </table></div>
+    <p class="credit">Eigene Rechnung für ein selbst bewohntes Einfamilienhaus, neue Heizung ab 28.000&nbsp;€, ohne Einkommensbonus.</p>
+    <p>Es zählt der Tag des Antrags. Wer den Tausch ohnehin plant, spart mit einem Antrag im Januar in diesem Beispiel 1.435&nbsp;€. Den Bonus gibt es nur für die Wohnung, in der Sie selbst wohnen. Wenn Sie ein Haus mit alter Heizung kaufen, rechnen Sie die neue Heizung von Anfang an in die Finanzierung ein.</p>
+    <p>Wie hoch die Zinsen gerade sind, steht unter <a href="/blog/bauzinsen-aktuell/">Bauzinsen aktuell</a>. Welche Rate zu Ihnen passt, rechnet {{ timon.name }} im kostenlosen Erstgespräch der <a href="/finanzierungsberatung">Finanzierungsberatung</a> mit Ihnen durch.</p>
+
+    <div class="qa" id="fragen"><p class="qa-h">Häufige Fragen</p>{% for f in d.faq %}<details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><div><p>{{ f.a }}</p></div></details>{% endfor %}</div>
+
+    <div class="end">
+      <div class="quellen" id="quellen"><h3>Quellen</h3><ul>
+      <li><a href="{{ d.Q.gmodg }}" rel="noopener">Gebäudemodernisierungsgesetz, Bundesgesetzblatt 2026 I Nr.&nbsp;226</a>, Artikel 2 (§§&nbsp;79, 80 und 82) und Artikel 9</li>
+      <li><a href="{{ d.Q.heizkosten }}" rel="noopener">Heizkostenverordnung, §&nbsp;5</a> und <a href="{{ d.Q.heizkosten12 }}" rel="noopener">§&nbsp;12</a></li>
+      <li><a href="{{ d.Q.kfw }}" rel="noopener">KfW, Heizungsförderung für Privatpersonen (458)</a></li>
+      <li><a href="{{ d.Q.bundestag }}" rel="noopener">Deutscher Bundestag, Beschluss vom 17.&nbsp;Dezember 2026</a> und <a href="{{ d.Q.ausschuss }}" rel="noopener">Drucksache 21/9936</a></li>
+      <li><a href="{{ d.Q.boden }}" rel="noopener">Baugesetzbuch, §&nbsp;196</a> und <a href="{{ d.Q.berlin }}" rel="noopener">Gutachterausschuss Berlin</a></li>
+    </ul></div>
+      <p class="note">Alle Quellen abgerufen am {{ d.geprueft | deDatumLang }}. Diese Übersicht ersetzt keine Rechts- oder Steuerberatung.</p>
+    </div>
+
+    <aside class="fgd-blog-author" aria-labelledby="autoren-titel">
+      <p class="fgd-blog-author-k">Über die Autoren</p>
+      <h2 id="autoren-titel">{{ lennart.name }} und {{ timon.name }}</h2>
+      <ul>
+        {% for k in [lennart, timon] %}<li><a href="{{ k.profile | navHref }}"><img src="{{ k.photo }}" alt="Porträt von {{ k.name }}" width="56" height="70" loading="lazy" decoding="async"><span><strong>{{ k.name }}</strong><small>{% if loop.first %}Verkauf und Vermietung{% else %}Finanzierung{% endif %}</small></span></a><p>{{ k.bio }}</p></li>
+        {% endfor %}
+      </ul>
+    </aside>
+  </article>
+</div>
+
+<section class="fgs-section" aria-labelledby="weiter-titel">
+  <div class="fgs-wrap">
+    <h2 id="weiter-titel">Passend zu diesem Artikel</h2>
+    <div class="fgd-blog-more">
+      <div class="fgd-related-col">
+        <h3>Leistungen</h3>
+        <div class="fgs-links">
+          {{ textlink("/immobilienbewertung/", "Kostenlose Immobilienbewertung") }}
+          {{ textlink("/verkaufen", "Verkaufen") }}
+          {{ textlink("/vermieten", "Vermieten") }}
+          {{ textlink("/finanzierungsberatung", "Finanzierungsberatung") }}
+        </div>
+      </div>
+      <div class="fgd-related-col">
+        <h3>Weitere Artikel</h3>
+        <div class="fgd-blog-cards fgd-blog-cards--compact">
+          {% for p in blogArtikel | sort(true, false, "datePublished") %}{% if loop.index <= 3 %}
+          <a class="fgd-blog-card" href="{{ p.url }}">
+            <span class="fgd-blog-card-bild"><img src="{{ p.slug | blogThumb }}" alt="{{ p.lead.alt }}" width="720" height="480" loading="lazy" decoding="async"></span>
+            <span class="fgd-blog-card-body">
+              <span class="fgd-blog-card-meta"><b>{{ p.katLabel | safe }}</b>{{ p.minuten }} Min. Lesezeit</span>
+              <strong>{{ p.titel }}</strong>
+            </span>
+          </a>
+          {% endif %}{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% call closing({ kontakt: "lennart", satz: "Sie möchten 2027 verkaufen?" }) %}
+  <p>Wir sehen uns Ihre Immobilie an, nennen Ihnen den Wert und sagen Ihnen, welche Unterlagen noch fehlen.</p>
+{% endcall %}
+
+<script>
+/* Inhaltsverzeichnis: aktuellen Abschnitt markieren, am Handy zugeklappt (wie blog-artikel.njk) */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.fgd-blog-toc a'));
+  var box = document.querySelector('.fgd-blog-toc details');
+  if (box && matchMedia('(max-width: 1099px)').matches) box.removeAttribute('open');
+  var secs = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+  var tick = function () {
+    var cur = 0;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 200) cur = i; });
+    links.forEach(function (l, i) { if (i === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', tick, { passive: true });
+  tick();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://fg-realestate.de{{ canonicalPath }}#artikel",
+      "headline": "Was sich {{ d.jahr }} für Eigentümer, Vermieter und Käufer ändert",
+      "description": {{ description | dump | safe }},
+      "datePublished": "{{ d.geprueft }}",
+      "dateModified": "{{ d.aktualisiert or d.geprueft }}",
+      "inLanguage": "de",
+      "image": "https://fg-realestate.de{{ canonicalPath }}lead.jpg",
+      "author": [{ "@type": "Person", "name": {{ lennart.name | dump | safe }} }, { "@type": "Person", "name": {{ timon.name | dump | safe }} }],
+      "publisher": { "@id": "https://fg-realestate.de/#organization" },
+      "mainEntityOfPage": "https://fg-realestate.de{{ canonicalPath }}"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fg-realestate.de{{ canonicalPath }}#faq",
+      "mainEntity": [
+        {%- for item in d.faq %}
+        { "@type": "Question", "name": {{ item.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | dump | safe }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://fg-realestate.de/" },
+        { "@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://fg-realestate.de/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Änderungen {{ d.jahr }}" }
+      ]
+    }
+  ]
+}
+</script>
