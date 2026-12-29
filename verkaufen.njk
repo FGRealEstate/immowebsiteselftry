@@ -110,6 +110,25 @@ service:
 
 {# Update 75 §1.5: die drei neuesten Verkäufe (ohne Referenzen kein Block) und §4.1 die Leistungen für die Provision #}
 {{ referenzenBlock(belegRefs, { id: "zuletzt-verkauft", titel: "Zuletzt verkauft", max: 3, alle: true, stand: true }) }}
+{# Update 120 B3: was wir verkaufen, direkt nach „Was kostet es?“; Links nur auf Seiten, die es in diesem Stand gibt #}
+{% set lageWohnung = "" %}{% set lageGrund = "" %}{% for s in verkaufsSituationen.liste %}{% if s.slug == "wohnung-berlin" %}{% set lageWohnung = s.url %}{% elif s.slug == "grundstueck" %}{% set lageGrund = s.url %}{% endif %}{% endfor %}
+<section class="fgs-section" id="immobilienarten" aria-labelledby="immobilienarten-titel">
+  <div class="fgs-wrap fgs-cols fgs-cols--57">
+    <div class="fgs-cols-head"><h2 id="immobilienarten-titel">Welche Immobilien wir verkaufen</h2></div>
+    <div class="fgs-cols-body">
+      <ul class="fgs-checklist fgs-checklist--one" role="list">
+        <li>{% if lageWohnung %}<a href="{{ lageWohnung }}">Eigentumswohnungen</a>{% else %}Eigentumswohnungen{% endif %}</li>
+        <li>Einfamilienhäuser</li>
+        <li><a href="/mehrfamilienhaus">Mehrfamilienhäuser</a></li>
+        <li>{% if lageGrund %}<a href="{{ lageGrund }}">Grundstücke</a>{% else %}Grundstücke{% endif %}</li>
+        <li>{% if freigaben.gewerbe %}<a href="/gewerbeimmobilien/">Gewerbe und Logistik</a>{% else %}Gewerbe und Logistik{% endif %}</li>
+        <li>Dachrohlinge<span>Ein Dachgeschoss, das noch ausgebaut werden kann, ist oft mehr wert, als Eigentümer denken. Für den Preis zählt, was genehmigt ist oder genehmigt werden kann. Das klären wir, bevor wir es anbieten.</span></li>
+        <li>Immobilien mit <a href="/lexikon/erbbaurecht/">Erbbaurecht</a><span>Hier gehört Ihnen das Gebäude, aber nicht das Grundstück. Käufer und Banken fragen dann nach Laufzeit und Erbbauzins. Wir bereiten die Antworten vor.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 {# Update 117 E5 und B3 #}
 <section class="fgs-section" id="berlin" aria-labelledby="berlin-titel">
   <div class="fgs-wrap fgs-cols fgs-cols--57">
@@ -304,7 +323,6 @@ service:
   <p class="fgs-lead">Viele Eigentümer verkaufen, um eine andere Immobilie zu kaufen. Dann hängen zwei Termine voneinander ab: wann der Kaufpreis eingeht und wann die neue Immobilie bezahlt werden muss.</p>
   <p>Weil wir Verkauf und Finanzierung zusammen begleiten, planen wir beides in einem Prozess: welcher Erlös realistisch ist, wie viel Eigenkapital daraus für den nächsten Kauf entsteht und welche Finanzierung zur Reihenfolge der Termine passt. Die Finanzierung vergleichen wir über Plattformen wie Europace und Baufinex und über direkte Bankkontakte. Eine Zusage bleibt immer die Entscheidung der Bank.</p>
   <p>Läuft für Ihre jetzige Immobilie noch ein Darlehen, prüfen wir außerdem, ob es abgelöst oder auf die neue Immobilie übertragen werden kann und was das jeweils kostet.</p>
-  <blockquote class="fgs-pull"><p>Wir verkaufen Eigentumswohnungen, Ein- und Zweifamilienhäuser, Mehrfamilienhäuser, Grundstücke und Pakete aus mehreren Wohnungen.</p></blockquote>
   {%- if freigaben.gewerbe %}{# Update 35 C1: Link zur Gewerbeseite, erst mit freigaben.gewerbe #}
   <div class="fgs-links">{% endif %}
   {{ textlink("/finanzierungsberatung", "Zur Finanzierungsberatung") }}

@@ -71,3 +71,17 @@ test("Die Propstack-Aufrufe laufen gleichzeitig, soweit sie nicht voneinander ab
   const { aufrufe, dauer } = await lauf(finanzierung);
   assert.ok(dauer < aufrufe.length * WARTEN, `${dauer} ms bei ${aufrufe.length} Aufrufen`);
 });
+
+test("Grundstück (Verpachtung): Grundstück zur Miete, Fläche als Grundstücksgröße, Verpachtung steht in der Mail", async () => {
+  const { r, mails, aufrufe } = await lauf({ ...person, concern: "Immobilie vermieten", object_type: "Grundstück (Verpachtung)", location: "Teltow",
+    property_details: { "seller-area-value": "1200" } });
+  assert.strictEqual(r.statusCode, 200, r.body);
+  const units = aufrufe.filter((a) => a.methode === "POST" && a.pfad === "/units");
+  assert.strictEqual(units.length, 1);
+  const p = units[0].koerper.property || units[0].koerper;
+  assert.strictEqual(p.marketing_type, "RENT");
+  assert.strictEqual(p.rs_type, "TRADE_SITE");
+  assert.strictEqual(p.plot_area, 1200);
+  assert.ok(!p.living_space);
+  assert.ok(mails.some((m) => /Verpachtung/.test(m.text)));
+});

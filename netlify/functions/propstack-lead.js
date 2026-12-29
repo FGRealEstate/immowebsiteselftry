@@ -354,7 +354,12 @@ function normalizeLeadPayload(data) {
   const startPage = clean(erster.landing_page);
   const referrer = clean(erster.referrer);
 
-  const propertyDetails = isPlainObject(data.property_details) ? data.property_details : {};
+  let propertyDetails = isPlainObject(data.property_details) ? data.property_details : {};
+  // Update 120 B2: „Grundstück (Verpachtung)“ kommt als Grundstück an; die Fläche ist dann die Grundstücksgröße, nie eine Wohnfläche
+  if (/verpacht/i.test(clean(data.object_type || data.objectType))) {
+    const { "seller-area-value": flaeche, ...rest } = propertyDetails;
+    propertyDetails = { Vermarktung: "Verpachtung", ...rest, ...(clean(flaeche) ? { "seller-plot-area": flaeche } : {}) };
+  }
   const documents = Array.isArray(data.documents) ? data.documents : [];
 
   const consent =

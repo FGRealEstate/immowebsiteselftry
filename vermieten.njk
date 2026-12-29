@@ -42,6 +42,8 @@ service:
       a: "Ja. Gerade bei Kapitalanlagen kann die Vermietung Teil der Betreuung nach dem Kauf sein. Umfang und Vergütung werden vorher transparent vereinbart."
     - q: "Wer zahlt den Makler bei der Vermietung?"
       a: "Es gilt das Bestellerprinzip: Zahlen muss, wer den Makler beauftragt hat. Beauftragen Sie uns als Eigentümer mit Ihrer Vermietung, tragen Sie die Provision, auch dann, wenn sich Mietinteressenten anschließend von selbst bei Ihnen melden. Fällig wird sie nur, wenn ein Mietvertrag zustande kommt. Die gesetzliche Obergrenze von zwei Monatsmieten zuzüglich Umsatzsteuer gilt für Provisionen, die Wohnungssuchende zahlen; mit Ihnen als Eigentümer vereinbaren wir die Vergütung vorher."
+    - q: "Kann ich über Fischer & Geserich auch ein Grundstück verpachten?"
+      a: "Ja. Wir übernehmen auch die Verpachtung von Grundstücken. Lennart Geserich bespricht mit Ihnen, was möglich ist."
     - ref: B2
   related:
     services:
@@ -105,6 +107,7 @@ service:
       <p class="fgs-lead">Wir melden uns mit einer ersten Einschätzung zur Miethöhe und einem Vorschlag für das weitere Vorgehen.</p>
       <h3>Wer sich meldet</h3>
       <p>Lennart Geserich, Head of Sales &amp; Vermietung.</p>
+      {% if freigaben.gewerbe %}<p>Sie vermieten Gewerbe? <a href="/gewerbeimmobilien/#gewerbe-vermieten">Mehr zur Gewerbevermietung</a></p>{% endif %}
     </div>
     <div class="fgs-formblock-form">
     {{ formBeleg("vermietung") }}
@@ -122,12 +125,13 @@ service:
                 <option>Haus</option>
                 <option>Mehrfamilienhaus</option>
                 <option>Gewerbe</option>
+                <option>Grundstück (Verpachtung)</option>
               </select>
             </label>
             <label>Adresse oder Ort *<input name="location" required placeholder="z.&nbsp;B. Berlin-Steglitz"></label>
           </div>
           <div class="fgd-field-row fgd-field-row--3">
-            <label>Wohnfläche m²<input name="property_details[seller-area-value]" inputmode="decimal" placeholder="optional"></label>
+            <label>Fläche m²<input name="property_details[seller-area-value]" inputmode="decimal" placeholder="optional"></label>
             <label>Bisherige Kaltmiete<input name="property_details[seller-cold-rent]" inputmode="decimal" placeholder="optional, in Euro"></label>
             <label>Frei ab<input name="timeframe" placeholder="z.&nbsp;B. 1. Januar"></label>
           </div>

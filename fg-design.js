@@ -708,6 +708,13 @@
      Pflicht laut Funktion: Vorname, Nachname, E-Mail, Anliegen, Datenschutz.
      Eine Auswahl-Option mit data-endpoint="website-question" (Kontakt: „Sonstiges“) geht stattdessen an
      website-question, weil propstack-lead ohne erkennbares Anliegen ablehnt. */
+  // Update 120 B1: ein Button auf der Seite wählt das Anliegen im Formular vor, das Ziel bleibt der normale Anker
+  document.querySelectorAll('[data-fgd-anliegen]').forEach((link) => link.addEventListener('click', () => {
+    const wahl = document.querySelector('[data-fgd-lead-form] select[name="concern"]');
+    if (!wahl) return;
+    wahl.value = link.dataset.fgdAnliegen;
+    wahl.dispatchEvent(new Event('change', { bubbles: true }));
+  }));
   document.querySelectorAll('[data-fgd-lead-form]').forEach((form) => {
     const status = form.querySelector('[data-fgd-lead-status]');
     const done = form.parentElement.querySelector('[data-fgd-lead-done]');
