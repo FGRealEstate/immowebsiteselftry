@@ -4118,9 +4118,15 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
 .fgs .fgs-vorjahr-tabelle td, .fgs .fgs-vorjahr-tabelle thead th { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fgs .fgs-vorjahr-tabelle thead th { font-size: 15px; color: var(--fgs-ink-2); }
 .fgs .fgs-vorjahr > p { margin: 16px 0 0; max-width: 46rem; }
+/* Update 134 §3: Preise nach Ort, lange Spaltenköpfe dürfen umbrechen */
+.fgs .fgs-preise > h3 + p { margin: 0 0 16px; }
+.fgs .fgs-preise .fgs-vorjahr-tabelle thead th { white-space: normal; }
 @media (max-width: 599px) {
   .fgs .fgs-vorjahr-tabelle thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .fgs .fgs-vorjahr-tabelle tbody tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; padding: 14px 0; border-bottom: 1px solid var(--fgs-line); }
+  .fgs .fgs-preise .fgs-vorjahr-tabelle tbody tr { align-items: end; }
+  .fgs .fgs-preise .fgs-vorjahr-tabelle td::before { white-space: normal; }
+  .fgs .fgs-vorjahr-tabelle--zwei tbody tr { grid-template-columns: repeat(2, 1fr); }
   .fgs .fgs-vorjahr-tabelle tbody th { grid-column: 1 / -1; padding: 0; border: 0; }
   .fgs .fgs-vorjahr-tabelle tbody td { padding: 0; border: 0; font-size: 16px; }
   .fgs .fgs-vorjahr-tabelle tbody td::before { content: attr(data-label); display: block; font-size: 14px; color: var(--fgs-ink-2); }

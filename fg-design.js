@@ -640,30 +640,51 @@
       setTimeout(forward, 180);
     });
 
-    /* Update 64 B6: ?objektart=wohnung|haus|mehrfamilienhaus|grundstueck (Kacheln im Bildband der Startseite) oder ein genauer Wert
+    /* Update 64 B6: #objektart=wohnung|haus|mehrfamilienhaus|grundstueck (Kacheln im Bildband der Startseite) oder ein genauer Wert
        wie „Reihenhaus“ wählt die Objektart vor und öffnet Schritt 2. „Haus“ heißt Einfamilienhaus, mit „Zurück“ änderbar. Das
        change-Ereignis blendet wie bei einer Auswahl von Hand die passenden Felder der nächsten Schritte ein. */
     const OBJEKTART = { wohnung: 'Eigentumswohnung', haus: 'Einfamilienhaus', mehrfamilienhaus: 'Mehrfamilienhaus', grundstueck: 'Grundstück', grundstuck: 'Grundstück' };
-    // Update 117 B3: ?ort= füllt den Ort vor (Kacheln auf den Gebietsseiten); nur Buchstaben, Leerzeichen, Punkt und Bindestrich
-    const ort = (new URLSearchParams(location.search).get('ort') || '').trim();
-    const ortFeld = form.elements.city;
-    if (ort && ort.length <= 60 && /^[A-Za-zÄÖÜäöüß .\-]+$/.test(ort) && ortFeld && !ortFeld.value) ortFeld.value = ort;
+    // Update 140 §3.1: Objektart und Ort stehen hinter der Raute (#objektart=…&ort=…), alte Links mit ?objektart=…&ort=… gehen weiter.
+    // Update 117 B3: Ort nur mit Buchstaben, Leerzeichen, Punkt und Bindestrich
+    const ausRaute = () => new URLSearchParams(/^#(?:objektart|ort)=/.test(location.hash) ? location.hash.slice(1) : '');
+    const ortSetzen = (wert, ersetzen) => {
+      const ort = (wert || '').trim(), feld = form.elements.city;
+      if (ort && ort.length <= 60 && /^[A-Za-zÄÖÜäöüß .\-]+$/.test(ort) && feld && (ersetzen || !feld.value)) feld.value = ort;
+    };
+    const suche = new URLSearchParams(location.search);
+    ortSetzen(ausRaute().get('ort') || suche.get('ort'));
     // Update 128 §5: Adresse und Grundstücksgröße aus der Bodenrichtwertsuche. Sie liegen nur in diesem Tab und werden beim Lesen gelöscht, nie in der Adresse der Seite.
     try {
       const brw = JSON.parse(sessionStorage.getItem('fg-brw') || 'null');
       sessionStorage.removeItem('fg-brw');
       if (brw) for (const [name, wert] of Object.entries({ street: brw.s, house_number: brw.n, zip_code: brw.p, city: brw.o, 'property_details[seller-plot-area]': brw.m })) { const f = form.elements[name]; if (f && wert && (!f.value || name === 'city')) f.value = String(wert).slice(0, 60); }
     } catch (e) { /* ohne Vorbelegung weiter */ }
-    const gewuenscht = (new URLSearchParams(location.search).get('objektart') || form.dataset.objektart || '').trim().toLowerCase();
-    if (gewuenscht) {
+    const artSetzen = (wunsch) => {
+      const gewuenscht = (wunsch || '').trim().toLowerCase();
+      if (!gewuenscht) return;
       const wert = (OBJEKTART[gewuenscht] || gewuenscht).toLowerCase();
       const radio = [...form.querySelectorAll('input[name="object_type"]')].find((r) => r.value.toLowerCase() === wert);
-      if (radio) {
-        radio.checked = true;
-        radio.dispatchEvent(new Event('change', { bubbles: true }));
-        show(1, false);
-      }
+      if (!radio) return;
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+      show(1, false);
+    };
+    artSetzen(ausRaute().get('objektart') || suche.get('objektart') || form.dataset.objektart);
+    // Die Raute ist hier keine Sprungmarke, deshalb scrollt das Skript selbst zum Formular (nach dem Laden noch einmal, falls Bilder den Platz verschoben haben)
+    const zumFormular = () => (form.closest('#anfrage') || form).scrollIntoView({ behavior: 'instant', block: 'start' });
+    if ([...ausRaute()].length) {
+      let bewegt = false;
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => window.addEventListener(t, () => { bewegt = true; }, { once: true, passive: true }));
+      zumFormular();
+      if (document.readyState !== 'complete') window.addEventListener('load', () => { if (!bewegt) zumFormular(); }, { once: true });
     }
+    window.addEventListener('hashchange', () => {
+      const werte = ausRaute();
+      if (![...werte].length) return;
+      ortSetzen(werte.get('ort'), true);
+      artSetzen(werte.get('objektart'));
+      zumFormular();
+    });
   });
 
   /* ---------- Provisionsrechner auf /maklerprovision/ (Update 111 A3): 3 % plus 19 % Mehrwertsteuer je Seite, nur im Browser gerechnet ---------- */

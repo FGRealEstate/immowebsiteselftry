@@ -45,6 +45,21 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
 .dc6-chain i{font-style:normal;color:var(--muted);font-weight:700}
 .dc6-chain .res{border-color:var(--gold);border-width:2px}
 @media (max-width:620px){.dc6-ctl{grid-template-columns:1fr auto}.dc6-ctl input{grid-column:1/-1}.dc6-chain{font-size:.76rem}}
+/* Update 111 D3: Rechner im Artikel */
+.r9-in{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}
+.r9-in label{display:flex;flex-direction:column;justify-content:flex-end;font-size:.84rem;color:var(--muted)}
+.r9-in label>span{display:flex;align-items:center;gap:8px;margin-top:4px;padding:0 12px;border:1px solid var(--muted);background:var(--bg);color:var(--ink)}
+.r9-in label>span:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.r9-in input{flex:1;min-width:0;width:100%;height:46px;border:0;padding:0;background:transparent;color:var(--ink);font:600 1.05rem var(--font);font-variant-numeric:tabular-nums;outline:none}
+.r9-hin{margin:10px 0 0;font-size:.9rem;color:var(--ink)}
+.r9-hin:empty{display:none}
+.r9-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.r9-out div{padding:10px 12px;background:var(--soft);font-size:.76rem;color:var(--muted)}
+.r9-out b{display:block;font-size:1.15rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.r9-out.ek-out{grid-template-columns:1fr}
+.ek-out b{font-size:1.6rem}
+#g-ekr-kurz .r9-in{grid-template-columns:1fr 1fr}
+@media (max-width:620px){.r9-in{grid-template-columns:1fr 1fr}.r9-out{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 [
@@ -57,7 +72,7 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
   "url": "https://fg-realestate.de/blog/wie-berechnet-man-die-eigenkapitalrendite/",
   "image": "https://fg-realestate.de/blog/wie-berechnet-man-die-eigenkapitalrendite/og.jpg",
   "datePublished": "2026-11-02",
-  "dateModified": "2026-11-02",
+  "dateModified": "2026-12-29",
   "author": {
    "@type": "Person",
    "@id": "https://fg-realestate.de/team/timon-fischer/#person",
@@ -193,7 +208,7 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
 <div class="head">
   <a class="tag" href="../#kauf-kapitalanlage">Kauf &amp; Kapitalanlage</a>
   <h1>Wie berechnet man die Eigen&shy;kapitalrendite einer Immobilie?</h1>
-  <p class="dateline"><span>Stand: Oktober 2026</span><span class="by">Von <a class="by-link" href="https://fg-realestate.de/team/timon-fischer/">Timon Fischer</a>, Geschäftsführer · Finanzierung</span></p>
+  <p class="dateline"><span>Stand: Dezember 2026</span><span class="by">Von <a class="by-link" href="https://fg-realestate.de/team/timon-fischer/">Timon Fischer</a>, Geschäftsführer · Finanzierung</span></p>
   <span class="pill">5 Min. Lesezeit</span>
 </div>
 
@@ -203,6 +218,7 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
     <p class="toc-h">Inhalt</p>
     <a href="#die-formel">Die Formel</a>
     <a href="#rechenbeispiel">Rechenbeispiel</a>
+    <a href="#drei-beispiele">Drei Beispiele im Vergleich</a>
     <a href="#der-hebel-und-seine-grenze">Der Hebel und seine Grenze</a>
     <a href="#was-die-rechnung-nicht-zeigt">Was die Rechnung nicht zeigt</a>
     <a href="#die-einschaetzung-von-fischer-geserich">Die Einschätzung von Fischer &amp; Geserich</a>
@@ -211,6 +227,17 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
 
   <article class="body">
     <p class="answer">Die Eigenkapitalrendite zeigt, wie sich das Geld verzinst, das Sie selbst in eine Immobilie stecken. Gerechnet wird der jährliche Vermögenszuwachs aus Cashflow nach Steuern, Tilgung und gegebenenfalls Wertsteigerung, geteilt durch das eingesetzte Eigenkapital. Weil ein großer Teil des Kaufpreises mit Fremdkapital finanziert wird, kann sie deutlich höher liegen als die Rendite der Immobilie selbst. Der Hebel wirkt aber in beide Richtungen.</p>
+    <figure class="chart" id="g-ekr-kurz">
+      <h3>Eigenkapitalrendite schnell berechnen</h3>
+      <p class="sub">Zwei Zahlen reichen für eine erste Einschätzung.</p>
+      <div class="r9-in">
+        <label>Eingesetztes Eigenkapital<span><input id="ek-e" type="text" inputmode="decimal" autocomplete="off" value="60.000">€</span></label>
+        <label>Überschuss im Jahr nach Zinsen<span><input id="ek-u" type="text" inputmode="text" autocomplete="off" value="2.400">€</span></label>
+      </div>
+      <div class="r9-out ek-out" aria-live="polite"><div>Eigenkapitalrendite<b class="r-r">4 %</b></div></div>
+      <p class="r9-hin" role="status"></p>
+      <p class="credit">Überschuss = Jahresmiete minus nicht umlagefähige Kosten minus Zinsen. Die Tilgung ziehen Sie nicht ab, denn sie baut Vermögen auf. Steuern sind nicht eingerechnet.</p>
+    </figure>
     <div class="kurz"><p class="kurz-h">Das Wichtigste in Kürze</p><ul><li>Eigenkapitalrendite = (Cashflow nach Steuern + Tilgung + Wertsteigerung) ÷ eingesetztes Eigenkapital.</li><li>Im Beispiel: 4,2&nbsp;% ohne Wertsteigerung, 8,9&nbsp;% mit 1&nbsp;% Wertsteigerung pro Jahr.</li><li>Der Hebel wirkt in beide Richtungen, besonders wenn der Zins über der Nettomietrendite liegt.</li></ul></div>
     <figure class="chart" id="g-ekr">
       <h3>Der Hebel wirkt in beide Richtungen</h3>
@@ -245,8 +272,18 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
 <tr><td data-l="Erstes Jahr">mit 1&nbsp;% Wertsteigerung (+ 2.000&nbsp;€)</td><td class="n" data-l="Betrag"><strong>8,9&nbsp;%</strong></td></tr>
 <tr><td data-l="Erstes Jahr">mit 2&nbsp;% Wertsteigerung (+ 4.000&nbsp;€)</td><td class="n" data-l="Betrag"><strong>13,5&nbsp;%</strong></td></tr>
 </tbody></table></div>
-    <p>Vereinfachend ziehen wir hier alle 1.300&nbsp;Euro steuerlich ab. Genau genommen ist die Zuführung zur Erhaltungsrücklage erst abziehbar, wenn die Gemeinschaft das Geld für Reparaturen ausgibt, und ein pauschaler Abschlag für Mietausfall gar nicht. Die Steuererstattung fällt im ersten Jahr deshalb etwas niedriger aus.</p>
+    <p>Vereinfachend ziehen wir hier alle 1.300&nbsp;Euro steuerlich ab. Genau genommen ist die Zuführung zur Erhaltungsrücklage erst abziehbar, wenn die Gemeinschaft das Geld für Reparaturen ausgibt, und ein pauschaler Abschlag für Mietausfall gar nicht. Die Steuererstattung fällt im ersten Jahr deshalb etwas niedriger aus. Warum der steuerliche Gewinn und das Geld auf dem Konto auseinandergehen, steht unter <a class="inline" href="../steuerlicher-gewinn-und-echter-cashflow/">Steuer und Cashflow bei der vermieteten Wohnung</a>.</p>
     <p>Zum Vergleich: Hätte der Käufer die Wohnung komplett mit eigenem Geld bezahlt, also 223.140&nbsp;Euro eingesetzt, läge seine Rendite nach Steuern und ohne Wertsteigerung bei rund 2,7&nbsp;Prozent.</p>
+    <h2 id="drei-beispiele">Drei Beispiele im Vergleich</h2>
+    <p>Dieselbe Wohnung, dreimal anders finanziert. Gerechnet wird jeweils das erste Jahr, ohne Wertsteigerung und mit 1,5&nbsp;Prozent Tilgung.</p>
+    <div class="ftab"><table>
+<thead><tr><th>Beispiel</th><th class="n">Eigenkapital</th><th class="n">Darlehen und Zins</th><th class="n">Cashflow nach Steuern</th><th class="n">Tilgung</th><th class="n">Eigenkapitalrendite</th></tr></thead>
+<tbody>
+<tr><td data-l="Beispiel">1. Wie oben gerechnet</td><td class="n" data-l="Eigenkapital">43.140&nbsp;€</td><td class="n" data-l="Darlehen und Zins">180.000&nbsp;€ zu 4&nbsp;%</td><td class="n" data-l="Cashflow nach Steuern">−&nbsp;932&nbsp;€</td><td class="n" data-l="Tilgung">+&nbsp;2.750&nbsp;€</td><td class="n" data-l="Eigenkapitalrendite"><strong>4,2&nbsp;%</strong></td></tr>
+<tr><td data-l="Beispiel">2. Mit 40.000&nbsp;€ mehr Eigenkapital</td><td class="n" data-l="Eigenkapital">83.140&nbsp;€</td><td class="n" data-l="Darlehen und Zins">140.000&nbsp;€ zu 4&nbsp;%</td><td class="n" data-l="Cashflow nach Steuern">+&nbsp;601&nbsp;€</td><td class="n" data-l="Tilgung">+&nbsp;2.139&nbsp;€</td><td class="n" data-l="Eigenkapitalrendite"><strong>3,3&nbsp;%</strong></td></tr>
+<tr><td data-l="Beispiel">3. Mit einem Prozentpunkt mehr Zins</td><td class="n" data-l="Eigenkapital">43.140&nbsp;€</td><td class="n" data-l="Darlehen und Zins">180.000&nbsp;€ zu 5&nbsp;%</td><td class="n" data-l="Cashflow nach Steuern">−&nbsp;1.981&nbsp;€</td><td class="n" data-l="Tilgung">+&nbsp;2.763&nbsp;€</td><td class="n" data-l="Eigenkapitalrendite"><strong>1,8&nbsp;%</strong></td></tr>
+</tbody></table></div>
+    <p>Mit mehr Eigenkapital trägt sich die Wohnung im zweiten Beispiel selbst, die Rendite auf das eigene Geld sinkt aber auf 3,3&nbsp;Prozent. Im dritten Beispiel kostet ein Prozentpunkt mehr Zins mehr als die Hälfte der Rendite.</p>
     <h2 id="der-hebel-und-seine-grenze">Der Hebel und seine Grenze</h2>
     <figure class="sec-img" data-wait="Bild folgt"><img src="bild2.jpg" alt="Zwei Szenen wie im Fresko nebeneinander: Derselbe Hebel hebt ein Haus hoch und lässt es fallen" width="1536" height="1024" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>
     <p>Das Beispiel zeigt den sogenannten Leverage-Effekt. Mit Fremdkapital wirkt die Wertsteigerung der gesamten Immobilie auf ein kleines Eigenkapital. Ein Prozent Wertsteigerung auf 200.000&nbsp;Euro sind 2.000&nbsp;Euro und bezogen auf 43.140&nbsp;Euro Eigenkapital sind das 4,6&nbsp;Prozentpunkte zusätzliche Rendite.</p>
@@ -370,6 +407,21 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
     root.querySelector(".dc6-c4").textContent=eu(1818+wv);
   }
   rng.addEventListener("input",draw);draw();
+})();
+/* Update 134 §3.1: kurzer Rechner, Überschuss nach Zinsen geteilt durch Eigenkapital */
+(function(){
+  var root=document.getElementById("g-ekr-kurz");if(!root)return;
+  var q=function(s){return root.querySelector(s)};
+  var zahl=function(s){s=s.replace(/[\s€]/g,"").replace("−","-");if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");return /^-?\d+(\.\d*)?$/.test(s)?parseFloat(s):NaN};
+  function rechne(){
+    var e=zahl(q("#ek-e").value),u=zahl(q("#ek-u").value),h=q(".r9-hin");
+    if(!(e>0&&e<=1e9&&Math.abs(u)<=1e9)){q(".r-r").textContent="–";h.textContent="Bitte beide Felder ausfüllen, das Eigenkapital muss über 0 € liegen.";return}
+    q(".r-r").textContent=(Math.round(u/e*1000)/10||0).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:1}).replace("-","−")+" %";
+    h.textContent=u<0?"Ihre Kosten und Zinsen sind höher als die Miete.":"";
+  }
+  root.addEventListener("input",rechne);
+  ["#ek-e","#ek-u"].forEach(function(n){q(n).addEventListener("change",function(){var v=zahl(this.value);if(v===v)this.value=v.toLocaleString("de-DE").replace("-","−")})});
+  rechne();
 })();
 </script>
 </body>

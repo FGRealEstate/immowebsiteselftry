@@ -390,5 +390,77 @@
     "Vom U-Bahnhof Senefelderplatz sind Sie mit U2 und S-Bahn in 13 bis 15 Minuten an der Friedrichstraße.[[10]]",
     "Von der Haltestelle Bötzowstraße sind Sie mit Bus 200 oder Tram M4 und S-Bahn in 17 bis 20 Minuten an der Friedrichstraße, von der Haltestelle Winsstraße mit M10, M4 und S-Bahn in 21 bis 23 Minuten.[[10]]",
     "Vom Pastor-Niemöller-Platz sind Sie mit Bus 150 und S-Bahn ab Schönholz in 25 bis 27 Minuten an der Friedrichstraße, von der Tschaikowskistraße mit Tram M1 und S-Bahn in 26 bis 31 Minuten.[[10]]"
-  ]
+  ],
+  "preise": {
+    "h2": "Immobilienpreise in Berlin-Pankow 2026",
+    "bloecke": [
+      {
+        "h3": "Preise nach Ortsteil",
+        "text": "Am teuersten sind Wohnungen in Prenzlauer Berg mit im Schnitt 6.300 € je Quadratmeter, danach folgen Weißensee mit 5.563 € und der frühere Bezirk Pankow mit 5.194 €.[[1]]",
+        "spalten": [
+          "Gebiet",
+          "Wohnungen, Ø je m²",
+          "Spanne je m²",
+          "Verkaufte Wohnungen",
+          "Häuser, Ø je m²"
+        ],
+        "zeilen": [
+          [
+            "Prenzlauer Berg",
+            "6.300 €",
+            "3.911 bis 8.656 €",
+            "663",
+            "kein Wert"
+          ],
+          [
+            "Weißensee",
+            "5.563 €",
+            "3.139 bis 7.629 €",
+            "162",
+            "4.497 €"
+          ],
+          [
+            "Früherer Bezirk Pankow",
+            "5.194 €",
+            "2.751 bis 7.673 €",
+            "540",
+            "4.723 €"
+          ]
+        ],
+        "danach": "Kaufpreise aus dem Jahr 2025 je Quadratmeter Wohnfläche, Neubau und Bestand zusammen. Zum früheren Bezirk Pankow gehören unter anderem Niederschönhausen, Buch und Französisch Buchholz. In Prenzlauer Berg wurde nur ein Haus verkauft, daraus lässt sich kein Mittelwert bilden."
+      },
+      {
+        "h3": "Bodenrichtwerte nach Kiez",
+        "text": "Im Kollwitzkiez liegt der Bodenrichtwert bei 5.500 € je Quadratmeter, in Niederschönhausen meist bei 1.000 €.[[2]]",
+        "spalten": [
+          "Kiez",
+          "Bodenrichtwert je m²",
+          "Geschossflächenzahl (GFZ)"
+        ],
+        "zeilen": [
+          [
+            "Kollwitzkiez",
+            "5.500 €",
+            "2,5"
+          ],
+          [
+            "Winsviertel und Bötzowkiez",
+            "5.000 €",
+            "2,5"
+          ],
+          [
+            "Niederschönhausen",
+            "meist 1.000 €",
+            "1,0"
+          ],
+          [
+            "Villenlagen in Niederschönhausen",
+            "710 und 950 €",
+            "0,4"
+          ]
+        ],
+        "danach": "Stichtag 1. Januar 2026. Die Geschossflächenzahl sagt, wie dicht gebaut werden darf. Deshalb lassen sich Werte mit verschiedener GFZ nicht direkt vergleichen."
+      }
+    ]
+  }
 }

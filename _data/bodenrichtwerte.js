@@ -94,7 +94,7 @@ function seite(slug) {
     chart: linien(reihen, `Mittlerer Bodenrichtwert in ${o.name} von ${reihen[0].werte[0].jahr} bis ${J}, alle Werte stehen in der Tabelle darunter`),
     verlauf: reihen[0].werte.map((w, i) => ({ jahr: w.jahr, a: euro(w.median), na: w.n, b: m ? euro(reihen[1].werte[i].median) : null, nb: m ? reihen[1].werte[i].n : null })).reverse(), seit: reihen[0].werte[0].jahr,
     verlaufSatz: t.verlauf, preise: (t.preise || []).map((i) => gebiet.zahlen[i]).map((z) => ({ ...z, detail: z.detail.split(/(?<=[.])\s+(?=[A-ZÄÖÜ])/).filter((s) => !/Erfahrung|erzielen nur/.test(s)).join(" ") + (t.preisZusatz && t.preisZusatz[z.label] ? ` ${t.preisZusatz[z.label]}` : "") })),
-    person, kontakt: kontakte[person], gebietUrl: `/standorte/${gebiet.slug}/`, gebietName: gebiet.name, formular: `/immobilienbewertung/?ort=${encodeURIComponent(o.name)}#formular`,
+    person, kontakt: kontakte[person], gebietUrl: `/standorte/${gebiet.slug}/`, gebietName: gebiet.name, formular: `/immobilienbewertung/#ort=${encodeURIComponent(o.name)}`,
     quelle: LIZENZ[o.land], import_: o.import_, karte: slug, suche: berlin ? "berlin" : slug, adressen: o.adressen, nahe: NAHE[slug] || [] };
 }
 
@@ -114,7 +114,7 @@ for (const s of [...orte, berlin, { slug: "start", auffaellt: start.bewegungen }
 
 const csv = `/bodenrichtwert-daten/bodenrichtwerte-berlin-brandenburg-${J}.csv`;
 const HOST = "https://fg-realestate.de";
-const datensatz = (url, name, description, l, land, von) => ({ "@type": "Dataset", "@id": `${HOST}${url}#daten`, name, description, url: `${HOST}${url}`, inLanguage: "de", isAccessibleForFree: true, license: l.map((x) => x.url), creditText: l.map((x) => x.text).join("; "), isBasedOn: l.map((x) => x.amt), temporalCoverage: `${von}/${J}-01-01`, dateModified: u.import_, spatialCoverage: { "@type": "Place", name: land }, creator: { "@id": `${HOST}/#organization` }, distribution: { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${HOST}${csv}` } });
+const datensatz = (url, name, description, l, land, von) => ({ "@type": "Dataset", "@id": `${HOST}${url}#daten`, name, description, url: `${HOST}${url}`, inLanguage: "de", isAccessibleForFree: true, license: l.map((x) => x.url), creditText: l.map((x) => x.text).join("; "), isBasedOn: l.map((x) => x.amt), temporalCoverage: `${von}/${J}-01-01`, dateModified: u.import_, spatialCoverage: { "@type": "Place", name: land }, creator: { "@type": "Organization", name: "Fischer & Geserich Real Estate GmbH", url: `${HOST}/` }, distribution: { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${HOST}${csv}` } });
 const krumen = (...l) => ({ "@type": "BreadcrumbList", itemListElement: l.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, ...(url ? { item: `${HOST}${url}` } : {}) })) });
 const graph = (...g) => JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c");
 for (const s of [berlin, ...orte]) s.schema = graph(datensatz(s.url, s.h1, s.description, [s.quelle], s.name, s.berlin ? "2002-01-01" : "2010-01-01"), krumen(["Startseite", "/"], ["Bodenrichtwerte", "/bodenrichtwert/"], [s.name]));

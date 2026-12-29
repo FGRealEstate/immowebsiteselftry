@@ -62,6 +62,21 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
   .bla .mk small{display:none}
   .bla .th span{font-size:.66rem}
 }
+/* Update 111 D3: Rechner im Artikel */
+.r9-in{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}
+.r9-in label{display:flex;flex-direction:column;justify-content:flex-end;font-size:.84rem;color:var(--muted)}
+.r9-in label>span{display:flex;align-items:center;gap:8px;margin-top:4px;padding:0 12px;border:1px solid var(--muted);background:var(--bg);color:var(--ink)}
+.r9-in label>span:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.r9-in input{flex:1;min-width:0;width:100%;height:46px;border:0;padding:0;background:transparent;color:var(--ink);font:600 1.05rem var(--font);font-variant-numeric:tabular-nums;outline:none}
+.r9-hin{margin:10px 0 0;font-size:.9rem;color:var(--ink)}
+.r9-hin:empty{display:none}
+.r9-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.r9-out div{padding:10px 12px;background:var(--soft);font-size:.76rem;color:var(--muted)}
+.r9-out b{display:block;font-size:1.15rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.r9-out.ba-out,#g-rechner .r9-in{grid-template-columns:1fr 1fr}
+.ba-out b{font-size:1.6rem}
+#g-rechner .r9-in label{justify-content:flex-start}
+@media (max-width:620px){.r9-in{grid-template-columns:1fr 1fr}.r9-out.ba-out{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 [
@@ -74,7 +89,7 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
   "url": "https://fg-realestate.de/blog/beleihungsauslauf-und-kondition/",
   "image": "https://fg-realestate.de/blog/beleihungsauslauf-und-kondition/og.jpg",
   "datePublished": "2026-10-22",
-  "dateModified": "2026-10-22",
+  "dateModified": "2026-12-29",
   "author": {
    "@type": "Person",
    "@id": "https://fg-realestate.de/team/timon-fischer/#person",
@@ -218,7 +233,7 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
 <div class="head">
   <a class="tag" href="../#finanzierung">Finanzierung</a>
   <h1>Was ist der Beleihungs&shy;auslauf und was kostet eine 100- oder 110-Prozent-Finanzierung?</h1>
-  <p class="dateline"><span>Stand: Oktober 2026</span><span class="by">Von <a class="by-link" href="https://fg-realestate.de/team/timon-fischer/">Timon Fischer</a>, Geschäftsführer · Finanzierung</span></p>
+  <p class="dateline"><span>Stand: Dezember 2026</span><span class="by">Von <a class="by-link" href="https://fg-realestate.de/team/timon-fischer/">Timon Fischer</a>, Geschäftsführer · Finanzierung</span></p>
   <span class="pill">9 Min. Lesezeit</span>
 </div>
 
@@ -227,7 +242,7 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
   <nav class="toc" aria-label="Inhalt">
     <p class="toc-h">Inhalt</p>
     <a href="#beleihungswert-kaufpreis-und-marktwert-sind-drei">Beleihungswert, Kaufpreis und Marktwert sind drei verschiedene Zahlen</a>
-    <a href="#wie-wird-der-beleihungsauslauf-berechnet">Wie wird der Beleihungsauslauf berechnet?</a>
+    <a href="#wie-wird-der-beleihungsauslauf-berechnet">Beleihungsauslauf-Formel</a>
     <a href="#warum-der-beleihungsauslauf-ihren-zins-bestimmt">Warum der Beleihungsauslauf Ihren Zins bestimmt</a>
     <a href="#was-100-prozent-und-110-prozent-bedeuten">Was „100&nbsp;Prozent“ und „110&nbsp;Prozent“ bedeuten</a>
     <a href="#rechenbeispiel-dieselbe-wohnung-drei-finanzierun">Rechenbeispiel: dieselbe Wohnung, drei Finanzierungen</a>
@@ -239,6 +254,17 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
 
   <article class="body">
     <p class="answer">Der Beleihungsauslauf ist das Verhältnis zwischen der Höhe Ihres Darlehens und dem Beleihungswert der Immobilie. Er ist die wichtigste einzelne Größe für Ihren Zinssatz: Je höher der Beleihungsauslauf, desto höher das Risiko der Bank und desto teurer das Darlehen. Bei einer 100- oder 110-Prozent-Finanzierung liegt er fast immer über 100&nbsp;Prozent, weil der Beleihungswert unter dem Kaufpreis liegt.</p>
+    <figure class="chart" id="g-rechner">
+      <h3>Beleihungsauslauf berechnen</h3>
+      <p class="sub">Darlehen und Beleihungswert eintragen. Den Beleihungswert erfahren Sie von der Bank.</p>
+      <div class="r9-in">
+        <label>Darlehen<span><input id="r9-l" type="text" inputmode="decimal" autocomplete="off" value="320.000">€</span></label>
+        <label>Beleihungswert<span><input id="r9-w" type="text" inputmode="decimal" autocomplete="off" value="400.000">€</span></label>
+      </div>
+      <div class="r9-out ba-out" aria-live="polite"><div>Beleihungsauslauf<b class="r-b">80 %</b></div><div>Zinsstufe<b class="r-s">bis 80 %</b></div></div>
+      <p class="r9-hin" role="status">Mit 80.000 € weniger Darlehen erreichen Sie die Stufe bis 60 %.</p>
+      <p class="credit">Kennen Sie den Beleihungswert noch nicht, ziehen Sie vom Kaufpreis 10 bis 20 % ab. So hoch ist der Abschlag der Bank meist. Die Stufen bei 60, 80, 90 und 100&nbsp;% sind ein Beispiel, jede Bank zieht die Grenzen etwas anders.</p>
+    </figure>
     <div class="kurz"><p class="kurz-h">Das Wichtigste in Kürze</p><ul><li>Beleihungsauslauf = Darlehen ÷ Beleihungswert. Der Beleihungswert liegt meist 10 bis 20&nbsp;Prozent unter dem Kaufpreis.</li><li>Schon eine 100-Prozent-Finanzierung führt deshalb zu einem Beleihungsauslauf über 100&nbsp;Prozent. Mehr als 120&nbsp;Prozent finanziert kaum eine Bank.</li><li>Im Beispiel kostet die 110-Prozent-Variante 658&nbsp;Euro mehr im Monat als eine Finanzierung mit 80&nbsp;Prozent.</li></ul></div>
     <figure class="chart" id="g-bla">
       <h3>Eine Wohnung für 200.000 €, drei Finanzierungen</h3>
@@ -280,10 +306,11 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
     <p>Wer eine Wohnung für 200.000&nbsp;Euro kauft, geht meistens davon aus, dass die Bank mit diesen 200.000&nbsp;Euro rechnet. Die Bank setzt aber einen eigenen, vorsichtigeren Wert an.</p>
     <p>Dieser Wert heißt <strong>Beleihungswert</strong>. Er gibt an, welchen Betrag die Bank sicher erzielen würde, wenn der Kreditnehmer ausfällt und die Immobilie zwangsversteigert werden muss. Die Bank zieht vom Kaufpreis oder Marktwert einen Sicherheitsabschlag ab, der je nach Objekt, Lage und Bank in der Regel bei 10 bis 20&nbsp;Prozent liegt. Ausgangspunkt ist der Betrag, der auf Dauer und unabhängig von kurzfristigen Preisschwankungen erzielbar ist.</p>
     <p>Der <strong>Kaufpreis</strong> ist das, was Sie mit dem Verkäufer vereinbart haben. Der <strong>Marktwert</strong> ist das, was am Stichtag am Markt erzielbar wäre. Beide können über dem Beleihungswert liegen und in angespannten Märkten tun sie das regelmäßig.</p>
-    <h2 id="wie-wird-der-beleihungsauslauf-berechnet">Wie wird der Beleihungsauslauf berechnet?</h2>
+    <h2 id="wie-wird-der-beleihungsauslauf-berechnet">Beleihungsauslauf-Formel</h2>
     <figure class="sec-img" data-wait="Bild folgt"><img src="bild2.jpg" alt="Ausschnitt eines Rechenschiebers mit Skalen und rotem Läuferstrich" width="1536" height="1024" loading="lazy" onerror="this.parentNode.classList.add('missing')"><!-- Bildnachweis | Dicklyon | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Slide_rule_with_square_roots_of_6_and_7.jpg | https://creativecommons.org/licenses/by-sa/4.0/deed.de --></figure>
     <p>Die Formel lautet:</p>
     <p class="formula"><strong>Beleihungsauslauf = Darlehensbetrag ÷ Beleihungswert × 100</strong></p>
+    <p>Bei 320.000&nbsp;Euro Darlehen und 400.000&nbsp;Euro Beleihungswert sind das 320.000 ÷ 400.000 × 100 = 80&nbsp;Prozent.</p>
     <p>Ein Darlehen von 160.000&nbsp;Euro bei einem Beleihungswert von 180.000&nbsp;Euro ergibt einen Beleihungsauslauf von 88,9&nbsp;Prozent.</p>
     <p>Im internationalen Sprachgebrauch begegnet Ihnen häufig der verwandte Begriff Loan-to-Value (LTV). Der LTV bezieht sich meist auf den Marktwert oder Kaufpreis, der Beleihungsauslauf auf den vorsichtigeren Beleihungswert. Bei derselben Finanzierung fällt der Beleihungsauslauf deshalb höher aus.</p>
     <h2 id="warum-der-beleihungsauslauf-ihren-zins-bestimmt">Warum der Beleihungsauslauf Ihren Zins bestimmt</h2>
@@ -327,7 +354,7 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
     <figure class="sec-img" data-wait="Bild folgt"><img src="bild6.jpg" alt="Denkmalgeschützte Wohnhäuser mit roten Ziegeldächern in der Leiblstraße in Potsdam, davor ein Gartenzaun" width="1536" height="1024" loading="lazy" onerror="this.parentNode.classList.add('missing')"><!-- Bildnachweis | Giorgio Michele | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Leiblstra%C3%9Fe_6-8_09-2012.jpg | https://creativecommons.org/licenses/by-sa/3.0/deed.de --></figure>
     <p>Ob ein hoher Beleihungsauslauf sinnvoll ist, hängt davon ab, wer ihn wann nutzt.</p>
     <p>Sinnvoll wird er, wenn bereits ein Bestand da ist. Manche Käufer besitzen drei oder vier Wohnungen, von denen ein Teil positiven Cashflow liefert, und haben Erfahrung mit Vermietung und Finanzierung. Eine Bank schätzt sie ganz anders ein als jemanden, der seine erste Wohnung kauft. Dieselbe Anfrage bekommt dann eine andere Antwort. Voraussetzung ist außerdem eine starke Bonität, in der Regel ab etwa 4.000&nbsp;Euro netto im Monat aus einem Angestelltenverhältnis oder einem Geschäftsführergehalt.</p>
-    <p>Bei Mehrfamilienhäusern gelten eigene Regeln. Dort ist das Volumen größer, der Verhandlungsspielraum beim Kaufpreis ebenfalls und Banken bewerten diese Objektklasse anders als eine einzelne Eigentumswohnung.</p>
+    <p>Bei Mehrfamilienhäusern gelten eigene Regeln. Dort ist das Volumen größer, der Verhandlungsspielraum beim Kaufpreis ebenfalls und Banken bewerten diese Objektklasse anders als eine einzelne Eigentumswohnung. Sie prüfen dabei vor allem, ob die Miete den Kapitaldienst trägt. Diese Kennzahl heißt <a class="inline" href="../dscr-verstehen/">DSCR</a>.</p>
     <figure class="tq"><blockquote><p>„Ich würde niemals jemandem empfehlen, bei der ersten Immobilie eine 110-Prozent-Finanzierung zu machen. Man braucht ein ausgeglichenes Portfolio, auch ein ausgeglichenes Schuldenportfolio.“</p></blockquote><figcaption><strong>Timon Fischer</strong>, Mitgründer von Fischer &amp; Geserich Real Estate</figcaption></figure>
     <section class="pos">
     <h2 id="die-einschaetzung-von-fischer-geserich">Die Einschätzung von Fischer &amp; Geserich</h2>
@@ -442,6 +469,24 @@ try{var t=localStorage.getItem("fg-theme");if(t)document.documentElement.dataset
 })();
 
 
+/* Update 140 §1: Beleihungsauslauf-Rechner, Darlehen geteilt durch Beleihungswert */
+(function(){
+  var root=document.getElementById("g-rechner");if(!root)return;
+  var q=function(s){return root.querySelector(s)};
+  var zahl=function(s){s=s.replace(/[\s€]/g,"");if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");return /^\d+(\.\d*)?$/.test(s)?parseFloat(s):NaN};
+  var de=function(v,n){return v.toLocaleString("de-DE",{maximumFractionDigits:n})};
+  function rechne(){
+    var l=zahl(q("#r9-l").value),w=zahl(q("#r9-w").value),h=q(".r9-hin");
+    if(!(w>0&&w<=1e9&&l>0&&l<=1e9)){q(".r-b").textContent=q(".r-s").textContent="–";h.textContent="Bitte Darlehen und Beleihungswert eintragen.";return}
+    var b=l/w*100,st=[60,80,90,100],i=0;
+    while(i<4&&b>st[i]+1e-9)i++;
+    q(".r-b").textContent=de(b,1)+" %";q(".r-s").textContent=i<4?"bis "+st[i]+" %":"über 100 %";
+    h.textContent=i?"Mit "+de(Math.ceil(l-w*st[i-1]/100-1e-6),0)+" € weniger Darlehen erreichen Sie die Stufe bis "+st[i-1]+" %.":"Sie liegen in der günstigsten Stufe.";
+  }
+  root.addEventListener("input",rechne);
+  ["#r9-l","#r9-w"].forEach(function(n){q(n).addEventListener("change",function(){var v=zahl(this.value);if(v>0)this.value=v.toLocaleString("de-DE")})});
+  rechne();
+})();
 </script>
 </body>
 </html>

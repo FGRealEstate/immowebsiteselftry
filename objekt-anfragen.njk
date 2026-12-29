@@ -7,7 +7,7 @@ permalink: objekt-anfragen.html
 # Brief Design-Pass §4.10: neue Vorlage, 1–2 Sätze zum Ablauf nach dem Absenden, Dankeszustand im neuen Design.
 # Versand unverändert: POST an /.netlify/functions/propstack-inquiry mit denselben Feldern wie bisher
 # (object_id, object_title, source_url, first_name, last_name, email, phone, contact_preference, message, privacy = "zugestimmt").
-# Aufruf aus den Exposés (_data/propstack.js, request_url): /objekt-anfragen?object_id=…&object=…
+# Aufruf aus den Exposés (_data/propstack.js, request_url): /objekt-anfragen#object_id=…&object=…
 # Neu: Ohne object_id lehnt die Funktion ab (Pflichtfeld); statt eines sicheren Fehlers zeigt die Seite dann den Weg zu Angeboten und Kontakt.
 # CP4 (28.10.2026, Design-Sprint-Brief 5.4): Titelzeile ohne Foto, Text links und Formular rechts (fgs-formblock wie Ankaufsberatung).
 # Formular, Feldnamen, Versand und Skript unverändert. Entfallen: Kicker über der H2 (Update 6 §3.0), Gold-Häkchen (Brief 3.7).
@@ -53,6 +53,7 @@ pg:
         <span>Ihre Anfrage wird diesem Objekt zugeordnet.</span>
       </div>
       <div class="fgd-status is-error" data-object-missing hidden>Zu dieser Adresse gehört kein Objekt. Bitte öffnen Sie die Anfrage über das Exposé in den <a href="/angebote">aktuellen Angeboten</a> oder schreiben Sie uns über das <a href="/kontakt#kontaktformular">Kontaktformular</a>.</div>
+      <noscript><p class="fgd-status is-error">Ohne JavaScript erkennt das Formular das Objekt nicht. Bitte rufen Sie uns an unter {{ nav.phone.display }} oder schreiben Sie an {{ nav.email }}.</p></noscript>
       <form method="post" action="/.netlify/functions/propstack-inquiry" class="fgd-form" id="object-request-form" data-fgd-eigenes-formular data-form-type="objektanfrage" novalidate>
         <input type="hidden" name="object_id">
         <input type="hidden" name="object_title">
@@ -91,11 +92,12 @@ pg:
 </section>
 
 <script>
-/* Objektanfrage: gleicher Versand wie bisher (propstack-inquiry), Objekt aus ?object_id=…&object=… */
+/* Objektanfrage: gleicher Versand wie bisher (propstack-inquiry), Objekt aus #object_id=…&object=… (Update 140 §3.1), alte Links mit ?object_id=… gehen weiter */
 (function () {
   var form = document.getElementById('object-request-form');
   if (!form) return;
-  var params = new URLSearchParams(location.search);
+  var ausRaute = /^#object_id=/.test(location.hash);
+  var params = new URLSearchParams(ausRaute ? location.hash.slice(1) : location.search);
   var objectId = params.get('object_id') || '';
   var objectTitle = params.get('object') || 'Angefragtes Objekt';
   var preview = document.querySelector('[data-object-preview]');
@@ -108,6 +110,14 @@ pg:
   };
   preview.textContent = objectTitle;
   fill();
+  // Ein anderes Objekt in derselben Seite: neu laden, damit Nummer und Titel sicher zusammenpassen
+  window.addEventListener('hashchange', function () { if (/^#object_id=/.test(location.hash)) location.reload(); });
+  // Die Raute ist hier keine Sprungmarke: selbst zum Formular
+  if (ausRaute) {
+    var zumFormular = function () { document.getElementById('objektanfrage').scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    zumFormular();
+    if (document.readyState !== 'complete') window.addEventListener('load', zumFormular, { once: true });
+  }
   if (!objectId) {
     form.hidden = true;
     preview.textContent = 'Kein Objekt ausgewählt';

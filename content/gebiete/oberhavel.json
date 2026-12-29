@@ -470,5 +470,94 @@
       "zahl": "Oberhavel 1. Halbjahr 2026: Einfamilienhäuser Baujahr 1991 bis 2011, 59 Verkäufe, 3.689 €/m² (1. Halbjahr 2025: 77 Verkäufe, 3.794 €/m²); Eigentumswohnungen Baujahr 1991 bis 2011, 33 Verkäufe, 3.333 €/m² (37, 3.129 €/m²)",
       "fundstelle": "GA_OHV_1HJ26.pdf, S. 2 (Einfamilienhäuser; Reihenhäuser und Doppelhaushälften getrennt) und S. 3 (Eigentumswohnungen). Geprüft 06.11.2026 gegen den Bericht (Update 39 §2)."
     }
-  ]
+  ],
+  "preise": {
+    "bloecke": [
+      {
+        "h3": "Preise nach Ort",
+        "text": "Bauland kostete 2025 in Oberhavel im Schnitt zwischen 59 € je Quadratmeter in Zehdenick und 473 € in Glienicke/Nordbahn.[[1]] In den Orten nah an Berlin sind meist auch Häuser und Wohnungen teurer.",
+        "spalten": [
+          "Ort",
+          "Bauland, Ø je m²",
+          "Häuser ab Baujahr 2010, Ø je m²",
+          "Wohnungen ab 1990, Ø je m²"
+        ],
+        "kurz": [
+          "Ort",
+          "Bauland",
+          "Häuser",
+          "Wohnungen"
+        ],
+        "zeilen": [
+          [
+            "Oranienburg",
+            "272 €",
+            "4.726 €",
+            "2.941 €"
+          ],
+          [
+            "Hohen Neuendorf",
+            "375 €",
+            "4.374 €",
+            "3.152 €"
+          ],
+          [
+            "Birkenwerder",
+            "343 €",
+            "4.374 €",
+            "3.239 €"
+          ],
+          [
+            "Glienicke/Nordbahn",
+            "473 €",
+            "4.685 €",
+            "3.777 €"
+          ],
+          [
+            "Mühlenbecker Land",
+            "276 €",
+            "4.685 €",
+            "3.405 €"
+          ],
+          [
+            "Hennigsdorf",
+            "396 €",
+            "4.205 €",
+            "3.195 €"
+          ],
+          [
+            "Velten",
+            "206 €",
+            "4.205 €",
+            "2.878 €"
+          ],
+          [
+            "Oberkrämer",
+            "206 €",
+            "4.205 €",
+            "kein Wert"
+          ],
+          [
+            "Leegebruch",
+            "253 €",
+            "4.456 €",
+            "3.123 €"
+          ],
+          [
+            "Kremmen",
+            "157 €",
+            "2.946 €",
+            "kein Wert"
+          ],
+          [
+            "Zehdenick",
+            "59 €",
+            "2.794 €",
+            "kein Wert"
+          ]
+        ],
+        "danach": "Kaufpreise aus dem Jahr 2025. Bei Häusern gilt der Wert für die ganze Region, zum Beispiel für Velten, Hennigsdorf und Oberkrämer zusammen. Bei Wohnungen geht es um den Weiterverkauf. In Leegebruch gab es nur 3 Baulandverkäufe, in Hennigsdorf und Velten je 5, dort sind die Mittelwerte weniger sicher."
+      }
+    ]
+  }
 }

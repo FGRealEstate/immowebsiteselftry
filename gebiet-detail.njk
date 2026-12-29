@@ -110,10 +110,18 @@ eleventyComputed:
       </div>
     </div>
 {%- endmacro %}
-<section class="fgs-section fgs-place-contact fgs-place-contact--oben" id="ansprechpartner" aria-labelledby="ansprechpartner-titel">
+{#- Update 140 §1: mit Preistabellen nach Ort (Pankow, Oberhavel) stehen die Preise direkt unter den Kacheln, vor Ansprechpartner und Leistungen -#}
+<section class="fgs-section fgs-place-contact fgs-place-contact--oben"{% if g.preise %} aria-labelledby="objektart-titel"{% else %} id="ansprechpartner" aria-labelledby="ansprechpartner-titel"{% endif %}>
   <div class="fgs-wrap">
     <p class="fgs-lead fgs-place-lede">Fischer &amp; Geserich ist Ihr Immobilienmakler {{ g.maklerOrt }}. Wir begleiten Verkauf, Kauf und Finanzierung, von der kostenlosen Immobilienbewertung bis zur Übergabe.</p>
     {% set kachelOrt = g.formularOrt %}{% include "fgs-kacheln.njk" %}
+    {%- if g.preise %}
+  </div>
+</section>
+{% include "fgs-gebiet-zahlen.njk" %}
+<section class="fgs-section fgs-place-contact" id="ansprechpartner" aria-labelledby="ansprechpartner-titel">
+  <div class="fgs-wrap">
+    {%- endif %}
     {%- if zwei %}
     <div class="fgs-head">
       <h2 id="ansprechpartner-titel">Ihre Ansprechpartner</h2>
@@ -273,64 +281,7 @@ eleventyComputed:
 </section>
 {% endif %}
 
-{# 2. Kennzahlen direkt unter dem Titelbild (§5.2): vier Werte in einer Reihe, Wert in Marcellus 36 px, Bezeichnung 15 px, die Nummer
-     der Quelle hochgestellt (Sprung in die Quellen). Alle fünf Zahlen mit Erläuterung, Quelle und Stichtag im Aufklapper; darunter
-     nur der zweite Satz der früheren Einleitung (§7). Welche vier Zahlen: kernzahlen in _data/gebiete.js. #}
-<section class="fgs-section fgs-place-facts" id="zahlen" aria-labelledby="zahlen-titel">
-  <div class="fgs-wrap">
-    {#- Update 23 B1: keine sichtbaren Brotkrumen mehr; die BreadcrumbList im JSON-LD unten bleibt. -#}
-    <h2 id="zahlen-titel" class="fgs-place-facts-title">Immobilienpreise {{ g.inOrt }} 2026</h2>
-    <ul class="fgs-keyfacts" role="list">
-      {%- for z in g.kernzahlen %}
-      <li><span class="fgs-keyfact-value">{{ z.wert | factValue | safe }}</span><span class="fgs-keyfact-label">{{ z.label | nbsp }}{{ ("[[" + z.quelleNr + "]]") | fn | safe }}</span></li>
-      {%- endfor %}
-    </ul>
-    {#- Update 35 B2 (05.11.2026): „Stand: Monat Jahr“ direkt bei den Marktzahlen. Der Monat ist der Stand, mit dem die Zahlen aus den Quellen
-     übernommen wurden (derselbe Wert wie „Zahlen mit Stand …“ in den Quellen); die Stichtage je Zahl stehen weiter bei jeder Zahl. #}
-    {%- if g.stand %}
-    <p class="fgs-small fgs-facts-stand">Stand: {{ g.stand }}</p>{% endif %}
-    {#- Update 37 §1 (05.11.2026): „Stand der Zahlen“ in der Art der Quellenhinweise, klein und gedämpft, vor dem ersten Satz über F&G.
-     Bisher nur Leipzig (Teil 5 freigegeben); Berlin, Dresden und Brandenburg folgen mit Timons OK zu Teil 6.
-     Update 39 §2 (06.11.2026): auf allen Gebietsseiten, mit den ersten Werten für 2026 und dem Hinweis auf Mittelwerte. #}
-    {#- Update 64 E2 (17.11.2026): sichtbar bleiben nur „Stand: …“ und die letzten zwei Sätze des Absatzes (zur Bewertung des
-        einzelnen Objekts); der ganze Absatz steht unverändert als Erstes im Akkordeon „Alle Zahlen für … mit Quellen“. -#}
-    {%- if g.standHinweis %}
-    <p class="fgs-small fgs-facts-stand fgs-facts-stand-hinweis">{{ g.standHinweis | letzteSaetze(2) | nbsp | escape | safe }}</p>{% endif %}
-    {#- Update 118 §1.3: amtliche Veränderung gegenüber dem Vorjahr, ohne eigene Prognose (Falkensee, Steglitz-Zehlendorf, Pankow) #}
-    {%- if g.vorjahr %}
-    <div class="fgs-vorjahr">
-      <h3 id="vorjahr">Veränderung gegenüber dem Vorjahr</h3>
-      <table class="fgs-vorjahr-tabelle" aria-labelledby="vorjahr">
-        <thead><tr><td></td><th scope="col">{{ g.vorjahr.spalten[0] }}</th><th scope="col">{{ g.vorjahr.spalten[1] }}</th><th scope="col">Veränderung</th></tr></thead>
-        <tbody>{% for z in g.vorjahr.zeilen %}
-          <tr><th scope="row">{{ z.label | nbsp }}</th><td data-label="{{ g.vorjahr.spalten[0] }}">{{ z.vorjahr | nbsp }}</td><td data-label="{{ g.vorjahr.spalten[1] }}">{{ z.aktuell | nbsp }}</td><td data-label="Veränderung">{{ z.veraenderung | nbsp }}</td></tr>{% endfor %}
-        </tbody>
-      </table>
-      <p class="fgs-small">{{ g.vorjahr.text | nbsp | escape | fn | safe }} Die Veränderung in Prozent haben wir berechnet.</p>
-    </div>{% endif %}
-    {%- set brwLink = bodenrichtwerte.zuGebiet[g.slug] %}
-    {%- if brwLink %}
-    <p class="fgs-small fgs-facts-stand"><a href="{{ brwLink.url }}">Alle Bodenrichtwerte in {{ brwLink.name }}</a></p>{% endif %}
-    <details class="fgs-more fgs-more--facts" id="alle-zahlen">
-      <summary><span class="fgs-more-title">Alle Zahlen für {{ g.fuerOrt }} mit Quellen</span><span class="fgs-more-line">Kaufpreise sind tatsächlich gezahlte Preise, keine Angebotspreise aus Portalen.</span></summary>
-      {%- if g.standHinweis %}
-      <p class="fgs-small fgs-facts-stand-voll">{{ g.standHinweis | nbsp | escape | safe }}</p>{% endif %}
-      <ul class="fgs-facts-rows" role="list">
-        {%- for z in g.zahlen %}
-        <li>
-          <span class="fgs-fact-figure">{{ z.wert | factValue | safe }}</span>
-          <div class="fgs-facts-rows-text">
-            <p class="fgs-facts-rows-label">{{ z.label | nbsp }}</p>
-            {%- if z.detail %}
-            <p>{{ z.detail | nbsp }}</p>{% endif %}
-            <p class="fgs-small fgs-source">{% if z.url %}<a href="{{ z.url }}" target="_blank" rel="noopener">{{ z.quelle }}</a>{% else %}{{ z.quelle }}{% endif %}{% if z.stichtag %} · {{ z.stichtag }}{% endif %}</p>
-          </div>
-        </li>
-        {%- endfor %}
-      </ul>
-    </details>
-  </div>
-</section>
+{% if not g.preise %}{% include "fgs-gebiet-zahlen.njk" %}{% endif %}
 
 {# 3. Einleitung (§5.3): nur der erste Satz, zentriert, Marcellus 30 px. Der Rest steht im Ansprechpartner-Block, der Stand in den Quellen. #}
 <section class="fgs-section fgs-place-opening" aria-label="Kurz gesagt">

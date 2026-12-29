@@ -712,7 +712,9 @@
       if (open) faq.querySelector('.fgs-faq-item.is-extra summary')?.focus();
     });
     // Sprung auf eine versteckte Frage (#frage-…) klappt die Liste auf
-    const target = location.hash && faq.querySelector(location.hash);
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* keine Sprungmarke */ }
+    if (target && !faq.contains(target)) target = null;
     if (target && target.closest('.is-extra')) button.click();
   });
 

@@ -122,10 +122,10 @@ faqListe:
   <p>Die Wertermittlung ist kostenlos und liegt meist noch am selben Tag vor.</p>
   <div class="fgs-btns"><a class="fgs-btn fgs-btn--primary" href="{{ valuationHref }}">Kostenlose Bewertung</a></div>
   {#- Update 64 B6: vier kleine Kacheln unter dem Knopf; jede öffnet das Formular mit vorgewählter Objektart bei Schritt 2
-      (?objektart=…, fg-design.js). „Haus“ wählt Einfamilienhaus vor, mit „Zurück“ lässt es sich ändern. -#}
+      (#objektart=…, fg-design.js). „Haus“ wählt Einfamilienhaus vor, mit „Zurück“ lässt es sich ändern. -#}
   <ul class="fgs-band-kacheln" role="list" aria-label="Objektart wählen">
     {%- for k in [{ name: "Wohnung", wert: "wohnung" }, { name: "Haus", wert: "haus" }, { name: "Mehrfamilienhaus", wert: "mehrfamilienhaus" }, { name: "Grundstück", wert: "grundstueck" }] %}
-    <li><a class="fgs-band-kachel" href="{{ valuationHref }}?objektart={{ k.wert }}#anfrage">{{ objektIcon(k.name) }}<span>{{ k.name }}</span></a></li>
+    <li><a class="fgs-band-kachel" href="{{ valuationHref }}#objektart={{ k.wert }}">{{ objektIcon(k.name) }}<span>{{ k.name }}</span></a></li>
     {%- endfor %}
   </ul>
 {% endcall %}
