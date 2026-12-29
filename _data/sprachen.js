@@ -189,4 +189,8 @@ for (const s of seiten) {
 // Sprachwahl im Kopf: Deutsch und jede Sprache, deren Startseite online ist
 const wahl = [{ sprache: "de", kuerzel: "DE", name: "Deutsch", url: "/" }, ...seiten.filter((s) => s.gruppe === "start").map((s) => ({ sprache: s.sprache, kuerzel: texte[s.sprache].kuerzel, name: texte[s.sprache].name, url: s.url }))];
 
-module.exports = { texte, seiten, hreflang, wahl, preise, leipzig, dresden };
+// Update 155 §11 (30.12.2026): Die Auswahl im Kopf zeigt eine Sprache erst, wenn ihre ganze Fassung fertig und freigegeben ist. Bis dahin steht nur Deutsch da, die englischen Seiten bleiben online
+const imKopf = [];
+const wahlKopf = wahl.filter((w) => w.sprache === "de" || imKopf.includes(w.sprache));
+
+module.exports = { texte, seiten, hreflang, wahl, wahlKopf, preise, leipzig, dresden };

@@ -79,6 +79,9 @@
         <li><a href="/datenschutz">Datenschutz</a></li>
         <li><a href="/agb">AGB</a></li>
         <li><a href="/bildnachweise/">Bildnachweise</a></li>
+        {%- if sprachen.wahl.length > 1 %}
+        <li><a href="/en/" hreflang="en" lang="en">English guide</a></li>{# Update 155 §11: bis die ganze englische Fassung steht #}
+        {%- endif %}
         <li><a href="#" data-open-consent>Cookie-Einstellungen</a></li>
       </ul>
     </div>

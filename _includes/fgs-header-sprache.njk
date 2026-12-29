@@ -14,7 +14,7 @@
       <ul class="fgs-nav-list">
         {%- for x in sprachen.seiten %}{% if x.sprache == sprache and x.imMenue %}
         <li class="fgs-nav-item{% if x.url == page.url %} is-current{% endif %}"><a class="fgs-nav-trigger" href="{{ x.url }}"{% if x.url == page.url %} aria-current="page"{% endif %}>{{ x.imMenue }}</a></li>
-        {%- endif %}{% endfor %}{% if sprachen.wahl.length < 3 and heim == "/" %}
+        {%- endif %}{% endfor %}{% if sprachen.wahlKopf.length < 2 %}
         <li class="fgs-nav-item"><a class="fgs-nav-trigger" href="/" hreflang="de" lang="de" aria-label="{{ t.deutschLabel }}">{{ t.deutsch }}</a></li>{% endif %}
       </ul>
     </nav>
