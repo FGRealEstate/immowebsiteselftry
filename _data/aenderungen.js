@@ -13,7 +13,7 @@ const Q = {
 };
 module.exports = {
   jahr: 2027,
-  geprueft: "2026-12-29",
+  geprueft: "2026-12-30",
   aktualisiert: "",
   Q,
   zeilen: [
