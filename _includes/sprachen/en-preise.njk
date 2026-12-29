@@ -7,6 +7,7 @@
       <tr><th scope="row">{{ z.name }}</th><td>€{{ z.preis | zahlIn("en") }}</td><td>€{{ z.vorjahr | zahlIn("en") }}</td><td>{{ z.verkaeufe | zahlIn("en") }}</td><td>€{{ (z.preis * 70 / 1000) | round | zahlIn("en") }},000</td></tr>
       {%- endfor %}
     </tbody></table></div>
+    <p>The average of all apartments sold in Berlin in 2025 was 5,511 euros per square metre. We use 5,017 euros, because the valuation committee leaves out unusually expensive and unusually cheap sales for this figure. That makes it comparable with the areas in the table.</p>
     <p>The average covers small and large, old and new apartments. In the same street, the price can be far above or below it, depending on condition, floor and whether a tenant lives there.</p>
     {% set satz = "Do you know which area you like? Tell us your budget and we’ll tell you what is realistic there." %}{% set knopf = "Send an enquiry" %}{% include "sprachen/schritt.njk" %}
     <h2 id="leipzig-dresden">Leipzig and Dresden</h2>

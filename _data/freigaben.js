@@ -27,8 +27,8 @@ module.exports = {
   // Nur Testumgebung (FG_FREIGABE_MARKTUPDATE=1), bis der Versand über Brevo mit Bestätigungslink läuft.
   marktUpdate: process.env.FG_FREIGABE_MARKTUPDATE === "1",
   // Update 132 §3 / 139 §1: Porträts zum Herunterladen auf /presse/, erst wenn die Bildrechte geklärt sind (dann true).
-  // Update 136: englische Seiten unter /en/, bis Jesu „Release: Englisch“ schickt (dann true).
-  englisch: process.env.FG_FREIGABE_ENGLISCH === "1",
+  // Update 136: englische Seiten unter /en/. Update 141 (29.12.2026): „Release: Englisch after the change in section 2“.
+  englisch: true,
   pressefotos: process.env.FG_FREIGABE_PRESSEFOTOS === "1",
   bewertungFarbe: process.env.FG_FREIGABE_BEWERTUNGSFARBE === "1",
   // FG-Gap-Answers (28.10.2026): FAQ-Antworten mit Status TIMON stehen in den Seiten (Feld timon: "1.3" usw.),
