@@ -1192,7 +1192,9 @@
     }
     const klein=String(text).toLowerCase(), ziel=(ABSICHT[l]||[]).find(([re,u])=>re.test(klein)&&seiten.some(s=>s.url===u));
     const s=ziel&&seiten.find(x=>x.url===ziel[1]);
-    const t=s?{seite:s,q:ziel[2]||s.titel,a:ziel[3]||s.antwort}:seiten.length?besteFrage(seiten,text,FREMDE_WOERTER[l].filter(w=>!/^(buy|buying|sell|selling|rent|house|apartment|flat|property|mortgage|loan|comprar|vender|alquilar|casa|piso|vivienda|hipoteca|acheter|vendre|louer|maison|appartement|credit|pret|купити|продати|квартиру|будинок|іпотека|купить|продать|дом|ипотека|кредит)$/.test(w))):null;
+    // Wer seine eigene Miete zahlen will, bekommt nicht die Antwort zum Kaufpreis
+    const mieter=l==='en'&&/\b(pay|paying)\b.*\b(my|the|our) rent\b|\blandlord\b/.test(klein)&&!/loan|mortgage|\bbuy/.test(klein);
+    const t=s?{seite:s,q:ziel[2]||s.titel,a:ziel[3]||s.antwort}:seiten.length&&!mieter?besteFrage(seiten,text,FREMDE_WOERTER[l].filter(w=>!/^(buy|buying|sell|selling|rent|house|apartment|flat|property|mortgage|loan|comprar|vender|alquilar|casa|piso|vivienda|hipoteca|acheter|vendre|louer|maison|appartement|credit|pret|купити|продати|квартиру|будинок|іпотека|купить|продать|дом|ипотека|кредит)$/.test(w))):null;
     if(l==='en'&&/^\W*(hello|hi|hey|good (morning|afternoon|evening))\W*$/i.test(text)){addMessage('assistant',`<div lang="en"><p>Hello. What would you like to know about buying, financing or selling property in Berlin?</p>${seiten.length?`<div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="/en/">Our pages in English</a></div>`:''}</div>`);return true;}
     if(t)addMessage('assistant',`<div lang="${l}"><p><strong>${escapeHtml(t.q)}</strong></p><p>${escapeHtml(t.a)}</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="${escapeHtml(t.seite.url)}">${mehr}</a></div><p>${zeile}</p></div>${kontaktKnoepfe()}`);
     // Gibt es schon Seiten in dieser Sprache, führt der Hinweis dorthin
