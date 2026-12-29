@@ -2,6 +2,7 @@
 // Überschrift, erster Absatz und die Fragen aus den FAQ-Daten. Eine Seite, die es in diesem Stand nicht gibt, kennt er nicht,
 // und eine neue Sprache unter /en/, /ru/, /es/, /uk/ oder /fr/ kommt ohne Handarbeit dazu.
 const fs = require("fs"), path = require("path");
+const ABSICHTEN = require("./assistent-absichten");
 
 // Adresse → woran der Assistent das Thema erkennt (normalisierter Text: klein, ohne Umlautpunkte, ß als ss), Bereich
 // und bei Seiten ohne passenden ersten Absatz eine eigene Antwort aus den Texten der Seite mit eigener Überschrift.
@@ -11,7 +12,7 @@ const THEMEN = [
   ["/vermieten", /verpacht|\bpacht/, "miete", "Ja. Wir übernehmen auch die Verpachtung von Grundstücken. Lennart Geserich bespricht mit Ihnen, was möglich ist.", "Grundstück verpachten"],
   ["/gewerbeimmobilien/", /gewerbe|\bburo|\bladen(flache|lokal)?\b|werkstatt|\bhalle|logistikflache|lagerflache/, "verkaufen"],
   ["/verkaufen/geerbte-immobilie/", /geerbt|\berbe|erbschaft|erbengemeinschaft/, "verkaufen"],
-  ["/verkaufen/scheidung/", /scheid(ung|en)|trennung|getrennt/, "verkaufen"],
+  ["/verkaufen/scheidung/", /^(?!.*\b(dauert|kostet|anwalt)\b(?!.*(haus|wohnung|immobil|verkauf))).*(scheid(ung|en)|trennung|getrennt)/, "verkaufen"],
   ["/verkaufen/vermietete-wohnung/", /vermietete[ns]? (wohnung|haus|immobilie).*verkauf|verkauf.*(vermietete|mit mieter)|verkauf.*mieter/, "verkaufen"],
   ["/verkaufen/haus-mit-kredit/", /vorfalligkeit|(laufende|mit|trotz|noch).*(kredit|darlehen|finanzierung).*verkauf|verkauf.*(laufende|mit|trotz|noch).*(kredit|darlehen)/, "verkaufen"],
   ["/verkaufen/im-alter/", /pflegeheim|im alter|wohnrecht|niessbrauch|leibrente|altersheim/, "verkaufen"],
@@ -55,6 +56,34 @@ function lies(f, url) {
   return { url, titel: text(h1[1]), antwort: absatz || "", fragen };
 }
 
+// Update 141 §3: keine Antwort länger als vier Sätze. „z. B.“, „§ 34c“, „1. Oktober“ und „3,57“ beenden keinen Satz, „2026. Die“ schon.
+function kurz(t, hoechstens = 4) {
+  const saetze = [];
+  let rest = String(t).replace(/\s*\((Quelle|Source)[^)]*\)/g, "").replace(/(^|\s)Quellen?: [^.]*\.?$/, "").trim(), ab = 0;
+  for (const m of rest.matchAll(/[.!?]["“”)]?\s+(?=["„“(]?[A-ZÄÖÜА-ЯІЇЄ0-9])/g)) {
+    const davor = rest.slice(0, m.index + 1);
+    if (/(^|[\s(])([a-zäöü]|ca|bzw|Abs|Nr|inkl|zzgl|Dr|St|Art|ggf|vgl|No|Mr|Ms|e\.g|i\.e)\.$/i.test(davor) || /(^|\D)\d{1,2}\.$/.test(davor)) continue;
+    saetze.push(rest.slice(ab, m.index + m[0].length).trim());
+    ab = m.index + m[0].length;
+  }
+  saetze.push(rest.slice(ab).trim());
+  return saetze.filter(Boolean).slice(0, hoechstens).join(" ");
+}
+
+const glatt = (t) => t.replace(/[\u00a0\u202f\s]+/g, " ").toLowerCase();
+function absichten(aus, sprache) {
+  const seiten = new Map(), raus = [];
+  for (const [url, frage, muss, nicht, eigene] of ABSICHTEN[sprache]) {
+    const w = muss.map((r) => r.source), n = nicht ? nicht.source : "";
+    // Ohne Adresse steht die Antwort im Assistenten selbst (fg-assistant.js), der zweite Wert ist ihr Kürzel
+    if (!url) { raus.push({ w, n, id: frage }); continue; }
+    if (!seiten.has(url)) { const f = datei(aus, url); seiten.set(url, f ? lies(f, url) : null); }
+    const s = seiten.get(url), f = s && s.fragen.find((x) => glatt(x.q).startsWith(glatt(frage)));
+    if (f) raus.push({ w, n, url, q: f.q, a: eigene || kurz(f.a) });
+  }
+  return raus;
+}
+
 function erzeuge(aus) {
   const themen = [];
   for (const [url, wenn, bereich, eigene, titel] of THEMEN) {
@@ -72,10 +101,11 @@ function erzeuge(aus) {
       .map((f) => lies(path.join(wurzel, f), `/${l}/${f.replace(/index\.html$/, "")}`)).filter((s) => s && s.antwort);
     if (seiten.length) sprachen[l] = seiten;
   }
-  return { themen, sprachen };
+  for (const s of [...themen, ...Object.values(sprachen).flat()]) { s.antwort = kurz(s.antwort); s.fragen = s.fragen.map((f) => ({ q: f.q, a: kurz(f.a) })); }
+  return { themen, sprachen, absichten: { de: absichten(aus, "de"), en: absichten(aus, "en") } };
 }
 
-module.exports = { erzeuge, THEMEN, schreibe(aus) {
+module.exports = { erzeuge, kurz, THEMEN, schreibe(aus) {
   const d = erzeuge(aus);
   fs.writeFileSync(path.join(aus, "fg-seiten.js"), `/* nach dem Build erzeugt: scripts/assistent-seiten.js */\nwindow.FG_SEITEN=${JSON.stringify(d).replace(/</g, "\\u003c")};\n`);
   return d;

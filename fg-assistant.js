@@ -68,14 +68,14 @@
     {
       id:'makler-verguetung-allgemein',cat:'kosten',q:'Wie wird ein Makler vergütet?',
       keys:['wie wird ein makler vergütet','makler vergütung allgemein','wie verdient makler geld','makler honorar','maklerlohn'],
-      answer:`<strong>Kurz gesagt:</strong> Ein Immobilienmakler wird in der Regel erfolgsabhängig über eine vereinbarte Provision vergütet. Ob und in welcher Höhe eine Provision anfällt, hängt von Objektart, Auftrag und Vertragskonstellation ab.<ul><li><strong>Kauf von Wohnung oder Einfamilienhaus durch Verbraucher:</strong> Für die Verteilung der Maklerkosten gelten besondere gesetzliche Regeln. Bei Tätigkeit für beide Seiten müssen sich beide Seiten grundsätzlich in gleicher Höhe verpflichten.</li><li><strong>Wohnraumvermietung:</strong> Hier gilt grundsätzlich das Bestellerprinzip.</li><li><strong>Mehrfamilienhäuser, Gewerbe- und Investmenttransaktionen:</strong> Die Vergütung wird regelmäßig individuell vereinbart; auch reine Käufer- oder Verkäuferprovisionen sind möglich.</li></ul>Die konkrete Provision sollte immer transparent im Maklervertrag, Exposé oder Provisionshinweis ausgewiesen sein.`,
+      answer:`Ein Immobilienmakler wird in der Regel erfolgsabhängig über eine vereinbarte Provision vergütet.<ul><li><strong>Kauf von Wohnung oder Einfamilienhaus durch Verbraucher:</strong> Bei Tätigkeit für beide Seiten müssen sich beide Seiten grundsätzlich in gleicher Höhe verpflichten.</li><li><strong>Wohnraumvermietung:</strong> Hier gilt grundsätzlich das Bestellerprinzip.</li><li><strong>Mehrfamilienhäuser, Gewerbe- und Investmenttransaktionen:</strong> Die Vergütung wird regelmäßig individuell vereinbart; auch reine Käufer- oder Verkäuferprovisionen sind möglich.</li></ul>`,
       note:'Bei Verbraucher-Käufen von Wohnungen/EFH gelten insbesondere §§ 656a–656d BGB; bei Wohnraumvermietung das Wohnungsvermittlungsgesetz. Keine Rechtsberatung.',
       actions:['verkaufen','ankauf']
     },
     {
       id:'makler-verguetung-kauf',cat:'kosten',q:'Wie wird ein Makler beim Immobilienkauf vergütet?',
       keys:['makler vergütung','makler provision','courtage','wer zahlt makler','maklerkosten','3,57','provision kauf','makler bezahlt'],
-      answer:`Die Maklervergütung wird grundsätzlich <strong>vertraglich vereinbart</strong> und entsteht typischerweise bei erfolgreichem Abschluss des vermittelten Kaufvertrags. Bei Wohnungen und Einfamilienhäusern, die ein Verbraucher kauft, gelten besondere Regeln: Ist der Makler für beide Kaufvertragsparteien tätig und vereinbart mit beiden eine Provision, müssen sich beide in gleicher Höhe verpflichten. Hat nur eine Seite den Makler beauftragt und soll die andere Seite an den Kosten beteiligt werden, darf diese grundsätzlich nicht stärker belastet werden als der ursprüngliche Auftraggeber. Die konkrete Provision steht im Maklervertrag, Exposé oder Provisionshinweis. Bei Mehrfamilienhäusern, Gewerbe- oder sonstigen Investmenttransaktionen können andere Provisionsmodelle vereinbart werden.`,
+      answer:`Die Maklervergütung wird grundsätzlich <strong>vertraglich vereinbart</strong> und entsteht typischerweise bei erfolgreichem Abschluss des vermittelten Kaufvertrags. Bei Wohnungen und Einfamilienhäusern, die ein Verbraucher kauft, gelten besondere Regeln: Ist der Makler für beide Kaufvertragsparteien tätig und vereinbart mit beiden eine Provision, müssen sich beide in gleicher Höhe verpflichten. Hat nur eine Seite den Makler beauftragt und soll die andere Seite an den Kosten beteiligt werden, darf diese grundsätzlich nicht stärker belastet werden als der ursprüngliche Auftraggeber. Bei Mehrfamilienhäusern, Gewerbe- oder sonstigen Investmenttransaktionen können andere Provisionsmodelle vereinbart werden.`,
       note:'Rechtsgrundlagen bei Verbraucher-Käufen von Wohnung/EFH: §§ 656a–656d BGB. Keine Rechtsberatung.',
       actions:['verkaufen','ankauf']
     },
@@ -91,9 +91,9 @@
       note:'Grundlage: Wohnungsvermittlungsgesetz. Bei Gewerbevermietung gelten andere Regeln.',actions:['mieten','vermieten']
     },
     {
-      id:'kaufnebenkosten',cat:'kosten',q:'Welche Kaufnebenkosten fallen beim Immobilienkauf an?',
+      id:'kaufnebenkosten',cat:'kosten',q:'Welche Kaufnebenkosten fallen an?',
       keys:['kaufnebenkosten','nebenkosten kauf','grunderwerbsteuer notar grundbuch makler','was kommt zum kaufpreis dazu'],
-      answer:`Zusätzlich zum Kaufpreis sollten Sie typischerweise mit <strong>Grunderwerbsteuer</strong>, <strong>Notar- und Grundbuchkosten</strong> sowie, falls provisionspflichtig, <strong>Maklerkosten</strong> rechnen. Die Grunderwerbsteuer hängt vom Bundesland ab. Notar und Grundbuch liegen in vielen Standardfällen grob in einer Größenordnung um 2 % des Kaufpreises, können aber je nach Vertrag und Finanzierung abweichen. Für eine Finanzierungsplanung sollten die Nebenkosten separat und nicht nur pauschal betrachtet werden.`,
+      answer:`In Berlin 6 Prozent Grunderwerbsteuer, rund 2 Prozent für Notar und Grundbuch und mit Makler 3,57 Prozent Provision. Bei 400.000 € sind das zusammen etwa 46.000 €. In Brandenburg beträgt die Grunderwerbsteuer 6,5 Prozent, in Sachsen 5,5 Prozent.`,
       tool:'purchaseCosts'
     },
     {
@@ -189,15 +189,15 @@
       actions:['finanzierung']
     },
     {
-      id:'eigenkapital',cat:'finanzierung',q:'Wie viel Eigenkapital sollte ich einbringen?',
+      id:'eigenkapital',cat:'finanzierung',q:'Wie viel Eigenkapital brauche ich?',
       keys:['eigenkapital','wie viel eigenkapital','finanzierung ohne eigenkapital','100 prozent finanzierung','110 prozent'],
-      answer:`Das lässt sich nicht pauschal beantworten. Mehr Eigenkapital kann Finanzierungskosten und Beleihung reduzieren; zugleich kann bei Kapitalanlegern eine bewusste Fremdkapitalquote Teil der Strategie sein. Banken unterscheiden zwischen einer Finanzierung, bei der zumindest die Kaufnebenkosten aus Eigenmitteln kommen, und sehr hohen Beleihungen bis hin zu Vollfinanzierungen. Entscheidend sind Bonität, Objekt, Einkommen, Reserven und Gesamtstrategie.`,
-      actions:['finanzierung']
+      answer:`Mindestens die Kaufnebenkosten. In Berlin sind das mit Makler rund 11,6 Prozent des Preises, bei einer Wohnung für 400.000 € also etwa 46.000 €. Je mehr Sie darüber hinaus einbringen, desto mehr Banken kommen infrage und desto günstiger ist meist der Zins.`,
+      links:[['/blog/immobilie-ohne-eigenkapital/','Kaufen ohne Eigenkapital']],tool:'budget'
     },
     {
-      id:'monatsrate',cat:'finanzierung',q:'Wie berechnet sich die anfängliche Monatsrate?',
+      id:'monatsrate',cat:'finanzierung',q:'Wie berechnet sich die Monatsrate?',
       keys:['monatsrate','rate berechnen','annuität','zins tilgung rate','darlehensrate'],
-      answer:`Bei einem klassischen Annuitätendarlehen lässt sich die anfängliche Jahresrate grob aus <strong>Darlehen × (Sollzins + anfängliche Tilgung)</strong> ableiten. Geteilt durch zwölf ergibt sich die anfängliche Monatsrate. Sondertilgungen, Tilgungswechsel, bereitstellungsfreie Zeiten und spätere Zinsänderungen sind darin noch nicht enthalten.`,
+      answer:`Zählen Sie Zins und Tilgung zusammen, rechnen Sie das mal der Darlehenssumme und teilen Sie durch zwölf. Beispiel: 300.000 € mit 4,03 Prozent Zins und 2 Prozent Tilgung ergeben 1.507,50 € im Monat.`,
       tool:'loanRate'
     },
     {
@@ -224,7 +224,7 @@
     {
       id:'aufenthaltstitel',cat:'finanzierung',q:'Spielt der Aufenthaltstitel bei der Finanzierung eine Rolle?',
       keys:['aufenthaltstitel','visum finanzierung','nicht eu finanzierung','residence permit mortgage'],
-      answer:`Ja. Banken unterscheiden je nach Staatsangehörigkeit und Art bzw. Dauer des Aufenthaltstitels. Ein unbefristetes Aufenthaltsrecht wird häufig anders bewertet als ein zeitlich begrenzter Titel. Entscheidend sind Bankrichtlinie, Restlaufzeit, Einkommen, Objekt und weitere Bonitätsmerkmale. Deshalb fragen wir den konkreten Aufenthaltstitel früh im Prozess ab.`
+      answer:`Ja. Banken unterscheiden je nach Staatsangehörigkeit und Art bzw. Dauer des Aufenthaltstitels. Ein unbefristetes Aufenthaltsrecht wird häufig anders bewertet als ein zeitlich begrenzter Titel. Entscheidend sind Bankrichtlinie, Restlaufzeit, Einkommen, Objekt und weitere Bonitätsmerkmale.`
     },
     {
       id:'selbststaendig',cat:'finanzierung',q:'Wie finanziert die Bank bei Selbstständigen?',
@@ -383,8 +383,14 @@
     {
       id:'vermietung-ablauf',cat:'miete',q:'Wie läuft eine Vermietung über F&G ab?',
       keys:['vermietung ablauf','wohnung vermieten makler','mieter suchen','vermietungsservice'],
-      answer:`Bei einer Vermietung stehen zunächst Objekt, Zielmiete, Unterlagen und gewünschtes Mieterprofil im Fokus. Danach folgen Aufbereitung, Vermarktung, Interessentenqualifizierung, Besichtigungen, Auswahl, Vertragsvorbereitung und Übergabe. Ziel ist nicht nur Reichweite, sondern ein sauber dokumentierter und für Vermieter nachvollziehbarer Auswahlprozess.`,
+      answer:`Sie nennen uns Adresse, Größe und die bisherige Miete. Wir prüfen, welche Miete möglich ist, bereiten die Anzeige vor, führen die Besichtigungen und prüfen die Bewerber. Sie entscheiden, wer einzieht.`,
       actions:['vermieten']
+    },
+    {
+      id:'mieter-zahlt-nicht',cat:'miete',q:'Mein Mieter zahlt nicht, was tun?',
+      keys:['mieter zahlt nicht','miete kommt nicht','mietrückstand','mietschulden'],
+      answer:`Dabei hilft Ihnen ein Anwalt für Mietrecht oder ein Eigentümerverband wie Haus & Grund. Wenn Sie die Wohnung vermietet verkaufen möchten, sprechen Sie gern mit uns.`,
+      links:[['/verkaufen/vermietete-wohnung/','Vermietete Wohnung verkaufen','/verkaufen']]
     },
     {
       id:'mieterunterlagen',cat:'unterlagen',q:'Welche Unterlagen werden von Mietinteressenten typischerweise verlangt?',
@@ -655,10 +661,10 @@
   const RELATED_BY_CAT = {
     kaufen:['Wie läuft ein Immobilienkauf typischerweise ab?','Welche Unterlagen sollte ich vor dem Kauf prüfen?','Wie kann ich ein Suchprofil anlegen?'],
     verkaufen:['Wie wird ein realistischer Verkaufspreis ermittelt?','Welche Unterlagen brauche ich als Verkäufer?','Wie läuft ein professioneller Immobilienverkauf ab?','Wie wird ein Makler vergütet?'],
-    finanzierung:['Wie viel Eigenkapital sollte ich einbringen?','Welche Unterlagen braucht die Bank?','Wie berechnet sich die Monatsrate?'],
+    finanzierung:['Wie viel Eigenkapital brauche ich?','Welche Unterlagen braucht die Bank?','Wie berechnet sich die Monatsrate?'],
     investment:['Wie prüfe ich eine Kapitalanlage sinnvoll?','Was ist die Bruttomietrendite?','Was bedeutet Cashflow bei einer Kapitalanlage?'],
     miete:['Wie kann ich ein Mietgesuch bei F&G anlegen?','Wie hoch darf eine Mietkaution bei Wohnraum sein?','Wie läuft eine Vermietung über F&G ab?'],
-    kosten:['Welche Kaufnebenkosten fallen beim Immobilienkauf an?','Wann wird die Maklerprovision fällig?','Wie hoch sind Notar- und Grundbuchkosten?'],
+    kosten:['Welche Kaufnebenkosten fallen an?','Wann wird die Maklerprovision fällig?','Wie hoch sind Notar- und Grundbuchkosten?'],
     unterlagen:['Welche Unterlagen brauche ich als Verkäufer?','Welche Unterlagen sollte ich vor dem Kauf prüfen?','Welche Unterlagen braucht die Bank?'],
     wissen:['Was ist eine Auflassungsvormerkung?','Was ist eine Grundschuld?','Was ist bei einem Mehrfamilienhaus besonders wichtig?'],
     fg:['Welche Leistungen bietet Fischer & Geserich?','In welchen Regionen ist Fischer & Geserich tätig?','Wie erreiche ich Fischer & Geserich?']
@@ -721,7 +727,7 @@
 
   function looksLikeQuestion(text){
     const n=normalize(text);
-    return /^(wie|was|wer|wann|warum|wieso|weshalb|wo|welche|welcher|welches|kann|konnen|darf|muss|ist|sind|gibt|kostet|zahlt)\b/.test(n) || String(text||'').includes('?');
+    return /\b(wie|was|wer|wann|warum|wieso|weshalb|wieviel|worauf|woran|wonach|wofur|womit|ob|welche[nrsm]?)\b|^(wo|kann|konnen|konnt|darf|durfen|muss|mussen|soll|sollte|ist|sind|seid|gibt|kostet|zahlt|zahle|brauch\w*|lohnt|macht|habt|haben|bietet|bieten|hilft|helft|geht|reicht|bekomm\w*|krieg\w*|verkauft|vermietet|ubernehmt|ubernimmt|finanziert|verwaltet)\b/.test(n) || String(text||'').includes('?');
   }
 
   const CONTACT_EMAIL = 'info@fg-realestate.de';
@@ -764,7 +770,7 @@
   }
   function isExplicitSellIntent(text){
     const n=normalize(text);
-    return /\b(ich|wir)\s+(mochte|mochten|will|wollen|plane|planen|muss|mussen)\b.*\b(verkaufen|veraussern)\b/.test(n) || /\b(meine|unsere|ein|eine)\s+(immobilie|wohnung|haus|mfh|mehrfamilienhaus|grundstuck|objekt)\b.*\bverkaufen\b/.test(n) || /\bverkaufsanfrage\b/.test(n);
+    return /\b(ich|wir)\s+(mochte|mochten|will|wollen|plane|planen|muss|mussen)\b.*\b(verkaufen|veraussern)\b/.test(n) || /\b(meine|unsere|ein|eine)\s+(immobilie|wohnung|haus|mfh|mehrfamilienhaus|grundstuck|objekt)\b.*\bverkaufen\b/.test(n) || /\bverkaufsanfrage\b/.test(n) || /^(verkauf|verkaufen|immobilie verkaufen|haus verkaufen|wohnung verkaufen)$/.test(n);
   }
   function isExplicitBuyIntent(text){
     const n=normalize(text);
@@ -792,7 +798,7 @@
   }
   function asksCoverage(text){
     const n=normalize(text);
-    return /bildet.*fischer|bildet.*f&g|seid ihr.*tatig|arbeitet ihr|konnt ihr|ubernehmt ihr|macht ihr|region|standort|deutschlandweit|außerhalb|ausserhalb/.test(n);
+    return /\b(ihr|sie|euch|ihnen|fischer|geserich)\b/.test(n) && /tatig|unterwegs|region|gebiet|standort|deutschlandweit|ausserhalb|\b(auch|nur) in\b|\b(verkauft|vermietet|arbeitet|arbeiten|verkaufen|vermieten) (ihr|sie)( \w+){0,3} in\b/.test(n);
   }
   function asksDirectContact(text){
     const n=normalize(text);
@@ -807,7 +813,7 @@
   function sellFlowStart(raw=''){
     const location=extractLocation(raw), type=propertyTypeFrom(raw), occ=occupancyFrom(raw);
     dialogState={flow:'sell',stage:'',data:{location:location||'',propertyType:type||'',occupancy:occ||''}};
-    flowMessage('Verkauf konkretisieren', locationCoverageHtml(location,'Verkaufsmandaten')+'<p>Ich führe Sie kurz durch die Punkte, die für eine erste Einordnung wirklich relevant sind.</p>');
+    flowMessage('Verkauf konkretisieren', (location?locationCoverageHtml(location,'Verkaufsmandaten'):'')+'<p>Ich führe Sie kurz durch die Punkte, die für eine erste Einordnung wirklich relevant sind.</p>');
     if(!dialogState.data.location){dialogState.stage='location';flowMessage('1 · Standort','<p>Wo befindet sich die Immobilie?</p>',[], 'Ort oder Stadtteil reicht zunächst.');return;}
     if(!type){dialogState.stage='propertyType';flowMessage('2 · Immobilientyp','<p>Um welche Art Immobilie handelt es sich?</p>',['Eigentumswohnung','Haus','Mehrfamilienhaus / Investmentobjekt','Grundstück','Gewerbeimmobilie']);return;}
     if(!occ){dialogState.stage='occupancy';flowMessage('3 · Nutzung','<p>Wie wird die Immobilie aktuell genutzt?</p>',['frei / eigengenutzt','vermietet','teilvermietet']);return;}
@@ -906,6 +912,9 @@
   function handleDirectIntent(text){
     const location=extractLocation(text);
     if(asksDirectContact(text) && !isExplicitFinanceIntent(text)){addMessage('assistant',contactHandoffHtml(text,'Gerne – hier erreichen Sie uns direkt.'));return true;}
+    if(asksCoverage(text) && location){addMessage('assistant',`<span class="fg-ai-kicker">Regionale Einordnung</span>${locationCoverageHtml(location,'Immobilienvorhaben')}<p>Geht es um Verkauf, Kauf, Kapitalanlage oder Finanzierung?</p>${suggestionsHtml(['Ich möchte verkaufen','Ich möchte kaufen','Ich suche eine Kapitalanlage','Ich brauche eine Finanzierung'])}`);return true;}
+    // Update 141 §3: eine Frage bekommt eine Antwort oder den Hinweis auf Telefon und E-Mail, aber keine Strecke mit Rückfragen
+    if(looksLikeQuestion(text))return false;
     if(isExplicitValuationIntent(text)){sellFlowStart(text);dialogState.data.reason='Marktwert / Bewertung';return true;}
     if(isExplicitSellIntent(text)){sellFlowStart(text);return true;}
     if(isExplicitFinanceIntent(text)){financeFlowStart(text);return true;}
@@ -913,7 +922,6 @@
     if(isExplicitBuyIntent(text)){buyFlowStart(text);return true;}
     if(isExplicitLetIntent(text)){letFlowStart(text);return true;}
     if(isExplicitRentIntent(text)){rentFlowStart(text);return true;}
-    if(asksCoverage(text) && location){addMessage('assistant',`<span class="fg-ai-kicker">Regionale Einordnung</span>${locationCoverageHtml(location,'Immobilienvorhaben')}<p>Geht es um Verkauf, Kauf, Kapitalanlage oder Finanzierung?</p>${suggestionsHtml(['Ich möchte verkaufen','Ich möchte kaufen','Ich suche eine Kapitalanlage','Ich brauche eine Finanzierung'])}`);return true;}
     return false;
   }
 
@@ -986,6 +994,18 @@
   }
   function searchShared(query,limit=4){return SHARED_KB.map(e=>({entry:e,score:scoreShared(e,query)})).filter(x=>x.score>=18).sort((a,b)=>b.score-a.score).slice(0,limit)}
   function confidentShared(hits){if(!hits.length)return null;const f=hits[0],s=hits[1];if(f.score>=58)return f;if(f.score<24)return null;if(s&&f.score-s.score<5&&f.score<42)return null;return f;}
+  /* Update 141 §3: Ein falsches Thema ist schlimmer als keine Antwort. Die Wörter der Frage müssen im Titel und in den Stichwörtern
+     des Treffers fast alle vorkommen; bleibt ein wichtiges übrig, fragt jemand nach etwas anderem. */
+  const NEBENWOERTER=new Set('denn eigentlich mal noch schon jetzt gerade etwa ungefahr genau bitte danke hallo gern gerne wissen wusste erklaren erklart erklar sagen bescheid immobilie immobilien haus wohnung objekt eigentlich ganz sehr mehr weniger dann wenn dass damit dabei davon dafur dazu als so es er im in am an um da hier da nur zu zum zur ins ans sich uns unser unsere euch euer eure ihnen ihre ihr ihren mein meiner meinen meinem dein deine kein keine keinen machen macht mache gemacht tun brauche braucht brauchen brauch wichtig typischerweise typisch gross grosse gut gute guter bei beim durch diese dieser dieses jemand man etwas alles'.split(' '));
+  function deckung(text,titel){
+    const kern=(x)=>normalize(x).split(/[\s-]+/).filter(w=>w.length>1&&!FUELLWOERTER.has(w)&&!NEBENWOERTER.has(w));
+    const q=[...new Set(kern(text))], z=normalize(titel).split(/[\s-]+/);
+    if(!q.length)return 0;
+    const passt=(w)=>z.some(t=>t===w||(w.length>=5&&t.length>=5&&(t.startsWith(w.slice(0,Math.max(5,w.length-2)))||w.startsWith(t.slice(0,Math.max(5,t.length-2)))||(w.length>=7&&levenshtein(w,t)<=1))));
+    return q.filter(passt).length/q.length;
+  }
+  const kbPasst=(e,text)=>normalize(text)===normalize(e.q)||deckung(text,e.q+' '+(e.keys||[]).join(' '))>=.75;
+  const sharedPasst=(e,text)=>normalize(text)===normalize(e.title)||deckung(text,(e.title||'')+' '+(e.keywords||[]).join(' '))>=.99;
   function confidentHit(hits){
     if(!hits.length)return null;
     const first=hits[0],second=hits[1];
@@ -1077,8 +1097,8 @@
   }
   function istEnglisch(text){
     const w=normalize(text).split(/[\s-]+/).filter(Boolean);
-    const en=new Set('the is are my your you i we what how much many can could do does did want need to buy sell selling buying rent renting house apartment flat property where when which who would like looking for have please english speak hello thanks and with of there any mortgage loan price'.split(' '));
-    const de=new Set('ich sie der das ist sind wie und oder ein eine einen mein meine wir ihr kann konnen mochte haus wohnung verkaufen kaufen mieten vermieten zu im den dem fur mit was wer wo viel kostet bei'.split(' '));
+    const en=new Set('the is are my your you i we what how much many can could do does did want need to buy sell selling buying rent renting house apartment flat property where when which who would like looking for have please english speak hello thanks and with of there any mortgage loan price prices cheap cheaper closing costs cost fees fee instead same as or than then from abroad live move if it not get a on at so but me us they no yes really even should will without pay paying tax taxes down payment deposit own land foreigners foreigner permit visa blue card income salary bank money cash savings sale sold living it s don t m a an this that be about after before still because long year years documents tenant landlord per sqm vs tilgung whats home while morgage expats expat possible bring'.split(' '));
+    const de=new Set('ich sie der das ist sind wie und oder ein eine einen mein meine wir ihr kann konnen mochte haus wohnung verkaufen kaufen mieten vermieten zu im den dem fur mit wer wo viel kostet bei nicht auch wenn noch auf man mir mich habe hat'.split(' '));
     const e=w.filter(x=>en.has(x)).length,d=w.filter(x=>de.has(x)).length;
     return (w.length===1&&w[0]==='hello')||(e>=2&&e>d*2);
   }
@@ -1100,7 +1120,7 @@
       return sagen('Finanzierung',`<p>Endet Ihre Zinsbindung, brauchen Sie für die Restschuld eine Anschlussfinanzierung. Sie können bei Ihrer Bank bleiben, zu einer anderen wechseln oder sich den Zins mit einem Forward-Darlehen im Voraus sichern. Holen Sie die Angebote rechtzeitig ein, dann bleibt Zeit zum Vergleichen.</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="/blog/anschlussfinanzierung-planen/">Anschlussfinanzierung planen</a></div>${rueckrufHtml('Finanzierung')}`);
     if(/\b(was ist|wie viel ist|wieviel ist|welchen wert|wert)\b.*\b(haus|wohnung|immobilie|grundstuck)\b.*\b(wert)?/.test(n) && /\bwert\b/.test(n) && /\b(mein|meine|meiner|meines|unser|unsere|unserer)\b/.test(n))
       return sagen('Verkaufen',`<p>Einen Wert schätze ich hier nicht, dafür muss jemand Lage, Zustand und Unterlagen ansehen. Die Bewertung durch uns ist kostenlos und unverbindlich. Amtliche Preise aus unseren Gebieten finden Sie unter Standorte.</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="/immobilienbewertung/">Bewertung anfragen</a><a class="fg-ai-action is-light" href="/standorte">Standorte ansehen</a></div>`);
-    if(/\b(kostet|kosten|provision|courtage)\b/.test(n) && /verkauf/.test(n) && !/notar|grundbuch|steuer/.test(n))
+    if(/provision|courtage|makler\w*kosten|was kostet .*verkauf|\bverkauf\w* .*kostet mich/.test(n) && /verkauf/.test(n) && !/notar|grundbuch|steuer|kredit|finanz|vermiet/.test(n))
       return sagen('Kosten & Makler',`<p>Bei Wohnungen und Einfamilienhäusern teilen sich Verkäufer und Käufer die Provision, bei uns 3,57 % inklusive Mehrwertsteuer pro Seite. Bei Mehrfamilienhäusern, Zweifamilienhäusern und Grundstücken zahlt sie in der Regel der Käufer. Die Bewertung vorab kostet nichts.</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="/verkaufen">Ablauf und Kosten</a></div>${rueckrufHtml('Verkauf',ort)}`);
     if(/\b(habt ihr|haben sie|gibt es|zeig|aktuelle?n?)\b.*\b(wohnung|wohnungen|haus|hauser|objekte|angebote|immobilien)\b|\b(wohnungen|hauser|objekte|angebote)\b.*\b(habt ihr|haben sie|gerade|aktuell)\b/.test(n))
       return sagen('Kaufen',`<p>Alle Immobilien, die wir gerade anbieten, stehen auf unserer Angebotsseite. Ist nichts Passendes dabei, legen Sie ein Suchprofil an.</p>${actionHtml(['angebote','kaufen'])}`);
@@ -1155,14 +1175,21 @@
   const ABSICHT={en:[
     [/\bworth\b|\bvalue\b|valuation/,'/en/sell-or-let/','What is my property worth?','I can’t estimate a value here. Someone has to look at the location, the condition and the documents. Send us a few details and we will value your property.'],
     [/\b(sell|selling)\b.*(abroad|overseas|\blive in\b)|(abroad|overseas|\blive in\b|\bliving in\b).*\b(sell|selling)\b/,'/en/guide/selling-from-abroad/'],
-    [/\b(rent|let|renting|letting) (it |my |our |the )?.*\bout\b|\blet (my|our)\b|\btenants?\b|\bsell (my|our)\b/,'/en/sell-or-let/'],
+    [/\b(rent|let|renting|letting) (it|my|our)\b.*\bout\b|\blet (my|our)\b|\bsell (my|our)\b/,'/en/sell-or-let/'],
     [/documents?\b.*(mortgage|loan|bank)|(mortgage|loan|bank).*documents?\b/,'/en/guide/mortgage-for-foreigners/','Which documents does the bank want to see?','Collect your passport, your residence permit (Aufenthaltstitel), your last three payslips, your work contract, your tax return and bank statements that show your savings.'],
     [/notary (fee|cost)|buying costs|closing costs|transfer tax/,'/en/guide/cash-needed-berlin-apartment/'],
     [/monthly (payment|rate|instal)|repayment|calculat/,'/en/mortgage-calculator/'],
-    [/\bprices?\b|per square/,'/en/guide/berlin-apartment-prices/']
+    [/(berlin|flat|apartment|property) prices?\b|prices? .*berlin|per (square|sqm)/,'/en/guide/berlin-apartment-prices/']
   ]};
+  const BLUE_CARD=['Can I buy an apartment with a Blue Card?','Often, yes. Buying is possible with any permit. For the loan, many banks lend to Blue Card holders with a permanent contract and a finished probation period.','/en/guide/mortgage-for-foreigners/'];
   function antwortInSprache(text,l){
     const [leer,zeile,mehr]=FREMD[l], seiten=SEITEN.sprachen[l]||[];
+    const treffer=absicht(text,l);
+    if(treffer){
+      const [q,a,url]=treffer.id==='blue-card'?BLUE_CARD:[treffer.q,treffer.a,treffer.url];
+      addMessage('assistant',`<div lang="${l}"><p><strong>${escapeHtml(q)}</strong></p><p>${escapeHtml(a)}</p>${seiten.some(s=>s.url===url)?`<div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="${escapeHtml(url)}">${mehr}</a></div>`:''}<p>${zeile}</p></div>${kontaktKnoepfe()}`);
+      return true;
+    }
     const klein=String(text).toLowerCase(), ziel=(ABSICHT[l]||[]).find(([re,u])=>re.test(klein)&&seiten.some(s=>s.url===u));
     const s=ziel&&seiten.find(x=>x.url===ziel[1]);
     const t=s?{seite:s,q:ziel[2]||s.titel,a:ziel[3]||s.antwort}:seiten.length?besteFrage(seiten,text,FREMDE_WOERTER[l].filter(w=>!/^(buy|buying|sell|selling|rent|house|apartment|flat|property|mortgage|loan|comprar|vender|alquilar|casa|piso|vivienda|hipoteca|acheter|vendre|louer|maison|appartement|credit|pret|купити|продати|квартиру|будинок|іпотека|купить|продать|дом|ипотека|кредит)$/.test(w))):null;
@@ -1185,6 +1212,37 @@
     return true;
   }
 
+  /* Update 141 §3: Alltagsfragen, deren Wörter in keiner Überschrift stehen. Erkennung in scripts/assistent-absichten.js,
+     die Antworten stammen aus den FAQ der Seiten oder mit Kürzel aus KB. */
+  const ABSICHTEN=Object.fromEntries(Object.entries(SEITEN.absichten||{}).map(([l,a])=>[l,a.map(x=>({...x,w:x.w.map(r=>new RegExp(r)),n:x.n?new RegExp(x.n):null}))]));
+  function absicht(text,l){const n=normalize(text).replace(/-/g,' ').replace(/\s+/g,' ');return (ABSICHTEN[l]||[]).find(x=>x.w.every(r=>r.test(n))&&!(x.n&&x.n.test(n)));}
+  const gibtEs=(url)=>SEITEN.themen.some(t=>t.url===url);
+  function linksHtml(links=[]){
+    return links.length?`<div class="fg-ai-actions">${links.map(([url,label,sonst])=>`<a class="fg-ai-action is-gold" href="${!sonst||gibtEs(url)?url:sonst}">${label}</a>`).join('')}</div>`:'';
+  }
+  function eintragAntwort(entry,q){
+    let html=`<span class="fg-ai-kicker">${CAT_META[entry.cat]?.[1]||'Immobilienwissen'}</span><p><strong>${escapeHtml(entry.q)}</strong></p><p>${entry.answer}</p>`;
+    if(entry.note)html+=`<div class="fg-ai-note">${entry.note}</div>`;
+    html+=linksHtml(entry.links);
+    if(entry.tool)html+=`<div class="fg-ai-actions"><button type="button" class="fg-ai-action is-gold" data-fg-ai-tool="${entry.tool}"><i class="fas fa-calculator"></i>${toolLabel(entry.tool)}</button></div>`;
+    html+=actionHtml(entry.actions||[]);
+    const related=(RELATED_BY_CAT[entry.cat]||[]).filter(t=>normalize(t)!==normalize(entry.q)).slice(0,4);if(related.length)html+=suggestionsHtml(related);
+    // Update 103 §6: Antworten zu Verkauf, Kauf und Finanzierung enden mit dem Angebot, dass sich jemand meldet.
+    const art={verkaufen:'Verkauf',kaufen:'Kauf',finanzierung:'Finanzierung'}[entry.cat];
+    if(art)html+=rueckrufHtml(art,extractLocation(q));
+    addMessage('assistant',html);
+    return true;
+  }
+  function absichtAntwort(text){
+    // Eine Frage, die wörtlich im Bestand steht (auch die Vorschläge zum Antippen), bekommt genau ihren Eintrag
+    const n=normalize(text), genau=KB.find(e=>normalize(e.q)===n); if(genau)return eintragAntwort(genau,text);
+    const a=absicht(text,'de'); if(!a)return false;
+    if(a.id){const e=KB.find(x=>x.id===a.id);return e?eintragAntwort(e,text):false;}
+    const bereich=a.url.startsWith('/finanz')?'finanzierung':a.url==='/vermieten'?'miete':'verkaufen', art={verkaufen:'Verkauf',finanzierung:'Finanzierung'}[bereich];
+    addMessage('assistant',`<span class="fg-ai-kicker">${CAT_META[bereich][1]}</span><p><strong>${escapeHtml(a.q)}</strong></p><p>${escapeHtml(a.a)}</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="${escapeHtml(a.url)}">Zur Seite</a></div>${art?rueckrufHtml(art,extractLocation(text)):''}`);
+    return true;
+  }
+
   function answerQuery(query){
     const q=String(query||'').trim(); if(!q)return;
     addUser(q); input.value=''; autoResize();
@@ -1199,8 +1257,13 @@
       if(asksPropertyManagement(q)){const e=KB.find(x=>x.id==='hausverwaltung');if(e){addMessage('assistant',`<span class="fg-ai-kicker">${CAT_META[e.cat]?.[1]||'Immobilienwissen'}</span><p><strong>${escapeHtml(e.q)}</strong></p><p>${e.answer}</p>${actionHtml(e.actions||[])}`);return;}}
 
       if(personenAntwort(q))return;
-      if(looksLikeQuestion(q)&&gezielteAntwort(q))return;
-      if((looksLikeQuestion(q)||(!dialogState.flow&&nq.split(' ').length<=4))&&seitenAntwort(q))return;
+      const frage=looksLikeQuestion(q);
+      // „Ich möchte meine vermietete Wohnung verkaufen“ ist ein Vorhaben und keine Frage
+      const vorhaben=!frage&&/^(ich|wir) (mochte|mochten|will|wollen|plane|planen)\b.*\b(verkaufen|vermieten|kaufen|mieten)$/.test(nq);
+      const stichwort=!frage&&isExplicitSellIntent(q)&&nq.split(' ').length<3;
+      if(!vorhaben&&!stichwort&&(frage||!dialogState.flow)&&absichtAntwort(q))return;
+      if(frage&&gezielteAntwort(q))return;
+      if((frage||(!stichwort&&!dialogState.flow&&nq.split(' ').length<=4))&&seitenAntwort(q))return;
 
       // Ein neues klares Vorhaben darf einen bestehenden Prozess jederzeit überschreiben.
       if(handleDirectIntent(q))return;
@@ -1208,25 +1271,16 @@
       // In einem laufenden Prozess bleiben echte Wissensfragen Wissensfragen; normale Antworten führen den Prozess fort.
       if(handleActiveFlow(q))return;
 
-      if(nq.includes('rechner')||/berechne|ausrechnen|kalkulier/.test(nq)){addMessage('assistant',`<p>Welchen Rechner möchten Sie öffnen?</p><div class="fg-ai-actions"><button class="fg-ai-action is-gold" data-fg-ai-tool="purchaseCosts">Kaufnebenkosten</button><button class="fg-ai-action is-light" data-fg-ai-tool="loanRate">Monatsrate</button><button class="fg-ai-action is-light" data-fg-ai-tool="yield">Rendite & Cashflow</button><button class="fg-ai-action is-light" data-fg-ai-tool="budget">Kaufbudget</button></div>`);return;}
+      if(nq.includes('rechner')||(!frage&&/berechne|ausrechnen|kalkulier/.test(nq))){addMessage('assistant',`<p>Welchen Rechner möchten Sie öffnen?</p><div class="fg-ai-actions"><button class="fg-ai-action is-gold" data-fg-ai-tool="purchaseCosts">Kaufnebenkosten</button><button class="fg-ai-action is-light" data-fg-ai-tool="loanRate">Monatsrate</button><button class="fg-ai-action is-light" data-fg-ai-tool="yield">Rendite & Cashflow</button><button class="fg-ai-action is-light" data-fg-ai-tool="budget">Kaufbudget</button></div>`);return;}
 
-      const hits=searchKB(q,5), best=confidentHit(hits);
+      const hits=searchKB(q,8).filter(h=>kbPasst(h.entry,q)), best=confidentHit(hits);
       if(!best){
-        const sharedHit=confidentShared(searchShared(q,4));
+        const sharedHit=confidentShared(searchShared(q,8).filter(h=>sharedPasst(h.entry,q)));
         if(sharedHit){const item=sharedHit.entry;addMessage('assistant',`<span class="fg-ai-kicker">${escapeHtml(item.category||'Immobilienwissen')}</span><p><strong>${escapeHtml(item.title)}</strong></p><p>${escapeHtml(item.answer)}</p><div class="fg-ai-actions"><a class="fg-ai-action is-gold" href="${escapeHtml(item.url)}"><i class="fas fa-book-open"></i>${sharedLinkLabel(item.url)}</a><a class="fg-ai-action is-light" href="mailto:info@fg-realestate.de?subject=${encodeURIComponent('Frage zu '+item.title)}"><i class="fas fa-envelope"></i>E-Mail schreiben</a></div>`);return;}
         if(seitenAntwort(q))return;
         addMessage('assistant',`<p>Dazu habe ich hier keine passende Antwort. Schreiben Sie uns oder rufen Sie an, dann klären wir es persönlich.</p>${kontaktKnoepfe()}`);return;
       }
-      const entry=best.entry;
-      let html=`<span class="fg-ai-kicker">${CAT_META[entry.cat]?.[1]||'Immobilienwissen'}</span><p><strong>${escapeHtml(entry.q)}</strong></p><p>${entry.answer}</p>`;
-      if(entry.note)html+=`<div class="fg-ai-note">${entry.note}</div>`;
-      if(entry.tool)html+=`<div class="fg-ai-actions"><button type="button" class="fg-ai-action is-gold" data-fg-ai-tool="${entry.tool}"><i class="fas fa-calculator"></i>${toolLabel(entry.tool)}</button></div>`;
-      html+=actionHtml(entry.actions||[]);
-      const related=(RELATED_BY_CAT[entry.cat]||[]).filter(t=>normalize(t)!==normalize(entry.q)).slice(0,4);if(related.length)html+=suggestionsHtml(related);
-      // Update 103 §6: Antworten zu Verkauf, Kauf und Finanzierung enden mit dem Angebot, dass sich jemand meldet.
-      const art={verkaufen:'Verkauf',kaufen:'Kauf',finanzierung:'Finanzierung'}[entry.cat];
-      if(art)html+=rueckrufHtml(art,extractLocation(q));
-      addMessage('assistant',html);
+      eintragAntwort(best.entry,q);
     },180);
   }
 
@@ -1290,7 +1344,7 @@
 
   function contextualWelcome(){
     const p=location.pathname;
-    if(p.includes('finanzierungsberatung')) return ['Welche Unterlagen braucht die Bank?','Wie berechnet sich die Monatsrate?','Wie viel Eigenkapital sollte ich einbringen?'];
+    if(p.includes('finanzierungsberatung')) return ['Welche Unterlagen braucht die Bank?','Wie berechnet sich die Monatsrate?','Wie viel Eigenkapital brauche ich?'];
     if(p.includes('verkaufen')) return ['Wie wird ein realistischer Verkaufspreis ermittelt?','Welche Unterlagen brauche ich als Verkäufer?','Wie wird ein Makler beim Immobilienkauf vergütet?'];
     if(p.includes('ankaufsberatung')||p.includes('kaufen')) return ['Welche Unterlagen sollte ich vor dem Kauf prüfen?','Wie prüfe ich eine Kapitalanlage sinnvoll?','Wie läuft ein Immobilienkauf typischerweise ab?'];
     if(p.includes('mieten')||p.includes('vermieten')) return ['Wie kann ich ein Mietgesuch bei F&G anlegen?','Wie hoch darf eine Mietkaution bei Wohnraum sein?','Wie läuft eine Vermietung über F&G ab?'];
