@@ -4354,3 +4354,46 @@ a.fgs-btn[href^="tel:"] { white-space: nowrap; }
 .fgs-band .fgs-band-content p a:not(.fgs-btn) { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .fgs-place-hinweis { max-width: 62ch; margin: 20px 0 40px; }
 .fgs-facts-einleitung { max-width: 68ch; margin: 20px 0 32px; }
+
+/* Update 104 §3.1: Marktbericht, fünf Spalten auch am Handy ohne Schieben */
+.fgs-bauzinsen.fgs-marktbericht .fgs-tabelle td:last-child { font-weight: 400; }
+.fgs-markt-basis { display: block; font-size: .875rem; font-weight: 400; opacity: .78; }
+@media (max-width: 600px) {
+  .fgs-marktbericht .fgs-tabelle :is(th, td) { font-size: 12.5px; padding-left: 0; padding-right: 6px; }
+  .fgs-marktbericht .fgs-tabelle :is(th, td):last-child { padding-right: 0; }
+  .fgs-markt-basis { font-size: .75rem; }
+}
+.fgs-lex-faq > h3 { font-size: 20px; }
+
+/* Update 131: Seiten je Lage beim Verkauf (/verkaufen/…/) */
+.fgs-bauzinsen.fgs-situation .fgs-tabelle td:last-child { font-weight: 400; }
+.fgs-bauzinsen.fgs-situation .fgs-re-tabelle td:last-child { font-weight: 600; }
+.fgs-situation .fgs-tabelle { margin-top: 24px; }
+.fgs-situation .fgs-tabelle caption { caption-side: top; text-align: left; padding-bottom: 12px; font: 400 22px/1.3 var(--fgs-serif); color: var(--fgs-ink); }
+.fgs-situation .fgs-wrap > ul { margin-top: 20px; padding-left: 20px; }
+.fgs-situation .fgs-wrap > ul > li + li { margin-top: 10px; }
+.fgs-situation .fgs-wrap > ul + p { margin-top: 20px; }
+.fgs-situation + .fgs-section > .fgs-wrap > .fgs-wizard:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.fgs-situation-schritte { list-style: none; counter-reset: schritt; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--fgs-line); }
+.fgs-situation-schritte > li { counter-increment: schritt; position: relative; padding: 20px 0 20px 48px; border-bottom: 1px solid var(--fgs-line); }
+.fgs-situation-schritte > li::before { content: counter(schritt); position: absolute; left: 0; top: 18px; font: 400 28px/1.2 var(--fgs-serif); }
+.fgs-rechnerseite .fgs-situation-schritte h3 { margin: 0; }
+.fgs-situation-schritte p { margin: 6px 0 0; }
+.fgs-situation .fgs-tabelle th[scope="row"] { white-space: normal; }
+.fgs-bauzinsen.fgs-situation .fgs-tabelle--text td, .fgs-situation .fgs-tabelle--text th { white-space: normal; text-align: left; vertical-align: top; }
+@media (max-width: 767px) {
+  .fgs-situation .fgs-tabelle--text table, .fgs-situation .fgs-tabelle--text tbody, .fgs-situation .fgs-tabelle--text tr, .fgs-situation .fgs-tabelle--text th, .fgs-bauzinsen.fgs-situation .fgs-tabelle--text td, .fgs-situation .fgs-tabelle--text caption { display: block; width: auto; min-width: 0; }
+  .fgs-situation .fgs-tabelle--text thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fgs-situation .fgs-tabelle--text tr { padding: 16px 0; border-top: 1px solid var(--fgs-line); }
+  .fgs-situation .fgs-tabelle--text th, .fgs-bauzinsen.fgs-situation .fgs-tabelle--text td { padding: 0; border: 0; }
+  .fgs-situation .fgs-tabelle--text th[scope="row"] { font-weight: 600; }
+  .fgs-bauzinsen.fgs-situation .fgs-tabelle--text td { margin-top: 8px; }
+  .fgs-situation .fgs-tabelle--text td::before { content: attr(data-kopf) ": "; color: var(--fgs-ink-2); }
+}
+.fgs-bauzinsen.fgs-situation .fgs-tabelle:not(.fgs-tabelle--text) td { white-space: normal; }
+.fgs-bauzinsen.fgs-situation .fgs-re-tabelle .fgs-tabelle td { white-space: nowrap; }
+.fgs-situation .fgs-re-quellen + p { margin-top: 24px; }
+
+/* Update 158: Links zu den Seiten je Lage auf /verkaufen, mit Abstand zum Text und zueinander */
+#ihre-situation h2 { margin-bottom: 20px; }
+#ihre-situation .fgs-links { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 24px; }

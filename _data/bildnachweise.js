@@ -84,6 +84,12 @@ module.exports = function () {
     }
   }
 
+  // Titelbild des Marktberichts: eigene Collage aus zwei Fotos unter CC BY-SA, deshalb Bearbeitung und gleiche Lizenz nennen
+  if (freigaben.marktbericht) for (const [i, [url, credit]] of [
+    ["https://commons.wikimedia.org/wiki/File:Prenzlauer_Berg_Winsstra%C3%9Fe_-_Chodowieckistra%C3%9Fe.jpg", "Fridolin freudenfett, CC BY-SA 4.0"],
+    ["https://commons.wikimedia.org/wiki/File:Birkenwerder-Viktoriaallee_22.jpg", "Matthias Wiegandt, CC BY-SA 4.0"]
+  ].entries()) blog.push({ id: `bild-blog-immobilienpreise-berlin-umland-2026-${i + 1}`, url, title: title(url), host: host(url), alt: "", ...split(credit), uses: [{ label: "Immobilienpreise Berlin und Umland 2026", href: "/blog/immobilienpreise-berlin-umland-2026/" }], bearbeitet: "Haus freigestellt und in eine Collage eingesetzt. Die Collage steht ebenfalls unter CC BY-SA 4.0." });
+
   return {
     seiten: [...seiten.values()],
     blog,

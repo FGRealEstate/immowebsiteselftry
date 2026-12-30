@@ -53,6 +53,7 @@ module.exports = function(eleventyConfig) {
   if (!freigaben.gewerbe) eleventyConfig.ignores.add("gewerbeimmobilien.njk");
   // Update 62 §4: /partner/ nur mit freigaben.partner
   if (!freigaben.partner) eleventyConfig.ignores.add("partner.njk");
+  if (!freigaben.marktbericht) eleventyConfig.ignores.add("marktbericht.njk");
   // Existing helper used by the current website.
   eleventyConfig.addFilter("pad2", (value) => String(value).padStart(2, "0"));
   // Geschützte Leerzeichen: Zahl und Einheit (4.726 €/m², 10 %, 950 m²) und § mit Nummer bleiben in einer Zeile.
@@ -246,7 +247,7 @@ module.exports = function(eleventyConfig) {
     if (!String(this.page && this.page.outputPath || "").endsWith(".html") || /<meta name="robots" content="[^"]*noindex/.test(content)) return content;
     const von = content.search(/<main\b/), bis = content.lastIndexOf("</main>");
     if (von < 0 || bis < 0) return content;
-    tlArtikel = tlArtikel || new Set(require("./_data/blogArtikel.js")().map((p) => p.url).concat("/blog/aenderungen-immobilien/"));
+    tlArtikel = tlArtikel || new Set(require("./_data/blogArtikel.js")().map((p) => p.url).concat("/blog/aenderungen-immobilien/", "/blog/immobilienpreise-berlin-umland-2026/"));
     const main = content.slice(von, bis);
     const hat = (ziel) => new RegExp(`href="${ziel.replace(/\/$/, "")}/?["#?]`).test(main);
     let regeln = textlinks.regeln.filter((r) => r.ziel.replace(/\/$/, "") !== url.replace(/\/$/, "") && (!r.auf || r.auf.some((a) => url.startsWith(a)))
@@ -763,6 +764,7 @@ module.exports = function(eleventyConfig) {
   blog.forEach((post) => eleventyConfig.addPassthroughCopy(`blog/${post.slug}/*.webp`));
   // Peer 28.12.2026: die Jahresübersicht hat jetzt eigene Bilder wie jeder Artikel (Seite: aenderungen-immobilien.njk)
   eleventyConfig.addPassthroughCopy("blog/aenderungen-immobilien/*.{jpg,webp}");
+  eleventyConfig.addPassthroughCopy("blog/immobilienpreise-berlin-umland-2026/*.{jpg,webp}");
 
   // Update 42 §2.3: _redirects geht nicht mehr unverändert in den Build. Die Zeilen „/wissen/… /blog/<artikel>/ 301“
   // gelten, sobald der Artikel erscheint; vorher stehen sie mit Raute da und die Adresse geht über „/wissen/* /blog/ 302“.

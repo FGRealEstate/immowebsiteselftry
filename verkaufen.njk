@@ -34,7 +34,7 @@ service:
   faqVorn: 2
   faq:
     - q: "Verkaufen Sie auch geerbte Immobilien?"
-      a: "Ja. Bei einer geerbten Immobilie klären wir zuerst die rechtliche Lage und welche Unterlagen vorliegen. Häufig geht es auch darum, wie die Erbschaftsteuer bezahlt werden soll. Je nach Situation ist dafür eine Finanzierung sinnvoller als ein schneller Verkauf unter Zeitdruck. Das besprechen wir mit Ihnen in Ruhe."
+      a: "Ja. Bei einer geerbten Immobilie klären wir zuerst die rechtliche Lage und welche Unterlagen vorliegen. Häufig geht es auch darum, wie die Erbschaftsteuer bezahlt werden soll. Je nach Situation ist dafür eine Finanzierung sinnvoller als ein schneller Verkauf unter Zeitdruck. Das besprechen wir mit Ihnen in Ruhe. Ablauf, Fristen und Steuern stehen auf der Seite <a href=\"/verkaufen/geerbte-immobilie/\">Geerbtes Haus verkaufen</a>."
     # Update 151 §1
     - q: "Kann ich eine vermietete Wohnung verkaufen?"
       a: "Ja. Der Mietvertrag läuft mit dem neuen Eigentümer weiter. Für den Preis zählt neben Lage und Zustand vor allem die Miete, die heute gezahlt wird."
@@ -74,7 +74,7 @@ service:
       timon: "1.3"
     # FG-Gap-Answers 1.4 (READY)
     - q: "Wie verkaufe ich eine vermietete Wohnung zum besten Preis?"
-      a: "Eine vermietete Wohnung kaufen vor allem Kapitalanleger und sie rechnen mit der Miete. Entscheidend ist das Verhältnis zwischen Quadratmeterpreis und Bruttorendite: Für eine vermietete Wohnung lässt sich nicht derselbe Quadratmeterpreis verlangen wie für eine bezugsfreie. Wichtig sind außerdem die Höhe der Miete im Vergleich zum Mietspiegel, die Art des Mietvertrags und die Kosten, die nicht auf den Mieter umgelegt werden können. Der Mietvertrag geht beim Verkauf mit allen Rechten und Pflichten auf den Käufer über (§ 566 BGB). Die Bank des Käufers will vor allem den Mietvertrag mit allen Nachträgen und Mieterhöhungen sehen. Der Käufer selbst braucht außerdem die letzte Betriebskostenabrechnung und die Unterlagen der Eigentümergemeinschaft, um sein Risiko und seinen Angebotspreis einzuschätzen. Wir sprechen gezielt Anleger an. Weil wir selbst Finanzierungen vermitteln, wissen wir früh, welcher Käufer den Preis auch finanzieren kann."
+      a: "Eine vermietete Wohnung kaufen vor allem Kapitalanleger und sie rechnen mit der Miete. Entscheidend ist das Verhältnis zwischen Quadratmeterpreis und Bruttorendite: Für eine vermietete Wohnung lässt sich nicht derselbe Quadratmeterpreis verlangen wie für eine bezugsfreie. Wichtig sind außerdem die Höhe der Miete im Vergleich zum Mietspiegel, die Art des Mietvertrags und die Kosten, die nicht auf den Mieter umgelegt werden können. Der Mietvertrag geht beim Verkauf mit allen Rechten und Pflichten auf den Käufer über (§ 566 BGB). Die Bank des Käufers will vor allem den Mietvertrag mit allen Nachträgen und Mieterhöhungen sehen. Der Käufer selbst braucht außerdem die letzte Betriebskostenabrechnung und die Unterlagen der Eigentümergemeinschaft, um sein Risiko und seinen Angebotspreis einzuschätzen. Wir sprechen gezielt Anleger an. Weil wir selbst Finanzierungen vermitteln, wissen wir früh, welcher Käufer den Preis auch finanzieren kann. Rechenbeispiel, Vorkaufsrecht und Besichtigungen erklärt die Seite <a href=\"/verkaufen/vermietete-wohnung/\">Vermietete Wohnung verkaufen</a>."
     # FG-Gap-Answers 1.5 (TIMON), Text ersetzt nach FG-Timon-Answers-Update §2.2 (29.10.2026), an über freigaben.timonFaq
     - q: "Kann ich meine Immobilie diskret verkaufen, ohne sie öffentlich anzubieten?"
       a: "Ja, bei uns ist das häufig der Fall: Gut die Hälfte unserer Immobilien vermarkten wir diskret und die meisten stehen gar nicht auf unserer Website. Wir bieten sie vorgemerkten Käufern und Anlegern direkt an, ohne Anzeige auf den Portalen und ohne Schild am Haus. Das passt zum Beispiel, wenn Ihre Mieter oder Nachbarn nicht vorzeitig davon erfahren sollen. Findet sich so kein passender Käufer, entscheiden Sie, ob wir die Immobilie danach öffentlich anbieten."
@@ -328,13 +328,29 @@ service:
 {% call split({ id: "naechste-immobilie", titel: "Verkaufen und die nächste Immobilie finanzieren", rechts: true, bild: "/images/team/timon-fischer-hell" | bild, alt: "Porträt von Timon Fischer, verantwortlich für Finanzierungen" }) %}
   <p class="fgs-lead">Viele Eigentümer verkaufen, um eine andere Immobilie zu kaufen. Dann hängen zwei Termine voneinander ab: wann der Kaufpreis eingeht und wann die neue Immobilie bezahlt werden muss.</p>
   <p>Weil wir Verkauf und Finanzierung zusammen begleiten, planen wir beides in einem Prozess: welcher Erlös realistisch ist, wie viel Eigenkapital daraus für den nächsten Kauf entsteht und welche Finanzierung zur Reihenfolge der Termine passt. Die Finanzierung vergleichen wir über Plattformen wie Europace und Baufinex und über direkte Bankkontakte. Eine Zusage bleibt immer die Entscheidung der Bank.</p>
-  <p>Läuft für Ihre jetzige Immobilie noch ein Darlehen, prüfen wir außerdem, ob es abgelöst oder auf die neue Immobilie übertragen werden kann und was das jeweils kostet.</p>
+  <p>Läuft für Ihre jetzige Immobilie noch ein Darlehen, prüfen wir außerdem, ob es abgelöst oder auf die neue Immobilie übertragen werden kann und was das jeweils kostet. Wie die Ablösung läuft, steht unter <a href="/verkaufen/haus-mit-kredit/">Haus mit laufendem Kredit verkaufen</a>.</p>
   {%- if freigaben.gewerbe %}{# Update 35 C1: Link zur Gewerbeseite, erst mit freigaben.gewerbe #}
   <div class="fgs-links">{% endif %}
   {{ textlink("/finanzierungsberatung", "Zur Finanzierungsberatung") }}
   {%- if freigaben.gewerbe %}
   {{ textlink("/gewerbeimmobilien/", "Hallen und Gewerbeflächen verkaufen") }}</div>{% endif %}
 {% endcall %}
+
+{# Update 120 B4: Verkauf im Alter oder nach einer Erbschaft, Text von Jesu; Ziel des Links auf /immobilienbewertung #}
+{% call split({ id: "begleitung", titel: "Wenn mehr dahintersteckt als ein Verkauf", bild: "/images/team/lennart-geserich-hell" | bild, alt: "Porträt von Lennart Geserich, verantwortlich für Verkauf und Vermietung" }) %}
+  <p class="fgs-lead">Manche verkaufen, weil sie geerbt haben. Andere, weil ein Umzug ins Pflegeheim ansteht oder das Haus zu groß geworden ist. Dann geht es selten nur um den Preis.</p>
+  <p>Wir kommen zu Ihnen nach Hause, sehen uns alles in Ruhe an und erklären, was als Nächstes passiert. Wenn Sie möchten, sind Ihre Kinder oder andere Angehörige dabei. Sie entscheiden, wann es losgeht.</p>
+  <div class="fgs-btns"><a class="fgs-btn fgs-btn--primary" href="/kontakt">Gespräch vereinbaren</a></div>
+{% endcall %}
+
+{# Update 131 §5: jede Lage hat eine eigene Seite (_data/verkaufsSituationen.js) #}
+<section class="fgs-section" id="ihre-situation" aria-labelledby="situation-titel">
+  <div class="fgs-wrap">
+    <h2 id="situation-titel">Verkaufen in Ihrer Situation</h2>
+    <p>Jeder Verkauf hat andere Fragen. Auf diesen Seiten stehen Ablauf, Rechenbeispiel und Unterlagen für Ihren Fall.</p>
+    <div class="fgs-links">{% for s in verkaufsSituationen.liste %}{{ textlink(s.url, s.kurzname) }}{% endfor %}</div>
+  </div>
+</section>
 
 {#- Peers Review R3 (25.11.): Zahlenstreifen ans Seitenende, darunter die Bewertungen (R2). -#}
 {# §4.7 F&G in Zahlen wie auf der Startseite (zentriert, Marcellus 72 px), einmal auf der Seite, ohne „Angabe von F&G“ (§7) #}

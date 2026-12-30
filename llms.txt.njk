@@ -53,6 +53,11 @@ Die Fischer & Geserich Real Estate GmbH ist ein inhabergeführtes Unternehmen mi
 {%- endif %}
 {%- endfor %}
 
+## Verkaufen in besonderen Situationen
+{% for s in verkaufsSituationen.liste %}
+- [{{ s.kurzname }}](https://fg-realestate.de{{ s.url }})
+{%- endfor %}
+
 ## Über uns
 
 - [Über uns](https://fg-realestate.de/ueber-uns): Team, Arbeitsweise, Erlaubnisse und Büro
@@ -78,6 +83,9 @@ Die Fischer & Geserich Real Estate GmbH ist ein inhabergeführtes Unternehmen mi
 ## Zahlen und Rechner
 
 - [Bodenrichtwerte Berlin und Brandenburg](https://fg-realestate.de/bodenrichtwert/): amtliche Werte je Adresse mit Rechner für den Bodenwert
+{%- if freigaben.marktbericht %}
+- [Immobilienpreise Berlin und Umland 2026](https://fg-realestate.de/blog/immobilienpreise-berlin-umland-2026/): gezahlte Preise 2025 aus den Berichten der Gutachterausschüsse
+{%- endif %}
 - [Alle Rechner](https://fg-realestate.de/rechner/): Übersicht der kostenlosen Rechner
 {%- for r in rechnerSeiten.liste %}
 - [{{ r.name }}](https://fg-realestate.de{{ r.url }}): {{ r.kurz }}

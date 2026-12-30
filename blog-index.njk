@@ -46,6 +46,7 @@ pg:
     {#- Update 107 §5 -#}
     <p>Immer aktuell: <a href="/blog/bauzinsen-aktuell/">Bauzinsen aktuell und Ausblick 2027</a>, mit den Zahlen der Europäischen Zentralbank nach Zinsbindung.</p>
     <p>Neu: <a href="/blog/aenderungen-immobilien/">Was sich 2027 für Eigentümer, Vermieter und Käufer ändert</a>, mit allen Terminen auf einen Blick.</p>
+    {% if freigaben.marktbericht %}<p>Neu: <a href="/blog/immobilienpreise-berlin-umland-2026/">Immobilienpreise Berlin und Umland 2026</a>, mit den Verkaufszahlen der Gutachterausschüsse je Gebiet.</p>{% endif %}
     {% set lead = liste[0] %}
     {% if lead %}
     <a class="fgs-blog-lead" href="{{ lead.url }}"{{ katId(lead) }}>

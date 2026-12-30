@@ -26,6 +26,8 @@ module.exports = {
   // Update 94 §1.3 d (20.12.2026): Kästchen „Markt-Update“ in Bewertung, Mehrfamilienhaus und Vermieten.
   // Nur Testumgebung (FG_FREIGABE_MARKTUPDATE=1), bis der Versand über Brevo mit Bestätigungslink läuft.
   marktUpdate: process.env.FG_FREIGABE_MARKTUPDATE === "1",
+  // Update 104 §3.1 / Update 158 §2 (30.12.2026): Marktbericht, Timon hat zugestimmt, „Release: live“.
+  marktbericht: true,
   // Update 132 §3 / 139 §1: Porträts zum Herunterladen auf /presse/, erst wenn die Bildrechte geklärt sind (dann true).
   // Update 136: englische Seiten unter /en/. Update 141 (29.12.2026): „Release: Englisch after the change in section 2“.
   englisch: true,

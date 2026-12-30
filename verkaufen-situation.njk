@@ -1,0 +1,137 @@
+---
+pagination: { data: verkaufsSituationen.liste, size: 1, alias: s, addAllPagesToCollections: true }
+layout: base.njk
+fgDesign: true
+fgSystem: true
+fgsHero: false
+fgsMotion: false
+customSchema: true
+fgsRechner: true
+permalink: "verkaufen/{{ s.slug }}/index.html"
+eleventyComputed:
+  title: "{{ s.title }}"
+  description: "{{ s.description }}"
+  canonicalPath: "{{ s.url }}"
+---
+{#- Update 131: eine Seite je Lage beim Verkauf, Inhalt aus _data/verkaufsSituationen.js -#}
+{% from "fgs-macros.njk" import textlink with context %}
+{%- set k = kontakte[s.person] %}
+{%- set k2 = kontakte[s.zweite] if s.zweite else false %}
+<article class="fgs-section fgs-bauzinsen fgs-rechnerseite fgs-situation" aria-labelledby="seitentitel">
+  <div class="fgs-wrap">
+    <p class="fgs-label"><a href="/verkaufen">Immobilie verkaufen</a></p>
+    <h1 id="seitentitel">{{ s.h1 }}</h1>
+    <p class="fgs-lead">{{ s.erster }}</p>
+
+    <h2 id="kurz">Das Wichtigste in Kürze</h2>
+    <ul class="fgs-situation-kurz">
+      {%- for p in s.kurz %}
+      <li>{{ p | safe }}</li>
+      {%- endfor %}
+    </ul>
+
+    <h2 id="ablauf">Schritt für Schritt</h2>
+    <ol class="fgs-situation-schritte">
+      {%- for t in s.schritte %}
+      <li><h3>{{ t.t }}</h3><p>{{ t.s | safe }}</p><p class="fgs-small">Wer: {{ t.wer }}</p></li>
+      {%- endfor %}
+    </ol>
+    {%- if s.rechner %}
+
+    <h2 id="rechnen">{{ s.vorRechner.h2 }}</h2>
+    <p>{{ s.vorRechner.text }}</p>
+    {% set re = verkaufsSituationen.vergleich if s.rechner == "vergleich" else rechnerSeiten.nach[s.rechner] %}{% set reId = "re" %}{% include "fgs-rechner.njk" %}
+    <p class="fgs-small fgs-re-hinweis">Der Rechner zeigt eine Orientierung vor Steuern. Ihre Eingaben bleiben in Ihrem Browser.</p>
+    {%- if re.tabelleHtml %}
+    <div data-re-tabelle-ort class="fgs-re-tabelle">{{ re.tabelleHtml | safe }}</div>
+    {%- endif %}
+    {%- endif %}
+    {%- for a in s.abschnitte %}
+
+    <h2{% if a.id %} id="{{ a.id }}"{% endif %}>{{ a.h2 }}</h2>
+    {{ a.html | safe }}
+    {%- endfor %}
+
+    <h2 id="unterlagen">Diese Unterlagen brauchen Sie</h2>
+    <ul>
+      {%- for u in s.unterlagen %}
+      <li>{{ u }}</li>
+      {%- endfor %}
+    </ul>
+
+    <h2 id="begleitung">So begleiten wir Sie</h2>
+    {%- for b in s.begleiten %}
+    <p>{{ b | safe }}</p>
+    {%- endfor %}
+    <aside class="fgs-re-schritt" aria-label="Ihr Ansprechpartner">
+      <img src="{{ k.photo }}" alt="Porträt von {{ k.name }}" width="72" height="90" loading="lazy" decoding="async">
+      {%- if k2 %}<img src="{{ k2.photo }}" alt="Porträt von {{ k2.name }}" width="72" height="90" loading="lazy" decoding="async">{% endif %}
+      <p>{{ k.name }}, {{ k.role }}<br><a href="{{ k.phone.href }}">{{ k.phone.display }}</a>{% if k2 %}<br>{{ k2.name }}, {{ k2.role }}<br><a href="{{ k2.phone.href }}">{{ k2.phone.display }}</a>{% endif %}</p>
+      <a class="fgs-btn fgs-btn--primary" href="#anfrage-bereich" data-weiter="situation-{{ s.slug }}">Kostenlose Bewertung</a>
+    </aside>
+
+
+    <h2 id="fragen">Häufige Fragen</h2>
+    {%- for f in s.faq %}
+    <h3>{{ f.q }}</h3>
+    <p>{{ f.a }}</p>
+    {%- endfor %}
+
+    <h2 id="vor-ort">Was Käufer vor Ort zahlen</h2>
+    <p>Diese Seiten zeigen die gezahlten Preise aus den Berichten der Gutachterausschüsse.</p>
+    <div class="fgs-links">{% for z in s.gebiete %}{% for n in gebiete %}{% if n.slug == z %}{{ textlink(n.url, "Immobilienpreise " + n.inOrt) }}{% endif %}{% endfor %}{% endfor %}{% if freigaben.marktbericht %}{{ textlink("/blog/immobilienpreise-berlin-umland-2026/", "Preise rund um Berlin im Vergleich") }}{% endif %}</div>
+
+    <h2 id="quellen">Quellen</h2>
+    <ul class="fgs-re-quellen">
+      {%- for q in s.quellen %}
+      <li><a href="{{ q.url }}" rel="noopener">{{ q.text }}</a>, geprüft am {{ q.stand | deDatumLang }}</li>
+      {%- endfor %}
+    </ul>
+    <p class="fgs-small">Diese Seite erklärt die Regeln allgemein und ersetzt keine Rechts- oder Steuerberatung.</p>
+
+    <h2 id="weiter">Das könnte auch zu Ihnen passen</h2>
+    <div class="fgs-links">{% for a in s.andere %}{{ textlink(a.url, a.name) }}{% endfor %}{{ textlink("/rechner/verkaufserloes/", "Verkaufserlös berechnen") }}{{ textlink("/immobilienbewertung/", "Immobilie bewerten lassen") }}</div>
+  </div>
+</article>
+
+<section class="fgs-section" id="anfrage-bereich" aria-label="Kostenlose Bewertung anfragen">
+  <div class="fgs-wrap">
+    {% set bwObjektart = s.objektart %}{% set bwNutzung = s.nutzung %}{% set bwZiel = s.ziel %}{% set bwTitel = "Kostenlose Bewertung anfragen" %}
+    {% include "fgs-bewertungsformular.njk" %}
+    <p class="fgs-note fgs-wizard-note">Ihre Angaben nutzen wir für die Bewertung und die Kontaktaufnahme zu Ihrer Anfrage. Mehr dazu steht in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fg-realestate.de{{ s.url }}#seite",
+      "url": "https://fg-realestate.de{{ s.url }}",
+      "name": {{ s.title | dump | safe }},
+      "description": {{ s.description | dump | safe }},
+      "inLanguage": "de",
+      "publisher": { "@id": "https://fg-realestate.de/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fg-realestate.de{{ s.url }}#faq",
+      "mainEntity": [
+        {%- for f in s.faq %}
+        { "@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | dump | safe }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://fg-realestate.de/" },
+        { "@type": "ListItem", "position": 2, "name": "Immobilie verkaufen", "item": "https://fg-realestate.de/verkaufen" },
+        { "@type": "ListItem", "position": 3, "name": {{ s.kurzname | dump | safe }} }
+      ]
+    }
+  ]
+}
+</script>

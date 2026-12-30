@@ -1,0 +1,202 @@
+---
+sticky: { label: "Kostenlose Bewertung", href: "/immobilienbewertung/", kontakt: lennart, ziel: bewertung }
+layout: base.njk
+fgDesign: true
+fgSystem: true
+fgsHero: false
+fgsBlog: true
+fgsMotion: false
+customSchema: true
+bodyClass: fgd-blog-page
+ogType: article
+ogImage: "https://fg-realestate.de/blog/immobilienpreise-berlin-umland-2026/og.jpg"
+ogImageAlt: "Berliner Mietshaus und ein Haus im Umland mit zwei Preisschildern in Euro je Quadratmeter, Collage"
+preloadImage: "/blog/immobilienpreise-berlin-umland-2026/lead.jpg"
+permalink: blog/immobilienpreise-berlin-umland-2026/index.html
+canonicalPath: /blog/immobilienpreise-berlin-umland-2026/
+title: "Immobilienpreise Berlin und Umland 2026: Alle Orte"
+description: "Was Häuser und Wohnungen in Berlin, Potsdam und dem Umland je Quadratmeter gekostet haben, mit Zahl der Verkäufe, Vorjahr und amtlicher Quelle."
+faqs:
+  - q: "Was kostet eine Eigentumswohnung in Berlin im Durchschnitt?"
+    a: "Laut Gutachterausschuss lag der Mittelwert 2025 bei 5.017 €/m², ein Jahr zuvor bei 4.796 €/m². Dabei sind besonders hohe und besonders niedrige Preise herausgerechnet. Der Durchschnitt aller einzeln verkauften Wohnungen lag bei 5.511 €/m². Neubau und Bestand stehen in beiden Zahlen zusammen. Der Preis Ihrer Wohnung hängt von Lage, Zustand, Baujahr und Vermietung ab."
+  - q: "Was kosten Häuser im Berliner Umland?"
+    a: "In Falkensee und Dallgow-Döberitz kosteten freistehende Häuser der Baujahre 1991 bis 2022 im Jahr 2025 im Mittel 4.680 €/m² Wohnfläche, in Bernau über alle Baujahre 3.340 €/m². Weiter draußen in Eberswalde waren es 2.570 €/m²."
+  - q: "Woher kommen die Zahlen?"
+    a: "Von den Gutachterausschüssen für Grundstückswerte. Notare schicken ihnen jeden beurkundeten Kaufvertrag, deshalb beruhen die Zahlen auf gezahlten Preisen und nicht auf Preisen aus Anzeigen."
+  - q: "Kann ich damit den Wert meiner Immobilie ausrechnen?"
+    a: "Nein, die Werte zeigen nur das Preisniveau. Zwei Häuser in derselben Straße können je nach Zustand und Grundstück weit auseinanderliegen. Für Ihre Immobilie erstellen wir kostenlos eine Bewertung."
+---
+{#- Peer 28.12.2026: gleicher Aufbau wie die anderen Artikel, Vorlage aenderungen-immobilien.njk. -#}
+{#- Update 104 §3.1: Zahlen aus _data/marktbericht.js (geprüft gegen content/gebiete/*.json). Update 135 §7: neuer Titel. -#}
+{#- 5.511 und 5.017 €/m²: Immobilienmarktbericht Berlin 2025/2026, PDF-Seiten 11, 59 und 61 (Fußnote 1). -#}
+{%- set m = marktbericht %}
+{%- set lennart = kontakte.lennart %}
+{% from "fgs-macros.njk" import closing, textlink with context %}
+{%- macro tabelle(zeilen, titel) %}
+    <div class="fgs-tabelle"><table>
+      <caption class="fgs-sr">{{ titel }}</caption>
+      <thead><tr><th scope="col">Gebiet</th><th scope="col">€/m² 2025</th><th scope="col">€/m² 2024</th><th scope="col">Änderung</th><th scope="col">Verkäufe</th></tr></thead>
+      <tbody>{% for z in zeilen %}<tr><th scope="row"><a href="{{ z.link }}">{{ z.name }}</a><span class="fgs-markt-basis">{{ z.basis }}</span></th><td><strong>{{ z.preis }}</strong></td><td>{{ z.vorjahr or "k. A." }}</td><td>{{ z.veraenderung or "k. A." }}</td><td>{{ z.verkaeufe or "k. A." }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+{%- endmacro %}
+{%- set toc = [["veraendert", "Was sich 2026 verändert hat"], ["haeuser", "Was haben Häuser gekostet?"], ["wohnungen", "Was haben Eigentumswohnungen gekostet?"], ["verkaeufe", "Wie viel wurde verkauft?"], ["vergleich", "Was Sie beim Vergleichen beachten sollten"], ["fragen", "Häufige Fragen"]] %}
+<header class="fgd-blog-hero">
+  <div class="fgs-wrap">
+    <div class="fgd-blog-hero-text">
+      <p class="fgs-label"><a href="/blog/">Ratgeber</a></p>
+      <h1 id="seitentitel">Immobilienpreise Berlin und Umland 2026</h1>
+      <p class="fgd-blog-dateline"><span class="fgd-blog-by"><a class="fgd-blog-by-bild" href="{{ lennart.profile | navHref }}" tabindex="-1" aria-hidden="true"><img src="/images/team/{{ lennart.name | slugify }}-rund-112.webp" width="36" height="36" alt="" decoding="async"></a>Von <a class="by-link" href="{{ lennart.profile | navHref }}">{{ lennart.name }}</a></span><span class="fgd-blog-datum">Stand <time datetime="{{ m.stand }}">{{ m.stand | deDatumLang }}</time></span><span>5 Min. Lesezeit</span></p>
+    </div>
+    <figure class="fgd-blog-lead">
+      <img src="/blog/immobilienpreise-berlin-umland-2026/lead.jpg" alt="{{ ogImageAlt }}" width="1536" height="1024" fetchpriority="high" decoding="async">
+    </figure>
+  </div>
+</header>
+
+<div class="fgd-blog-cols fgs-wrap">
+  <nav class="fgd-blog-toc" aria-label="Inhalt">
+    <details open>
+      <summary>Inhalt</summary>
+      <ol>{% for t in toc %}<li><a href="#{{ t[0] }}">{{ t[1] }}</a></li>{% endfor %}</ol>
+    </details>
+  </nav>
+
+  <article class="fgd-blog-body fgs-marktbericht" aria-labelledby="seitentitel">
+    <p class="answer">Eine Eigentumswohnung kostete in Berlin 2025 im Mittel 5.017&nbsp;€/m², ein Ein- oder Zweifamilienhaus 4.366&nbsp;€/m². Im Umland hängt der Preis stark vom Ort ab. In Teltow lagen Wohnungen bei 5.409&nbsp;€/m², in Oranienburg bei 2.941&nbsp;€/m².</p>
+    <p>Alle Zahlen stammen von den Gutachterausschüssen. Sie werten die beurkundeten Kaufverträge aus, deshalb sehen Sie hier gezahlte Preise. Preise in Anzeigen können davon abweichen.</p>
+
+    <div class="kurz" id="kurz"><p class="kurz-h">Das Wichtigste in Kürze</p><ul>
+      <li>Häuser in Berlin kosteten 2025 im Mittel 4.366&nbsp;€/m² und damit 0,7&nbsp;% mehr als 2024, Eigentumswohnungen 5.017&nbsp;€/m² und 4,6&nbsp;% mehr.</li>
+      <li>In Falkensee und Dallgow-Döberitz lagen freistehende Häuser der Baujahre 1991 bis 2022 bei 4.680&nbsp;€/m², in Bernau bei 3.340&nbsp;€/m² und in Eberswalde bei 2.570&nbsp;€/m².</li>
+      <li>In Teltow stieg der Mittelwert für Wohnungen um 21,7&nbsp;%, weil viele neue Wohnungen verkauft wurden.</li>
+    </ul></div>
+
+    <h2 id="veraendert">Was sich 2026 verändert hat</h2>
+    <p>Die Preise auf dieser Seite stammen aus Verkäufen im Jahr 2025. Seitdem sind <a href="/blog/bauzinsen-aktuell/">die Zinsen gestiegen</a>. Nach unserer Erfahrung haben die Preise dadurch zeitweise nachgegeben, in Berlin vor allem bei <a href="/immobilienbewertung/mehrfamilienhaus/">Mehrfamilienhäusern</a> und vermieteten Wohnungen. Bei Mietwohnhäusern war der Rückgang schon 2025 zu sehen: Käufer zahlten im Durchschnitt das 22,6-Fache der Jahresnettokaltmiete, 2024 war es das 23,5-Fache. Sobald die amtlichen Zahlen für 2026 erscheinen, ergänzen wir sie hier.</p>
+
+    <h2 id="haeuser">Was haben Häuser gekostet?</h2>
+    {{ tabelle(m.haeuser, "Hauspreise je Quadratmeter Wohnfläche nach Gebiet") }}
+    <p class="credit">Preis je Quadratmeter Wohnfläche, Zahl der Verkäufe aus 2025. „k. A.“ heißt, dass wir den Wert im jeweiligen Bericht nicht für dieselbe Gruppe von Häusern gefunden haben.</p>
+    <p>Bei wenigen Verkäufen verschiebt ein einzelnes teures Haus den Mittelwert deutlich. In Zehlendorf waren es 54 Verkäufe, das Plus gegenüber 2024 ist deshalb kein Maßstab für jedes Haus dort. Auch bei hohen Werten gilt, dass ein gewöhnliches Bestandshaus meist darunter liegt.</p>
+
+    <h2 id="wohnungen">Was haben Eigentumswohnungen gekostet?</h2>
+    {{ tabelle(m.wohnungen, "Wohnungspreise je Quadratmeter Wohnfläche nach Gebiet") }}
+    <p class="credit">Preis je Quadratmeter Wohnfläche, Zahl der Verkäufe aus 2025. In den Berliner Zahlen stehen Neubau und Bestand zusammen.</p>
+    <p>Der Gutachterausschuss nennt für Berlin zwei Mittelwerte. 5.511&nbsp;€/m² ist der Durchschnitt aller einzeln verkauften Wohnungen. Bei 5.017&nbsp;€/m² hat er besonders hohe und besonders niedrige Preise herausgerechnet, damit einzelne Verkäufe das Bild nicht verzerren. Wir verwenden die zweite Zahl, weil nur sie auch für die Ortsteile vorliegt.</p>
+    <p>In Teltow stieg der Mittelwert so stark, weil 2025 viele neue Wohnungen verkauft wurden: 76 Kauffälle betrafen Neubauten ab Baujahr 2021 im Erstverkauf. Eine gebrauchte Wohnung ist dort dadurch nicht im selben Maß teurer geworden. Im früheren Bezirk Pankow wurden 540 Wohnungen verkauft, ein Jahr zuvor waren es 375.</p>
+
+    <h2 id="verkaeufe">Wie viel wurde verkauft?</h2>
+    <p>Berlin zählte 2025 ohne Paketverkäufe 21.913 Kauffälle. In Potsdam waren es 1.249, das sind 29&nbsp;% mehr als im Vorjahr. Oranienburg kam auf 513 nach 529 im Jahr 2024, Teltow auf 277 und Kleinmachnow auf 142. Ein Kauffall kann eine Wohnung, ein Haus oder ein Grundstück sein.</p>
+
+    <h2 id="vergleich">Was Sie beim Vergleichen beachten sollten</h2>
+    <p>Jeder Gutachterausschuss rechnet etwas anders. Manche nennen den Mittelwert, Potsdam den Median. Barnim rechnet die Preise auf ein typisches Haus um. Auch die Baujahre unterscheiden sich, sie stehen deshalb unter jedem Gebiet. Vergleichen Sie vor allem ein Gebiet mit seinem eigenen Vorjahr und weniger zwei Orte miteinander.</p>
+    <p>Für Käufer zählt neben dem Preis die Monatsrate. Wo die Zinsen gerade stehen, lesen Sie unter <a href="/blog/bauzinsen-aktuell/">Bauzinsen aktuell</a>. Kaufen Sie als Kapitalanleger, prüfen Sie ein Angebot zuerst mit dem <a href="/blog/deal-screening-in-fuenf-minuten/">Schnellcheck in fünf Minuten</a>.</p>
+    <p>Für den Wert Ihrer eigenen Immobilie reicht ein Mittelwert nicht. Den ermitteln wir mit Vergleichsverkäufen, Lage und Zustand in der <a href="/immobilienbewertung/">kostenlosen Bewertung</a>. Was der Boden allein kostet, erklären wir im Lexikon unter <a href="/lexikon/bodenrichtwert/">Bodenrichtwert</a>.</p>
+
+    <div class="qa" id="fragen"><p class="qa-h">Häufige Fragen</p>{% for f in faqs %}<details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><div><p>{{ f.a }}</p></div></details>{% endfor %}</div>
+
+    <div class="end">
+      <div class="quellen" id="quellen"><h3>Quellen</h3><ul>{% for q in m.quellen %}<li><a href="{{ q.url }}" rel="noopener">{{ q.label }}</a></li>{% endfor %}</ul></div>
+      <p class="note">Sie dürfen die Zahlen übernehmen, bitte mit der amtlichen Quelle und einem Link auf diese Seite.</p>
+    </div>
+
+    <aside class="fgd-blog-author" aria-labelledby="autoren-titel">
+      <p class="fgd-blog-author-k">Über den Autor</p>
+      <h2 id="autoren-titel">{{ lennart.name }}</h2>
+      <p>{{ lennart.bio }}</p>
+      <ul>
+        <li><a href="{{ lennart.profile | navHref }}"><img src="{{ lennart.photo }}" alt="Porträt von {{ lennart.name }}" width="56" height="70" loading="lazy" decoding="async"><span><strong>Profil von {{ lennart.name }}</strong><small>{{ lennart.role }}</small></span></a></li>
+      </ul>
+    </aside>
+  </article>
+</div>
+
+<section class="fgs-section" aria-labelledby="weiter-titel">
+  <div class="fgs-wrap">
+    <h2 id="weiter-titel">Passend zu diesem Artikel</h2>
+    <div class="fgd-blog-more">
+      <div class="fgd-related-col">
+        <h3>Leistungen</h3>
+        <div class="fgs-links">
+          {{ textlink("/immobilienbewertung/", "Kostenlose Immobilienbewertung") }}
+          {{ textlink("/verkaufen", "Verkaufen") }}
+          {{ textlink("/vermieten", "Vermieten") }}
+          {{ textlink("/finanzierungsberatung", "Finanzierungsberatung") }}
+        </div>
+      </div>
+      <div class="fgd-related-col">
+        <h3>Weitere Artikel</h3>
+        <div class="fgd-blog-cards fgd-blog-cards--compact">
+          {% for p in blogArtikel | sort(true, false, "datePublished") %}{% if loop.index <= 3&nbsp;%}
+          <a class="fgd-blog-card" href="{{ p.url }}">
+            <span class="fgd-blog-card-bild"><img src="{{ p.slug | blogThumb }}" alt="{{ p.lead.alt }}" width="720" height="480" loading="lazy" decoding="async"></span>
+            <span class="fgd-blog-card-body">
+              <span class="fgd-blog-card-meta"><b>{{ p.katLabel | safe }}</b>{{ p.minuten }} Min. Lesezeit</span>
+              <strong>{{ p.titel }}</strong>
+            </span>
+          </a>
+          {% endif %}{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% call closing({ kontakt: "lennart", satz: "Was ist Ihre Immobilie wert?" }) %}
+  <p>Ein Mittelwert kennt Ihr Haus nicht. Wir sehen es uns an und nennen Ihnen einen Preis, den wir begründen können.</p>
+{% endcall %}
+
+<script>
+/* Inhaltsverzeichnis: aktuellen Abschnitt markieren, am Handy zugeklappt (wie blog-artikel.njk) */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.fgd-blog-toc a'));
+  var box = document.querySelector('.fgd-blog-toc details');
+  if (box && matchMedia('(max-width: 1099px)').matches) box.removeAttribute('open');
+  var secs = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+  var tick = function () {
+    var cur = 0;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 200) cur = i; });
+    links.forEach(function (l, i) { if (i === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', tick, { passive: true });
+  tick();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://fg-realestate.de{{ canonicalPath }}#artikel",
+      "headline": "Immobilienpreise Berlin und Umland 2026",
+      "description": {{ description | dump | safe }},
+      "datePublished": "{{ m.stand }}",
+      "dateModified": "{{ m.stand }}",
+      "inLanguage": "de",
+      "image": "https://fg-realestate.de{{ canonicalPath }}lead.jpg",
+      "author": { "@type": "Person", "name": {{ lennart.name | dump | safe }} },
+      "publisher": { "@id": "https://fg-realestate.de/#organization" },
+      "mainEntityOfPage": "https://fg-realestate.de{{ canonicalPath }}"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fg-realestate.de{{ canonicalPath }}#faq",
+      "mainEntity": [
+        {%- for item in faqs %}
+        { "@type": "Question", "name": {{ item.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | dump | safe }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://fg-realestate.de/" },
+        { "@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://fg-realestate.de/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Immobilienpreise Berlin und Umland 2026" }
+      ]
+    }
+  ]
+}
+</script>

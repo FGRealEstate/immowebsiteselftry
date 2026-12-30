@@ -74,5 +74,5 @@ module.exports = () => {
     const k = (url.match(/GMB_([A-Z_]+)\.pdf/) || [])[1] || "berlin";
     return { url, label: k === "berlin" ? "Immobilienmarktbericht Berlin 2025/2026" : `Grundstücksmarktbericht 2025 ${namen[k]}` };
   });
-  return { haeuser, wohnungen, quellen, stand: "2026-12-24" };
+  return { haeuser, wohnungen, quellen, stand: "2026-12-31" };
 };
