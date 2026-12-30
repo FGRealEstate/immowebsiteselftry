@@ -127,15 +127,6 @@ service:
     </div>
   </article>
 
-  {# Update 156 §2.6: nur Test, bis Lennart den Text gelesen hat #}
-  <article class="fgs-row fgs-cols fgs-cols--57" id="anteil" aria-labelledby="anteil-titel">
-    <div class="fgs-cols-head"><h2 id="anteil-titel">Nur einen Anteil am Haus verkaufen</h2></div>
-    <div class="fgs-cols-body">
-      <p>Gehört Ihnen ein Miteigentumsanteil, dürfen Sie ihn auch ohne die anderen Eigentümer verkaufen (§&nbsp;747&nbsp;BGB). Das ganze Haus verkaufen können Sie nur gemeinsam. Für einen einzelnen Anteil gibt es wenige Käufer, deshalb bringt er meist weniger als der gleiche Teil beim Verkauf des ganzen Hauses. Oft ist einer der Miteigentümer der beste Käufer.</p>
-      <p>In einer Erbengemeinschaft gelten andere Regeln: Dort verkaufen Sie Ihren Erbteil und die Miterben haben ein Vorkaufsrecht (§§&nbsp;2033 und 2034&nbsp;BGB).</p>
-    </div>
-  </article>
-
   <article class="fgs-row fgs-cols fgs-cols--57" id="kaufen" aria-labelledby="kaufen-titel">
     <div class="fgs-cols-head"><h2 id="kaufen-titel">Ein Mehrfamilienhaus kaufen</h2></div>
     <div class="fgs-cols-body">
@@ -198,6 +189,16 @@ service:
       {% endcall %}
     </div>
   </article>
+
+  {% if freigaben.kaeuferSuchen %}
+  <article class="fgs-row fgs-cols fgs-cols--57" id="kaeufer-suchen" aria-labelledby="kaeufer-suchen-titel">
+    <div class="fgs-cols-head"><h2 id="kaeufer-suchen-titel">Was Käufer von Mehrfamilienhäusern gerade suchen</h2></div>
+    <div class="fgs-cols-body">
+      <p>Die meisten unserer Käufer suchen in Berlin und Brandenburg, einige auch in Dresden, Leipzig und Halle. Viele haben ein Budget zwischen 1 und 6 Millionen Euro, einzelne kaufen deutlich größere Häuser. Die meisten wollen ihr Haus langfristig behalten. Andere suchen gezielt Häuser, die sie in Wohnungen aufteilen oder ausbauen können. Stand: Dezember 2026.</p>
+      <p><a class="fgs-btn fgs-btn--secondary" href="/immobilienbewertung/mehrfamilienhaus/#anfrage-bereich">Haus kostenlos bewerten lassen</a></p>
+    </div>
+  </article>
+  {% endif %}
 
   <article class="fgs-row fgs-cols fgs-cols--57" id="kaeufer" aria-labelledby="kaeufer-titel">
     <div class="fgs-cols-head"><h2 id="kaeufer-titel">Wer Mehrfamilienhäuser kauft und worauf er achtet</h2></div>

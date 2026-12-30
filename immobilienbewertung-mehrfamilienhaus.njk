@@ -108,6 +108,18 @@ service:
   </div>
 </section>
 
+{% if freigaben.kaeuferSuchen %}
+<section class="fgs-section" id="kaeufer-suchen" aria-labelledby="kaeufer-suchen-titel">
+  <div class="fgs-wrap fgs-cols">
+    <div class="fgs-cols-head"><h2 id="kaeufer-suchen-titel">Was Käufer von Mehrfamilienhäusern gerade suchen</h2></div>
+    <div class="fgs-cols-body fgs-prose">
+      <p>Unsere Käufer suchen vor allem in Berlin und Brandenburg, viele mit einem Budget zwischen 1 und 6 Millionen Euro. Ob Ihr Haus dazu passt, sehen wir bei der Bewertung. Stand: Dezember 2026.</p>
+      <p><a class="fgs-btn fgs-btn--secondary" href="#anfrage-bereich">Haus kostenlos bewerten lassen</a></p>
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="fgs-section" id="anfrage-bereich" aria-label="Haus bewerten lassen">
   <div class="fgs-wrap">
     {{ formBeleg("bewertung") }}

@@ -32,6 +32,9 @@ module.exports = {
   // Update 136: englische Seiten unter /en/. Update 141 (29.12.2026): „Release: Englisch after the change in section 2“.
   englisch: true,
   pressefotos: process.env.FG_FREIGABE_PRESSEFOTOS === "1",
+  // Update 159 §2 (31.12.2026): „Was Käufer von Mehrfamilienhäusern gerade suchen“ auf zwei Seiten. Timon hat am 31.12.2026 Ja zum Text gesagt.
+  // „Stand“ einmal im Quartal mit einer Frage an Timon prüfen (nächste Prüfung Ende März 2027).
+  kaeuferSuchen: true,
   bewertungFarbe: process.env.FG_FREIGABE_BEWERTUNGSFARBE === "1",
   // FG-Gap-Answers (28.10.2026): FAQ-Antworten mit Status TIMON stehen in den Seiten (Feld timon: "1.3" usw.),
   // werden aber erst gebaut, wenn ihre Nummer hier steht. Eintragen erst, wenn Jesu das OK schickt.
