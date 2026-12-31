@@ -96,7 +96,7 @@ const liste = [
         ["Gemeinsam verkaufen", "beide neu anfangen möchten oder keiner das Haus allein bezahlen kann", "Mindestpreis, Zeitplan und Ansprechpartner vorab festlegen"],
         ["Einer übernimmt", "einer bleiben möchte und die Bank die Finanzierung mitträgt", "Auszahlung, Kredit und Grundbuch gleichzeitig regeln"],
         ["Behalten und vermieten", "der Verkauf gerade ungünstig ist und beide weiter zusammen entscheiden können", "Miete, Reparaturen und späteren Verkauf schriftlich regeln"]
-      ], true) + "<p>Beim dritten Weg bleiben Sie gemeinsam Eigentümer und Vermieter. Jeder Mietvertrag und jede größere Reparatur braucht also weiter eine Absprache. Ob sich das rechnet, zeigt der Vergleich auf der Seite <a href=\"/verkaufen/oder-vermieten/\">Verkaufen oder vermieten</a>.</p>" },
+      ], true) + "<p>Beim dritten Weg bleiben Sie gemeinsam Eigentümer und Vermieter. Jeder Mietvertrag und jede größere Reparatur braucht also weiter eine Absprache.</p>" },
       { h2: "Beispiel: Einer zahlt den anderen aus", html: "<p>Angenommen, das Haus ist 500.000 € wert, beiden gehört je die Hälfte und es läuft noch ein Kredit von 180.000 €.</p>" + tabelle("Auszahlung bei laufendem Kredit", ["Schritt", "Rechnung", "Betrag"], [
         ["Wert nach Abzug des Kredits", "500.000 € − 180.000 €", "320.000 €"],
         ["Anteil für jeden", "320.000 € ÷ 2", "160.000 €"],
@@ -363,8 +363,8 @@ const liste = [
 
 // Update 135: ohne Makler, Steuer, an Kinder, nach dem Notartermin
 // Update 158 (30.12.2026): auf der Live-Seite stehen nur die Seiten, die Timon oder Lennart freigegeben hat.
-// Scheidung kommt dazu, sobald Timon Ja sagt (Update 158 §3): Slug hier eintragen, die Links entstehen von selbst.
-const FREI = ["geerbte-immobilie", "vermietete-wohnung", "haus-mit-kredit"];
+// Scheidung: Timon hat am 31.12.2026 Ja gesagt (Update 158 §3). Der Satz zu „Verkaufen oder vermieten“ kommt dazu, wenn diese Seite live ist.
+const FREI = ["geerbte-immobilie", "scheidung", "vermietete-wohnung", "haus-mit-kredit"];
 liste.splice(0, liste.length, ...liste.filter((s) => FREI.includes(s.slug)).map((s) => ({ ...s, weiter: s.weiter.filter((w) => FREI.includes(w)) })));
 
 // Rechner der Seite 7 (steht nur hier, nicht in der Übersicht /rechner/)
