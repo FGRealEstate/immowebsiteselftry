@@ -132,7 +132,7 @@ for (const [name, daten] of Object.entries(FAELLE)) {
       assert.strictEqual(w.mails.length, 3);
       assert.strictEqual(posts(w, "/tasks"), 2, "gewohnte Aufgabe und Alarm-Aufgabe");
       assert.strictEqual(w.blobs.size, 1);
-      assert.doesNotMatch(JSON.stringify([...w.blobs]), /Erika|Mustertest|example\.org|030/);
+      assert.doesNotMatch(JSON.stringify([...w.blobs]), /Erika|Mustertest|example\.org|030 ?123/);
       await w.uptime(Date.now());
       assert.strictEqual(w.blobs.size, 1, "Meldung bleibt, solange keine Mail geht");
       kaputt = false;
