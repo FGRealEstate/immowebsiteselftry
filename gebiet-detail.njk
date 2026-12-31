@@ -174,10 +174,11 @@ eleventyComputed:
 
 {# 7. Verkaufen, Kaufen, Finanzieren in drei Spalten (§5.7): H2, die ersten zwei Sätze, der bisherige Link; der Rest im Aufklapper
      „Mehr erfahren“ (§2 Regel 2.1). Satzgrenzen: ersteSaetze in _data/gebiete.js. #}
-{%- macro spalte(id, b, links, zusatz) %}
+{%- macro spalte(id, b, links, zusatz, hinweis) %}
     <article class="fgs-trio-col" id="{{ id }}">
       <h2>{{ b.h2 }}</h2>
       {% for p in b.sichtbar %}<p>{{ p | nbsp | fn | safe }}</p>{% endfor %}
+      {%- if hinweis %}<p>{{ hinweis | safe }}</p>{% endif %}
       {%- if b.rest.length or zusatz | trim %}
       <details class="fgs-more">
         <summary><span class="fgs-link">Mehr erfahren{% include "fgs-arrow.njk" %}</span></summary>
@@ -201,7 +202,13 @@ eleventyComputed:
     {%- set verkaufLinks = (textlink("/immobilienbewertung/", "Kostenlose Immobilienbewertung " + g.inOrt) if g.verkaufen.nutzen else "") + textlink("/verkaufen", "So verkaufen wir Immobilien") %}
     {%- if "/standorte/berlin/" in g.url %}{% set verkaufLinks = verkaufLinks + textlink("/immobilienbewertung/mehrfamilienhaus/", "Mehrfamilienhaus bewerten lassen") %}{% endif %}
     {%- if g.slug in ["berlin", "potsdam", "leipzig", "dresden"] or "/standorte/berlin/" in g.url %}{% set verkaufLinks = verkaufLinks + textlink("/vermieten", "Wohnung " + g.inOrt + " vermieten lassen") %}{% endif %}
-    {{ spalte("verkaufen", g.verkaufen, verkaufLinks, gewerbe) }}
+    {#- Update 161 §3: je Gebiet einer von drei Sätzen (_data/verkaufsHinweis.json), Wortlaut aus dem Update #}
+    {%- set hinweise = {
+      A: 'Läuft auf dem Haus noch ein Kredit oder trennen Sie sich gerade? Lesen Sie, wie der <a href="/verkaufen/haus-mit-kredit/">Verkauf mit laufendem Kredit</a> und der <a href="/verkaufen/scheidung/">Hausverkauf bei Scheidung</a> ablaufen.',
+      B: 'Haben Sie geerbt oder ist die Wohnung vermietet? Hier steht, was beim <a href="/verkaufen/geerbte-immobilie/">Verkauf einer geerbten Immobilie</a> und beim <a href="/verkaufen/vermietete-wohnung/">Verkauf einer vermieteten Wohnung</a> wichtig ist.',
+      C: 'Gehört Ihnen ein ganzes Haus mit mehreren Wohnungen? So läuft der <a href="/mehrfamilienhaus">Verkauf eines Mehrfamilienhauses</a>.'
+    } %}
+    {{ spalte("verkaufen", g.verkaufen, verkaufLinks, gewerbe, hinweise[verkaufsHinweis[g.slug]]) }}
     {{ spalte("kaufen", g.kaufen, textlink("/ankaufsberatung", "Ankaufsberatung") + textlink("/kapitalanlage", "Kapitalanlage"), "") }}
     {{ spalte("finanzieren", g.finanzieren, textlink("/finanzierungsberatung", "Finanzierungsberatung"), "") }}
   </div>
